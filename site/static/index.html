@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Olivie Quantitative Studio · Fast LOB Replay &amp; Probabilistic Outlook</title>
+  <link rel="icon" type="image/svg+xml" href="./static/olivie-icon.svg" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./static/olivie-icon.png" />
+  <link rel="apple-touch-icon" href="./static/olivie-icon.png" />
+  <link rel="stylesheet" href="./static/styles.css" />
+</head>
+<body>
+  <!-- Google Material 3 Top Application Bar -->
+  <header class="top-app-bar" role="banner">
+    <div class="top-bar-inner">
+      <div class="brand-lockup">
+        <a
+          href="#studio"
+          class="brand-link"
+          id="brand-home-link"
+          title="tradingOlivie — Classic Olivier Multi-Ingredient Quantitative Studio"
+          aria-label="tradingOlivie — Classic Olivier Multi-Ingredient Quantitative Studio"
+        >
+          <svg class="brand-mark" width="34" height="34" viewBox="0 0 64 64" role="img" aria-hidden="true">
+            <title>tradingOlivie — Classic Olivier Multi-Ingredient Quantitative Studio</title>
+            <defs>
+              <linearGradient id="hdr-olv-bezel" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#8CA2C8" />
+                <stop offset="35%" stop-color="#64789E" />
+                <stop offset="75%" stop-color="#4A5D80" />
+                <stop offset="100%" stop-color="#394968" />
+              </linearGradient>
+              <radialGradient id="hdr-olv-well" cx="23" cy="17" r="46" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#273042" />
+                <stop offset="52%" stop-color="#1B212E" />
+                <stop offset="100%" stop-color="#121620" />
+              </radialGradient>
+              <linearGradient id="hdr-olv-foot" x1="22" y1="46" x2="42" y2="47" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#4D6084" />
+                <stop offset="30%" stop-color="#798FB8" />
+                <stop offset="68%" stop-color="#45577A" />
+                <stop offset="100%" stop-color="#2A3750" />
+              </linearGradient>
+              <radialGradient id="hdr-olv-bowl-ext" cx="21" cy="31" r="31" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="36%" stop-color="#EEF2F8" />
+                <stop offset="72%" stop-color="#BAC4D4" />
+                <stop offset="100%" stop-color="#8793A6" />
+              </radialGradient>
+              <linearGradient id="hdr-olv-bowl-cav" x1="32" y1="16" x2="32" y2="37" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#DCE2EC" />
+                <stop offset="44%" stop-color="#8994A5" />
+                <stop offset="100%" stop-color="#282F3C" />
+              </linearGradient>
+              <linearGradient id="hdr-olv-rim" x1="12" y1="20" x2="52" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="58%" stop-color="#EDF2F8" />
+                <stop offset="100%" stop-color="#C8D2E0" />
+              </linearGradient>
+              <linearGradient id="hdr-olv-pot-top" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#F9CF67" />
+                <stop offset="100%" stop-color="#F6C453" />
+              </linearGradient>
+              <linearGradient id="hdr-olv-pot-left" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#F0B43E" />
+                <stop offset="100%" stop-color="#C47B16" />
+              </linearGradient>
+              <linearGradient id="hdr-olv-pot-right" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#E09F1F" />
+                <stop offset="100%" stop-color="#8F540C" />
+              </linearGradient>
+              <linearGradient id="hdr-olv-car-top" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#F78D73" />
+                <stop offset="100%" stop-color="#F26B4E" />
+              </linearGradient>
+              <linearGradient id="hdr-olv-car-left" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#EB6144" />
+                <stop offset="100%" stop-color="#BC381E" />
+              </linearGradient>
+              <linearGradient id="hdr-olv-car-right" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#D94A2B" />
+                <stop offset="100%" stop-color="#842411" />
+              </linearGradient>
+              <linearGradient id="hdr-olv-pck-top" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#BBD3A6" />
+                <stop offset="100%" stop-color="#8BB982" />
+              </linearGradient>
+              <linearGradient id="hdr-olv-pck-left" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#78BC7E" />
+                <stop offset="100%" stop-color="#5BB974" />
+              </linearGradient>
+              <linearGradient id="hdr-olv-pck-right" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#4E8E52" />
+                <stop offset="100%" stop-color="#2E7D32" />
+              </linearGradient>
+              <linearGradient id="hdr-olv-egg-white" x1="34" y1="26.5" x2="42" y2="34.5" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFDF7" />
+                <stop offset="60%" stop-color="#EDEAE0" />
+                <stop offset="100%" stop-color="#CFC9BA" />
+              </linearGradient>
+              <linearGradient id="hdr-olv-egg-yolk-l" x1="33" y1="31" x2="39" y2="39" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFE47A" />
+                <stop offset="45%" stop-color="#FBBC04" />
+                <stop offset="100%" stop-color="#BA8414" />
+              </linearGradient>
+              <linearGradient id="hdr-olv-egg-yolk-r" x1="39" y1="31" x2="45" y2="39" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#E5AD23" />
+                <stop offset="100%" stop-color="#9A6B10" />
+              </linearGradient>
+              <radialGradient id="hdr-olv-pea" cx="34%" cy="30%" r="68%">
+                <stop offset="0%" stop-color="#8DF2B7" />
+                <stop offset="28%" stop-color="#2DBE6C" />
+                <stop offset="72%" stop-color="#188038" />
+                <stop offset="100%" stop-color="#0C461E" />
+              </radialGradient>
+              <clipPath id="hdr-olv-mosaic-clip">
+                <path d="M 8 5 H 56 V 27.7 A 20.1 10.7 0 0 1 11.9 27.7 Z" />
+              </clipPath>
+            </defs>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="16.0" fill="url(#hdr-olv-bezel)" stroke="#9BB0D4" stroke-width="0.55" />
+            <rect x="3.0" y="3.0" width="58.0" height="58.0" rx="14.6" fill="#0A0E17" />
+            <rect x="3.7" y="3.7" width="56.6" height="56.6" rx="13.9" fill="url(#hdr-olv-well)" stroke="#2C364A" stroke-width="0.4" />
+            <ellipse cx="32" cy="49.5" rx="11.8" ry="2.7" fill="#070A11" opacity="0.68" />
+            <path d="M 22.8 43.2 C 22.8 47.0, 24.6 49.1, 32 49.1 C 39.4 49.1, 41.2 47.0, 41.2 43.2 Z" fill="url(#hdr-olv-foot)" stroke="#6B82AC" stroke-width="0.35" />
+            <ellipse cx="32" cy="27.6" rx="20.4" ry="11.2" fill="url(#hdr-olv-rim)" />
+            <ellipse cx="32" cy="27.8" rx="18.9" ry="9.9" fill="url(#hdr-olv-bowl-cav)" />
+            <g stroke="#5B6F92" stroke-width="0.52" stroke-linecap="round" opacity="0.55">
+              <line x1="16.4" y1="23.2" x2="17.5" y2="23.7" />
+              <line x1="20.6" y1="20.6" x2="21.4" y2="21.3" />
+              <line x1="26.0" y1="18.9" x2="26.4" y2="19.8" />
+              <line x1="32.0" y1="18.3" x2="32.0" y2="19.3" />
+              <line x1="38.0" y1="18.9" x2="37.6" y2="19.8" />
+              <line x1="43.4" y1="20.6" x2="42.6" y2="21.3" />
+              <line x1="47.6" y1="23.2" x2="46.5" y2="23.7" />
+            </g>
+            <g clip-path="url(#hdr-olv-mosaic-clip)">
+              <g>
+                <polygon points="31.8,12.9 37.6,16.2 31.8,19.5 26.0,16.2" fill="url(#hdr-olv-pot-top)" />
+                <polygon points="26.0,16.2 31.8,19.5 31.8,26.6 26.0,23.3" fill="url(#hdr-olv-pot-left)" />
+                <polygon points="31.8,19.5 37.6,16.2 37.6,23.3 31.8,26.6" fill="url(#hdr-olv-pot-right)" />
+                <polygon points="26.0,16.2 26.9,15.7 31.8,18.5 31.8,19.9 26.0,16.6" fill="#FFF0B5" />
+                <polygon points="31.8,18.5 36.8,15.7 37.6,16.2 37.6,16.6 31.8,19.9" fill="#F8CA60" />
+              </g>
+              <g>
+                <circle cx="24.1" cy="21.8" r="4.5" fill="url(#hdr-olv-pea)" />
+                <ellipse cx="22.6" cy="20.1" rx="1.45" ry="0.88" transform="rotate(-24 22.6 20.1)" fill="#DCFFE9" opacity="0.62" />
+              </g>
+              <g>
+                <polygon points="39.8,17.0 45.6,20.3 39.8,23.6 34.0,20.3" fill="url(#hdr-olv-car-top)" />
+                <polygon points="34.0,20.3 39.8,23.6 39.8,31.2 34.0,27.9" fill="url(#hdr-olv-car-left)" />
+                <polygon points="39.8,23.6 45.6,20.3 45.6,27.9 39.8,31.2" fill="url(#hdr-olv-car-right)" />
+                <polygon points="34.0,20.3 34.9,19.8 39.8,22.6 39.8,24.0 34.0,20.7" fill="#FFC3B3" />
+                <polygon points="39.8,22.6 44.8,19.8 45.6,20.3 45.6,20.7 39.8,24.0" fill="#F57D62" />
+              </g>
+              <g>
+                <polygon points="19.8,21.3 25.7,24.7 19.8,28.1 13.9,24.7" fill="url(#hdr-olv-pot-top)" />
+                <polygon points="13.9,24.7 19.8,28.1 19.8,35.8 13.9,32.4" fill="url(#hdr-olv-pot-left)" />
+                <polygon points="19.8,28.1 25.7,24.7 25.7,32.4 19.8,35.8" fill="url(#hdr-olv-pot-right)" />
+                <polygon points="13.9,24.7 14.8,24.2 19.8,27.1 19.8,28.5 13.9,25.1" fill="#FFF2BC" />
+                <polygon points="19.8,27.1 24.9,24.2 25.7,24.7 25.7,25.1 19.8,28.5" fill="#F8CA60" />
+              </g>
+              <g>
+                <polygon points="31.8,20.6 37.9,24.1 31.8,27.6 25.7,24.1" fill="url(#hdr-olv-car-top)" />
+                <polygon points="25.7,24.1 31.8,27.6 31.8,36.2 25.7,32.7" fill="url(#hdr-olv-car-left)" />
+                <polygon points="31.8,27.6 37.9,24.1 37.9,32.7 31.8,36.2" fill="url(#hdr-olv-car-right)" />
+                <polygon points="25.7,24.1 26.6,23.6 31.8,26.6 31.8,28.0 25.7,24.5" fill="#FFC8B9" />
+                <polygon points="31.8,26.6 37.1,23.6 37.9,24.1 37.9,24.5 31.8,28.0" fill="#F68167" />
+              </g>
+              <g>
+                <circle cx="44.2" cy="28.1" r="4.6" fill="url(#hdr-olv-pea)" />
+                <ellipse cx="42.6" cy="26.3" rx="1.5" ry="0.9" transform="rotate(-24 42.6 26.3)" fill="#DCFFE9" opacity="0.62" />
+              </g>
+              <g>
+                <circle cx="22.4" cy="31.8" r="4.7" fill="url(#hdr-olv-pea)" />
+                <ellipse cx="20.8" cy="29.9" rx="1.55" ry="0.95" transform="rotate(-24 20.8 29.9)" fill="#E0FFEC" opacity="0.68" />
+              </g>
+              <g>
+                <polygon points="39.1,27.4 44.7,30.7 39.1,34.0 33.5,30.7" fill="#FFE680" />
+                <polygon points="33.5,30.7 39.1,34.0 39.1,40.8 33.5,37.5" fill="url(#hdr-olv-egg-yolk-l)" />
+                <polygon points="39.1,34.0 44.7,30.7 44.7,37.5 39.1,40.8" fill="url(#hdr-olv-egg-yolk-r)" />
+                <path d="M 33.7 30.6 L 37.8 27.6 C 40.3 28.8, 42.5 30.8, 42.2 32.7 C 41.9 34.3, 39.8 34.8, 37.7 33.8 C 35.8 32.9, 34.4 31.6, 33.7 30.6 Z" fill="url(#hdr-olv-egg-white)" stroke="#FFFFFF" stroke-width="0.4" />
+              </g>
+              <g>
+                <polygon points="31.2,29.3 37.0,32.6 31.2,35.9 25.4,32.6" fill="url(#hdr-olv-pck-top)" />
+                <polygon points="25.4,32.6 31.2,35.9 31.2,42.5 25.4,39.2" fill="url(#hdr-olv-pck-left)" />
+                <polygon points="31.2,35.9 37.0,32.6 37.0,39.2 31.2,42.5" fill="url(#hdr-olv-pck-right)" />
+                <polygon points="25.4,32.6 26.3,32.1 31.2,34.9 31.2,36.3 25.4,33.0" fill="#DFF2D5" />
+                <polygon points="31.2,34.9 36.2,32.1 37.0,32.6 37.0,33.0 31.2,36.3" fill="#9BCB93" />
+              </g>
+            </g>
+            <path d="M 11.6 27.6 C 11.9 38.6, 20.6 46.2, 32.0 46.2 C 43.4 46.2, 52.1 38.6, 52.4 27.6 A 20.4 11.2 0 0 1 11.6 27.6 Z" fill="url(#hdr-olv-bowl-ext)" />
+            <path d="M 11.6 27.6 A 20.4 11.2 0 0 0 52.4 27.6 L 50.9 27.6 A 18.9 9.9 0 0 1 13.1 27.6 Z" fill="#F8FAFE" />
+            <path d="M 11.8 27.8 A 20.2 11.1 0 0 0 52.2 27.8" fill="none" stroke="#FFFFFF" stroke-width="0.6" stroke-linecap="round" />
+          </svg>
+          <div class="brand-titles">
+            <span class="brand-product">Olivie</span>
+            <span class="brand-suite">Quantitative Studio</span>
+          </div>
+        </a>
+        <span class="version-chip" id="app-version-chip" title="tradingOlivie v2.3.1 · safetensors + JSON · ONNX Opset-17 · C++20 · Browser WebWorker">v2.3.1</span>
+      </div>
+
+      <!-- Global Omnibox / Instant Method & Command Filter -->
+      <div class="omnibox-wrapper" role="search">
+        <svg class="omnibox-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+        </svg>
+        <input
+          type="search"
+          id="global-omnibox"
+          class="omnibox-input"
+          placeholder="Search methods, scenarios, presets, or jump to view..."
+          autocomplete="off"
+          aria-label="Global Studio search and quick command bar"
+        />
+        <kbd class="omnibox-kbd" title="Press / to focus">/</kbd>
+        <div class="omnibox-dropdown" id="omnibox-dropdown" hidden role="listbox" aria-label="Quick navigation and search actions"></div>
+      </div>
+
+      <!-- Right Status & Theme Controls -->
+      <div class="top-bar-actions">
+        <span class="clock-regime-pill" title="Recorded BitMEX $0.10 ticks from 2024-08 + monotone ExchangeAsOfIndex">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" stroke-linecap="round" />
+          </svg>
+          <span>Manifest $0.10 · Exch-AsOf</span>
+        </span>
+
+        <button type="button" class="engine-status-pill" id="engine-status-btn" title="View live backend telemetry &amp; C++20 / ONNX benchmarks">
+          <span class="status-dot is-online" id="engine-status-dot"></span>
+          <span class="engine-status-text" id="engine-status-text">Warm Pool · ONNX / C++20 Ready</span>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle-btn"
+          aria-label="Toggle Light and Dark Material theme"
+          title="Switch Light / Dark theme"
+        >
+          <svg class="theme-icon theme-icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5" />
+            <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" stroke-linecap="round" />
+          </svg>
+          <svg class="theme-icon theme-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Primary Material 3 Navigation Tabs with Sliding Indicator -->
+    <nav class="primary-tabs-bar" aria-label="Workspace sections">
+      <div class="tabs-track" role="tablist" id="primary-tablist">
+        <button
+          type="button"
+          role="tab"
+          id="tab-btn-studio"
+          class="m3-tab is-active"
+          aria-selected="true"
+          aria-controls="panel-studio"
+          tabindex="0"
+          data-tab="studio"
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polygon points="6 4 20 12 6 20 6 4" stroke-linejoin="round" />
+          </svg>
+          <span>Run Day Studio</span>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          id="tab-btn-benchmarks"
+          class="m3-tab"
+          aria-selected="false"
+          aria-controls="panel-benchmarks"
+          tabindex="-1"
+          data-tab="benchmarks"
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 5h18M3 10h18M3 15h18M3 20h18" stroke-linecap="round" />
+          </svg>
+          <span>All-Methods Benchmark</span>
+          <span class="tab-count-badge" id="benchmark-tab-count">95</span>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          id="tab-btn-forecast"
+          class="m3-tab"
+          aria-selected="false"
+          aria-controls="panel-forecast"
+          tabindex="-1"
+          data-tab="forecast"
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 17l5-5 4 3 8-9" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M16 6h4v4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Next-Day Probabilistic Forecast</span>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          id="tab-btn-architecture"
+          class="m3-tab"
+          aria-selected="false"
+          aria-controls="panel-architecture"
+          tabindex="-1"
+          data-tab="architecture"
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="6" rx="1.5" />
+            <rect x="3" y="14" width="18" height="6" rx="1.5" />
+            <circle cx="7" cy="7" r="1" fill="currentColor" />
+            <circle cx="7" cy="17" r="1" fill="currentColor" />
+          </svg>
+          <span>Fast Server Architecture</span>
+          <span class="tab-micro-badge">3.7 µs</span>
+        </button>
+
+        <span class="m3-tab-indicator" id="m3-tab-indicator" aria-hidden="true"></span>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Workspace Container -->
+  <main class="workspace-shell" id="workspace-main">
+    <!-- Toast / Inline Alert Banner -->
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: RUN DAY STUDIO (HERO WORKSPACE)                              -->
+    <!-- =================================================================== -->
+    <section
+      id="panel-studio"
+      class="tab-panel is-active"
+      role="tabpanel"
+      aria-labelledby="tab-btn-studio"
+    >
+      <div class="studio-grid">
+        <!-- LEFT CONTROL RAIL: Upload + Headlines + Model Selector + Run CTA -->
+        <aside class="studio-rail" aria-label="Session configuration and model selection">
+          <!-- Step 1: Upload Day Tape or 1-Click Preset -->
+          <div class="m3-card rail-card">
+            <div class="card-header-compact">
+              <div class="step-title-group">
+                <span class="step-num-badge">1</span>
+                <div>
+                  <h2 class="card-title">Market Day Tape</h2>
+                  <p class="card-subtitle">Upload raw LOB file or test a 1-click preset</p>
+                </div>
+              </div>
+              <span class="input-mode-pill" id="active-source-badge">Preset Ready</span>
+            </div>
+
+            <!-- 1-Click Quick Demo Presets -->
+            <div class="presets-section">
+              <div class="section-overline">Quick Demo Presets (1-Click)</div>
+              <div class="preset-cards-row" id="preset-cards-container" role="radiogroup" aria-label="Quick demo day presets">
+                <button
+                  type="button"
+                  class="preset-chip-card is-selected"
+                  data-preset="synthetic_active_day"
+                  role="radio"
+                  aria-checked="true"
+                >
+                  <span class="preset-chip-title">Active Two-Sided Day</span>
+                  <span class="preset-chip-meta">Balanced queue · Maker flow</span>
+                </button>
+                <button
+                  type="button"
+                  class="preset-chip-card"
+                  data-preset="synthetic_stressed_day"
+                  role="radio"
+                  aria-checked="false"
+                >
+                  <span class="preset-chip-title">High-Volatility Jump Day</span>
+                  <span class="preset-chip-meta">Burst jumps · Wide spread</span>
+                </button>
+                <button
+                  type="button"
+                  class="preset-chip-card"
+                  data-preset="synthetic_tight_day"
+                  role="radio"
+                  aria-checked="false"
+                >
+                  <span class="preset-chip-title">Tight Low-Spread Day</span>
+                  <span class="preset-chip-meta">$0.10 tick-bound · Fee test</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Drag and Drop Upload Zone -->
+            <div
+              class="upload-dropzone"
+              id="primary-dropzone"
+              tabindex="0"
+              role="button"
+              aria-label="Upload primary day file (.txt.gz, .txt, .npz, .json)"
+            >
+              <input
+                type="file"
+                id="day-file-input"
+                class="sr-only-input"
+                accept=".gz,.txt,.npz,.json,application/gzip,text/plain,application/json"
+              />
+              <div class="dropzone-empty" id="primary-dropzone-empty">
+                <svg class="dropzone-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M12 16V4m0 0-4 4m4-4 4 4" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M4 16.5v1.75A1.75 1.75 0 0 0 5.75 20h12.5A1.75 1.75 0 0 0 20 18.25V16.5" stroke-linecap="round" />
+                </svg>
+                <div class="dropzone-copy">
+                  <span class="dropzone-headline">Drop day file or <span class="link-accent">browse local disk</span></span>
+                  <span class="dropzone-formats">Supports BitMEX/Deribit <code>.txt.gz</code>, <code>.txt</code>, <code>.npz</code>, <code>.json</code> (up to 256 MiB)</span>
+                </div>
+              </div>
+              <div class="dropzone-selected" id="primary-dropzone-selected" hidden>
+                <div class="selected-file-info">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <path d="M14 2v6h6" />
+                  </svg>
+                  <div class="selected-file-meta">
+                    <span class="selected-file-name" id="primary-file-name">day.txt.gz</span>
+                    <span class="selected-file-size" id="primary-file-size">0 KB</span>
+                  </div>
+                </div>
+                <button type="button" class="chip-clear-btn" id="clear-primary-file-btn" title="Remove file and revert to preset" aria-label="Remove uploaded primary file">×</button>
+              </div>
+            </div>
+
+            <!-- Optional Companion Venue / News File -->
+            <details class="aux-upload-details" id="aux-upload-details">
+              <summary class="aux-upload-summary">
+                <span>+ Companion Deribit Venue or News File (Optional)</span>
+                <span class="aux-file-indicator" id="aux-file-indicator">None</span>
+              </summary>
+              <div class="aux-upload-body">
+                <p class="aux-helper-text">
+                  Single-venue <code>.txt.gz</code> runs cleanly on its own. Attach a companion Deribit <code>.txt.gz</code> for dual-venue replay or a <code>.jsonl</code> news feed.
+                </p>
+                <div class="aux-file-row">
+                  <label class="m3-outlined-btn btn-sm" for="aux-file-input">
+                    Select Companion File
+                  </label>
+                  <input
+                    type="file"
+                    id="aux-file-input"
+                    class="sr-only-input"
+                    accept=".gz,.txt,.jsonl,.json,.npz"
+                  />
+                  <span class="aux-selected-label" id="aux-file-name">No companion file selected</span>
+                  <button type="button" class="chip-clear-btn" id="clear-aux-file-btn" hidden aria-label="Clear companion file">×</button>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <!-- Step 2: Current-Day Market Text / Headlines -->
+          <div class="m3-card rail-card">
+            <div class="card-header-compact">
+              <div class="step-title-group">
+                <span class="step-num-badge">2</span>
+                <div>
+                  <h2 class="card-title">Current-Day Market Text</h2>
+                  <p class="card-subtitle">Optional macro/crypto headlines for Next-Day Forecaster</p>
+                </div>
+              </div>
+            </div>
+
+            <textarea
+              id="studio-text-notes"
+              class="m3-textarea"
+              rows="2"
+              placeholder="Optional macro/crypto headlines (e.g. CPI/FOMC tomorrow, ETF inflows, or venue stress)..."
+              aria-label="Current-day market text and headlines"
+            ></textarea>
+
+            <div class="sample-headline-chips" aria-label="Sample market text templates">
+              <button type="button" class="tonal-action-chip" data-text-sample="macro_fomc">
+                + CPI &amp; FOMC Catalyst
+              </button>
+              <button type="button" class="tonal-action-chip" data-text-sample="etf_calm">
+                + Steady ETF Flow
+              </button>
+              <button type="button" class="tonal-action-chip" data-text-sample="stress_liq">
+                + Liquidation Stress
+              </button>
+              <button type="button" class="tonal-action-chip is-muted" data-text-sample="clear">
+                Clear
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 3: Model & Fast Engine Selector -->
+          <div class="m3-card rail-card">
+            <div class="card-header-compact">
+              <div class="step-title-group">
+                <span class="step-num-badge">3</span>
+                <div>
+                  <h2 class="card-title">Model &amp; Fast Engine</h2>
+                  <p class="card-subtitle">Resident warm pool · Zero-pickle safetensors</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Latency Preference Segmented Control -->
+            <div class="segmented-row" role="group" aria-label="Auto-selector latency preference">
+              <span class="segmented-label">Routing Priority:</span>
+              <div class="segmented-pills" id="latency-pref-group">
+                <button type="button" class="seg-pill is-active" data-latency-pref="balanced">Balanced</button>
+                <button type="button" class="seg-pill" data-latency-pref="low_latency">Low Latency</button>
+                <button type="button" class="seg-pill" data-latency-pref="max_accuracy">Max Fidelity</button>
+              </div>
+            </div>
+
+            <!-- Dynamic Model Radio List (populated from GET /api/models) -->
+            <div class="model-selector-list" id="model-selector-list" role="radiogroup" aria-label="Select trading model">
+              <!-- Populated immediately by app.js -->
+            </div>
+
+            <!-- Primary Google Blue Action CTA -->
+            <div class="rail-cta-wrap">
+              <button type="button" class="m3-filled-btn btn-run-primary" id="run-studio-btn">
+                <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z" />
+                </svg>
+                <span id="run-studio-btn-label">Run Model on Fast Server</span>
+                <kbd class="btn-kbd">⌘↵</kbd>
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- RIGHT RESULTS WORKSPACE -->
+        <div class="studio-results-col">
+          <!-- Multi-Step Server Execution Stepper & Microsecond Telemetry -->
+          <div class="m3-card execution-banner-card" id="execution-stepper-card">
+            <div class="execution-top-row">
+              <div class="execution-status-left">
+                <span class="exec-state-badge is-complete" id="exec-state-badge">Ready</span>
+                <span class="exec-status-message" id="exec-status-message">Resident warm pool connected — select a preset or upload a day file to run.</span>
+              </div>
+              <div class="telemetry-pills-row" id="telemetry-pills-row">
+                <span class="telemetry-pill is-warm" id="tel-warm-badge" title="Model served from resident pre-warmed memory pool">Warm Pool Hit</span>
+                <span class="telemetry-pill" id="tel-us-event" title="Effective server processing time per book event">— µs/ev</span>
+                <span class="telemetry-pill" id="tel-ev-sec" title="Processed events per second">— ev/s</span>
+                <span class="telemetry-pill" id="tel-total-ms" title="End-to-end backend wall time">— ms</span>
+              </div>
+            </div>
+
+            <!-- 5-Stage Material 3 Progress Stepper -->
+            <div class="m3-stepper" id="studio-stepper" aria-label="Server execution pipeline stages">
+              <div class="stepper-node is-done" data-step="1">
+                <span class="stepper-circle">1</span>
+                <div class="stepper-meta">
+                  <span class="stepper-title">Ingest Tape</span>
+                  <span class="stepper-timing" id="step-time-ingest">— ms</span>
+                </div>
+              </div>
+              <div class="stepper-line is-done" data-line="1"></div>
+
+              <div class="stepper-node is-done" data-step="2">
+                <span class="stepper-circle">2</span>
+                <div class="stepper-meta">
+                  <span class="stepper-title">Microstructure Features</span>
+                  <span class="stepper-timing" id="step-time-feature">— ms</span>
+                </div>
+              </div>
+              <div class="stepper-line is-done" data-line="2"></div>
+
+              <div class="stepper-node is-done" data-step="3">
+                <span class="stepper-circle">3</span>
+                <div class="stepper-meta">
+                  <span class="stepper-title">Model Inference</span>
+                  <span class="stepper-timing" id="step-time-inference">— ms</span>
+                </div>
+              </div>
+              <div class="stepper-line is-done" data-line="3"></div>
+
+              <div class="stepper-node is-done" data-step="4">
+                <span class="stepper-circle">4</span>
+                <div class="stepper-meta">
+                  <span class="stepper-title">4-Scenario Exact Replay</span>
+                  <span class="stepper-timing" id="step-time-replay">— ms</span>
+                </div>
+              </div>
+              <div class="stepper-line is-done" data-line="4"></div>
+
+              <div class="stepper-node is-done" data-step="5">
+                <span class="stepper-circle">5</span>
+                <div class="stepper-meta">
+                  <span class="stepper-title">Next-Day Forecast</span>
+                  <span class="stepper-timing" id="step-time-forecast">Calibrated</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Day Tape Microstructure Strip -->
+            <div class="day-summary-strip" id="day-summary-strip">
+              <div class="day-stat-item">
+                <span class="day-stat-label">Session</span>
+                <span class="day-stat-val mono" id="ds-day-label">—</span>
+              </div>
+              <div class="day-stat-item">
+                <span class="day-stat-label">Source</span>
+                <span class="day-stat-val" id="ds-source-kind">—</span>
+              </div>
+              <div class="day-stat-item">
+                <span class="day-stat-label">Events</span>
+                <span class="day-stat-val mono" id="ds-n-events">—</span>
+              </div>
+              <div class="day-stat-item">
+                <span class="day-stat-label">Mid Open → Close</span>
+                <span class="day-stat-val mono" id="ds-mid-range">—</span>
+              </div>
+              <div class="day-stat-item">
+                <span class="day-stat-label">Return</span>
+                <span class="day-stat-val mono" id="ds-return-bps">— bps</span>
+              </div>
+              <div class="day-stat-item">
+                <span class="day-stat-label">Realized Vol</span>
+                <span class="day-stat-val mono" id="ds-vol-bps">— bps</span>
+              </div>
+              <div class="day-stat-item">
+                <span class="day-stat-label">Median Spread</span>
+                <span class="day-stat-val mono" id="ds-spread-bps">— bps</span>
+              </div>
+              <div class="day-stat-item">
+                <span class="day-stat-label">Observed Regime</span>
+                <span class="regime-tag" id="ds-regime-label">—</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5 Crisp Scenario KPI Cards -->
+          <div class="kpi-five-grid" id="scenario-kpi-grid" aria-label="Four-scenario settled BTC performance">
+            <article class="m3-card kpi-card kpi-card-hero">
+              <div class="kpi-header">
+                <span class="kpi-label">Sum4 Total (BTC)</span>
+                <span class="kpi-tag kpi-tag-blue">4-Account Sum</span>
+              </div>
+              <div class="kpi-value mono" id="kpi-sum4">—</div>
+              <div class="kpi-foot">4 separate flat-to-flat accounts</div>
+            </article>
+
+            <article class="m3-card kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Base Scenario</span>
+                <span class="kpi-spec mono">0.5 bp · 5 ms</span>
+              </div>
+              <div class="kpi-value mono" id="kpi-base">—</div>
+              <div class="kpi-foot">Single-account baseline rules</div>
+            </article>
+
+            <article class="m3-card kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Higher Fees</span>
+                <span class="kpi-spec mono">1.75 bp · 5 ms</span>
+              </div>
+              <div class="kpi-value mono" id="kpi-higher-fees">—</div>
+              <div class="kpi-foot">Stress Ext. 1 (3.5× BitMEX fee)</div>
+            </article>
+
+            <article class="m3-card kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">50ms Delay</span>
+                <span class="kpi-spec mono">0.5 bp · 50 ms</span>
+              </div>
+              <div class="kpi-value mono" id="kpi-delay-50ms">—</div>
+              <div class="kpi-foot">Stress Ext. 2 (10× wire latency)</div>
+            </article>
+
+            <article class="m3-card kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Combined Stress</span>
+                <span class="kpi-spec mono">1.75 bp · 50 ms</span>
+              </div>
+              <div class="kpi-value mono" id="kpi-combined">—</div>
+              <div class="kpi-foot">Stress Ext. 1+2 joint hurdle</div>
+            </article>
+          </div>
+
+          <!-- Execution Audit & Selected Model Rationale Strip -->
+          <div class="m3-card audit-rationale-bar" id="audit-rationale-bar">
+            <div class="audit-chips-wrap">
+              <span class="audit-chip is-pass" id="audit-flat-eod">Flat EOD [0, 0]: —</span>
+              <span class="audit-chip is-pass" id="audit-peak-inv">Peak Inventory: — (≤ $1.00M)</span>
+              <span class="audit-chip" id="audit-fills-count">Fills: —</span>
+              <span class="audit-chip is-accent" id="audit-model-chip">Model: —</span>
+              <span class="audit-chip" id="audit-diag-chip" hidden></span>
+            </div>
+            <p class="selection-rationale-text" id="selection-rationale-text">
+              Selected model rationale appears here after server execution.
+            </p>
+          </div>
+
+          <!-- Interactive High-DPI Dual Charts -->
+          <div class="charts-two-stack">
+            <!-- Chart 1: 4-Scenario Cumulative BTC PnL -->
+            <div class="m3-card chart-card">
+              <div class="chart-card-header">
+                <div>
+                  <h3 class="chart-title">4-Scenario Cumulative Net PnL (BTC)</h3>
+                  <p class="chart-subtitle">Exchange-clock exact replay · Hover for synchronized UTC scenario inspection</p>
+                </div>
+                <div class="series-toggle-row" id="pnl-series-toggles" role="group" aria-label="Toggle PnL scenario curves">
+                  <button type="button" class="series-chip is-on" data-series="base">
+                    <span class="series-swatch swatch-base"></span>Base
+                  </button>
+                  <button type="button" class="series-chip is-on" data-series="higher_fees">
+                    <span class="series-swatch swatch-hf"></span>Higher Fees
+                  </button>
+                  <button type="button" class="series-chip is-on" data-series="delay_50ms">
+                    <span class="series-swatch swatch-delay"></span>50ms Delay
+                  </button>
+                  <button type="button" class="series-chip is-on" data-series="combined">
+                    <span class="series-swatch swatch-comb"></span>Combined
+                  </button>
+                </div>
+              </div>
+              <div class="canvas-stage" id="pnl-canvas-stage">
+                <canvas id="pnl-curve-canvas" aria-label="4-Scenario cumulative BTC PnL chart"></canvas>
+                <div class="chart-tooltip" id="pnl-chart-tooltip" hidden></div>
+              </div>
+            </div>
+
+            <!-- Chart 2: Mid-Price & Inventory Exposure (±$1M Cap) -->
+            <div class="m3-card chart-card">
+              <div class="chart-card-header">
+                <div>
+                  <h3 class="chart-title">Mid-Price Trajectory (USD) &amp; Net Inventory Exposure (±$1.0M Cap)</h3>
+                  <p class="chart-subtitle">Bounded venue exposure with mandatory 23:50 UTC flat-to-flat settlement</p>
+                </div>
+                <div class="chart-legend-inline">
+                  <span class="legend-item"><span class="series-swatch swatch-mid"></span>Mid-Price ($)</span>
+                  <span class="legend-item"><span class="series-swatch swatch-inv"></span>Inventory ($M)</span>
+                  <span class="legend-item"><span class="series-swatch swatch-cap"></span>±$1.0M Cap</span>
+                </div>
+              </div>
+              <div class="canvas-stage canvas-stage-compact" id="inv-canvas-stage">
+                <canvas id="mid-inventory-canvas" aria-label="Mid-price and inventory USD chart"></canvas>
+                <div class="chart-tooltip" id="inv-chart-tooltip" hidden></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Inline Tomorrow's Probabilistic Outlook Preview Card -->
+          <div class="m3-card outlook-preview-card" id="studio-forecast-preview">
+            <div class="outlook-preview-left">
+              <div class="outlook-eyebrow-row">
+                <span class="tonal-badge badge-blue">Tomorrow's Probabilistic Outlook</span>
+                <span class="outlook-regime-pill" id="preview-dominant-regime">Calibrating...</span>
+                <span class="outlook-horizon-pill mono" id="preview-horizon-pill">Observed: 2023-02-01 → Forecast: Next Session (t+1)</span>
+              </div>
+              <div class="outlook-metrics-inline">
+                <div class="outlook-mini-stat">
+                  <span class="outlook-mini-label">Expected Sum4 Median (q50)</span>
+                  <span class="outlook-mini-val mono" id="preview-sum4-q50">—</span>
+                </div>
+                <div class="outlook-mini-stat">
+                  <span class="outlook-mini-label">80% Conformal Interval [q10 .. q90]</span>
+                  <span class="outlook-mini-val mono" id="preview-sum4-interval">—</span>
+                </div>
+                <div class="outlook-mini-stat">
+                  <span class="outlook-mini-label">Next-Day Vol (q50)</span>
+                  <span class="outlook-mini-val mono" id="preview-vol-q50">—</span>
+                </div>
+                <div class="outlook-mini-stat">
+                  <span class="outlook-mini-label">Recommended Tomorrow Policy</span>
+                  <span class="outlook-mini-val" id="preview-rec-model">—</span>
+                </div>
+              </div>
+              <div class="regime-stacked-bar" id="preview-regime-bar" title="3-state next-day regime probabilities">
+                <div class="regime-seg seg-fav" id="preview-seg-fav" style="width: 34%"></div>
+                <div class="regime-seg seg-bal" id="preview-seg-bal" style="width: 33%"></div>
+                <div class="regime-seg seg-adv" id="preview-seg-adv" style="width: 33%"></div>
+              </div>
+            </div>
+            <div class="outlook-preview-right">
+              <button type="button" class="m3-tonal-btn" id="jump-to-forecast-btn">
+                <span>View Full Probabilistic Breakdown</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: ALL-METHODS BENCHMARK                                        -->
+    <!-- =================================================================== -->
+    <section
+      id="panel-benchmarks"
+      class="tab-panel"
+      role="tabpanel"
+      aria-labelledby="tab-btn-benchmarks"
+      hidden
+    >
+      <div class="section-stack">
+        <!-- Benchmark Header & Controls Card -->
+        <div class="m3-card benchmark-toolbar-card">
+          <div class="benchmark-top-bar">
+            <!-- View Preset Segmented Pills -->
+            <div class="view-pills-group" id="benchmark-view-pills" role="tablist" aria-label="Benchmark catalog views">
+              <button type="button" role="tab" aria-selected="true" tabindex="0" class="view-pill is-active" data-view="all">All Audited Methods</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" class="view-pill" data-view="executive">Executive 5-Family</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" class="view-pill" data-view="autodrive">Autodrive v37–v43 (27 Methods)</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" class="view-pill" data-view="systems26">26-System Postfix Ledger</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" class="view-pill" data-view="leaderboard">Full Leaderboard</button>
+            </div>
+
+            <!-- Explicit Sort by Scenario Dropdown + Direction + Export -->
+            <div class="sort-export-controls">
+              <label class="sort-select-label" for="benchmark-sort-select">Sort by Scenario:</label>
+              <select id="benchmark-sort-select" class="m3-select" aria-label="Sort benchmark methods by scenario or metric">
+                <option value="sum4">Sum4 Primary (BTC)</option>
+                <option value="l26_1s_sum4">L26 (1s) Sum4 (BTC)</option>
+                <option value="l26_3s_sum4">L26 (3s) Sum4 (BTC)</option>
+                <option value="base">Base Scenario (BTC)</option>
+                <option value="higher_fees">Higher Fees (BTC)</option>
+                <option value="delay_50ms">50ms Delay (BTC)</option>
+                <option value="combined">Combined Stress (BTC)</option>
+                <option value="hf2">HF2 (2x Fee Stress Sum)</option>
+                <option value="d_20230130_sum4">2023-01-30 Sum4 (Fit/Dev)</option>
+                <option value="d_20230201_sum4">2023-02-01 Sum4 (Design)</option>
+                <option value="pair_2day_sum4">2-Day Pair Sum4</option>
+                <option value="vault1_d12_sum4">Vault-1 D12 Sum4</option>
+                <option value="cap25_sum4">Cap25 (25% Vol Cap)</option>
+                <option value="vol_share_pct">Volume Share %</option>
+                <option value="losing_days_l26">Losing Days (L26)</option>
+                <option value="t_stat_vs_xl">t-stat vs XL / Ref</option>
+                <option value="latency_ms">Inference Latency (ms)</option>
+              </select>
+
+              <button type="button" class="m3-outlined-btn btn-sm mono" id="benchmark-order-btn" title="Toggle descending / ascending sort order">
+                DESC ↓
+              </button>
+
+              <button type="button" class="m3-tonal-btn btn-sm" id="compare-preset-btn" title="Select flagship 1-Day methods for side-by-side comparison">
+                Compare Top 3
+              </button>
+
+              <button type="button" class="m3-outlined-btn btn-sm" id="export-csv-btn">Export CSV</button>
+              <button type="button" class="m3-outlined-btn btn-sm" id="export-json-btn">Export JSON</button>
+            </div>
+          </div>
+
+          <!-- Filter Chips & Instant Search -->
+          <div class="benchmark-filter-row">
+            <div class="filter-chips-wrap" id="benchmark-filter-chips" role="group" aria-label="Attribute filters">
+              <button type="button" class="m3-filter-chip" data-filter="1day_only">1-Day Strict Only</button>
+              <button type="button" class="m3-filter-chip" data-filter="multiday">Multi-Day</button>
+              <button type="button" class="m3-filter-chip" data-filter="market_only">Market-Only</button>
+              <button type="button" class="m3-filter-chip" data-filter="market_plus_news">Market + News</button>
+              <button type="button" class="m3-filter-chip" data-filter="recorded_tick">Recorded-Tick ($0.10)</button>
+              <button type="button" class="m3-filter-chip" data-filter="shipped_only">Shipped in Main</button>
+            </div>
+
+            <div class="table-search-box">
+              <button type="button" class="m3-reset-pill" id="reset-benchmark-filters-btn" hidden title="Clear active search, view, and attribute filters">
+                <span aria-hidden="true">↺</span>
+                <span>Reset Filters</span>
+              </button>
+              <input
+                type="search"
+                id="benchmark-search-input"
+                class="m3-input-compact"
+                placeholder="Filter by method name, family, campaign, or note..."
+                aria-label="Filter methods table"
+              />
+              <span class="rows-showing-count mono" id="benchmark-showing-label" aria-live="polite">Showing 95 of 95 methods</span>
+            </div>
+          </div>
+
+          <!-- Honesty & Provenance Note -->
+          <div class="honesty-disclosure-strip">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 16v-4m0-4h.01" stroke-linecap="round" />
+            </svg>
+            <span>
+              <strong>Scope &amp; Accounting Discipline:</strong> <code>Base</code> is single-account net BTC (<code>0.5 bp</code> fee, <code>5 ms</code>, <code>±$1M</code>/venue, <code>[0, 0]</code> flat EOD); <code>Sum4</code> sums 4 separate flat-to-flat scenario accounts. Eligible <code>1-Day</code> task rows are fitted on <code>2023-01-30</code> alone; <code>Multi-Day</code> rows (data up to <code>2023-01-30</code>, not 1-day eligible) and historical <code>L26</code> panels (<code>2023-02-01..2025-03-01</code>, prior campaign exposure) carry explicit badges. Missing cohorts show <code>—</code> (never interpolated).
+            </span>
+          </div>
+        </div>
+
+        <!-- Master Interactive Data Table -->
+        <div class="m3-card table-card" id="benchmarks-table-card">
+          <div class="table-scroll-affordance" id="benchmarks-scroll-bar">
+            <span class="scroll-affordance-hint">
+              <span class="mono">17</span> sortable scenario &amp; risk columns · Click any header to sort
+            </span>
+            <div class="scroll-nav-btns" id="benchmarks-scroll-btns">
+              <button type="button" class="scroll-step-btn" id="scroll-table-left-btn" aria-label="Scroll benchmark columns left" title="Scroll columns left">‹</button>
+              <button type="button" class="scroll-step-btn" id="scroll-table-right-btn" aria-label="Scroll benchmark columns right" title="Scroll columns right">›</button>
+            </div>
+          </div>
+          <div class="table-scroll-wrapper" id="benchmarks-scroll-wrapper">
+            <div class="table-scroll-container" id="benchmarks-table-scroll">
+            <table class="m3-data-table" id="benchmarks-table" aria-label="All quantitative trading methods benchmark ledger">
+              <thead>
+                <tr id="benchmarks-thead-row">
+                  <th class="col-sticky-check" scope="col" aria-label="Select row to compare">Cmp</th>
+                  <th class="col-sticky-rank" scope="col">#</th>
+                  <th class="col-sticky-name sortable-th" scope="col" data-sort="name" aria-sort="none">Method &amp; Provenance</th>
+                  <th class="num-th sortable-th is-sorted" scope="col" data-sort="sum4" aria-sort="descending">Sum4 (BTC)</th>
+                  <th class="num-th sortable-th" scope="col" data-sort="base" aria-sort="none">Base</th>
+                  <th class="num-th sortable-th" scope="col" data-sort="higher_fees" aria-sort="none">Higher Fees</th>
+                  <th class="num-th sortable-th" scope="col" data-sort="delay_50ms" aria-sort="none">50ms Delay</th>
+                  <th class="num-th sortable-th" scope="col" data-sort="combined" aria-sort="none">Combined</th>
+                  <th class="num-th sortable-th" scope="col" data-sort="hf2" aria-sort="none">HF2 (2x Stress)</th>
+                  <th class="num-th sortable-th" scope="col" data-sort="d_20230130_sum4" aria-sort="none">2023-01-30</th>
+                  <th class="num-th sortable-th" scope="col" data-sort="d_20230201_sum4" aria-sort="none">2023-02-01</th>
+                  <th class="num-th sortable-th" scope="col" data-sort="pair_2day_sum4" aria-sort="none">2-Day Pair</th>
+                  <th class="num-th sortable-th" scope="col" data-sort="vault1_d12_sum4" aria-sort="none">Vault-1 D12</th>
+                  <th class="num-th sortable-th" scope="col" data-sort="l26_1s_sum4" aria-sort="none">L26 (1s)</th>
+                  <th class="num-th sortable-th" scope="col" data-sort="l26_3s_sum4" aria-sort="none">L26 (3s)</th>
+                  <th class="num-th sortable-th" scope="col" data-sort="cap25_sum4" aria-sort="none">Cap25</th>
+                  <th class="num-th sortable-th" scope="col" data-sort="vol_share_pct" aria-sort="none">Vol Share %</th>
+                  <th class="num-th sortable-th" scope="col" data-sort="losing_days_l26" aria-sort="none">Losing Days</th>
+                  <th class="num-th sortable-th" scope="col" data-sort="t_stat_vs_xl" aria-sort="none">t-stat</th>
+                  <th class="num-th sortable-th" scope="col" data-sort="latency_ms" aria-sort="none">Latency (ms)</th>
+                </tr>
+              </thead>
+              <tbody id="benchmarks-tbody">
+                <!-- Populated by app.js -->
+              </tbody>
+            </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Side-by-Side Method Comparison Drawer (2 to 4 methods) -->
+        <aside class="m3-card compare-drawer" id="compare-drawer" hidden aria-label="Side-by-side method comparison">
+          <div class="compare-drawer-header">
+            <div class="compare-drawer-titles">
+              <div class="compare-title-row">
+                <h3 class="card-title">Side-by-Side Scenario Comparison &amp; Delta vs Autodrive Tier XL</h3>
+                <span class="tonal-badge badge-blue mono" id="compare-count-pill">3 Selected</span>
+              </div>
+              <p class="card-subtitle" id="compare-drawer-subtitle">Comparing selected methods across all 4 execution scenarios</p>
+            </div>
+            <div class="compare-header-actions">
+              <button type="button" class="m3-outlined-btn btn-sm" id="clear-compare-btn">Clear Selection</button>
+              <button type="button" class="chip-clear-btn" id="close-compare-drawer-btn" title="Close comparison drawer (Esc)" aria-label="Close comparison drawer">×</button>
+            </div>
+          </div>
+          <div class="compare-drawer-grid">
+            <div class="compare-chart-box" id="compare-canvas-stage">
+              <canvas id="compare-bars-canvas" aria-label="Grouped 4-scenario bar comparison chart"></canvas>
+              <div class="chart-tooltip" id="compare-chart-tooltip" hidden></div>
+            </div>
+            <div class="compare-cards-box" id="compare-cards-container">
+              <!-- Populated dynamically when 2–4 rows are checked -->
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: NEXT-DAY PROBABILISTIC FORECAST                              -->
+    <!-- =================================================================== -->
+    <section
+      id="panel-forecast"
+      class="tab-panel"
+      role="tabpanel"
+      aria-labelledby="tab-btn-forecast"
+      hidden
+    >
+      <div class="section-stack">
+        <!-- Multimodal Day + Text Forecast Input Bar -->
+        <div class="m3-card forecast-control-card">
+          <div class="forecast-control-grid">
+            <div class="forecast-source-col">
+              <div class="card-header-compact">
+                <div>
+                  <h2 class="card-title">Multimodal Current-Day Analyzer → Next-Day Predictive Distribution</h2>
+                  <p class="card-subtitle">
+                    Combines HAR-RV microstructure state dynamics, Empirical-Bayes ridge shrinkage toward climatology, and Student-t split-conformal calibration
+                  </p>
+                </div>
+              </div>
+              <div class="forecast-day-selector-row">
+                <label class="field-inline-label" for="forecast-preset-select">Current Market Day:</label>
+                <select id="forecast-preset-select" class="m3-select" aria-label="Select current market day source for probabilistic forecast">
+                  <option value="studio_sync">Synced with Run Day Studio</option>
+                  <option value="synthetic_active_day">Preset: Active Two-Sided Day</option>
+                  <option value="synthetic_stressed_day">Preset: High-Volatility Jump Day</option>
+                  <option value="synthetic_tight_day">Preset: Tight Low-Spread Day</option>
+                  <option value="custom_file">Upload Day File (.txt.gz / .txt / .npz)</option>
+                </select>
+
+                <label class="m3-outlined-btn btn-sm" for="forecast-file-input" id="forecast-upload-label">
+                  Attach Day File
+                </label>
+                <input type="file" id="forecast-file-input" class="sr-only-input" accept=".gz,.txt,.npz,.json" />
+                <span
+                  class="forecast-source-pill mono"
+                  id="forecast-active-day-pill"
+                  title="Causal day-ahead forecast conditioned on observed session t for next session (t+1)"
+                >Observed: 2023-02-01 → Forecast: Next Session (t+1)</span>
+              </div>
+            </div>
+
+            <div class="forecast-text-col">
+              <label class="section-overline" for="forecast-text-input">Current-Day Text / News Headlines Stream</label>
+              <div class="forecast-text-action-row">
+                <textarea
+                  id="forecast-text-input"
+                  class="m3-textarea"
+                  rows="2"
+                  placeholder="Enter current-day headlines, FOMC/CPI calendar events, ETF flow reports, or venue stress notes..."
+                ></textarea>
+                <button type="button" class="m3-filled-btn btn-forecast-run" id="run-forecast-btn">
+                  <span>Predict Next Day</span>
+                </button>
+              </div>
+              <div class="sample-headline-chips">
+                <button type="button" class="tonal-action-chip" data-forecast-sample="macro_fomc">+ Macro CPI / FOMC</button>
+                <button type="button" class="tonal-action-chip" data-forecast-sample="etf_calm">+ Institutional ETF Inflow</button>
+                <button type="button" class="tonal-action-chip" data-forecast-sample="stress_liq">+ Exchange / Depeg Stress</button>
+                <span class="matched-keywords-inline" id="forecast-matched-keywords"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-State Next-Day Regime Probability Gauges -->
+        <div class="regime-three-grid" aria-label="Next-day three-state regime transition probabilities">
+          <article class="m3-card regime-gauge-card" id="regime-card-favorable">
+            <div class="regime-card-top">
+              <div>
+                <span class="regime-eyebrow">State 1 · Maker Capture</span>
+                <h3 class="regime-name">Favorable Maker Edge</h3>
+              </div>
+              <span class="regime-prob-big mono is-pos" id="prob-favorable-val">—%</span>
+            </div>
+            <div class="prob-meter-track">
+              <div class="prob-meter-fill fill-pos" id="prob-favorable-bar" style="width: 0%"></div>
+            </div>
+            <p class="regime-desc">Two-sided mean-reverting order flow where passive/IOC spread capture clears fee hurdles.</p>
+          </article>
+
+          <article class="m3-card regime-gauge-card" id="regime-card-balanced">
+            <div class="regime-card-top">
+              <div>
+                <span class="regime-eyebrow">State 2 · Baseline Regime</span>
+                <h3 class="regime-name">Balanced Two-Sided</h3>
+              </div>
+              <span class="regime-prob-big mono is-blue" id="prob-balanced-val">—%</span>
+            </div>
+            <div class="prob-meter-track">
+              <div class="prob-meter-fill fill-blue" id="prob-balanced-bar" style="width: 0%"></div>
+            </div>
+            <p class="regime-desc">Typical diurnal volatility and top-of-book replenishment near historical climatology.</p>
+          </article>
+
+          <article class="m3-card regime-gauge-card" id="regime-card-adverse">
+            <div class="regime-card-top">
+              <div>
+                <span class="regime-eyebrow">State 3 · Tail / Jump Caution</span>
+                <h3 class="regime-name">Elevated Adverse Selection</h3>
+              </div>
+              <span class="regime-prob-big mono is-warn" id="prob-adverse-val">—%</span>
+            </div>
+            <div class="prob-meter-track">
+              <div class="prob-meter-fill fill-warn" id="prob-adverse-bar" style="width: 0%"></div>
+            </div>
+            <p class="regime-desc">Directional jump bursts, toxic sweep flow, or post-catalyst markout decay under 50ms latency.</p>
+          </article>
+        </div>
+
+        <!-- Calibrated Quantile Fan Chart + Vol/Spread Distributions -->
+        <div class="forecast-main-grid">
+          <div class="m3-card chart-card">
+            <div class="chart-card-header">
+              <div>
+                <h3 class="chart-title">Calibrated Next-Day Strategy PnL Quantiles (q10 / q25 / q50 / q75 / q90)</h3>
+                <p class="chart-subtitle">Non-crossing split-conformal predictive intervals (BTC) across all 4 stress scenarios &amp; Sum4</p>
+              </div>
+              <div class="chart-legend-inline">
+                <span class="legend-item"><span class="fan-swatch fan-outer"></span>80% Band [q10–q90]</span>
+                <span class="legend-item"><span class="fan-swatch fan-inner"></span>50% IQR [q25–q75]</span>
+                <span class="legend-item"><span class="fan-swatch fan-med"></span>Median q50 &amp; Mean</span>
+              </div>
+            </div>
+            <div class="canvas-stage canvas-stage-fan" id="fan-canvas-stage">
+              <canvas id="quantile-fan-canvas" aria-label="Next-day scenario PnL quantile interval chart"></canvas>
+              <div class="chart-tooltip" id="fan-chart-tooltip" hidden></div>
+            </div>
+            <!-- Monotone Quantile Readout Table -->
+            <div class="quantile-mini-table-wrap">
+              <table class="m3-compact-table mono" aria-label="Exact calibrated scenario PnL quantiles">
+                <thead>
+                  <tr>
+                    <th>Scenario</th>
+                    <th>q10 (10%)</th>
+                    <th>q25 (25%)</th>
+                    <th>Median q50</th>
+                    <th>Mean</th>
+                    <th>q75 (75%)</th>
+                    <th>q90 (90%)</th>
+                  </tr>
+                </thead>
+                <tbody id="quantile-table-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Right Column: Next-Day Volatility & Spread Distributions + Exceedance Hurdles -->
+          <div class="forecast-side-stack">
+            <div class="m3-card dist-card">
+              <h3 class="card-title">Next-Day Microstructure Distributions</h3>
+              <p class="card-subtitle">Predicted realized volatility &amp; BBO median spread quantiles</p>
+
+              <div class="dist-block" id="vol-dist-block">
+                <div class="dist-header-row">
+                  <span class="dist-name">Realized Volatility (bps)</span>
+                  <span class="dist-summary mono" id="vol-dist-summary">q50: — bps (Mean — ± —)</span>
+                </div>
+                <div class="quantile-range-bar" id="vol-range-bar"></div>
+                <div class="quantile-ticks-row mono" id="vol-quantile-ticks"></div>
+              </div>
+
+              <div class="dist-block" id="spread-dist-block">
+                <div class="dist-header-row">
+                  <span class="dist-name">Median BBO Spread (bps)</span>
+                  <span class="dist-summary mono" id="spread-dist-summary">q50: — bps (Mean — ± —)</span>
+                </div>
+                <div class="quantile-range-bar" id="spread-range-bar"></div>
+                <div class="quantile-ticks-row mono" id="spread-quantile-ticks"></div>
+              </div>
+            </div>
+
+            <div class="m3-card hurdle-card">
+              <h3 class="card-title">Cost-Hurdle Exceedance Probabilities</h3>
+              <p class="card-subtitle">Calibrated exceedance &amp; stress drawdown probabilities</p>
+              <div class="hurdle-bars-list" id="hurdle-bars-list">
+                <!-- Populated by app.js -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Intraday 4-Session UTC Horizon + Feature Drivers + Actionable Recommendation & Honesty -->
+        <div class="forecast-bottom-grid">
+          <!-- 4-Session UTC Profile -->
+          <div class="m3-card">
+            <div class="card-header-compact">
+              <div>
+                <h3 class="card-title">Intraday 4-Session UTC Horizon Profile</h3>
+                <p class="card-subtitle">Expected diurnal volatility multiplier &amp; passive/IOC maker edge probability</p>
+              </div>
+            </div>
+            <div class="utc-sessions-grid" id="utc-sessions-grid">
+              <!-- 00-06, 06-12, 12-18, 18-24 UTC cards -->
+            </div>
+          </div>
+
+          <!-- Attributed Feature Drivers -->
+          <div class="m3-card">
+            <div class="card-header-compact">
+              <div>
+                <h3 class="card-title">Top Attributed Feature Drivers</h3>
+                <p class="card-subtitle">How today's market tape &amp; text stream shifted the forecast from prior climatology</p>
+              </div>
+            </div>
+            <div class="drivers-list" id="feature-drivers-list">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+
+          <!-- Actionable Model & Margin Scale + Statistical Honesty Card -->
+          <div class="forecast-rec-honesty-stack">
+            <div class="m3-card rec-model-card">
+              <div class="rec-header">
+                <span class="tonal-badge badge-blue">Tomorrow's Actionable Policy</span>
+                <span class="stance-pill mono" id="rec-quote-stance">—</span>
+              </div>
+              <h3 class="rec-model-title" id="rec-model-name">—</h3>
+              <div class="margin-scale-box">
+                <div class="margin-scale-labels">
+                  <span>Recommended Margin Scale</span>
+                  <strong class="mono" id="rec-margin-scale-val">—×</strong>
+                </div>
+                <div class="prob-meter-track">
+                  <div class="prob-meter-fill fill-blue" id="rec-margin-scale-bar" style="width: 80%"></div>
+                </div>
+              </div>
+              <p class="rec-rationale" id="rec-model-rationale">—</p>
+              <button type="button" class="m3-outlined-btn btn-sm" id="apply-rec-model-btn">
+                Use Recommended Model in Studio
+              </button>
+            </div>
+
+            <div class="m3-card honesty-diag-card">
+              <h3 class="card-title">Calibration &amp; Finite-Sample Honesty Diagnostics</h3>
+              <div class="diag-kv-grid mono" id="forecast-diag-grid">
+                <!-- CRPS vs Climatology, Brier Score, 80% Coverage, n transitions -->
+              </div>
+              <p class="honesty-note-box" id="forecast-honesty-note">—</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: FAST SERVER ARCHITECTURE                                     -->
+    <!-- =================================================================== -->
+    <section
+      id="panel-architecture"
+      class="tab-panel"
+      role="tabpanel"
+      aria-labelledby="tab-btn-architecture"
+      hidden
+    >
+      <div class="section-stack">
+        <!-- Dual-Mode Runtime Switcher (In-Browser WebWorker <-> Resident Local Fast Server) -->
+        <div class="m3-card arch-mode-bridge-card" id="arch-mode-bridge-card">
+          <div class="arch-bridge-copy">
+            <div class="arch-bridge-title-row">
+              <span class="tonal-badge badge-blue" id="arch-active-mode-badge">Dual-Mode Runtime</span>
+              <strong class="arch-bridge-heading" id="arch-mode-bridge-title">Hybrid Browser WebWorker &amp; Fast Local Warm Pool</strong>
+            </div>
+            <p class="arch-bridge-desc" id="arch-mode-bridge-desc">
+              Runs entirely client-side via a dedicated Float64 WebWorker on static hosts, or connects live to a local <code>trading-olivie serve</code> resident ONNX / C++20 warm pool.
+            </p>
+          </div>
+          <div class="arch-bridge-controls">
+            <input
+              type="url"
+              id="local-server-url-input"
+              class="m3-input-compact mono arch-server-url-input"
+              value="http://127.0.0.1:8080"
+              placeholder="http://127.0.0.1:8080"
+              aria-label="Fast local server endpoint URL"
+            />
+            <button type="button" class="m3-filled-btn btn-sm" id="connect-local-server-btn">
+              Connect Fast Local Server (127.0.0.1:8080)
+            </button>
+            <button type="button" class="m3-outlined-btn btn-sm" id="switch-browser-engine-btn" hidden>
+              Switch to Browser WebWorker
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Telemetry KPI Strip -->
+        <div class="arch-kpi-grid">
+          <article class="m3-card arch-kpi-card">
+            <span class="kpi-label">Server Runtime Engine</span>
+            <div class="arch-kpi-val mono" id="arch-engine-name">olivie-asyncio-warm-pool</div>
+            <div class="arch-kpi-meta" id="arch-uptime-cores">HTTP/1.1 + SSE · Zero external framework overhead</div>
+          </article>
+
+          <article class="m3-card arch-kpi-card">
+            <span class="kpi-label">Resident Warm Models</span>
+            <div class="arch-kpi-val mono" id="arch-warm-count">— Loaded</div>
+            <div class="arch-chip-list" id="arch-warm-models-chips"></div>
+          </article>
+
+          <article class="m3-card arch-kpi-card">
+            <span class="kpi-label">Compute Backends Active</span>
+            <div class="arch-chip-list" id="arch-backends-chips"></div>
+            <div class="arch-kpi-meta">Zero-pickle safetensors + JSON weights</div>
+          </article>
+
+          <article class="m3-card arch-kpi-card">
+            <span class="kpi-label">Native C++20 Latency Reference</span>
+            <div class="arch-kpi-val mono is-pos" id="arch-native-ref">3.72 µs / event</div>
+            <div class="arch-kpi-meta" id="arch-ping-readout">0.79 µs Flow/KF kernel · Click Ping to test HTTP RTT</div>
+            <button type="button" class="m3-tonal-btn btn-xs" id="ping-server-btn">Measure Live HTTP RTT</button>
+          </article>
+        </div>
+
+        <!-- Empirical Latency & Throughput Comparison Chart + Table -->
+        <div class="arch-main-grid">
+          <div class="m3-card chart-card">
+            <div class="chart-card-header">
+              <div>
+                <h3 class="chart-title">Empirical Per-Event Latency &amp; Throughput Across Serving Stacks</h3>
+                <p class="chart-subtitle">Cold Python CLI spawn vs Resident PyTorch Pool, ONNX Runtime Opset-17, Shared-Memory Pool &amp; Native C++20</p>
+              </div>
+              <button type="button" class="m3-outlined-btn btn-sm" id="refresh-arch-btn">Refresh Telemetry</button>
+            </div>
+            <div class="canvas-stage canvas-stage-arch" id="arch-canvas-stage">
+              <canvas id="arch-latency-canvas" aria-label="Backend latency comparison chart"></canvas>
+              <div class="chart-tooltip" id="arch-chart-tooltip" hidden></div>
+            </div>
+          </div>
+
+          <!-- Architecture SVG Diagram Card -->
+          <div class="m3-card arch-diagram-card">
+            <h3 class="card-title">Hybrid Low-Latency Serving &amp; 3-Clock Replay Pipeline</h3>
+            <p class="card-subtitle">Zero-pickle safetensors + streaming gzip ingestion + SSE real-time stage push</p>
+
+            <svg class="arch-pipeline-svg" viewBox="0 0 560 306" role="img" aria-label="Olivie Fast Server Architecture Diagram">
+              <defs>
+                <marker id="arch-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+                </marker>
+              </defs>
+              <!-- Stage Box 1 -->
+              <rect x="12" y="18" width="252" height="68" rx="10" class="svg-box svg-box-tonal" />
+              <text x="26" y="42" class="svg-box-title">1. Streaming Tape &amp; Text Ingest</text>
+              <text x="26" y="60" class="svg-box-sub">Bounded .txt.gz / .npz stream (≤256 MiB)</text>
+              <text x="26" y="75" class="svg-box-sub">Gzip cap &amp; path guard · Zero-copy buffer</text>
+
+              <!-- Stage Box 2 -->
+              <rect x="296" y="18" width="252" height="68" rx="10" class="svg-box svg-box-tonal" />
+              <text x="310" y="42" class="svg-box-title">2. Causal Book &amp; Microstructure</text>
+              <text x="310" y="60" class="svg-box-sub">ExchangeAsOfIndex ($0.10 recorded tick)</text>
+              <text x="310" y="75" class="svg-box-sub">Depth-10 features, HAR-RV &amp; Z2 symmetry</text>
+
+              <!-- Stage Box 3 -->
+              <rect x="12" y="116" width="536" height="74" rx="10" class="svg-box svg-box-blue" />
+              <text x="26" y="140" class="svg-box-title svg-ink-blue">3. Resident Pre-Warmed Multi-Tier Model Pool (Zero Pickle)</text>
+              <text x="26" y="160" class="svg-box-sub">• Autodrive XL / L (safetensors + inference_mode)  • Selector v2 Router</text>
+              <text x="26" y="177" class="svg-box-sub">• ONNX Runtime Opset-17 Session (intra-op tuned)   • Native C++20 (3.7 µs)</text>
+
+              <!-- Stage Box 4 -->
+              <rect x="12" y="220" width="256" height="68" rx="10" class="svg-box svg-box-green" />
+              <text x="26" y="244" class="svg-box-title svg-ink-green">4. 4-Scenario Exact Replay</text>
+              <text x="26" y="262" class="svg-box-sub">Base · Higher Fees · 50ms · Combined</text>
+              <text x="26" y="277" class="svg-box-sub">1s memory · ±$1M cap · [0, 0] flat EOD</text>
+
+              <!-- Stage Box 5 -->
+              <rect x="292" y="220" width="256" height="68" rx="10" class="svg-box svg-box-tonal" />
+              <text x="306" y="244" class="svg-box-title">5. Next-Day Conformal Forecast</text>
+              <text x="306" y="262" class="svg-box-sub">Empirical-Bayes + Student-t quantiles</text>
+              <text x="306" y="277" class="svg-box-sub">SSE stage stream → Google M3 Studio</text>
+
+              <!-- Connectors -->
+              <path d="M 264 52 L 292 52" class="svg-connector" marker-end="url(#arch-arrow)" />
+              <path d="M 422 86 L 422 112" class="svg-connector" marker-end="url(#arch-arrow)" />
+              <path d="M 140 190 L 140 216" class="svg-connector" marker-end="url(#arch-arrow)" />
+              <path d="M 420 190 L 420 216" class="svg-connector" marker-end="url(#arch-arrow)" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Detailed Engineering Benchmark Table -->
+        <div class="m3-card table-card">
+          <div class="card-header-padded">
+            <div>
+              <h3 class="card-title">Backend Execution Stack Microbenchmark Ledger</h3>
+              <p class="card-subtitle">Measured cold-start overhead, single-event / batch p50–p99 latency, throughput, and numerical score parity</p>
+            </div>
+          </div>
+          <div class="table-scroll-container">
+            <table class="m3-data-table" id="server-benchmarks-table" aria-label="Backend serving microbenchmarks">
+              <thead>
+                <tr>
+                  <th>Backend Tier / Execution Path</th>
+                  <th class="num-th">Cold Start (ms)</th>
+                  <th class="num-th">p50 Latency (µs/ev)</th>
+                  <th class="num-th">p95 Latency (µs/ev)</th>
+                  <th class="num-th">p99 Latency (µs/ev)</th>
+                  <th class="num-th">Throughput (ev/s)</th>
+                  <th>Serialization &amp; Memory Safety</th>
+                  <th>Notes &amp; Parity</th>
+                </tr>
+              </thead>
+              <tbody id="server-benchmarks-tbody">
+                <!-- Populated from GET /api/server-benchmarks -->
+              </tbody>
+            </table>
+          </div>
+          <div class="arch-notes-grid" id="arch-notes-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Caveat / Provenance Popover Modal (for clicking row info badges) -->
+  <div class="popover-backdrop" id="caveat-modal-backdrop" hidden>
+    <div class="m3-dialog" role="dialog" aria-modal="true" aria-labelledby="caveat-dialog-title">
+      <div class="dialog-header">
+        <h3 class="card-title" id="caveat-dialog-title">Method Provenance &amp; Statistical Disclosure</h3>
+        <button type="button" class="chip-clear-btn" id="close-caveat-modal-btn" aria-label="Close dialog">×</button>
+      </div>
+      <div class="dialog-body" id="caveat-dialog-body"></div>
+    </div>
+  </div>
+
+  <script src="./static/app.js" defer></script>
+</body>
+</html>
