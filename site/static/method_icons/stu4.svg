@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="76" viewBox="0 0 220 76" role="img" aria-labelledby="title desc">
+  <title id="title">Four neural students imitate teacher forecasts and average their outputs</title>
+  <desc id="desc">Four distilled student models imitate the ten-family teacher’s held-block forecasts. They average their predictions and use the teacher’s calibration and causal touch-edge map.</desc>
+  <rect x="0.75" y="0.75" width="218.5" height="74.5" rx="7.5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <path d="M1.4 8 Q1.4 1.4 8 1.4 H212 Q218.6 1.4 218.6 8 V17.5 H1.4 Z" fill="#0F766E" fill-opacity="0.09"/>
+  <line x1="1.4" y1="17.5" x2="218.6" y2="17.5" stroke="#E2E8F0" stroke-width="0.9"/>
+  <rect x="5" y="3.2" width="68" height="11.8" rx="3.2" fill="#CCFBF1" stroke="#0F766E" stroke-width="0.8"/>
+  <text x="39" y="11.3" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="6.6" font-weight="800" fill="#0F766E">DISTILLED</text>
+  <text x="111" y="11.5" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif" font-size="7.4" font-weight="800" fill="#0F172A">TSTUS-4 (4x)</text>
+  <rect x="149" y="3.2" width="66" height="11.8" rx="3.2" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.8"/>
+  <text x="182" y="11.3" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="6.4" font-weight="700" fill="#334155">4x NN · $0.10</text>
+  <!-- Stage 1: Input -->
+  <rect x="5" y="20" width="57" height="36" rx="4.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.95"/>
+  <g id="stage1"><polygon points="13,24 31,29 31,38 13,43" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.1"/><line x1="15" y1="28" x2="29" y2="31" stroke="#0F766E" stroke-width="1"/><line x1="15" y1="33.5" x2="29" y2="33.5" stroke="#0F766E" stroke-width="1"/><line x1="15" y1="39" x2="29" y2="36" stroke="#0F766E" stroke-width="1"/><path d="M31 33.5 H52 M48.5 30.5 L52.5 33.5 L48.5 36.5" fill="none" stroke="#0F172A" stroke-width="1.3" stroke-linecap="round"/></g>
+  <text x="33.5" y="52.8" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="6.6" font-weight="700" fill="#334155">10-Fam OOF</text>
+  <line x1="63" y1="36.5" x2="69.5" y2="36.5" stroke="#0F766E" stroke-width="1.5" stroke-linecap="round"/>
+  <polyline points="67.2,34.0 70.0,36.5 67.2,39.0" fill="none" stroke="#0F766E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Stage 2: Core Operator -->
+  <rect x="71" y="20" width="76" height="36" rx="4.5" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.1"/>
+  <g id="stage2"><rect x="79.0" y="25.5" width="12.5" height="15" rx="2.2" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.05"/><text x="85.25" y="35.0" text-anchor="middle" font-family="ui-monospace,monospace" font-size="5.8" font-weight="800" fill="#0F766E">S1</text><rect x="94.0" y="25.5" width="12.5" height="15" rx="2.2" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.05"/><text x="100.25" y="35.0" text-anchor="middle" font-family="ui-monospace,monospace" font-size="5.8" font-weight="800" fill="#0F766E">S2</text><rect x="109.0" y="25.5" width="12.5" height="15" rx="2.2" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.05"/><text x="115.25" y="35.0" text-anchor="middle" font-family="ui-monospace,monospace" font-size="5.8" font-weight="800" fill="#0F766E">S3</text><rect x="124.0" y="25.5" width="12.5" height="15" rx="2.2" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.05"/><text x="130.25" y="35.0" text-anchor="middle" font-family="ui-monospace,monospace" font-size="5.8" font-weight="800" fill="#0F766E">S4</text></g>
+  <text x="109" y="52.8" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="6.8" font-weight="800" fill="#0F172A">4x Avg NN</text>
+  <line x1="148" y1="36.5" x2="154.5" y2="36.5" stroke="#0F766E" stroke-width="1.5" stroke-linecap="round"/>
+  <polyline points="152.2,34.0 155.0,36.5 152.2,39.0" fill="none" stroke="#0F766E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Stage 3: Calibration / Supervisor / Control -->
+  <rect x="156" y="20" width="59" height="36" rx="4.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.95"/>
+  <g id="stage3"><line x1="163" y1="35" x2="208" y2="35" stroke="#94A3B8" stroke-width="1" stroke-dasharray="2 1.5"/><rect x="167" y="25.5" width="37" height="13" rx="3" fill="#ECFDF5" stroke="#0F766E" stroke-width="1.1"/><text x="185.5" y="34.2" text-anchor="middle" font-family="ui-monospace,monospace" font-size="6.4" font-weight="800" fill="#0F766E">+0.5bp</text></g>
+  <text x="185.5" y="52.8" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="6.6" font-weight="700" fill="#334155">Teacher MOC</text>
+  <!-- Plain-English Takeaway Strip -->
+  <rect x="5" y="58.5" width="210" height="14.2" rx="3.8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+  <text x="110" y="68.5" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif" font-size="9.0" font-weight="800" fill="#0F172A">4 distilled NN students + teacher MOC</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="76" viewBox="0 0 220 76" role="img" aria-labelledby="title desc">
+  <title id="title">Time-block-bagged boosted trees use linear forecasts inside leaves</title>
+  <desc id="desc">Six time-block bags fit boosted, buy/sell-symmetric trees. A decision follows feature splits into a leaf that supplies a linear rather than constant forecast.</desc>
+  <rect x="0.75" y="0.75" width="218.5" height="74.5" rx="7.5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <path d="M1.4 8 Q1.4 1.4 8 1.4 H212 Q218.6 1.4 218.6 8 V17.5 H1.4 Z" fill="#0F766E" fill-opacity="0.09"/>
+  <line x1="1.4" y1="17.5" x2="218.6" y2="17.5" stroke="#E2E8F0" stroke-width="0.9"/>
+  <rect x="5" y="3.2" width="68" height="11.8" rx="3.2" fill="#CCFBF1" stroke="#0F766E" stroke-width="0.8"/>
+  <text x="39" y="11.3" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="6.6" font-weight="800" fill="#0F766E">1-DAY 01-30</text>
+  <text x="111" y="11.5" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif" font-size="7.4" font-weight="800" fill="#0F172A">TREE-LIN</text>
+  <rect x="149" y="3.2" width="66" height="11.8" rx="3.2" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.8"/>
+  <text x="182" y="11.3" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="6.4" font-weight="700" fill="#334155">0-NN · $0.10</text>
+  <!-- Stage 1: Input -->
+  <rect x="5" y="20" width="57" height="36" rx="4.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.95"/>
+  <g id="stage1"><line x1="33.5" y1="22.5" x2="33.5" y2="44" stroke="#94A3B8" stroke-width="1" stroke-dasharray="1.5 1.5"/><rect x="15" y="24" width="16.5" height="3.2" rx="1" fill="#10B981"/><rect x="19" y="29" width="12.5" height="3.2" rx="1" fill="#10B981" fill-opacity="0.8"/><rect x="12" y="34" width="19.5" height="3.2" rx="1" fill="#059669"/><rect x="22" y="39" width="9.5" height="3.2" rx="1" fill="#34D399"/><rect x="35.5" y="24" width="14" height="3.2" rx="1" fill="#EF4444"/><rect x="35.5" y="29" width="18" height="3.2" rx="1" fill="#DC2626"/><rect x="35.5" y="34" width="11" height="3.2" rx="1" fill="#F87171"/><rect x="35.5" y="39" width="15.5" height="3.2" rx="1" fill="#EF4444" fill-opacity="0.85"/></g>
+  <text x="33.5" y="52.8" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="6.6" font-weight="700" fill="#334155">6 Time Bags</text>
+  <line x1="63" y1="36.5" x2="69.5" y2="36.5" stroke="#0F766E" stroke-width="1.5" stroke-linecap="round"/>
+  <polyline points="67.2,34.0 70.0,36.5 67.2,39.0" fill="none" stroke="#0F766E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Stage 2: Core Operator -->
+  <rect x="71" y="20" width="76" height="36" rx="4.5" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.1"/>
+  <g id="stage2"><circle cx="96" cy="25.5" r="2.6" fill="#0F766E"/><line x1="96" y1="28" x2="86" y2="35" stroke="#475569" stroke-width="1.3"/><line x1="96" y1="28" x2="106" y2="35" stroke="#475569" stroke-width="1.3"/><rect x="79" y="35" width="14" height="7.5" rx="1.5" fill="#F1F5F9" stroke="#64748B" stroke-width="0.9"/><line x1="81" y1="40.5" x2="91" y2="36.8" stroke="#059669" stroke-width="1.3"/><rect x="100" y="35" width="38" height="7.5" rx="1.5" fill="#ECFDF5" stroke="#0F766E" stroke-width="1"/><line x1="103" y1="40.8" x2="134" y2="36.4" stroke="#0F766E" stroke-width="1.5"/></g>
+  <text x="109" y="52.8" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="6.8" font-weight="800" fill="#0F172A">Linear-Leaf</text>
+  <line x1="148" y1="36.5" x2="154.5" y2="36.5" stroke="#0F766E" stroke-width="1.5" stroke-linecap="round"/>
+  <polyline points="152.2,34.0 155.0,36.5 152.2,39.0" fill="none" stroke="#0F766E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Stage 3: Calibration / Supervisor / Control -->
+  <rect x="156" y="20" width="59" height="36" rx="4.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.95"/>
+  <g id="stage3"><rect x="163" y="28" width="44" height="10" rx="2" fill="#F1F5F9" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2 1.5"/><path d="M164 38 L176 31 L188 34 L204 25" fill="none" stroke="#0F766E" stroke-width="1.7" stroke-linecap="round"/><circle cx="204" cy="25" r="2.3" fill="#059669"/></g>
+  <text x="185.5" y="52.8" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="6.6" font-weight="700" fill="#334155">Z2 Symm QVI</text>
+  <!-- Plain-English Takeaway Strip -->
+  <rect x="5" y="58.5" width="210" height="14.2" rx="3.8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+  <text x="110" y="68.5" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif" font-size="9.6" font-weight="800" fill="#0F172A">Bagged Z2 trees with linear leaves</text>
+</svg>
