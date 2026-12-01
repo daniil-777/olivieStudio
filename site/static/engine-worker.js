@@ -294,7 +294,7 @@
       },
       variants: {
         "auto_best:balanced": { model: "autodrive_l_v40", base: 0.426025, hf: 0.375411, d50: 0.203842, comb: 0.194793, sum4: 1.200071, fills: 2667 },
-        "auto_best:low_latency": { model: "onnx_cpu_fast", base: -0.325034, hf: 0.304685, d50: 0.363433, comb: 0.377048, sum4: 0.720132, fills: 2553 },
+        "auto_best:low_latency": { model: "autodrive_l_v40", base: 0.426025, hf: 0.375411, d50: 0.203842, comb: 0.194793, sum4: 1.200071, fills: 2667 },
         "auto_best:max_accuracy": { model: "autodrive_xl_v40", base: 0.434138, hf: 0.379776, d50: 0.216996, comb: 0.17507, sum4: 1.20598, fills: 2632 },
         autodrive_xl_v40: { model: "autodrive_xl_v40", base: 0.434138, hf: 0.379776, d50: 0.216996, comb: 0.17507, sum4: 1.20598, fills: 2632 },
         autodrive_l_v40: { model: "autodrive_l_v40", base: 0.426025, hf: 0.375411, d50: 0.203842, comb: 0.194793, sum4: 1.200071, fills: 2667 },
@@ -494,13 +494,99 @@
     /\b(?:ahead of|before|awaiting|prior to|braces for|eyes)\b[^.;]{0,40}\b(?:cpi|fomc|nfp|payrolls?|fed|pce|rate decision)\b/i;
 
   // ---------------------------------------------------------------------------
-  // Worker Cached Data State
+  // Worker Cached Data State & Causal Empirical-Bayes Auto-Selector Constants
   // ---------------------------------------------------------------------------
+  const DEFAULT_AUTO_SELECTOR_MODEL = {
+    schema_version: "1.0",
+    warmup_fraction: 0.15,
+    min_prefix_events: 64,
+    max_prefix_events: 25000,
+    perturbation_draws: 32,
+    mult_jitter_scale: 0.12,
+    add_jitter_sigma: 0.2,
+    hysteresis_stability_floor_pct: 65.0,
+    hysteresis_utility_margin: 0.03,
+    novelty_z_threshold: 1.75,
+    novelty_decay: 0.55,
+    z_saturation: 2.5,
+    gates: {
+      tight_spread_slope: -4.2,
+      tight_spread_offset: 0.55,
+      tight_bind_slope: 2.2,
+      tight_bind_offset: 0.25,
+      jump_slope: 3.4,
+      jump_offset: 0.55,
+    },
+    feature_names: [
+      "median_spread_bps",
+      "tick_binding_ratio",
+      "hourly_bipower_vol_bps",
+      "jump_variation_share",
+      "ofi_persistence",
+      "dual_venue_complete",
+    ],
+    feature_medians: [0.22, 0.85, 38.0, 0.14, 0.18, 1.0],
+    feature_iqr_scales: [0.18, 0.2, 18.0, 0.1, 0.28, 0.5],
+    feature_lower_bounds: [0.002, 0.0, 0.1, 0.0, -1.0, 0.0],
+    feature_upper_bounds: [50.0, 1.0, 500.0, 1.0, 1.0, 1.0],
+    model_ids: [
+      "autodrive_xl_v40",
+      "autodrive_l_v40",
+      "selector_v2_online",
+      "lob_homog_de_1d",
+      "onnx_cpu_fast",
+    ],
+    model_latency_ms: [1787.38, 388.01, 980.0, 1145.0, 366.17],
+    ref_min_latency_ms: 366.17,
+    prior_edge: [0.925, 0.868, 0.848, 0.76, 0.752],
+    assurance_bonus: [0.18, 0.035, 0.04, 0.025, 0.0],
+    preference_profiles: {
+      balanced: { lambda_lat: 0.062, lambda_risk: 0.26, lambda_assure: 0.0, tilt_scale: 1.0 },
+      low_latency: { lambda_lat: 0.48, lambda_risk: 0.34, lambda_assure: 0.0, tilt_scale: 0.9 },
+      max_accuracy: { lambda_lat: 0.008, lambda_risk: 0.22, lambda_assure: 1.0, tilt_scale: 0.55 },
+    },
+    model_feature_weights: [
+      [0.02, 0.012, 0.018, 0.028, 0.012, 0.035, -0.015, 0.035],
+      [0.028, 0.01, 0.014, -0.025, 0.008, 0.018, -0.035, -0.045],
+      [0.012, -0.01, 0.022, 0.105, 0.032, 0.015, -0.085, 0.235],
+      [-0.085, 0.042, -0.012, -0.04, -0.018, -0.012, 0.345, -0.095],
+      [-0.065, 0.032, -0.008, 0.055, 0.012, -0.012, 0.245, 0.175],
+    ],
+    model_downside_weights: [
+      [0.04, 0.02, 0.03, 0.04],
+      [0.06, 0.04, 0.14, 0.08],
+      [0.07, 0.15, 0.02, 0.12],
+      [0.1, 0.54, 0.22, 0.01],
+      [0.09, 0.58, 0.04, 0.01],
+    ],
+  };
+
   let dataBaseUrl = null;
   let cachedPrecomputed = null;
   let activeNextDayModel = DEFAULT_NEXT_DAY_MODEL;
+  let activeAutoSelectorModel = DEFAULT_AUTO_SELECTOR_MODEL;
+  let autoSelectorHydrated = false;
   let hydrationPromise = null;
   let lastUploadedSessionCache = null;
+
+  function hydrateAutoSelectorModel(raw) {
+    if (!raw || typeof raw !== "object") return;
+    activeAutoSelectorModel = {
+      ...DEFAULT_AUTO_SELECTOR_MODEL,
+      ...raw,
+      gates: {
+        ...DEFAULT_AUTO_SELECTOR_MODEL.gates,
+        ...(raw.gates && typeof raw.gates === "object" ? raw.gates : {}),
+      },
+      preference_profiles: {
+        ...DEFAULT_AUTO_SELECTOR_MODEL.preference_profiles,
+        ...(raw.preference_profiles && typeof raw.preference_profiles === "object"
+          ? raw.preference_profiles
+          : {}),
+      },
+    };
+    autoSelectorHydrated = true;
+  }
 
   function resolveDataUrl(filename) {
     const base = dataBaseUrl || new URL("./data/", self.location.href).href;
@@ -587,7 +673,7 @@
   }
 
   async function ensureStaticBundlesLoaded() {
-    if (cachedPrecomputed && activeNextDayModel !== DEFAULT_NEXT_DAY_MODEL) {
+    if (cachedPrecomputed && activeNextDayModel !== DEFAULT_NEXT_DAY_MODEL && autoSelectorHydrated) {
       return;
     }
     if (hydrationPromise) {
@@ -608,13 +694,28 @@
           : fetch(resolveDataUrl("next-day-model.json"))
               .then((r) => (r.ok ? r.json() : null))
               .catch(() => null),
+        autoSelectorHydrated
+          ? Promise.resolve(null)
+          : fetch(resolveDataUrl("models.json"))
+              .then((r) => (r.ok ? r.json() : null))
+              .catch(() => null),
       ];
-      const [preJson, ndJson] = await Promise.all(tasks);
+      const [preJson, ndJson, modelsJson] = await Promise.all(tasks);
       if (preJson && typeof preJson === "object") {
         cachedPrecomputed = preJson;
       }
       if (ndJson && typeof ndJson === "object") {
         hydrateNextDayModel(ndJson);
+      }
+      if (modelsJson?.auto_selector_params && typeof modelsJson.auto_selector_params === "object") {
+        hydrateAutoSelectorModel(modelsJson.auto_selector_params);
+      } else if (!autoSelectorHydrated) {
+        const asJson = await fetch(resolveDataUrl("auto-selector-model.json"))
+          .then((r) => (r.ok ? r.json() : null))
+          .catch(() => null);
+        if (asJson && typeof asJson === "object") {
+          hydrateAutoSelectorModel(asJson);
+        }
       }
     })();
     try {
@@ -1718,6 +1819,15 @@
       this.trdFlow = new Float64Array(this.cap);
       this.pendingTrdFlow = 0.0;
 
+      // Exact uncompacted raw opening snapshots for zero-lookahead causal prefix model routing
+      this.rawPrefixCap = 200000;
+      this.rawPrefixLen = 0;
+      this.rawPrefixTSec = new Float64Array(4096);
+      this.rawPrefixBid0 = new Float64Array(4096);
+      this.rawPrefixAsk0 = new Float64Array(4096);
+      this.rawPrefixBidSz0 = new Float64Array(4096);
+      this.rawPrefixAskSz0 = new Float64Array(4096);
+
       this.firstMid = NaN;
       this.lastMid = NaN;
       this.sumLogRet2 = 0.0;
@@ -1732,6 +1842,19 @@
         secTrdCnt: new Int32Array(86400),
         secTrdSign: new Float64Array(86400),
       };
+    }
+
+    _growRawPrefix(nextCap) {
+      const growOne = (arr) => {
+        const out = new Float64Array(nextCap);
+        out.set(arr, 0);
+        return out;
+      };
+      this.rawPrefixTSec = growOne(this.rawPrefixTSec);
+      this.rawPrefixBid0 = growOne(this.rawPrefixBid0);
+      this.rawPrefixAsk0 = growOne(this.rawPrefixAsk0);
+      this.rawPrefixBidSz0 = growOne(this.rawPrefixBidSz0);
+      this.rawPrefixAskSz0 = growOne(this.rawPrefixAskSz0);
     }
 
     addTrade(secOfDay, signedUsd, sideSign) {
@@ -1769,6 +1892,18 @@
 
       const idxRaw = this.rawBookCount;
       this.rawBookCount += 1;
+      if (this.rawPrefixLen < this.rawPrefixCap) {
+        if (this.rawPrefixLen >= this.rawPrefixTSec.length) {
+          this._growRawPrefix(Math.min(this.rawPrefixCap, this.rawPrefixTSec.length * 2));
+        }
+        const rp = this.rawPrefixLen;
+        this.rawPrefixTSec[rp] = secOfDay;
+        this.rawPrefixBid0[rp] = b0;
+        this.rawPrefixAsk0[rp] = a0;
+        this.rawPrefixBidSz0[rp] = bSz0;
+        this.rawPrefixAskSz0[rp] = aSz0;
+        this.rawPrefixLen += 1;
+      }
       if (idxRaw === 0 || idxRaw % this.stride === 0) {
         if (this.len >= this.cap) {
           // Compact in-place preserving index 0 and recent structure
@@ -1884,6 +2019,15 @@
       };
 
       const mergedMkt = mergeMarketFeaturesOverride(mktFeats, daySummary);
+      const rawPrefix = {
+        totalEvents: this.rawBookCount,
+        len: this.rawPrefixLen,
+        tSec: this.rawPrefixTSec.slice(0, this.rawPrefixLen),
+        bid0: this.rawPrefixBid0.slice(0, this.rawPrefixLen),
+        ask0: this.rawPrefixAsk0.slice(0, this.rawPrefixLen),
+        bidSz0: this.rawPrefixBidSz0.slice(0, this.rawPrefixLen),
+        askSz0: this.rawPrefixAskSz0.slice(0, this.rawPrefixLen),
+      };
       return {
         dayCode: this.dayCode,
         tickSize: this.tickSize,
@@ -1895,6 +2039,7 @@
         askSz0: asArr,
         imb5: i5Arr,
         trdFlow: tfArr,
+        rawPrefix,
         daySummary,
         marketFeatures: mergedMkt,
       };
@@ -2799,56 +2944,823 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Smart Model Selector + Deterministic Float64 4-Scenario Simulator
+  // 1:1 Causal Empirical-Bayes + Perturbation-Stability Auto-Model Selector
+  // (Exact IEEE-754 Float64 Parity with trading_olivie.webapp.model_selector)
   // ---------------------------------------------------------------------------
-  function selectModel(requestedId, daySummary, latencyPreference) {
-    const req = MODEL_NAMES[requestedId] ? requestedId : "auto_best";
+  const HALTON_PRIMES = [2, 3, 5, 7, 11];
+
+  function haltonScalar(index, base) {
+    let f = 1.0;
+    let r = 0.0;
+    let i = Math.floor(index);
+    while (i > 0) {
+      f /= base;
+      r += f * (i % base);
+      i = Math.floor(i / base);
+    }
+    return r;
+  }
+
+  function roundHalfToEven(x) {
+    const fl = Math.floor(x);
+    const diff = x - fl;
+    if (diff < 0.5) return fl;
+    if (diff > 0.5) return fl + 1;
+    return (fl & 1) === 0 ? fl : fl + 1;
+  }
+
+  function pyRound(v, decimals) {
+    if (!Number.isFinite(v)) return 0.0;
+    const f = 10 ** decimals;
+    const scaled = v * f;
+    const fl = Math.floor(scaled);
+    const diff = scaled - fl;
+    let rInt;
+    if (Math.abs(diff - 0.5) <= 1e-12) {
+      rInt = (fl & 1) === 0 ? fl : fl + 1;
+    } else {
+      rInt = Math.round(scaled);
+    }
+    const out = rInt / f;
+    return Object.is(out, -0) ? 0.0 : out;
+  }
+
+  function buildAntitheticJitterMatrix(nDraws = 32) {
+    const half = Math.max(1, Math.floor(nDraws / 2));
+    const rows = 2 * half;
+    const mat = Array.from({ length: rows }, () => new Float64Array(5));
+    for (let j = 0; j < half; j += 1) {
+      for (let k = 0; k < 5; k += 1) {
+        const u = haltonScalar(j + 1, HALTON_PRIMES[k]);
+        const pClamped = Math.min(Math.max(u, 1e-9), 1.0 - 1e-9);
+        const g = clamp(normPpf(pClamped), -1.65, 1.65);
+        mat[2 * j][k] = g;
+        mat[2 * j + 1][k] = -g;
+      }
+    }
+    for (let k = 0; k < 5; k += 1) {
+      let sq = 0.0;
+      for (let r = 0; r < rows; r += 1) sq += mat[r][k] * mat[r][k];
+      const rms = Math.sqrt(sq / rows);
+      const denom = rms > 1e-12 ? rms : 1.0;
+      for (let r = 0; r < rows; r += 1) mat[r][k] /= denom;
+    }
+    return mat;
+  }
+
+  const DEFAULT_ANTITHETIC_JITTER_32X5 = buildAntitheticJitterMatrix(32);
+
+  function normalizeLatencyPreference(latencyPreference) {
+    const pref = String(latencyPreference || "balanced").trim().toLowerCase();
+    if (
+      pref === "low_latency" ||
+      pref === "ultra_low" ||
+      pref === "sub_ms" ||
+      pref === "onnx" ||
+      pref === "low" ||
+      pref === "fast"
+    ) {
+      return "low_latency";
+    }
+    if (
+      pref === "max_accuracy" ||
+      pref === "max_fidelity" ||
+      pref === "max_quality" ||
+      pref === "high_accuracy"
+    ) {
+      return "max_accuracy";
+    }
+    return "balanced";
+  }
+
+  function despikeIsolatedGlitches(midsIn) {
+    const n = midsIn.length;
+    const out = Float64Array.from(midsIn);
+    if (n < 5) return out;
+    const nextBuf = new Float64Array(n);
+    for (let pass = 0; pass < 2; pass += 1) {
+      for (let i = 0; i < n; i += 1) {
+        const prev = i === 0 ? out[0] : out[i - 1];
+        const nxt = i === n - 1 ? out[n - 1] : out[i + 1];
+        const nbrMid = 0.5 * (prev + nxt);
+        const nbrGapBp = 1e4 * Math.abs(Math.log(Math.max(nxt, 1.0) / Math.max(prev, 1.0)));
+        const devBp = 1e4 * Math.abs(Math.log(Math.max(out[i], 1.0) / Math.max(nbrMid, 1.0)));
+        nextBuf[i] = devBp > 25.0 && nbrGapBp < 12.0 ? nbrMid : out[i];
+      }
+      out.set(nextBuf);
+    }
+    return out;
+  }
+
+  function computeCausalPrefixEndIndex(
+    nTotal,
+    warmupFraction = activeAutoSelectorModel.warmup_fraction ?? 0.15,
+    minEvents = activeAutoSelectorModel.min_prefix_events ?? 64
+  ) {
+    const n = Math.floor(Number(nTotal) || 0);
+    if (n <= 0) return 0;
+    const wf = clamp(Number(warmupFraction), 0.05, 0.5);
+    if (n < 960) {
+      const capShort = Math.max(Math.min(16, n), Math.floor(Math.max(wf, 0.2) * n));
+      const floorShort = Math.min(capShort, minEvents);
+      return Math.max(floorShort, Math.min(capShort, Math.floor(wf * n)));
+    }
+    const raw = Math.max(192, Math.floor(wf * n));
+    return Math.min(n, Math.max(Math.min(minEvents, n), raw));
+  }
+
+  function sigmoidScalar(x) {
+    const c = clamp(x, -30.0, 30.0);
+    return 1.0 / (1.0 + Math.exp(-c));
+  }
+
+  function extractCausalPrefixDescriptorFromArrays(
+    tSec,
+    bid0Usd,
+    ask0Usd,
+    bidSz0Usd,
+    askSz0Usd,
+    {
+      dualVenueComplete = true,
+      warmupFraction = activeAutoSelectorModel.warmup_fraction ?? 0.15,
+      maxPrefixEvents = activeAutoSelectorModel.max_prefix_events ?? 25000,
+      alreadySliced = false,
+      totalEventsOverride = null,
+    } = {}
+  ) {
+    const arrLen = Math.min(
+      tSec?.length || 0,
+      bid0Usd?.length || 0,
+      ask0Usd?.length || 0,
+      bidSz0Usd?.length || 0,
+      askSz0Usd?.length || 0
+    );
+    const nTotal =
+      totalEventsOverride !== null && Number.isFinite(Number(totalEventsOverride))
+        ? Math.max(arrLen, Math.floor(Number(totalEventsOverride)))
+        : arrLen;
+    const dualVal = Boolean(dualVenueComplete) && Number(dualVenueComplete) >= 0.5 ? 1.0 : 0.0;
+
+    if (arrLen <= 0) {
+      return {
+        median_spread_bps: 0.22,
+        tick_binding_ratio: 0.85,
+        hourly_bipower_vol_bps: 38.0,
+        jump_variation_share: 0.14,
+        ofi_persistence: 0.18,
+        dual_venue_complete: dualVal,
+        causal_prefix_only: true,
+        prefix_events_used: 0,
+        total_events: nTotal,
+        warmup_fraction: Number(warmupFraction),
+      };
+    }
+
+    const kEndRaw = alreadySliced
+      ? arrLen
+      : computeCausalPrefixEndIndex(nTotal, warmupFraction);
+    const kEnd = Math.min(arrLen, kEndRaw);
+    const maxEv = Math.max(64, Math.floor(Number(maxPrefixEvents) || 25000));
+
+    let indices;
+    if (kEnd > maxEv) {
+      indices = new Int32Array(maxEv);
+      for (let j = 0; j < maxEv; j += 1) {
+        indices[j] = Math.floor((j * (kEnd - 1)) / (maxEv - 1));
+      }
+    } else {
+      indices = new Int32Array(kEnd);
+      for (let j = 0; j < kEnd; j += 1) indices[j] = j;
+    }
+
+    const tVList = [];
+    const bVList = [];
+    const aVList = [];
+    const bsVList = [];
+    const asVList = [];
+    for (let p = 0; p < indices.length; p += 1) {
+      const idx = indices[p];
+      const tv = Number(tSec[idx]);
+      const bv = Number(bid0Usd[idx]);
+      const av = Number(ask0Usd[idx]);
+      if (bv > 0.0 && av > bv && Number.isFinite(tv) && Number.isFinite(bv) && Number.isFinite(av)) {
+        const bsv = Number(bidSz0Usd[idx]);
+        const asv = Number(askSz0Usd[idx]);
+        tVList.push(tv);
+        bVList.push(bv);
+        aVList.push(av);
+        bsVList.push(Number.isFinite(bsv) ? Math.max(bsv, 0.0) : 10000.0);
+        asVList.push(Number.isFinite(asv) ? Math.max(asv, 0.0) : 10000.0);
+      }
+    }
+
+    const nValid = tVList.length;
+    if (nValid === 0) {
+      return {
+        median_spread_bps: 0.22,
+        tick_binding_ratio: 0.85,
+        hourly_bipower_vol_bps: 38.0,
+        jump_variation_share: 0.14,
+        ofi_persistence: 0.18,
+        dual_venue_complete: dualVal,
+        causal_prefix_only: true,
+        prefix_events_used: 0,
+        total_events: nTotal,
+        warmup_fraction: Number(warmupFraction),
+      };
+    }
+
+    const rawMid = new Float64Array(nValid);
+    const sprUsd = new Float64Array(nValid);
+    for (let i = 0; i < nValid; i += 1) {
+      rawMid[i] = 0.5 * (bVList[i] + aVList[i]);
+      sprUsd[i] = Math.max(aVList[i] - bVList[i], 1e-8);
+    }
+    const mid = despikeIsolatedGlitches(rawMid);
+    const sprBps = new Float64Array(nValid);
+    for (let i = 0; i < nValid; i += 1) {
+      sprBps[i] = (1e4 * sprUsd[i]) / Math.max(mid[i], 1.0);
+    }
+
+    const sprBpsSorted = Float64Array.from(sprBps).sort();
+    const sprUsdSorted = Float64Array.from(sprUsd).sort();
+    const medianSpreadBps = clamp(arrayQuantileSorted(sprBpsSorted, 0.5), 0.002, 50.0);
+
+    const q05SprUsd = arrayQuantileSorted(sprUsdSorted, 0.05);
+    const inferredTick = Math.max(0.01, Math.min(q05SprUsd, 1.0));
+    let bindCount = 0;
+    for (let i = 0; i < nValid; i += 1) {
+      if (sprUsd[i] <= 1.08 * inferredTick) bindCount += 1;
+    }
+    const tickBindingRatio = clamp(bindCount / nValid, 0.0, 1.0);
+    const durHr = Math.max((tVList[nValid - 1] - tVList[0]) / 3600.0, 1.0 / 60.0);
+
+    if (nValid < 4) {
+      return {
+        median_spread_bps: medianSpreadBps,
+        tick_binding_ratio: tickBindingRatio,
+        hourly_bipower_vol_bps: 38.0,
+        jump_variation_share: 0.14,
+        ofi_persistence: 0.0,
+        dual_venue_complete: dualVal,
+        causal_prefix_only: true,
+        prefix_events_used: nValid,
+        total_events: nTotal,
+        warmup_fraction: Number(warmupFraction),
+      };
+    }
+
+    const mFine = Math.min(32, Math.max(6, nValid - 1));
+    const edgesF = new Int32Array(mFine + 1);
+    for (let j = 0; j <= mFine; j += 1) {
+      edgesF[j] = roundHalfToEven(((nValid - 1) * j) / mFine);
+    }
+    const rF = new Float64Array(mFine);
+    for (let j = 0; j < mFine; j += 1) {
+      const m0 = Math.max(mid[edgesF[j]], 1.0);
+      const m1 = Math.max(mid[edgesF[j + 1]], 1.0);
+      rF[j] = 1e4 * (Math.log(m1) - Math.log(m0));
+    }
+
+    const h = Math.max(2, Math.floor(mFine / 8));
+    const mCoarse = Math.max(2, Math.floor(mFine / h));
+    const rC = new Float64Array(mCoarse);
+    for (let c = 0; c < mCoarse; c += 1) {
+      let acc = 0.0;
+      for (let k = c * h; k < (c + 1) * h; k += 1) acc += rF[k];
+      rC[c] = acc;
+    }
+
+    let rvF = 0.0;
+    for (let j = 0; j < mFine; j += 1) rvF += rF[j] * rF[j];
+    let bvFSum = 0.0;
+    for (let j = 1; j < mFine; j += 1) bvFSum += Math.abs(rF[j]) * Math.abs(rF[j - 1]);
+    const bvF = mFine > 1 ? (Math.PI / 2.0) * bvFSum : rvF;
+
+    let rvC = 0.0;
+    for (let c = 0; c < mCoarse; c += 1) rvC += rC[c] * rC[c];
+    let bvCSum = 0.0;
+    for (let c = 1; c < mCoarse; c += 1) bvCSum += Math.abs(rC[c]) * Math.abs(rC[c - 1]);
+    const bvC = mCoarse > 1 ? (Math.PI / 2.0) * bvCSum : rvC;
+
+    const bvEff = Math.min(Math.max(rvF, rvC), Math.max(bvF, bvC));
+    const hourlyBipowerVolBps = clamp(Math.sqrt(Math.max(bvEff, 0.0) / durHr), 0.1, 500.0);
+
+    let occCnt = 0;
+    for (let j = 0; j < mFine; j += 1) {
+      if (Math.abs(rF[j]) > 1.0) occCnt += 1;
+    }
+    const occ = Math.max(0.2, occCnt / mFine);
+    const occBns = clamp(1.0 - bvF / occ / Math.max(rvF, 1e-9), 0.0, 1.0);
+
+    const rfSorted = Float64Array.from(rF).sort();
+    const medRf = arrayQuantileSorted(rfSorted, 0.5);
+    const absDev = new Float64Array(mFine);
+    for (let j = 0; j < mFine; j += 1) absDev[j] = Math.abs(rF[j] - medRf);
+    absDev.sort();
+    const madRf = Math.max(1.4826 * arrayQuantileSorted(absDev, 0.5), 1.35);
+
+    let tailCnt = 0;
+    for (let j = 0; j < mFine; j += 1) {
+      if (Math.abs(rF[j] - medRf) > 3.5 * madRf) tailCnt += 1;
+    }
+    const tailExc = tailCnt / mFine;
+    const vrH = rvC / Math.max(rvF, 1e-9);
+    const burstCascade = clamp((vrH - 1.45) / 1.4, 0.0, 1.0);
+    const jumpVariationShare = clamp(0.55 * occBns + 0.65 * tailExc + 0.65 * burstCascade, 0.0, 1.0);
+
+    const flowImp = new Float64Array(mFine);
+    for (let j = 0; j < mFine; j += 1) {
+      const i0 = edgesF[j];
+      const i1 = Math.max(i0 + 1, edgesF[j + 1]);
+      let imbSum = 0.0;
+      for (let idx = i0; idx < i1; idx += 1) {
+        imbSum += (bsVList[idx] - asVList[idx]) / Math.max(bsVList[idx] + asVList[idx], 1.0);
+      }
+      const blkImb = imbSum / (i1 - i0);
+      flowImp[j] = 0.65 * Math.tanh(rF[j] / madRf) + 0.35 * blkImb;
+    }
+
+    let ofiPersistence = 0.0;
+    if (flowImp.length >= 4) {
+      const m = flowImp.length - 1;
+      let mean0 = 0.0;
+      let mean1 = 0.0;
+      for (let j = 0; j < m; j += 1) {
+        mean0 += flowImp[j];
+        mean1 += flowImp[j + 1];
+      }
+      mean0 /= m;
+      mean1 /= m;
+      let s00 = 0.0;
+      let s11 = 0.0;
+      let s01 = 0.0;
+      for (let j = 0; j < m; j += 1) {
+        const x0 = flowImp[j] - mean0;
+        const x1 = flowImp[j + 1] - mean1;
+        s00 += x0 * x0;
+        s11 += x1 * x1;
+        s01 += x0 * x1;
+      }
+      const denom = Math.sqrt(s00 * s11);
+      ofiPersistence = denom > 1e-12 ? clamp(s01 / denom, -1.0, 1.0) : 0.0;
+    }
+
+    return {
+      median_spread_bps: medianSpreadBps,
+      tick_binding_ratio: tickBindingRatio,
+      hourly_bipower_vol_bps: hourlyBipowerVolBps,
+      jump_variation_share: jumpVariationShare,
+      ofi_persistence: ofiPersistence,
+      dual_venue_complete: dualVal,
+      causal_prefix_only: true,
+      prefix_events_used: nValid,
+      total_events: nTotal,
+      warmup_fraction: Number(warmupFraction),
+    };
+  }
+
+  function inferDualVenueCompleteFromKind(sourceKind) {
+    const sk = String(sourceKind || "").trim().toLowerCase();
+    if (
+      sk.startsWith("single_venue") ||
+      sk.startsWith("tabular") ||
+      sk.startsWith("json") ||
+      sk.startsWith("npz_bundle") ||
+      sk.startsWith("npz_ctape") ||
+      sk.startsWith("npz") ||
+      sk.startsWith("ctape")
+    ) {
+      return false;
+    }
+    return true;
+  }
+
+  function extractCausalPrefixDescriptor({
+    session = null,
+    arrays = null,
+    daySummary = null,
+    sourceKind = null,
+    warmupFraction = activeAutoSelectorModel.warmup_fraction ?? 0.15,
+    maxPrefixEvents = activeAutoSelectorModel.max_prefix_events ?? 25000,
+  } = {}) {
+    const effSk = sourceKind || daySummary?.source_kind || session?.daySummary?.source_kind || "";
+    if (arrays && arrays.tSec && arrays.tSec.length > 0) {
+      const dualOk =
+        arrays.dualVenueComplete !== undefined
+          ? Boolean(arrays.dualVenueComplete)
+          : inferDualVenueCompleteFromKind(effSk);
+      return extractCausalPrefixDescriptorFromArrays(
+        arrays.tSec,
+        arrays.bid0,
+        arrays.ask0,
+        arrays.bidSz0,
+        arrays.askSz0,
+        {
+          dualVenueComplete: dualOk,
+          warmupFraction,
+          maxPrefixEvents,
+          alreadySliced: Boolean(arrays.alreadySliced),
+          totalEventsOverride: arrays.totalEvents ?? null,
+        }
+      );
+    }
+
+    if (session && session.rawPrefix && session.rawPrefix.len > 0) {
+      const rp = session.rawPrefix;
+      const dualOk = inferDualVenueCompleteFromKind(effSk);
+      return extractCausalPrefixDescriptorFromArrays(
+        rp.tSec,
+        rp.bid0,
+        rp.ask0,
+        rp.bidSz0,
+        rp.askSz0,
+        {
+          dualVenueComplete: dualOk,
+          warmupFraction,
+          maxPrefixEvents,
+          alreadySliced: false,
+          totalEventsOverride: rp.totalEvents,
+        }
+      );
+    }
+
+    if (session && session.n > 0) {
+      const dualOk = inferDualVenueCompleteFromKind(effSk);
+      return extractCausalPrefixDescriptorFromArrays(
+        session.tSec,
+        session.bid0,
+        session.ask0,
+        session.bidSz0,
+        session.askSz0,
+        {
+          dualVenueComplete: dualOk,
+          warmupFraction,
+          maxPrefixEvents,
+          alreadySliced: false,
+          totalEventsOverride: session.daySummary?.n_events ?? session.n,
+        }
+      );
+    }
+
+    // Summary-dictionary fallback (matches model_selector.py lines 536-585)
+    const ds = daySummary && typeof daySummary === "object" ? daySummary : {};
+    const sp = clamp(Number(ds.median_spread_bps || 0.35), 0.002, 50.0);
+    const rv = Math.max(0.5, Number(ds.realized_vol_bps || 180.0));
+
+    const hrBv =
+      ds.hourly_bipower_vol_bps !== undefined && ds.hourly_bipower_vol_bps !== null
+        ? clamp(Number(ds.hourly_bipower_vol_bps), 0.1, 500.0)
+        : clamp(rv / Math.sqrt(24.0), 0.1, 500.0);
+
+    let tBind;
+    if (ds.tick_binding_ratio !== undefined && ds.tick_binding_ratio !== null) {
+      tBind = clamp(Number(ds.tick_binding_ratio), 0.0, 1.0);
+    } else if (ds.tick_binding_fraction !== undefined && ds.tick_binding_fraction !== null) {
+      tBind = clamp(Number(ds.tick_binding_fraction), 0.0, 1.0);
+    } else {
+      tBind = 1.0 / (1.0 + Math.exp(clamp(2.2 * (sp - 0.85), -20.0, 20.0)));
+    }
+
+    let jShare;
+    if (ds.jump_variation_share !== undefined && ds.jump_variation_share !== null) {
+      jShare = clamp(Number(ds.jump_variation_share), 0.0, 1.0);
+    } else if (ds.jump_burst_fraction !== undefined && ds.jump_burst_fraction !== null) {
+      jShare = clamp(Number(ds.jump_burst_fraction), 0.0, 1.0);
+    } else {
+      const regLbl = String(ds.regime_label || "").trim().toLowerCase();
+      let baseJ = 0.07 + 0.24 / (1.0 + Math.exp(-clamp((rv - 235.0) / 28.0, -20.0, 20.0)));
+      if (regLbl.includes("adverse") || regLbl.includes("jump")) {
+        baseJ = Math.max(baseJ, 0.3);
+      }
+      jShare = clamp(baseJ, 0.0, 1.0);
+    }
+
+    const ofiP = clamp(Number(ds.ofi_persistence ?? ds.sign_autocorr ?? 0.18) || 0.18, -1.0, 1.0);
+    let dualF;
+    if (ds.dual_venue_complete !== undefined && ds.dual_venue_complete !== null) {
+      dualF = Number(ds.dual_venue_complete) >= 0.5 ? 1.0 : 0.0;
+    } else {
+      dualF = inferDualVenueCompleteFromKind(effSk) ? 1.0 : 0.0;
+    }
+
+    return {
+      median_spread_bps: sp,
+      tick_binding_ratio: tBind,
+      hourly_bipower_vol_bps: hrBv,
+      jump_variation_share: jShare,
+      ofi_persistence: ofiP,
+      dual_venue_complete: dualF,
+      causal_prefix_only: false,
+      prefix_events_used: 0,
+      total_events: Math.floor(Number(ds.n_events || 0)),
+      warmup_fraction: Number(warmupFraction),
+    };
+  }
+
+  function evaluateSelectorUtilities(
+    xVec,
+    prefKey,
+    { hasAutodriveBundle = false, ortAvailable = true } = {}
+  ) {
+    const cfg = activeAutoSelectorModel;
+    const medians = cfg.feature_medians;
+    const scales = cfg.feature_iqr_scales;
+    const zSat = cfg.z_saturation ?? 2.5;
+    const novThr = cfg.novelty_z_threshold ?? 1.75;
+    const novDec = cfg.novelty_decay ?? 0.55;
+    const gates = cfg.gates || DEFAULT_AUTO_SELECTOR_MODEL.gates;
+    const prof =
+      cfg.preference_profiles?.[prefKey] || DEFAULT_AUTO_SELECTOR_MODEL.preference_profiles[prefKey];
+
+    const z = new Float64Array(6);
+    let excSum = 0.0;
+    for (let k = 0; k < 6; k += 1) {
+      z[k] = zSat * Math.tanh((xVec[k] - medians[k]) / (zSat * scales[k]));
+      excSum += Math.max(0.0, Math.abs(z[k]) - novThr);
+    }
+    const omegaNov = Math.exp(-novDec * (excSum / 6.0));
+
+    const gTight =
+      sigmoidScalar(gates.tight_spread_slope * (z[0] + gates.tight_spread_offset)) *
+      sigmoidScalar(gates.tight_bind_slope * (z[1] + gates.tight_bind_offset));
+    const gJump = sigmoidScalar(gates.jump_slope * (z[3] - gates.jump_offset));
+    const gUncalDrag = (1.0 - gTight) * (1.0 - gJump);
+
+    const phi = [z[0], z[1], z[2], z[3], z[4], z[5], gTight, gJump];
+    const downBasis = [1.0, gUncalDrag, gJump, gTight];
+
+    const refMinLat = cfg.ref_min_latency_ms ?? 366.17;
+    const nModels = cfg.model_ids.length;
+    const utilities = new Float64Array(nModels);
+
+    for (let m = 0; m < nModels; m += 1) {
+      let prior = cfg.prior_edge[m] + prof.lambda_assure * cfg.assurance_bonus[m];
+      if (hasAutodriveBundle && prefKey === "balanced" && m === 0) {
+        prior += 0.115;
+      }
+      if (!ortAvailable && m === 4) {
+        prior -= 0.6;
+      }
+
+      const rowD = cfg.model_downside_weights[m];
+      const downPen =
+        rowD[0] * downBasis[0] +
+        rowD[1] * downBasis[1] +
+        rowD[2] * downBasis[2] +
+        rowD[3] * downBasis[3];
+
+      const logLatRel = Math.log1p(cfg.model_latency_ms[m]) - Math.log1p(refMinLat);
+      const latPen = prof.lambda_lat * logLatRel;
+
+      const rowW = cfg.model_feature_weights[m];
+      let dotW = 0.0;
+      for (let j = 0; j < 8; j += 1) dotW += phi[j] * rowW[j];
+      const tilt = prof.tilt_scale * omegaNov * dotW;
+
+      utilities[m] = prior - prof.lambda_risk * downPen - latPen + tilt;
+    }
+
+    return { utilities, omegaNov };
+  }
+
+  function buildSelectorRationale({
+    chosenId,
+    chosenName,
+    prefKey,
+    desc,
+    stabilityPct,
+    utilityMargin,
+    runnerUpName,
+    hysteresisApplied,
+  }) {
+    const scopeTag = desc.causal_prefix_only
+      ? `causal ${Math.round(desc.warmup_fraction * 100)}% opening prefix (${desc.prefix_events_used} snapshots, 0% EOD lookahead)`
+      : "session summary descriptor";
+    const metricsTag =
+      `spread=${desc.median_spread_bps.toFixed(3)} bps, ` +
+      `bind=${Math.round(desc.tick_binding_ratio * 100)}%, ` +
+      `hourly_bv=${desc.hourly_bipower_vol_bps.toFixed(1)} bps/sqrt(hr), ` +
+      `jump_share=${desc.jump_variation_share.toFixed(2)}`;
+    const hystNote = hysteresisApplied ? " after conservative hysteresis tie-break" : "";
+
+    let core;
+    if (chosenId === "lob_homog_de_1d") {
+      core = "Bellman QVI DP inventory control for tight-tick compressed spreads";
+    } else if (chosenId === "selector_v2_online") {
+      core = "3-expert causal Bernstein Online Aggregation router for elevated jump-burst flow";
+    } else if (chosenId === "onnx_cpu_fast") {
+      core = "ONNX Runtime Opset-17 graph-optimized low-latency path with low Base crossing drag";
+    } else if (chosenId === "autodrive_xl_v40") {
+      core = "5-copy FTL shadow supervisor + causal monotone recalibration";
+    } else {
+      core =
+        prefKey === "low_latency"
+          ? "single-pass causal monotone recalibration avoiding uncalibrated wide-spread Base drag in 388 ms"
+          : "multi-family blend + causal monotone recalibration for balanced speed and downside control";
+    }
+
+    return (
+      `Auto-selected ${chosenName} (${core}${hystNote}) under ${prefKey} preference from ${scopeTag} ` +
+      `[${metricsTag}; stability=${stabilityPct.toFixed(1)}%, margin=+${utilityMargin.toFixed(3)} vs ${runnerUpName}].`
+    );
+  }
+
+  function selectModelDetailed(
+    requestedId = "auto_best",
+    {
+      session = null,
+      arrays = null,
+      daySummary = null,
+      latencyPreference = "balanced",
+      hasAutodriveBundle = false,
+      ortAvailable = true,
+      sourceKind = null,
+    } = {}
+  ) {
+    const cfg = activeAutoSelectorModel;
+    const modelIds = cfg.model_ids;
+    const modelNamesMap = { ...MODEL_NAMES, ...(cfg.model_names || {}) };
+    const reqClean = String(requestedId || "auto_best").trim();
+    const req = modelNamesMap[reqClean] ? reqClean : "auto_best";
+    const prefKey = normalizeLatencyPreference(latencyPreference);
+
+    const desc = extractCausalPrefixDescriptor({
+      session,
+      arrays,
+      daySummary,
+      sourceKind,
+      warmupFraction: cfg.warmup_fraction ?? 0.15,
+      maxPrefixEvents: cfg.max_prefix_events ?? 25000,
+    });
+
+    const lo = cfg.feature_lower_bounds;
+    const hi = cfg.feature_upper_bounds;
+    const scales = cfg.feature_iqr_scales;
+    const rawVec = [
+      desc.median_spread_bps,
+      desc.tick_binding_ratio,
+      desc.hourly_bipower_vol_bps,
+      desc.jump_variation_share,
+      desc.ofi_persistence,
+      desc.dual_venue_complete,
+    ];
+    const x0 = rawVec.map((v, k) => clamp(v, lo[k], hi[k]));
+    const { utilities: u0Arr, omegaNov } = evaluateSelectorUtilities(x0, prefKey, {
+      hasAutodriveBundle,
+      ortAvailable,
+    });
+
+    const nDraws = cfg.perturbation_draws ?? 32;
+    const jitterMat =
+      nDraws === 32
+        ? DEFAULT_ANTITHETIC_JITTER_32X5
+        : Array.isArray(cfg.antithetic_jitter_32x5) && cfg.antithetic_jitter_32x5.length === nDraws
+          ? cfg.antithetic_jitter_32x5
+          : buildAntitheticJitterMatrix(nDraws);
+
+    const multScale = cfg.mult_jitter_scale ?? 0.12;
+    const addSigma = cfg.add_jitter_sigma ?? 0.2;
+    const winCounts = new Int32Array(modelIds.length);
+    const xPertRow = new Float64Array(6);
+
+    for (let b = 0; b < jitterMat.length; b += 1) {
+      const jRow = jitterMat[b];
+      for (let k = 0; k < 5; k += 1) {
+        const val =
+          x0[k] * (1.0 + multScale * jRow[k]) + addSigma * scales[k] * jRow[(k + 2) % 5];
+        xPertRow[k] = clamp(val, lo[k], hi[k]);
+      }
+      xPertRow[5] = x0[5];
+      const { utilities: uPert } = evaluateSelectorUtilities(xPertRow, prefKey, {
+        hasAutodriveBundle,
+        ortAvailable,
+      });
+      let bestM = 0;
+      for (let m = 1; m < uPert.length; m += 1) {
+        if (uPert[m] > uPert[bestM]) bestM = m;
+      }
+      winCounts[bestM] += 1;
+    }
+
+    const winShares = Array.from(
+      winCounts,
+      (cnt) => (100.0 * cnt) / Math.max(1, jitterMat.length)
+    );
+
+    const order = Array.from({ length: modelIds.length }, (_, idx) => idx).sort((a, b) =>
+      u0Arr[b] !== u0Arr[a] ? u0Arr[b] - u0Arr[a] : a - b
+    );
+    const rawWinIdx = order[0];
+    const rawStab = winShares[rawWinIdx];
+
+    const safePriorId =
+      prefKey === "max_accuracy" || hasAutodriveBundle ? "autodrive_xl_v40" : "autodrive_l_v40";
+    const safePriorIdx = Math.max(0, modelIds.indexOf(safePriorId));
+    let hysteresisApplied = false;
+    let chosenIdx = rawWinIdx;
+    if (
+      req === "auto_best" &&
+      rawWinIdx !== safePriorIdx &&
+      rawStab < (cfg.hysteresis_stability_floor_pct ?? 65.0) &&
+      u0Arr[rawWinIdx] - u0Arr[safePriorIdx] <= (cfg.hysteresis_utility_margin ?? 0.03)
+    ) {
+      chosenIdx = safePriorIdx;
+      hysteresisApplied = true;
+    }
+
+    const candidateRanking = order.map((idx) => ({
+      id: modelIds[idx],
+      name: modelNamesMap[modelIds[idx]],
+      utility: pyRound(u0Arr[idx], 4),
+      win_share_pct: pyRound(winShares[idx], 1),
+    }));
+
+    const prefixFeaturesDict = {
+      median_spread_bps: pyRound(desc.median_spread_bps, 4),
+      tick_binding_ratio: pyRound(desc.tick_binding_ratio, 4),
+      hourly_bipower_vol_bps: pyRound(desc.hourly_bipower_vol_bps, 4),
+      jump_variation_share: pyRound(desc.jump_variation_share, 4),
+      ofi_persistence: pyRound(desc.ofi_persistence, 4),
+      dual_venue_complete: pyRound(desc.dual_venue_complete, 4),
+    };
+
     if (req !== "auto_best") {
+      const explicitIdx = Math.max(0, modelIds.indexOf(req));
+      const altOrder = order.filter((idx) => idx !== explicitIdx);
+      const ruIdx = altOrder[0];
+      const marginExp = u0Arr[explicitIdx] - u0Arr[ruIdx];
       return {
         id: req,
-        name: MODEL_NAMES[req],
-        selection_reason: `Explicitly selected ${MODEL_NAMES[req]} (${req}) for 4-scenario exact session replay.`,
+        name: modelNamesMap[req],
+        selection_reason: `Explicitly selected ${modelNamesMap[req]} (${req}) for 4-scenario exact session replay.`,
+        preference: prefKey,
+        stability_pct: 100.0,
+        utility_score: pyRound(u0Arr[explicitIdx], 4),
+        runner_up_id: modelIds[ruIdx],
+        runner_up_name: modelNamesMap[modelIds[ruIdx]],
+        utility_margin: pyRound(marginExp, 4),
+        novelty_weight: pyRound(omegaNov, 4),
+        novelty_shrinkage_weight: pyRound(omegaNov, 4),
+        hysteresis_applied: false,
+        causal_prefix_only: Boolean(desc.causal_prefix_only),
+        prefix_events_used: Math.floor(desc.prefix_events_used),
+        prefix_warmup_fraction: pyRound(desc.warmup_fraction, 4),
+        prefix_features: prefixFeaturesDict,
+        candidate_ranking: candidateRanking,
       };
     }
 
-    const pref = String(latencyPreference || "balanced").trim().toLowerCase();
-    const rv = Number(daySummary.realized_vol_bps ?? 180.0);
-    const sp = Number(daySummary.median_spread_bps ?? 1.5);
+    const altChoices = order.filter((idx) => idx !== chosenIdx);
+    const runnerUpIdx = altChoices[0];
+    const chosenId = modelIds[chosenIdx];
+    const chosenName = modelNamesMap[chosenId];
+    const runnerUpId = modelIds[runnerUpIdx];
+    const runnerUpName = modelNamesMap[runnerUpId];
+    const utilityMargin = u0Arr[chosenIdx] - u0Arr[runnerUpIdx];
+    const effStability = !hysteresisApplied
+      ? winShares[chosenIdx]
+      : Math.max(winShares[chosenIdx], pyRound(100.0 - rawStab, 1));
 
-    if (pref === "low_latency" || pref === "ultra_low" || pref === "sub_ms" || pref === "onnx") {
-      return {
-        id: "onnx_cpu_fast",
-        name: MODEL_NAMES.onnx_cpu_fast,
-        selection_reason:
-          "Auto-selected ONNX Runtime Graph-Optimized Fast Path to satisfy low-latency execution preference.",
-      };
-    }
-    if (pref === "max_accuracy" || pref === "max_fidelity" || pref === "max_quality") {
-      return {
-        id: "autodrive_xl_v40",
-        name: MODEL_NAMES.autodrive_xl_v40,
-        selection_reason: `Auto-selected Autodrive Tier XL (5-copy FTL shadow supervisor + causal monotone recalibration) for maximum fidelity preference (rv=${rv.toFixed(1)} bps).`,
-      };
-    }
-    if (sp <= 0.1) {
-      return {
-        id: "lob_homog_de_1d",
-        name: MODEL_NAMES.lob_homog_de_1d,
-        selection_reason: `Auto-selected 1-Day Deep LOB + Homogeneous DE with Bellman QVI DP for tight-tick order-book conditions (${sp.toFixed(3)} bps spread, rv=${rv.toFixed(1)} bps).`,
-      };
-    }
-    if (rv >= 81.2) {
-      return {
-        id: "selector_v2_online",
-        name: MODEL_NAMES.selector_v2_online,
-        selection_reason: `Auto-selected AdaptiveMethodSelector v2 Online (3-expert causal Bernstein Online Aggregation router) for elevated jump volatility (${rv.toFixed(1)} bps).`,
-      };
-    }
+    const reason = buildSelectorRationale({
+      chosenId,
+      chosenName,
+      prefKey,
+      desc,
+      stabilityPct: effStability,
+      utilityMargin,
+      runnerUpName,
+      hysteresisApplied,
+    });
+
     return {
-      id: "autodrive_l_v40",
-      name: MODEL_NAMES.autodrive_l_v40,
-      selection_reason: `Auto-selected Autodrive Tier L (multi-family blend + causal monotone recalibration without 5-copy shadow overhead for balanced speed/fidelity; rv=${rv.toFixed(1)} bps, spread=${sp.toFixed(2)} bps).`,
+      id: chosenId,
+      name: chosenName,
+      selection_reason: reason,
+      preference: prefKey,
+      stability_pct: pyRound(effStability, 1),
+      utility_score: pyRound(u0Arr[chosenIdx], 4),
+      runner_up_id: runnerUpId,
+      runner_up_name: runnerUpName,
+      utility_margin: pyRound(utilityMargin, 4),
+      novelty_weight: pyRound(omegaNov, 4),
+      novelty_shrinkage_weight: pyRound(omegaNov, 4),
+      hysteresis_applied: Boolean(hysteresisApplied),
+      causal_prefix_only: Boolean(desc.causal_prefix_only),
+      prefix_events_used: Math.floor(desc.prefix_events_used),
+      prefix_warmup_fraction: pyRound(desc.warmup_fraction, 4),
+      prefix_features: prefixFeaturesDict,
+      candidate_ranking: candidateRanking,
     };
+  }
+
+  function selectModel(requestedId, daySummary, latencyPreference, session = null) {
+    return selectModelDetailed(requestedId, {
+      session,
+      daySummary,
+      latencyPreference,
+      sourceKind: daySummary?.source_kind || session?.daySummary?.source_kind || null,
+    });
   }
 
   function computeCausalModelSignals(session, companionLeadLagBp, chosenModelId) {
@@ -3147,10 +4059,15 @@
   function buildEmbeddedFallbackPresetRun(presetId, modelId, latencyPref) {
     const cleanPreset = PRESET_ALIASES[presetId] || "synthetic_active_day";
     const entry = EMBEDDED_PRESET_FALLBACKS[cleanPreset] || EMBEDDED_PRESET_FALLBACKS.synthetic_active_day;
-    const variantKey = modelId === "auto_best" ? `auto_best:${latencyPref || "balanced"}` : modelId;
+    const normPref = normalizeLatencyPreference(latencyPref);
+    const variantKey = modelId === "auto_best" ? `auto_best:${normPref}` : modelId;
     const v = entry.variants[variantKey] || entry.variants["auto_best:balanced"];
     const ds = { ...entry.day_summary };
-    const selected = selectModel(modelId, ds, latencyPref);
+    const selected = selectModelDetailed(modelId, {
+      daySummary: ds,
+      latencyPreference: normPref,
+      sourceKind: ds.source_kind,
+    });
     selected.id = v.model;
     selected.name = MODEL_NAMES[v.model] || selected.name;
 
@@ -3254,11 +4171,26 @@
     // 1. Preset Fast Path (exact bit-for-bit Python parity from presets-precomputed.json)
     if (!primaryFile && !auxFile) {
       const t0 = performance.now();
-      const variantKey = modelId === "auto_best" ? `auto_best:${latencyPref || "balanced"}` : modelId;
+      const normPref = normalizeLatencyPreference(latencyPref);
+      const variantKey = modelId === "auto_best" ? `auto_best:${normPref}` : modelId;
       const preRun = cachedPrecomputed?.runs?.[presetId]?.[variantKey] || null;
       const baseRun = preRun
         ? JSON.parse(JSON.stringify(preRun))
-        : buildEmbeddedFallbackPresetRun(presetId, modelId, latencyPref);
+        : buildEmbeddedFallbackPresetRun(presetId, modelId, normPref);
+
+      // Enrich selected_model with stability & utility diagnostics if precomputed bundle predates v2.3.2
+      if (baseRun.selected_model && baseRun.selected_model.stability_pct === undefined) {
+        const enriched = selectModelDetailed(modelId, {
+          daySummary: baseRun.day_summary,
+          latencyPreference: normPref,
+          sourceKind: baseRun.day_summary?.source_kind,
+        });
+        baseRun.selected_model = {
+          ...enriched,
+          id: baseRun.selected_model.id || enriched.id,
+          name: baseRun.selected_model.name || enriched.name,
+        };
+      }
 
       if (!silentBoot) {
         const bt = baseRun.backend_telemetry || {};
@@ -3330,7 +4262,12 @@
       daySummary: session.daySummary,
     };
 
-    const chosenModel = selectModel(modelId, session.daySummary, latencyPref);
+    const chosenModel = selectModelDetailed(modelId, {
+      session,
+      daySummary: session.daySummary,
+      latencyPreference: latencyPref,
+      sourceKind: session.daySummary.source_kind,
+    });
 
     emitStage(
       reqId,
@@ -3519,6 +4456,18 @@
     });
   }
 
+  self.__olivieEngine = {
+    selectModelDetailed,
+    selectModel,
+    extractCausalPrefixDescriptorFromArrays,
+    extractCausalPrefixDescriptor,
+    evaluateSelectorUtilities,
+    buildAntitheticJitterMatrix,
+    computeCausalPrefixEndIndex,
+    normalizeLatencyPreference,
+    hydrateAutoSelectorModel,
+  };
+
   self.onmessage = async (ev) => {
     const msg = ev.data || {};
     const { type, reqId } = msg;
@@ -3531,6 +4480,9 @@
         if (msg.nextDayModel && typeof msg.nextDayModel === "object") {
           hydrateNextDayModel(msg.nextDayModel);
         }
+        if (msg.autoSelectorParams && typeof msg.autoSelectorParams === "object") {
+          hydrateAutoSelectorModel(msg.autoSelectorParams);
+        }
         await ensureStaticBundlesLoaded();
         self.postMessage({
           type: "init_ok",
@@ -3541,8 +4493,24 @@
             float64Simd: true,
             precomputedLoaded: Boolean(cachedPrecomputed),
             nextDayModelLoaded: activeNextDayModel !== DEFAULT_NEXT_DAY_MODEL,
+            autoSelectorLoaded: autoSelectorHydrated,
           },
         });
+        return;
+      }
+
+      if (type === "select_model") {
+        await ensureStaticBundlesLoaded();
+        const p = msg.payload || {};
+        const result = selectModelDetailed(p.modelId || p.requestedId || "auto_best", {
+          arrays: p.arrays || null,
+          daySummary: p.daySummary || null,
+          latencyPreference: p.latencyPreference || "balanced",
+          hasAutodriveBundle: Boolean(p.hasAutodriveBundle),
+          ortAvailable: p.ortAvailable !== undefined ? Boolean(p.ortAvailable) : true,
+          sourceKind: p.sourceKind || null,
+        });
+        self.postMessage({ type: "select_model_complete", reqId, result });
         return;
       }
 

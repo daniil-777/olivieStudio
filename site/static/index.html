@@ -198,7 +198,7 @@
             <span class="brand-suite">Quantitative Studio</span>
           </div>
         </a>
-        <span class="version-chip" id="app-version-chip" title="tradingOlivie v2.3.1 · safetensors + JSON · ONNX Opset-17 · C++20 · Browser WebWorker">v2.3.1</span>
+        <span class="version-chip" id="app-version-chip" title="tradingOlivie v2.3.2 · safetensors + JSON · ONNX Opset-17 · C++20 · Browser WebWorker">v2.3.2</span>
       </div>
 
       <!-- Global Omnibox / Instant Method & Command Filter -->
@@ -354,15 +354,72 @@
                 <span class="step-num-badge">1</span>
                 <div>
                   <h2 class="card-title">Market Day Tape</h2>
-                  <p class="card-subtitle">Upload raw LOB file or test a 1-click preset</p>
+                  <p class="card-subtitle">Upload raw LOB day file or launch a sample session</p>
                 </div>
               </div>
               <span class="input-mode-pill" id="active-source-badge">Preset Ready</span>
             </div>
 
+            <!-- Hero Light-Blue Outlined Drag-and-Drop Day Upload Zone -->
+            <div
+              class="upload-dropzone"
+              id="primary-dropzone"
+              tabindex="0"
+              role="button"
+              aria-label="Upload primary day file (.txt.gz, .txt, .npz, .json)"
+            >
+              <input
+                type="file"
+                id="day-file-input"
+                class="sr-only-input"
+                accept=".gz,.txt,.csv,.npz,.json,.jsonl,application/gzip,text/plain,application/json"
+              />
+              <div class="dropzone-empty" id="primary-dropzone-empty">
+                <div class="dropzone-icon-badge" aria-hidden="true">
+                  <svg class="dropzone-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 18a4.5 4.5 0 0 1-.88-8.91A6 6 0 0 1 17.8 7.5 4 4 0 0 1 18.5 15.4" />
+                    <path d="M12 13v8m0-8-3.2 3.2M12 13l3.2 3.2" />
+                  </svg>
+                </div>
+                <div class="dropzone-copy">
+                  <span class="dropzone-headline">Drop market day file here, or <span class="link-accent">browse local disk</span></span>
+                  <span class="dropzone-subtitle">Streaming BitMEX &amp; Deribit depth-10 order book &amp; trade replay</span>
+                </div>
+                <div class="dropzone-format-pills" aria-label="Supported file formats">
+                  <span class="format-pill mono">.txt.gz</span>
+                  <span class="format-pill mono">.txt</span>
+                  <span class="format-pill mono">.npz</span>
+                  <span class="format-pill mono">.json</span>
+                  <span class="format-pill format-pill-cap">Up to 256 MiB</span>
+                </div>
+              </div>
+              <div class="dropzone-selected" id="primary-dropzone-selected" hidden>
+                <div class="dropzone-filled-inner" id="primary-dropzone-filled">
+                  <div class="selected-file-info">
+                    <div class="selected-file-badge" aria-hidden="true">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                        <path d="M14 2v6h6" />
+                        <path d="m9 15 2 2 4-4" />
+                      </svg>
+                    </div>
+                    <div class="selected-file-meta">
+                      <span class="selected-file-eyebrow">Selected Market Day Tape</span>
+                      <span class="selected-file-name" id="primary-file-name">day.txt.gz</span>
+                      <span class="selected-file-size" id="primary-file-size">0 KB</span>
+                    </div>
+                  </div>
+                  <div class="selected-file-actions">
+                    <button type="button" class="m3-tonal-btn btn-sm" id="replace-primary-file-btn" title="Choose another day file from disk">Replace File</button>
+                    <button type="button" class="chip-clear-btn" id="clear-primary-file-btn" title="Remove file and revert to preset" aria-label="Remove uploaded primary file">×</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
             <!-- 1-Click Quick Demo Presets -->
             <div class="presets-section">
-              <div class="section-overline">Quick Demo Presets (1-Click)</div>
+              <div class="section-overline">Or Launch a 1-Click Sample Day</div>
               <div class="preset-cards-row" id="preset-cards-container" role="radiogroup" aria-label="Quick demo day presets">
                 <button
                   type="button"
@@ -397,45 +454,6 @@
               </div>
             </div>
 
-            <!-- Drag and Drop Upload Zone -->
-            <div
-              class="upload-dropzone"
-              id="primary-dropzone"
-              tabindex="0"
-              role="button"
-              aria-label="Upload primary day file (.txt.gz, .txt, .npz, .json)"
-            >
-              <input
-                type="file"
-                id="day-file-input"
-                class="sr-only-input"
-                accept=".gz,.txt,.npz,.json,application/gzip,text/plain,application/json"
-              />
-              <div class="dropzone-empty" id="primary-dropzone-empty">
-                <svg class="dropzone-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <path d="M12 16V4m0 0-4 4m4-4 4 4" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M4 16.5v1.75A1.75 1.75 0 0 0 5.75 20h12.5A1.75 1.75 0 0 0 20 18.25V16.5" stroke-linecap="round" />
-                </svg>
-                <div class="dropzone-copy">
-                  <span class="dropzone-headline">Drop day file or <span class="link-accent">browse local disk</span></span>
-                  <span class="dropzone-formats">Supports BitMEX/Deribit <code>.txt.gz</code>, <code>.txt</code>, <code>.npz</code>, <code>.json</code> (up to 256 MiB)</span>
-                </div>
-              </div>
-              <div class="dropzone-selected" id="primary-dropzone-selected" hidden>
-                <div class="selected-file-info">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                    <path d="M14 2v6h6" />
-                  </svg>
-                  <div class="selected-file-meta">
-                    <span class="selected-file-name" id="primary-file-name">day.txt.gz</span>
-                    <span class="selected-file-size" id="primary-file-size">0 KB</span>
-                  </div>
-                </div>
-                <button type="button" class="chip-clear-btn" id="clear-primary-file-btn" title="Remove file and revert to preset" aria-label="Remove uploaded primary file">×</button>
-              </div>
-            </div>
-
             <!-- Optional Companion Venue / News File -->
             <details class="aux-upload-details" id="aux-upload-details">
               <summary class="aux-upload-summary">
@@ -446,18 +464,24 @@
                 <p class="aux-helper-text">
                   Single-venue <code>.txt.gz</code> runs cleanly on its own. Attach a companion Deribit <code>.txt.gz</code> for dual-venue replay or a <code>.jsonl</code> news feed.
                 </p>
-                <div class="aux-file-row">
-                  <label class="m3-outlined-btn btn-sm" for="aux-file-input">
-                    Select Companion File
-                  </label>
+                <div
+                  class="secondary-dropzone"
+                  id="secondary-dropzone"
+                  tabindex="0"
+                  role="button"
+                  aria-label="Upload optional companion Deribit or news file (.txt.gz, .jsonl, .npz)"
+                >
                   <input
                     type="file"
                     id="aux-file-input"
                     class="sr-only-input"
                     accept=".gz,.txt,.jsonl,.json,.npz"
                   />
-                  <span class="aux-selected-label" id="aux-file-name">No companion file selected</span>
-                  <button type="button" class="chip-clear-btn" id="clear-aux-file-btn" hidden aria-label="Clear companion file">×</button>
+                  <div class="aux-file-row">
+                    <span class="m3-tonal-btn btn-sm aux-browse-pill">Select Companion File</span>
+                    <span class="aux-selected-label" id="aux-file-name">Drop companion file or browse</span>
+                    <button type="button" class="chip-clear-btn" id="clear-aux-file-btn" hidden aria-label="Clear companion file">×</button>
+                  </div>
                 </div>
               </div>
             </details>
@@ -695,8 +719,12 @@
               <span class="audit-chip is-pass" id="audit-peak-inv">Peak Inventory: — (≤ $1.00M)</span>
               <span class="audit-chip" id="audit-fills-count">Fills: —</span>
               <span class="audit-chip is-accent" id="audit-model-chip">Model: —</span>
+              <span class="audit-chip is-router-stability" id="audit-router-stability" hidden>Router Stability: —</span>
+              <span class="audit-chip is-causal-prefix" id="audit-causal-prefix" hidden>Causal Prefix (0% Lookahead)</span>
+              <span class="audit-chip is-runner-up" id="audit-runner-up" hidden>Runner-Up Margin: —</span>
               <span class="audit-chip" id="audit-diag-chip" hidden></span>
             </div>
+            <div class="router-candidate-strip" id="router-candidate-strip" hidden aria-label="Auto-selector candidate utility ranking"></div>
             <p class="selection-rationale-text" id="selection-rationale-text">
               Selected model rationale appears here after server execution.
             </p>
@@ -792,6 +820,57 @@
                 </svg>
               </button>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-Width Inline Overall Methods & Scenarios Results Ledger on Tab 1 -->
+      <div class="m3-card table-card studio-overall-card" id="studio-overall-results-card">
+        <div class="studio-overall-header">
+          <div class="studio-overall-titles">
+            <div class="studio-overall-title-row">
+              <h2 class="card-title studio-overall-heading">Overall Methods &amp; Scenarios Results Ledger</h2>
+              <span class="tonal-badge badge-blue mono" id="studio-overall-count-pill">Live Run + Top 15</span>
+            </div>
+            <p class="card-subtitle">
+              Pins your live Studio session replay above audited multi-scenario methods across Base, Higher Fees, 50ms Delay, Combined Stress, 2-Day, and L26 panels
+            </p>
+          </div>
+          <div class="studio-overall-controls">
+            <div class="segmented-pills" id="studio-overall-scope-pills" role="group" aria-label="Studio overall results scope">
+              <button type="button" class="seg-pill is-active" data-studio-scope="top15">Top 15</button>
+              <button type="button" class="seg-pill" data-studio-scope="1day">1-Day Champions</button>
+              <button type="button" class="seg-pill" data-studio-scope="all">All 95</button>
+            </div>
+            <button type="button" class="m3-tonal-btn" id="open-full-benchmarks-btn">
+              <span>Open Full 95-Method &amp; 17-Scenario Table →</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="table-scroll-wrapper" id="studio-overall-scroll-wrapper">
+          <div class="table-scroll-container studio-overall-scroll" id="studio-overall-table-scroll">
+            <table class="m3-data-table studio-overall-table" id="studio-overall-table" aria-label="Overall methods and scenarios results ledger">
+              <thead>
+                <tr id="studio-overall-thead-row">
+                  <th class="col-sticky-rank" scope="col">#</th>
+                  <th class="col-sticky-name col-studio-sticky-name sortable-studio-th" scope="col" data-studio-sort="name" aria-sort="none">Method &amp; Provenance</th>
+                  <th class="num-th sortable-studio-th is-sorted" scope="col" data-studio-sort="sum4" aria-sort="descending">Sum4 (BTC) ↓</th>
+                  <th class="num-th sortable-studio-th" scope="col" data-studio-sort="base" aria-sort="none">Base</th>
+                  <th class="num-th sortable-studio-th" scope="col" data-studio-sort="higher_fees" aria-sort="none">Higher Fees</th>
+                  <th class="num-th sortable-studio-th" scope="col" data-studio-sort="delay_50ms" aria-sort="none">50ms Delay</th>
+                  <th class="num-th sortable-studio-th" scope="col" data-studio-sort="combined" aria-sort="none">Combined Stress</th>
+                  <th class="num-th sortable-studio-th" scope="col" data-studio-sort="hf2" aria-sort="none">HF2</th>
+                  <th class="num-th sortable-studio-th" scope="col" data-studio-sort="d_20230130_sum4" aria-sort="none">2023-01-30</th>
+                  <th class="num-th sortable-studio-th" scope="col" data-studio-sort="d_20230201_sum4" aria-sort="none">2023-02-01</th>
+                  <th class="num-th sortable-studio-th" scope="col" data-studio-sort="pair_2day_sum4" aria-sort="none">2-Day Pair</th>
+                  <th class="num-th sortable-studio-th" scope="col" data-studio-sort="l26_1s_sum4" aria-sort="none">L26 (1s)</th>
+                </tr>
+              </thead>
+              <tbody id="studio-overall-tbody">
+                <!-- Populated by app.js -->
+              </tbody>
+            </table>
           </div>
         </div>
       </div>
@@ -902,6 +981,15 @@
               <span class="mono">17</span> sortable scenario &amp; risk columns · Click any header to sort
             </span>
             <div class="scroll-nav-btns" id="benchmarks-scroll-btns">
+              <button
+                type="button"
+                class="m3-tonal-btn btn-expand-rows"
+                id="toggle-benchmarks-height-btn"
+                aria-pressed="false"
+                title="Expand all rows to full page height or return to scroll view"
+              >
+                Expand All 95 Rows
+              </button>
               <button type="button" class="scroll-step-btn" id="scroll-table-left-btn" aria-label="Scroll benchmark columns left" title="Scroll columns left">‹</button>
               <button type="button" class="scroll-step-btn" id="scroll-table-right-btn" aria-label="Scroll benchmark columns right" title="Scroll columns right">›</button>
             </div>
@@ -1395,6 +1483,7 @@
     </div>
   </div>
 
+  <script src="./static/method-architectures.js" defer></script>
   <script src="./static/app.js" defer></script>
 </body>
 </html>

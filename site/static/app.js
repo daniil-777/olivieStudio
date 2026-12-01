@@ -419,6 +419,11 @@
     },
     hoverIndex: null,
 
+    // Studio inline overall results ledger state
+    studioOverallScope: "top15",
+    studioOverallSortBy: "sum4",
+    studioOverallOrder: "desc",
+
     // Benchmarks state
     allBenchmarks: [...FALLBACK_BENCHMARKS],
     benchmarkView: "all",
@@ -427,6 +432,7 @@
     benchmarkFilters: new Set(),
     benchmarkSearch: "",
     comparedIds: new Set(),
+    benchmarksExpandedAllRows: false,
 
     // Server Architecture state
     serverBenchmarks: [...FALLBACK_SERVER_BENCHMARKS],
@@ -694,7 +700,7 @@
 
   function formatVersionChip(rawVer) {
     const cleaned = cleanText(rawVer).trim().replace(/^v/i, "");
-    if (!cleaned) return "v2.3";
+    if (!cleaned) return "v2.3.2";
     const m = cleaned.match(/^(\d+)\.(\d+)(?:\.(\d+))?/);
     if (!m) return `v${cleaned}`;
     if (!m[3] || m[3] === "0") return `v${m[1]}.${m[2]}`;
@@ -957,6 +963,22 @@
           sm.selection_reason ??
             "Selected resident 1-Day policy fitted on 2023-01-30 alone under Manifest $0.10 exchange-clock replay."
         ),
+        stability_pct: numOrNull(sm.stability_pct),
+        utility_score: numOrNull(sm.utility_score),
+        runner_up_id: sm.runner_up_id ? String(sm.runner_up_id) : null,
+        runner_up_name: sm.runner_up_name ? cleanText(sm.runner_up_name) : null,
+        utility_margin: numOrNull(sm.utility_margin),
+        novelty_weight: numOrNull(sm.novelty_weight ?? sm.novelty_shrinkage_weight),
+        causal_prefix_only:
+          sm.causal_prefix_only !== undefined && sm.causal_prefix_only !== null
+            ? Boolean(sm.causal_prefix_only)
+            : null,
+        prefix_events_used: numOrNull(sm.prefix_events_used),
+        prefix_features:
+          sm.prefix_features && typeof sm.prefix_features === "object"
+            ? { ...sm.prefix_features }
+            : null,
+        candidate_ranking: Array.isArray(sm.candidate_ranking) ? sm.candidate_ranking : [],
       },
       backend_telemetry: {
         ingest_ms: numOrNull(bt.ingest_ms) ?? 6.4,
@@ -1125,7 +1147,10 @@
             <span class="model-radio-dot" aria-hidden="true"></span>
             <div class="model-option-body">
               <div class="model-option-top">
-                <span class="model-option-name">${escapeHtml(m.name)}</span>
+                <span class="model-option-name" style="display:inline-flex; align-items:center; gap:7px;">
+                  ${renderMethodIconHtml(m)}
+                  <span>${escapeHtml(m.name)}</span>
+                </span>
                 <span class="model-option-badges">
                   ${isAuto ? '<span class="mini-pill is-rec">Recommended</span>' : ""}
                   ${
@@ -1163,6 +1188,7 @@
   }
 
   function updateSourceControlsUI() {
+    const dropzone = document.getElementById("primary-dropzone");
     const modeBadge = document.getElementById("active-source-badge");
     const emptyEl = document.getElementById("primary-dropzone-empty");
     const selectedEl = document.getElementById("primary-dropzone-selected");
@@ -1170,6 +1196,7 @@
     const sizeEl = document.getElementById("primary-file-size");
 
     if (state.primaryFile) {
+      if (dropzone) dropzone.classList.add("is-filled");
       if (emptyEl) emptyEl.hidden = true;
       if (selectedEl) selectedEl.hidden = false;
       if (nameEl) nameEl.textContent = state.primaryFile.name;
@@ -1183,6 +1210,7 @@
         btn.setAttribute("aria-checked", "false");
       });
     } else {
+      if (dropzone) dropzone.classList.remove("is-filled");
       if (emptyEl) emptyEl.hidden = false;
       if (selectedEl) selectedEl.hidden = true;
       if (modeBadge) {
@@ -1205,7 +1233,7 @@
       if (clearAuxBtn) clearAuxBtn.hidden = false;
     } else {
       if (auxInd) auxInd.textContent = "None";
-      if (auxName) auxName.textContent = "No companion file selected";
+      if (auxName) auxName.textContent = "Drop companion file or browse";
       if (clearAuxBtn) clearAuxBtn.hidden = true;
     }
   }
@@ -1622,6 +1650,84 @@
     setEl("audit-fills-count", `Fills: ${fmtInt(sc.fills_count)}`);
     setEl("audit-model-chip", `Selected: ${sm.name}`);
 
+    const stabChip = document.getElementById("audit-router-stability");
+    if (stabChip) {
+      if (sm.stability_pct !== null) {
+        stabChip.hidden = false;
+        stabChip.textContent = `Router Stability: ${sm.stability_pct.toFixed(1)}%`;
+        const novTxt =
+          sm.novelty_weight !== null ? ` · Novelty Gate ω=${sm.novelty_weight.toFixed(2)}` : "";
+        stabChip.title = `B = 32 antithetic perturbation draws${novTxt}`;
+      } else {
+        stabChip.hidden = true;
+      }
+    }
+
+    const causalChip = document.getElementById("audit-causal-prefix");
+    if (causalChip) {
+      if (sm.causal_prefix_only === true) {
+        causalChip.hidden = false;
+        causalChip.className = "audit-chip is-causal-prefix";
+        causalChip.textContent = "Causal Prefix (0% Lookahead)";
+        causalChip.title =
+          sm.prefix_events_used !== null
+            ? `Router inspected strictly the opening causal prefix (${fmtInt(sm.prefix_events_used)} snapshots) with 0% lookahead`
+            : "Router inspected strictly the opening causal prefix with 0% lookahead";
+      } else if (sm.causal_prefix_only === false && sm.stability_pct !== null) {
+        causalChip.hidden = false;
+        causalChip.className = "audit-chip is-runner-up";
+        causalChip.textContent = "Summary Router Descriptor";
+        causalChip.title = "Routed from summary microstructure statistics";
+      } else {
+        causalChip.hidden = true;
+      }
+    }
+
+    const runnerChip = document.getElementById("audit-runner-up");
+    if (runnerChip) {
+      if (sm.runner_up_name && sm.utility_margin !== null) {
+        runnerChip.hidden = false;
+        const shortRunner = sm.runner_up_name
+          .replace(/\s*\(v\d+.*?\)/i, "")
+          .replace("AdaptiveMethodSelector", "Selector")
+          .replace("Graph-Optimized Fast Path", "Fast Path");
+        runnerChip.textContent = `Runner-Up: ${shortRunner} (ΔU +${Math.abs(sm.utility_margin).toFixed(3)})`;
+        runnerChip.title = `Expected utility margin +${Math.abs(sm.utility_margin).toFixed(4)} over ${sm.runner_up_name}`;
+      } else {
+        runnerChip.hidden = true;
+      }
+    }
+
+    const candStrip = document.getElementById("router-candidate-strip");
+    if (candStrip) {
+      if (Array.isArray(sm.candidate_ranking) && sm.candidate_ranking.length > 0) {
+        candStrip.hidden = false;
+        candStrip.innerHTML =
+          '<span class="router-cand-label">Candidate Utility Ranking:</span>' +
+          sm.candidate_ranking
+            .slice(0, 5)
+            .map((c, idx) => {
+              const cId = String(c.id ?? "");
+              const rawName = cleanText(c.name ?? cId);
+              const shortLbl = rawName
+                .replace(/\s*\(v\d+.*?\)/i, "")
+                .replace("AdaptiveMethodSelector v2 Online", "Selector v2")
+                .replace("ONNX Runtime Graph-Optimized Fast Path", "ONNX Fast")
+                .replace("1-Day Deep LOB + Homogeneous DE", "1-Day LOB+DE");
+              const uVal = numOrNull(c.utility);
+              const wVal = numOrNull(c.win_share_pct);
+              const uTxt = uVal !== null ? `${uVal >= 0 ? "+" : ""}${uVal.toFixed(3)}` : "—";
+              const wTxt = wVal !== null ? ` · ${wVal.toFixed(1)}%` : "";
+              const isWin = cId === sm.id || idx === 0;
+              return `<span class="router-cand-pill ${isWin ? "is-winner" : ""}" title="${escapeHtml(rawName)}">${idx + 1}. ${escapeHtml(shortLbl)} (U ${uTxt}${wTxt})</span>`;
+            })
+            .join("");
+      } else {
+        candStrip.hidden = true;
+        candStrip.innerHTML = "";
+      }
+    }
+
     const diagChip = document.getElementById("audit-diag-chip");
     if (diagChip) {
       if (ds.diagnostic_badge) {
@@ -1633,6 +1739,7 @@
     }
 
     setEl("selection-rationale-text", sm.selection_reason);
+    renderStudioOverallTable();
 
     // Inline Tomorrow Outlook Preview
     const fc = res.next_day_forecast;
@@ -2248,19 +2355,347 @@
     return filtered;
   }
 
+  function resolveMethodArchitecture(row) {
+    const reg =
+      typeof window !== "undefined" &&
+      window.OLIVIE_METHOD_ARCHITECTURES &&
+      typeof window.OLIVIE_METHOD_ARCHITECTURES === "object"
+        ? window.OLIVIE_METHOD_ARCHITECTURES
+        : null;
+
+    let ext = null;
+    if (reg) {
+      if (typeof reg.resolve === "function") {
+        ext = reg.resolve(row);
+      } else if (typeof reg.getForMethod === "function") {
+        ext = reg.getForMethod(row.id, row.family, row.name);
+      } else {
+        const methodsMap =
+          reg.byId && typeof reg.byId === "object"
+            ? reg.byId
+            : reg.methods && typeof reg.methods === "object"
+              ? reg.methods
+              : reg;
+        const familiesMap =
+          reg.byFamily && typeof reg.byFamily === "object"
+            ? reg.byFamily
+            : reg.families && typeof reg.families === "object"
+              ? reg.families
+              : reg._byFamily || {};
+        ext =
+          methodsMap[row.id] ||
+          methodsMap[String(row.id || "").toLowerCase()] ||
+          familiesMap[row.family] ||
+          null;
+        if (!ext && Array.isArray(reg.rules)) {
+          for (const rule of reg.rules) {
+            if (rule && rule.pattern && new RegExp(rule.pattern, "i").test(`${row.id} ${row.name} ${row.family}`)) {
+              ext = rule.arch || rule;
+              break;
+            }
+          }
+        }
+        if (!ext && reg.default && typeof reg.default === "object") {
+          ext = reg.default;
+        }
+      }
+    }
+
+    const hay = `${row.id || ""} ${row.name || ""} ${row.family || ""}`.toLowerCase();
+    let fallbackGlyph = "LOB";
+    let fallbackBadge = humanizeKey(row.family || "1-Day Quantitative Policy");
+    let fallbackEq = "Δq* = argmax_Δ [ E[Δp_30s | x_t] · Δ - fee(|Δ|) - λ_inv · (q_t + Δ)² ]";
+    let fallbackIntuition =
+      "Transforms causal depth-10 order-book & trade imbalance signals into fee-aware target inventory steps under strict ±$1.0M exposure caps and 23:50 UTC flat settlement.";
+    let fallbackStages = [
+      { stage: "1. Inputs", title: row.inputs === "market_plus_news" ? "LOB + News Stream" : "Depth-10 L2 & Trades", detail: row.tick_regime === "recorded" ? "Manifest $0.10 · Exch-AsOf" : "Historical $0.50 receipt clock" },
+      { stage: "2. Features", title: "Z2 Microstructure", detail: "Multi-horizon OFI, microprice & spread state" },
+      { stage: "3. Core Model", title: humanizeKey(row.family || "Signal Forecaster"), detail: row.eligibility === "1-day" ? "Fitted on 2023-01-30 alone" : "Multi-day cohort (<= 2023-01-30)" },
+      { stage: "4. Calibration", title: "Causal Scaling", detail: "Matured 30s markout & regime gating" },
+      { stage: "5. Execution", title: "4-Scenario Book", detail: "±$1.0M cap · [0, 0] flat EOD" },
+    ];
+
+    if (hay.includes("auto_best") || hay.includes("smart router")) {
+      fallbackGlyph = "RTR";
+      fallbackBadge = "Causal Empirical-Bayes Smart Router";
+    } else if (hay.includes("onnx")) {
+      fallbackGlyph = "ONNX";
+      fallbackBadge = "ONNX Runtime Opset-17 Fast Session";
+    } else if (hay.includes("autodrive_xl") || hay.includes("tier xl") || hay.includes("5-copy ftl")) {
+      fallbackGlyph = "XL";
+      fallbackBadge = "10-Family + moc + 5-Copy FTL";
+      fallbackEq = "ŷ_t = moc_t( (1/10) ∑_{k=1}^{10} f_k(x_t) ) · g_{c*(t)},  c*(t) = argmax_c S_{t,c}";
+      fallbackIntuition =
+        "Blends 10 diverse 1-day model families fitted on 2023-01-30 alone, applies causal monotone online recalibration (moc), and arbitrates gain copies via a 5-copy Follow-the-Leader paper shadow supervisor.";
+    } else if (hay.includes("selector_v2") || hay.includes("boa") || hay.includes("selection")) {
+      fallbackGlyph = "BOA";
+      fallbackBadge = "Online BOA 3-Expert Router";
+      fallbackEq = "w_{t+1,k} ∝ w_{t,k} · exp(-η · ℓ(e_{t-30s,k}, y_{t})),  ŷ_t = ∑_k w_{t,k} e_{t,k}";
+      fallbackIntuition =
+        "Maintains causal Bernstein Online Aggregation weights across top 1-day experts using strictly matured 30-second outcomes to adapt smoothly during jump bursts.";
+    } else if (hay.includes("autodrive_l") || hay.includes("tier l") || hay.includes("tier m") || hay.includes("tier s") || hay.includes("tree_lin")) {
+      fallbackGlyph = "ADL";
+      fallbackBadge = "Streamlined Autodrive / Tree-Lin";
+      fallbackEq = "ŷ_t = moc_t( wᵀ f_fast(x_t) )";
+      fallbackIntuition =
+        "Low-latency distilled multi-family or Z2-symmetric bagged-tree + linear ensemble with causal monotone recalibration and minimal compute overhead.";
+    } else if (hay.includes("iql") || hay.includes("scpi") || hay.includes("qr") || hay.includes("rl")) {
+      fallbackGlyph = "QRL";
+      fallbackBadge = "Distributional / Offline RL";
+      fallbackEq = "L_τ(u) = |τ - 1_{u<0}| · u²,  π*(x_t, q_t) = ConservativeQuantileGate(Q_θ)";
+      fallbackIntuition =
+        "Estimates full conditional return quantiles/expectiles and executes only when conservative lower-tail action advantages clear transaction fee & latency hurdles.";
+    } else if (hay.includes("mood") && hay.includes("hjb")) {
+      fallbackGlyph = "HJB";
+      fallbackBadge = "Mood Trajectory + Free-Boundary HJB";
+      fallbackEq = "max { ∂_t V + L_mood V,  sup_Δ [ V(q+Δ) - V(q) - C(Δ) ] } = 0";
+      fallbackIntuition =
+        "Couples multi-horizon multimodal market-mood trajectories with a continuous-time Hamilton-Jacobi-Bellman no-trade region controller.";
+    } else if (hay.includes("mm96") || hay.includes("resattn") || hay.includes("film") || hay.includes("n6")) {
+      fallbackGlyph = "MM";
+      fallbackBadge = "Multimodal LOB + News Fusion";
+      fallbackEq = "h_fused = γ(news_t) ⊙ Φ_LOB(x_t) + β(news_t)";
+      fallbackIntuition =
+        "Modulates high-frequency order-book PDE representations with causal Hawkes-decayed news & macro sentiment embeddings prior to Bellman DP control.";
+    } else if (hay.includes("homog") || hay.includes("lob")) {
+      fallbackGlyph = "PDE";
+      fallbackBadge = "Degree-1 Homogeneous LOB DE + DP";
+      fallbackEq = "dx_t = F_homog(x_t) dt,  F(λx) = λ F(x)  →  Bellman QVI DP";
+      fallbackIntuition =
+        "Enforces degree-1 scale homogeneity in differential-equation LOB dynamics so learned drift scales naturally across volatility regimes, paired with Bellman QVI inventory control.";
+    }
+
+    const rawIconFile = ext?.iconFile || ext?.icon || null;
+    const cleanIconBase = rawIconFile ? String(rawIconFile).replace(/^.*method_icons\//, "") : null;
+    const iconUrl =
+      reg && cleanIconBase
+        ? resolveStaticAssetUrl(`./method_icons/${cleanIconBase}`)
+        : null;
+
+    return {
+      iconUrl,
+      glyph: cleanText(ext?.glyph || fallbackGlyph).slice(0, 4),
+      badgeLabel: cleanText(ext?.badgeLabel || ext?.familyBadge || fallbackBadge),
+      familyTitle: cleanText(ext?.familyTitle || row.family || ""),
+      archAnchor: cleanText(ext?.archAnchor || ext?.anchor || ""),
+      docsUrl: cleanText(ext?.docsUrl || ""),
+      pipelineStages:
+        Array.isArray(ext?.pipelineStages) && ext.pipelineStages.length > 0
+          ? ext.pipelineStages
+          : fallbackStages,
+      equation: cleanText(ext?.equation || ext?.formula || fallbackEq),
+      intuition: cleanText(ext?.intuition || ext?.summary || fallbackIntuition),
+      strengths: cleanText(ext?.strengths || ""),
+      tradeoffs: cleanText(ext?.tradeoffs || ""),
+      modules: Array.isArray(ext?.modules) ? ext.modules.map(cleanText).filter(Boolean) : [],
+    };
+  }
+
+  function renderMethodIconHtml(row, archInfo = null) {
+    const info = archInfo || resolveMethodArchitecture(row);
+    if (info.iconUrl) {
+      return `<img class="method-arch-icon" src="${escapeHtml(info.iconUrl)}" width="28" height="28" alt="" loading="lazy" />`;
+    }
+    return `<span class="method-arch-icon-fallback" aria-hidden="true">${escapeHtml(info.glyph)}</span>`;
+  }
+
   function updateTableScrollShadows() {
-    const sc = document.getElementById("benchmarks-table-scroll");
-    const wrap = document.getElementById("benchmarks-scroll-wrapper");
-    const leftBtn = document.getElementById("scroll-table-left-btn");
-    const rightBtn = document.getElementById("scroll-table-right-btn");
-    if (!sc || !wrap) return;
-    const maxScroll = Math.max(0, sc.scrollWidth - sc.clientWidth);
-    const canLeft = sc.scrollLeft > 4;
-    const canRight = sc.scrollLeft < maxScroll - 4;
-    wrap.classList.toggle("can-scroll-left", canLeft);
-    wrap.classList.toggle("can-scroll-right", canRight);
-    if (leftBtn) leftBtn.disabled = !canLeft;
-    if (rightBtn) rightBtn.disabled = !canRight;
+    const pairs = [
+      ["benchmarks-table-scroll", "benchmarks-scroll-wrapper", "scroll-table-left-btn", "scroll-table-right-btn"],
+      ["studio-overall-table-scroll", "studio-overall-scroll-wrapper", null, null],
+    ];
+    for (const [scId, wrapId, lId, rId] of pairs) {
+      const sc = document.getElementById(scId);
+      const wrap = document.getElementById(wrapId);
+      if (!sc || !wrap) continue;
+      const maxScroll = Math.max(0, sc.scrollWidth - sc.clientWidth);
+      const canLeft = sc.scrollLeft > 4;
+      const canRight = sc.scrollLeft < maxScroll - 4;
+      wrap.classList.toggle("can-scroll-left", canLeft);
+      wrap.classList.toggle("can-scroll-right", canRight);
+      if (lId) {
+        const leftBtn = document.getElementById(lId);
+        if (leftBtn) leftBtn.disabled = !canLeft;
+      }
+      if (rId) {
+        const rightBtn = document.getElementById(rId);
+        if (rightBtn) rightBtn.disabled = !canRight;
+      }
+    }
+  }
+
+  function renderStudioOverallTable() {
+    const tbody = document.getElementById("studio-overall-tbody");
+    const scrollBox = document.getElementById("studio-overall-table-scroll");
+    const countPill = document.getElementById("studio-overall-count-pill");
+    if (!tbody) return;
+
+    const scope = state.studioOverallScope || "top15";
+    const sortKey = state.studioOverallSortBy || "sum4";
+    const dir = state.studioOverallOrder === "asc" ? 1 : -1;
+
+    let pool = [...state.allBenchmarks];
+    if (scope === "1day") {
+      pool = pool.filter((r) => r.eligibility === "1-day");
+    }
+
+    pool.sort((a, b) => {
+      if (sortKey === "name") return a.name.localeCompare(b.name) * dir;
+      const va = numOrNull(a[sortKey]);
+      const vb = numOrNull(b[sortKey]);
+      if (va === null && vb === null) return a.name.localeCompare(b.name);
+      if (va === null) return 1;
+      if (vb === null) return -1;
+      if (va === vb) return a.name.localeCompare(b.name);
+      return (va - vb) * dir;
+    });
+
+    const rows =
+      scope === "all"
+        ? pool
+        : scope === "1day"
+          ? pool.slice(0, 20)
+          : pool.slice(0, 15);
+
+    if (scrollBox) {
+      scrollBox.classList.toggle("is-all-95-scroll", scope === "all");
+    }
+    if (countPill) {
+      const scopeDesc =
+        scope === "all"
+          ? `All ${rows.length}`
+          : scope === "1day"
+            ? `${rows.length} 1-Day`
+            : `Top ${rows.length}`;
+      countPill.textContent = state.lastRunResult ? `Live Run + ${scopeDesc}` : scopeDesc;
+    }
+
+    document.querySelectorAll("#studio-overall-thead-row th.sortable-studio-th").forEach((th) => {
+      const col = th.dataset.studioSort;
+      const isSorted = col === sortKey;
+      th.classList.toggle("is-sorted", isSorted);
+      th.setAttribute(
+        "aria-sort",
+        isSorted ? (state.studioOverallOrder === "asc" ? "ascending" : "descending") : "none"
+      );
+      const baseLabel = th.dataset.baseLabel || th.textContent.replace(/\s*[↓↑]$/, "");
+      th.dataset.baseLabel = baseLabel;
+      th.textContent = isSorted
+        ? `${baseLabel} ${state.studioOverallOrder === "asc" ? "↑" : "↓"}`
+        : baseLabel;
+    });
+
+    const renderCell = (val, colKey, emphasize = false, titleHint = "") => {
+      const n = numOrNull(val);
+      const sortedCls = sortKey === colKey ? "is-sorted-col" : "";
+      const titleAttr = titleHint ? ` title="${escapeHtml(titleHint)}"` : "";
+      if (n === null) {
+        return `<td class="num-td cell-null ${sortedCls}"${titleAttr}>—</td>`;
+      }
+      if (emphasize) {
+        const cls = n > 0 ? "is-pos" : n < 0 ? "is-neg" : "";
+        return `<td class="num-td ${sortedCls}"${titleAttr}><span class="pnl-badge ${cls}">${fmtSignedBtc(n, 4)}</span></td>`;
+      }
+      const cls = n > 0 ? "cell-pos" : n < 0 ? "cell-neg" : "";
+      return `<td class="num-td ${cls} ${sortedCls}"${titleAttr}>${fmtSignedBtc(n, 4)}</td>`;
+    };
+
+    let liveRowHtml = "";
+    const activeModelId = state.lastRunResult?.selected_model?.id || "";
+    if (state.lastRunResult) {
+      const lr = state.lastRunResult;
+      const sc = lr.scenarios;
+      const sm = lr.selected_model;
+      const ds = lr.day_summary;
+      const liveHf2 = (numOrNull(sc.higher_fees) ?? 0) + (numOrNull(sc.combined) ?? 0);
+      const liveHint = "Single-session live Studio replay; see audited rows below for historical multi-day panel totals";
+      const liveArchStub = { id: sm.id, name: sm.name, family: "Autodrive 1-Day", inputs: "market_only", tick_regime: "recorded", eligibility: "1-day" };
+      liveRowHtml = `
+        <tr class="is-live-studio-row" data-live-studio-row="true">
+          <td class="col-sticky-rank"><span class="live-star-rank" title="Pinned Live Studio Run">★</span></td>
+          <td class="col-sticky-name col-studio-sticky-name">
+            <div class="method-cell-wrap">
+              <div class="method-title-line">
+                ${renderMethodIconHtml(liveArchStub)}
+                <span>★ Live Studio Run — ${escapeHtml(sm.name)} (${escapeHtml(ds.day_label)})</span>
+              </div>
+              <div class="method-badges-line">
+                <span class="prov-tag is-live-run">Live Session Replay</span>
+                <span class="prov-tag">${escapeHtml(humanizeKey(ds.source_kind))}</span>
+                ${
+                  sm.stability_pct !== null
+                    ? `<span class="prov-tag is-shipped">Router Stability ${sm.stability_pct.toFixed(1)}%</span>`
+                    : ""
+                }
+                <span class="prov-tag is-1day">Flat EOD [0, 0]: ${sc.flat_eod ? "True" : "Check"}</span>
+              </div>
+            </div>
+          </td>
+          ${renderCell(sc.sum4, "sum4", true)}
+          ${renderCell(sc.base, "base")}
+          ${renderCell(sc.higher_fees, "higher_fees")}
+          ${renderCell(sc.delay_50ms, "delay_50ms")}
+          ${renderCell(sc.combined, "combined")}
+          ${renderCell(liveHf2, "hf2")}
+          ${renderCell(null, "d_20230130_sum4", false, liveHint)}
+          ${renderCell(null, "d_20230201_sum4", false, liveHint)}
+          ${renderCell(null, "pair_2day_sum4", false, liveHint)}
+          ${renderCell(null, "l26_1s_sum4", false, liveHint)}
+        </tr>
+      `;
+    }
+
+    const benchRowsHtml = rows
+      .map((r, i) => {
+        const is1Day = r.eligibility === "1-day";
+        const isActiveRef = activeModelId && r.id === activeModelId;
+        const archInfo = resolveMethodArchitecture(r);
+        return `
+          <tr class="${isActiveRef ? "is-active-model-ref" : ""}" data-studio-row-id="${escapeHtml(r.id)}">
+            <td class="col-sticky-rank">${i + 1}</td>
+            <td class="col-sticky-name col-studio-sticky-name">
+              <div class="method-cell-wrap">
+                <div class="method-title-line">
+                  ${renderMethodIconHtml(r, archInfo)}
+                  <span>${escapeHtml(r.name)}</span>
+                  <button type="button" class="arch-pill-btn" data-info-id="${escapeHtml(r.id)}" title="Inspect Mini-Architecture, Pipeline &amp; Statistical Disclosure">Architecture</button>
+                </div>
+                <div class="method-badges-line">
+                  <span class="prov-tag ${is1Day ? "is-1day" : "is-multiday"}">
+                    ${is1Day ? "1-Day (01-30)" : "Multi-Day (<=01-30)"}
+                  </span>
+                  ${r.shipped_in_main ? '<span class="prov-tag is-shipped">Shipped</span>' : ""}
+                  ${isActiveRef ? '<span class="prov-tag is-live-run">Selected Policy Ref</span>' : ""}
+                  <span class="prov-tag">${r.tick_regime === "recorded" ? "Manifest $0.10" : "Fixed $0.50"}</span>
+                  <span class="prov-tag">${r.inputs === "market_plus_news" ? "Market+News" : "Market-Only"}</span>
+                </div>
+              </div>
+            </td>
+            ${renderCell(r.sum4, "sum4", true)}
+            ${renderCell(r.base, "base")}
+            ${renderCell(r.higher_fees, "higher_fees")}
+            ${renderCell(r.delay_50ms, "delay_50ms")}
+            ${renderCell(r.combined, "combined")}
+            ${renderCell(r.hf2, "hf2")}
+            ${renderCell(r.d_20230130_sum4, "d_20230130_sum4")}
+            ${renderCell(r.d_20230201_sum4, "d_20230201_sum4")}
+            ${renderCell(r.pair_2day_sum4, "pair_2day_sum4")}
+            ${renderCell(r.l26_1s_sum4, "l26_1s_sum4")}
+          </tr>
+        `;
+      })
+      .join("");
+
+    tbody.innerHTML = liveRowHtml + benchRowsHtml;
+
+    tbody.querySelectorAll("[data-info-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const row = state.allBenchmarks.find((x) => x.id === btn.dataset.infoId);
+        if (row) openCaveatModal(row);
+      });
+    });
+
+    window.requestAnimationFrame(() => updateTableScrollShadows());
   }
 
   function renderBenchmarksTable() {
@@ -2310,6 +2745,19 @@
       orderBtn.textContent = state.benchmarkOrder === "asc" ? "ASC ↑" : "DESC ↓";
     }
 
+    const benchScrollEl = document.getElementById("benchmarks-table-scroll");
+    if (benchScrollEl) {
+      benchScrollEl.classList.toggle("is-full-height", Boolean(state.benchmarksExpandedAllRows));
+    }
+    const expandBtn = document.getElementById("toggle-benchmarks-height-btn");
+    if (expandBtn) {
+      expandBtn.classList.toggle("is-expanded", Boolean(state.benchmarksExpandedAllRows));
+      expandBtn.setAttribute("aria-pressed", state.benchmarksExpandedAllRows ? "true" : "false");
+      expandBtn.textContent = state.benchmarksExpandedAllRows
+        ? "Scroll View"
+        : `Expand All ${rows.length} Rows`;
+    }
+
     if (!tbody) return;
 
     if (rows.length === 0) {
@@ -2349,6 +2797,7 @@
         const checked = state.comparedIds.has(r.id);
         const is1Day = r.eligibility === "1-day";
         const hasCaveat = Boolean(r.caveat || r.notes);
+        const archInfo = resolveMethodArchitecture(r);
         return `
           <tr class="${checked ? "is-compared" : ""}" data-row-id="${escapeHtml(r.id)}">
             <td class="col-sticky-check">
@@ -2364,7 +2813,9 @@
             <td class="col-sticky-name">
               <div class="method-cell-wrap">
                 <div class="method-title-line">
+                  ${renderMethodIconHtml(r, archInfo)}
                   <span>${escapeHtml(r.name)}</span>
+                  <button type="button" class="arch-pill-btn" data-info-id="${escapeHtml(r.id)}" title="View Mini-Architecture &amp; Provenance for ${escapeHtml(r.name)}">Arch</button>
                   ${
                     hasCaveat
                       ? `<button type="button" class="caveat-info-btn" data-info-id="${escapeHtml(r.id)}" title="${escapeHtml(r.caveat || r.notes)}" aria-label="Provenance and caveat details for ${escapeHtml(r.name)}">i</button>`
@@ -2423,7 +2874,7 @@
       });
     });
 
-    tbody.querySelectorAll(".caveat-info-btn").forEach((btn) => {
+    tbody.querySelectorAll("[data-info-id]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const row = state.allBenchmarks.find((x) => x.id === btn.dataset.infoId);
         if (row) openCaveatModal(row);
@@ -2635,21 +3086,99 @@
     const body = document.getElementById("caveat-dialog-body");
     if (!backdrop || !title || !body) return;
 
+    const arch = resolveMethodArchitecture(row);
     title.textContent = row.name;
     body.innerHTML = `
-      <div><strong>Eligibility Scope:</strong> ${
-        row.eligibility === "1-day"
-          ? "Fitted on 2023-01-30 alone (1-Day task eligible)"
-          : "Data up to 2023-01-30, not 1-Day eligible"
-      }</div>
-      <div><strong>Clock &amp; Tick Regime:</strong> ${
-        row.tick_regime === "recorded"
-          ? "Manifest $0.10 recorded ticks · ExchangeAsOfIndex"
-          : "Historical Fixed $0.50 ticks · Receipt clock"
-      }</div>
-      <div><strong>Inputs:</strong> ${row.inputs === "market_plus_news" ? "Multimodal Market + News" : "Market LOB Only"}</div>
-      ${row.notes ? `<div><strong>Method Notes:</strong> ${escapeHtml(row.notes)}</div>` : ""}
-      ${row.caveat ? `<div><strong>Statistical Disclosure:</strong> ${escapeHtml(row.caveat)}</div>` : ""}
+      <div class="modal-arch-hero">
+        ${renderMethodIconHtml(row, arch)}
+        <div>
+          <div style="display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:3px;">
+            <span class="tonal-badge badge-blue">${escapeHtml(arch.badgeLabel)}</span>
+            <span class="prov-tag ${row.eligibility === "1-day" ? "is-1day" : "is-multiday"}">
+              ${row.eligibility === "1-day" ? "1-Day Strict (Fitted on 2023-01-30)" : "Multi-Day Cohort (<= 2023-01-30)"}
+            </span>
+            <span class="prov-tag">${row.tick_regime === "recorded" ? "Manifest $0.10 · Exch-AsOf" : "Fixed $0.50 · Receipt Clock"}</span>
+            ${row.sum4 !== null ? `<span class="pnl-badge ${row.sum4 >= 0 ? "is-pos" : "is-neg"}">Sum4 ${fmtSignedBtc(row.sum4, 4)} BTC</span>` : ""}
+          </div>
+          <div style="color:var(--ink-primary); font-size:0.84rem; line-height:1.4;">${escapeHtml(arch.intuition)}</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-overline">End-to-End 5-Stage Mini-Architecture Pipeline</div>
+        <div class="modal-arch-pipeline">
+          ${arch.pipelineStages
+            .map(
+              (st, idx) => `
+                <div class="modal-stage-card">
+                  <span class="modal-stage-step">${escapeHtml(st.stage || `Stage ${idx + 1}`)}</span>
+                  <span class="modal-stage-title">${escapeHtml(st.title || "")}</span>
+                  <span class="modal-stage-detail">${escapeHtml(st.detail || "")}</span>
+                </div>
+              `
+            )
+            .join("")}
+        </div>
+      </div>
+
+      ${
+        arch.equation
+          ? `<div>
+               <div class="section-overline">Core Mathematical Operator</div>
+               <div class="modal-equation-box">${escapeHtml(arch.equation)}</div>
+             </div>`
+          : ""
+      }
+
+      <div class="modal-kv-grid">
+        <div class="modal-kv-box">
+          <strong>Eligibility &amp; Data Scope</strong>
+          <span>${
+            row.eligibility === "1-day"
+              ? "Fitted on 2023-01-30 alone (1-Day task eligible)"
+              : "Data up to 2023-01-30, not 1-Day eligible"
+          } · ${row.inputs === "market_plus_news" ? "Multimodal Market + News" : "Market LOB Only"}</span>
+        </div>
+        <div class="modal-kv-box">
+          <strong>4-Scenario Settled Summary</strong>
+          <span class="mono">Base ${fmtSignedBtc(row.base, 4)} · HF ${fmtSignedBtc(row.higher_fees, 4)} · 50ms ${fmtSignedBtc(row.delay_50ms, 4)} · Comb ${fmtSignedBtc(row.combined, 4)}</span>
+        </div>
+        ${
+          arch.strengths
+            ? `<div class="modal-kv-box"><strong>Regime Strengths</strong><span>${escapeHtml(arch.strengths)}</span></div>`
+            : ""
+        }
+        ${
+          arch.tradeoffs
+            ? `<div class="modal-kv-box"><strong>Engineering Tradeoffs</strong><span>${escapeHtml(arch.tradeoffs)}</span></div>`
+            : ""
+        }
+      </div>
+
+      ${
+        arch.modules.length > 0
+          ? `<div class="modal-kv-box">
+               <strong>Implementation Modules</strong>
+               <div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:4px;">
+                 ${arch.modules.map((mod) => `<code>${escapeHtml(mod)}</code>`).join("")}
+               </div>
+             </div>`
+          : ""
+      }
+      ${row.notes ? `<div class="modal-kv-box"><strong>Method Provenance Notes</strong><span>${escapeHtml(row.notes)}</span></div>` : ""}
+      ${row.caveat ? `<div class="modal-kv-box"><strong>Statistical Disclosure</strong><span>${escapeHtml(row.caveat)}</span></div>` : ""}
+      ${
+        arch.docsUrl || arch.archAnchor
+          ? `<div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:0.78rem; color:var(--ink-secondary); padding-top:2px;">
+               <span>Encyclopedia Anchor: <code>docs/METHOD_MINI_ARCHITECTURES.md#${escapeHtml(arch.archAnchor || row.id)}</code></span>
+               ${
+                 arch.docsUrl
+                   ? `<a href="${escapeHtml(arch.docsUrl)}" target="_blank" rel="noopener noreferrer" class="m3-tonal-btn btn-sm" style="text-decoration:none;">Open Full Architecture Guide ↗</a>`
+                   : ""
+               }
+             </div>`
+          : ""
+      }
     `;
     backdrop.hidden = false;
   }
@@ -3302,7 +3831,7 @@
     } else if (state.runtimeMode === "browser") {
       state.health = {
         status: "ok",
-        version: detectedVer || "2.3.1",
+        version: detectedVer || "2.3.2",
         server_engine: "olivie-browser-webworker-simd",
         warm_models: [
           "autodrive_xl_v40",
@@ -3350,6 +3879,7 @@
     if (Array.isArray(rawRows) && rawRows.length > 0) {
       state.allBenchmarks = rawRows.map(normalizeBenchmarkRow);
       renderBenchmarksTable();
+      renderStudioOverallTable();
     }
 
     // Server Architecture Benchmarks
@@ -3426,6 +3956,12 @@
     ]);
 
     ensureBrowserWorker();
+    if (modelsJson?.auto_selector_params && typeof modelsJson.auto_selector_params === "object") {
+      callBrowserWorker("init", {
+        dataBaseUrl: new URL("./data/", APP_SCRIPT_URL).href,
+        autoSelectorParams: modelsJson.auto_selector_params,
+      }).catch(() => null);
+    }
     applyCatalogPayloads(null, modelsJson, benchJson, srvBenchJson);
   }
 
@@ -3751,10 +4287,11 @@
     const fileInput = document.getElementById("day-file-input");
     if (dropzone && fileInput) {
       dropzone.addEventListener("click", (ev) => {
-        if (ev.target.closest("#clear-primary-file-btn")) return;
+        if (ev.target.closest("#clear-primary-file-btn") || ev.target.closest("#replace-primary-file-btn")) return;
         fileInput.click();
       });
       dropzone.addEventListener("keydown", (ev) => {
+        if (ev.target !== dropzone) return;
         if (ev.key === "Enter" || ev.key === " ") {
           ev.preventDefault();
           fileInput.click();
@@ -3783,6 +4320,11 @@
       });
     }
 
+    document.getElementById("replace-primary-file-btn")?.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      fileInput?.click();
+    });
+
     document.getElementById("clear-primary-file-btn")?.addEventListener("click", (ev) => {
       ev.stopPropagation();
       state.primaryFile = null;
@@ -3790,13 +4332,42 @@
       updateSourceControlsUI();
     });
 
-    // Companion Aux Upload
+    // Companion Secondary Light-Blue Dropzone
+    const secDropzone = document.getElementById("secondary-dropzone");
     const auxInput = document.getElementById("aux-file-input");
+    if (secDropzone && auxInput) {
+      secDropzone.addEventListener("click", (ev) => {
+        if (ev.target.closest("#clear-aux-file-btn")) return;
+        auxInput.click();
+      });
+      secDropzone.addEventListener("keydown", (ev) => {
+        if (ev.target !== secDropzone) return;
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          auxInput.click();
+        }
+      });
+      secDropzone.addEventListener("dragover", (ev) => {
+        ev.preventDefault();
+        secDropzone.classList.add("is-dragover");
+      });
+      secDropzone.addEventListener("dragleave", () => secDropzone.classList.remove("is-dragover"));
+      secDropzone.addEventListener("drop", (ev) => {
+        ev.preventDefault();
+        secDropzone.classList.remove("is-dragover");
+        const f = ev.dataTransfer?.files?.[0];
+        if (f) {
+          state.auxFile = f;
+          updateSourceControlsUI();
+        }
+      });
+    }
     auxInput?.addEventListener("change", () => {
       state.auxFile = auxInput.files?.[0] ?? null;
       updateSourceControlsUI();
     });
-    document.getElementById("clear-aux-file-btn")?.addEventListener("click", () => {
+    document.getElementById("clear-aux-file-btn")?.addEventListener("click", (ev) => {
+      ev.stopPropagation();
       state.auxFile = null;
       if (auxInput) auxInput.value = "";
       updateSourceControlsUI();
@@ -3843,6 +4414,39 @@
       switchTab("forecast");
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
+
+    // Tab 1 Inline Overall Methods & Scenarios Results Ledger Controls
+    document.querySelectorAll("#studio-overall-scope-pills [data-studio-scope]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.studioOverallScope = btn.dataset.studioScope || "top15";
+        document.querySelectorAll("#studio-overall-scope-pills [data-studio-scope]").forEach((b) => {
+          b.classList.toggle("is-active", b === btn);
+        });
+        renderStudioOverallTable();
+      });
+    });
+
+    document.querySelectorAll("#studio-overall-thead-row th.sortable-studio-th").forEach((th) => {
+      th.addEventListener("click", () => {
+        const col = th.dataset.studioSort;
+        if (!col) return;
+        if (state.studioOverallSortBy === col) {
+          state.studioOverallOrder = state.studioOverallOrder === "desc" ? "asc" : "desc";
+        } else {
+          state.studioOverallSortBy = col;
+          state.studioOverallOrder = col === "name" ? "asc" : "desc";
+        }
+        renderStudioOverallTable();
+      });
+    });
+
+    document.getElementById("open-full-benchmarks-btn")?.addEventListener("click", () => {
+      switchTab("benchmarks");
+    });
+
+    document
+      .getElementById("studio-overall-table-scroll")
+      ?.addEventListener("scroll", () => updateTableScrollShadows(), { passive: true });
 
     // Tab 2: Benchmarks Controls + WAI-ARIA View Pill Arrow Navigation
     const viewPills = Array.from(document.querySelectorAll("#benchmark-view-pills .view-pill"));
@@ -3947,6 +4551,10 @@
 
     const benchScroll = document.getElementById("benchmarks-table-scroll");
     benchScroll?.addEventListener("scroll", () => updateTableScrollShadows(), { passive: true });
+    document.getElementById("toggle-benchmarks-height-btn")?.addEventListener("click", () => {
+      state.benchmarksExpandedAllRows = !state.benchmarksExpandedAllRows;
+      renderBenchmarksTable();
+    });
     document.getElementById("scroll-table-left-btn")?.addEventListener("click", () => {
       benchScroll?.scrollBy({ left: -360, behavior: "smooth" });
     });
@@ -4130,6 +4738,7 @@
     renderModelSelector();
     updateSourceControlsUI();
     renderBenchmarksTable();
+    renderStudioOverallTable();
     renderArchitectureTab();
     initEventListeners();
     bindChartHoverInteractions();

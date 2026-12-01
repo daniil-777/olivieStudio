@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" role="img" aria-label="Order-Flow v2 Multi-Horizon Impulse and Queue Depletion Icon">
+  <defs>
+    <linearGradient id="ofv2-rim" x1="2" y1="2" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2DD4BF" />
+      <stop offset="1" stop-color="#0284C7" />
+    </linearGradient>
+    <radialGradient id="ofv2-well" cx="14" cy="11" r="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1E293B" />
+      <stop offset="0.62" stop-color="#111827" />
+      <stop offset="1" stop-color="#0B1120" />
+    </radialGradient>
+  </defs>
+  <rect x="1" y="1" width="38" height="38" rx="9" fill="url(#ofv2-well)" stroke="url(#ofv2-rim)" stroke-width="1.6" />
+  <rect x="2.6" y="2.6" width="34.8" height="34.8" rx="7.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="0.8" />
+  <!-- Multi-Horizon Signed Trade Impulse Arrows (1s / 5s / 30s) -->
+  <path d="M6.0 12.5 H19.5" stroke="#2DD4BF" stroke-width="2.2" stroke-linecap="round" />
+  <polyline points="17.0,10.2 20.2,12.5 17.0,14.8" fill="none" stroke="#5EEAD4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M6.0 20.0 H23.0" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" />
+  <polyline points="20.5,17.7 23.7,20.0 20.5,22.3" fill="none" stroke="#7DD3FC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M6.0 27.5 H16.0" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round" />
+  <polyline points="13.5,25.2 16.7,27.5 13.5,29.8" fill="none" stroke="#FDE68A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Queue Depletion Gauge on Right -->
+  <rect x="27.2" y="7.5" width="6.8" height="25.0" rx="2.4" fill="#0F172A" stroke="#94A3B8" stroke-width="1.2" />
+  <rect x="28.6" y="25.8" width="4.0" height="5.2" rx="1.0" fill="#34D399" />
+  <rect x="28.6" y="19.4" width="4.0" height="5.2" rx="1.0" fill="#FBBF24" />
+  <rect x="28.6" y="13.0" width="4.0" height="5.2" rx="1.0" fill="#FB7185" fill-opacity="0.85" />
+  <!-- Depletion Threshold Pointer -->
+  <polygon points="24.8,15.6 27.0,14.2 27.0,17.0" fill="#F43F5E" />
+</svg>

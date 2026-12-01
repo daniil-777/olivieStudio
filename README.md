@@ -1,4 +1,4 @@
-# Olivie Quantitative Studio (`v2.3.1`)
+# Olivie Quantitative Studio (`v2.3.2`)
 
 **Live Browser App:** [**https://daniil-777.github.io/olivieStudio/**](https://daniil-777.github.io/olivieStudio/)
 
