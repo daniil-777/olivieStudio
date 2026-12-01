@@ -1,16 +1,29 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-text-scale-tier="normal">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
-  <title>Olivie Methods Model Card Book v2.5.0 · 50 Interactive Architecture &amp; Math Chapters</title>
+  <title>Olivie Methods Model Card Book v2.5.1 · What Worked, Top 10 &amp; 50 Architecture Chapters</title>
   <script>
     (function () {
       try {
-        var saved = window.localStorage.getItem("olivie_studio_theme");
-        if (saved === "dark" || saved === "light") {
-          document.documentElement.setAttribute("data-theme", saved);
+        var savedTheme = window.localStorage.getItem("olivie_studio_theme");
+        if (savedTheme === "dark" || savedTheme === "light") {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+        }
+        var rawScale = window.localStorage.getItem("olivie_studio_text_scale");
+        if (rawScale !== null && rawScale !== "") {
+          var parsed = parseFloat(String(rawScale).replace("%", ""));
+          if (isFinite(parsed) && parsed > 0) {
+            var norm = parsed > 5 ? parsed / 100 : parsed;
+            if (norm < 0.7) norm = 0.7;
+            if (norm > 2.0) norm = 2.0;
+            norm = Math.round(norm * 100) / 100;
+            document.documentElement.style.setProperty("--olivie-text-scale", norm.toFixed(2));
+            var tier = norm < 0.92 ? "compact" : norm >= 1.5 ? "xlarge" : norm >= 1.25 ? "large" : "normal";
+            document.documentElement.setAttribute("data-text-scale-tier", tier);
+          }
         }
       } catch (_e) {}
     })();
@@ -24,14 +37,14 @@
   <a class="skip-link" href="#book-main-stream">Skip to book chapters</a>
 
   <!-- Google Material Design 3 Top Application Bar -->
-  <header class="book-topbar" role="banner">
+  <header class="book-topbar" id="book-topbar" role="banner">
     <div class="book-topbar-inner">
       <div class="topbar-left">
         <button
           type="button"
           class="mobile-toc-btn"
           id="mobile-toc-btn"
-          aria-label="Open 50-chapter table of contents"
+          aria-label="Open book table of contents"
           aria-expanded="false"
           aria-controls="book-toc-drawer"
         >
@@ -45,7 +58,7 @@
           href="#top"
           class="brand-link"
           id="book-brand-link"
-          title="tradingOlivie v2.5.0 — Interactive Methods Model Card Book"
+          title="tradingOlivie v2.5.1 — Interactive Methods Model Card Book"
         >
           <svg class="brand-mark" width="34" height="34" viewBox="0 0 64 64" role="img" aria-hidden="true">
             <title>tradingOlivie — Classic Olivier Multi-Ingredient Quantitative Studio</title>
@@ -194,10 +207,10 @@
             <span class="brand-suite">Methods Book</span>
           </div>
         </a>
-        <span class="version-chip" id="book-version-chip">v2.5.0</span>
+        <span class="version-chip" id="book-version-chip">v2.5.1</span>
       </div>
 
-      <!-- Instant Search Across Concepts, Math & Student Q&A -->
+      <!-- Instant Search Across General Chapters, Top 10, Concepts, Math & Student Q&A -->
       <div class="book-search-wrapper" role="search">
         <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <circle cx="11" cy="11" r="7" />
@@ -207,9 +220,9 @@
           type="search"
           id="book-search-input"
           class="book-search-input"
-          placeholder="Search 50 cards, concepts, math symbols, or student Q&amp;A..."
+          placeholder="Search General Chapters, Top 10, 50 cards, math, or Q&amp;A..."
           autocomplete="off"
-          aria-label="Search methods, equations, and student questions"
+          aria-label="Search general synthesis chapters, Top 10 showcase, methods, equations, and student questions"
         />
         <button
           type="button"
@@ -221,7 +234,7 @@
         <kbd class="search-kbd" id="book-search-kbd" title="Press / to search">/</kbd>
       </div>
 
-      <!-- Top-Right Navigation & Theme Actions -->
+      <!-- Top-Right Navigation, Text Scale & Theme Actions -->
       <div class="topbar-actions">
         <button
           type="button"
@@ -247,6 +260,82 @@
           <span class="back-studio-full">Back to Live Olivie Studio</span>
           <span class="back-studio-short">Studio</span>
         </a>
+
+        <!-- Material 3 Adaptive Text Size & UI Scale Control (Shared with Olivie Studio) -->
+        <div class="text-size-anchor">
+          <button
+            type="button"
+            class="text-size-btn"
+            id="text-size-btn"
+            aria-label="Adjust text size and UI scale"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            aria-controls="text-size-popover"
+            title="Change text size (70% to 200%, Alt+= / Alt+- / Alt+0)"
+          >
+            <span class="text-size-glyph" aria-hidden="true">Aa</span>
+            <span class="text-size-pct" id="text-size-badge">100&#37;</span>
+          </button>
+
+          <div
+            class="text-size-popover"
+            id="text-size-popover"
+            role="dialog"
+            aria-label="Text size and UI scale"
+            hidden
+          >
+            <div class="tsp-header">
+              <div class="tsp-title-group">
+                <strong class="tsp-title">Text Size &amp; UI Scale</strong>
+                <span class="tsp-readout" id="text-scale-readout">100&#37; · 16.0 px</span>
+              </div>
+              <button type="button" class="tsp-reset-btn" id="text-scale-reset">
+                Reset 100&#37;
+              </button>
+            </div>
+
+            <div class="tsp-slider-row">
+              <button type="button" class="tsp-step-btn" id="text-scale-dec" aria-label="Decrease text size by 5%">
+                A−
+              </button>
+              <input
+                type="range"
+                id="text-scale-slider"
+                class="tsp-slider"
+                min="70"
+                max="200"
+                step="1"
+                value="100"
+                aria-label="Text size percentage slider (70% to 200%)"
+              />
+              <button type="button" class="tsp-step-btn" id="text-scale-inc" aria-label="Increase text size by 5%">
+                A+
+              </button>
+              <div class="tsp-num-wrap">
+                <input
+                  type="number"
+                  id="text-scale-number"
+                  class="tsp-number-input"
+                  min="70"
+                  max="200"
+                  step="1"
+                  value="100"
+                  aria-label="Exact text size percentage"
+                />
+                <span class="tsp-num-unit" aria-hidden="true">%</span>
+              </div>
+            </div>
+
+            <div class="tsp-presets-grid" role="group" aria-label="Text size presets">
+              <button type="button" class="tsp-preset-chip" data-scale-preset="80">80% Compact</button>
+              <button type="button" class="tsp-preset-chip is-active" data-scale-preset="100">100&#37; Default</button>
+              <button type="button" class="tsp-preset-chip" data-scale-preset="115">115% Comfort</button>
+              <button type="button" class="tsp-preset-chip" data-scale-preset="130">130% Large</button>
+              <button type="button" class="tsp-preset-chip" data-scale-preset="150">150% XL</button>
+              <button type="button" class="tsp-preset-chip" data-scale-preset="180">180% Max</button>
+            </div>
+          </div>
+        </div>
 
         <button
           type="button"
@@ -275,12 +364,12 @@
     <aside
       class="book-toc-sidebar"
       id="book-toc-drawer"
-      aria-label="50-Chapter Table of Contents"
+      aria-label="Book Table of Contents"
     >
       <div class="toc-drawer-header">
         <div class="toc-drawer-title-group">
           <span class="toc-eyebrow">Table of Contents</span>
-          <strong class="toc-drawer-heading">Ch. 0 · 50 Cards · Capstone</strong>
+          <strong class="toc-drawer-heading">Ch. 0 · Ch. G1–G4 · 50 Cards · Capstone</strong>
         </div>
         <button
           type="button"
@@ -296,18 +385,19 @@
       <!-- Hero & Reading Mode Controls -->
       <section class="book-hero-card" aria-labelledby="book-hero-title">
         <div class="hero-kicker-row">
-          <span class="hero-kicker-pill">Google-Style Model Card Teaching Book</span>
-          <span class="hero-meta-pill">50 Architectures · 6 Families · Zero Finance Jargon</span>
+          <span class="hero-kicker-pill">Google-Style Model Card Teaching Book · v2.5.1</span>
+          <span class="hero-meta-pill">4 Synthesis Chapters · Top 10 Ranked · 50 Architectures · Zero Finance Jargon</span>
         </div>
         <h1 class="book-hero-title" id="book-hero-title">
           The <code>tradingOlivie</code> Methods Model Card Book
         </h1>
         <p class="book-hero-subtitle" id="book-hero-subtitle">
-          A self-contained engineering &amp; mathematical guide to every method in <code>tradingOlivie</code> — explained from computer science and physics first principles with bespoke Google-style block-and-arrow diagrams, complete symbol dictionaries, reimplementation pseudocode, honest pros &amp; cons, and interactive student Q&amp;A.
+          A self-contained engineering &amp; mathematical guide to what worked in mathematics, algorithms &amp; neural networks, what failed rigorous testing, the ranked Top 10 flagship methods, and all 50 architectures in <code>tradingOlivie</code> — explained from computer science and physics first principles with 56 zoomable Google-style diagrams, complete symbol dictionaries, NumPy reimplementation blueprints, and interactive student Q&amp;A.
         </p>
         <div class="hero-quick-actions">
           <a href="#chapter-0-foundations" class="hero-action-pill is-primary">Start at Ch. 0: Foundations</a>
-          <a href="#book-homog" class="hero-action-pill">Jump to Card #01</a>
+          <a href="#chapter-g1-what-worked-math" class="hero-action-pill is-tonal-blue">What Worked &amp; What Failed (Ch. G1–G3)</a>
+          <a href="#chapter-g4-top-10-methods" class="hero-action-pill is-gold-star">★ Top 10 Best Methods (Ch. G4)</a>
           <a href="#xl" class="hero-action-pill">Card #35: Autodrive XL</a>
           <a href="#chapter-4-capstone" class="hero-action-pill">Capstone &amp; Reference Code</a>
         </div>
@@ -316,7 +406,10 @@
         <div class="reading-controls-panel" aria-label="Reading mode and family filters">
           <div class="reading-mode-row" id="reading-mode-bar" role="group" aria-label="Reading mode selector">
             <button type="button" class="mode-pill is-active" data-mode="full">
-              Full Teaching Book (Ch. 0 → Card 50 → Capstone)
+              Full Teaching Book (Ch. 0 → G1–G4 → Card 50 → Capstone)
+            </button>
+            <button type="button" class="mode-pill is-star-mode" data-mode="general_top10">
+              ★ General Chapters &amp; Top 10
             </button>
             <button type="button" class="mode-pill" data-mode="family">
               Filter by Family (1..6)
@@ -333,7 +426,7 @@
 
           <div class="filter-status-row">
             <span class="visible-summary" id="visible-cards-summary" aria-live="polite">
-              Loading 50 Model Cards...
+              Loading General Chapters, Top 10 &amp; 50 Model Cards...
             </span>
             <div class="filter-status-actions">
               <button type="button" class="text-action-btn" id="reset-filters-btn" hidden>
@@ -351,6 +444,47 @@
         aria-label="Chapter 0: Foundations and Mental Models"
       ></section>
 
+      <!-- Part G: General Synthesis Chapters (G1..G4) & Interactive Top 10 Showcase -->
+      <div
+        class="general-chapters-stream"
+        id="part-g"
+        aria-label="Part G: General Synthesis Chapters G1 to G4 and Top 10 Showcase"
+      >
+        <span id="general-synthesis"></span>
+        <span id="general-chapters"></span>
+        <div class="part-banner-card is-part-g" id="part-g-banner">
+          <div class="part-banner-eyebrow">Part G · Cross-Book General Synthesis · Chapters G1–G4</div>
+          <h2 class="part-banner-title">What Worked in Math &amp; Neural Nets, What Failed, and the Ranked Top 10 Best Methods</h2>
+          <p class="part-banner-sub">
+            Plain-words computer science &amp; physics synthesis distilling the surviving mathematical laws, neural &amp; online-learning mechanisms, eight tempting ideas that failed rigorous testing, and an interactive decision guide to the Top 10 methods in <code>tradingOlivie</code>.
+          </p>
+        </div>
+
+        <section
+          class="book-prose-chapter is-general-chapter"
+          id="chapter-g1-what-worked-math"
+          aria-label="Chapter G1: What Worked in Mathematics"
+        ></section>
+
+        <section
+          class="book-prose-chapter is-general-chapter"
+          id="chapter-g2-algorithms-and-nns"
+          aria-label="Chapter G2: What Worked in Algorithms and Neural Networks"
+        ></section>
+
+        <section
+          class="book-prose-chapter is-general-chapter"
+          id="chapter-g3-what-did-not-work"
+          aria-label="Chapter G3: What Did Not Work"
+        ></section>
+
+        <section
+          class="book-prose-chapter is-general-chapter"
+          id="chapter-g4-top-10-methods"
+          aria-label="Chapter G4: Top 10 Best Methods and Scenario Decision Matrix"
+        ></section>
+      </div>
+
       <!-- Cards 1..50 Stream -->
       <div class="cards-stream-container" id="cards-stream-container"></div>
 
@@ -363,9 +497,10 @@
 
       <footer class="book-footer">
         <div class="book-footer-inner">
-          <span><code>tradingOlivie v2.5.0</code> · Interactive Google-Style Methods Model Card Book</span>
+          <span><code>tradingOlivie v2.5.1</code> · Interactive Google-Style Methods Model Card Book</span>
           <div class="book-footer-links">
             <a href="#top">↑ Top of Book</a>
+            <a href="#chapter-g4-top-10-methods">★ Top 10 Methods</a>
             <a href="./index.html">← Live Olivie Quantitative Studio</a>
           </div>
         </div>
@@ -398,7 +533,7 @@
         </div>
       </div>
       <div class="svg-lightbox-stage" id="svg-lightbox-stage">
-        <img id="lightbox-svg-img" src="" alt="" />
+        <img id="lightbox-svg-img" alt="" />
       </div>
       <p class="svg-lightbox-caption" id="lightbox-caption"></p>
     </div>

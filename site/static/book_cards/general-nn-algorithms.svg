@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img">
+  <title>What Worked in Algorithms and Neural Networks: Six Production Mechanisms</title>
+  <desc>Three-stage Google-style diagram connecting safe multimodal fusion (1. Zero-Gate FiLM and 2. Queue-Queried Cross-Attention), 3. orthogonal neural-plus-tree diversity with 4. OOF distillation, and 5. 31-second BookClock online adaptation plus 6. 64-quantile RL and C++20 ONNX.</desc>
+  <defs>
+    <style>
+      text { font-family: 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#475569"/></marker><marker id="arr-blue" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1A73E8"/></marker><marker id="arr-purple" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#9334E6"/></marker><marker id="arr-green" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1E8E3E"/></marker><marker id="arr-amber" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#E37400"/></marker><marker id="arr-red" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#C5221F"/></marker><marker id="arr-navy" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#174EA6"/></marker>
+  </defs>
+  <rect x="2" y="2" width="956" height="356" rx="16" fill="#F8FAFD" stroke="#DCE3EE" stroke-width="1.5"/>
+  <line x1="18" y1="44" x2="942" y2="44" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="20" y="27.5" font-size="12.6" font-weight="700" fill="#0F172A" text-anchor="start">Chapter G2 · Six Neural, Tree, Distillation, Online &amp; Compiler Designs That Earned Lift</text>
+  <rect x="800.0" y="11" width="142.0" height="24" rx="12" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.2"/>
+  <text x="871.0" y="26.5" font-size="10.0" font-weight="700" fill="#681DA8" text-anchor="middle">Synthesis · Ch. G2</text>
+  <rect x="18.0" y="54.0" width="296.0" height="266.0" rx="12" fill="#E8F0FE" fill-opacity="0.42" stroke="#1A73E8" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <text x="30.0" y="70.5" font-size="10.4" font-weight="700" fill="#174EA6" text-anchor="start">① Safe Multimodal Text Fusion</text>
+  <rect x="30.0" y="80.0" width="272.0" height="96.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6"/>
+  <circle cx="43.0" cy="93.0" r="9.0" fill="#1A73E8"/>
+  <text x="43.0" y="96.4" font-size="10.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="166.0" y="112.0" font-size="10.5" font-weight="700" fill="#174EA6" text-anchor="middle">Zero-Gate FiLM (#n6-dv, #n6-sv)</text>
+  <text x="166.0" y="125.2" font-size="9.1" font-weight="500" fill="#334155" text-anchor="middle">Even γ(m_even) ⊙ h + Odd β · ‖x‖_rms</text>
+  <text x="166.0" y="138.4" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">Init α = 0 → Pure Queue Physics First</text>
+  <text x="166.0" y="151.6" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">N6 DV: +21.21 Man. · N6 SV: +2.37 Feb 1</text>
+  <rect x="30.0" y="188.0" width="272.0" height="96.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6"/>
+  <circle cx="43.0" cy="201.0" r="9.0" fill="#9334E6"/>
+  <text x="43.0" y="204.4" font-size="10.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="166.0" y="220.0" font-size="10.5" font-weight="700" fill="#681DA8" text-anchor="middle">Queue-Queried Attention (#resattn-*)</text>
+  <text x="166.0" y="233.2" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">Query Q = Live Queue · K,V = 6 Topic Tokens</text>
+  <text x="166.0" y="246.4" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">Preserves Degree-1 Scale + ℤ₂ Odd Parity</text>
+  <text x="166.0" y="259.6" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">Multi-DV: #1 Fixed High-Fee (+5.22 BTC)</text>
+  <rect x="35.0" y="292.0" width="262.0" height="20.0" rx="10.0" fill="#F1F5F9" stroke="#64748B" stroke-width="1.15"/>
+  <text x="166.0" y="305.4" font-size="9.4" font-weight="600" fill="#1E293B" text-anchor="middle">Causal Gate: receipt_utc ≤ exchange_asof</text>
+  <rect x="330.0" y="54.0" width="300.0" height="266.0" rx="12" fill="#F3E8FD" fill-opacity="0.42" stroke="#9334E6" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <text x="342.0" y="70.5" font-size="10.4" font-weight="700" fill="#681DA8" text-anchor="start">② Diversity &amp; OOF Compression</text>
+  <rect x="342.0" y="80.0" width="276.0" height="96.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6"/>
+  <circle cx="355.0" cy="93.0" r="9.0" fill="#9334E6"/>
+  <text x="355.0" y="96.4" font-size="10.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="480.0" y="112.0" font-size="10.5" font-weight="700" fill="#681DA8" text-anchor="middle">Smooth NNs/DEs + ℤ₂ Trees (#equal10)</text>
+  <text x="480.0" y="125.2" font-size="9.1" font-weight="500" fill="#334155" text-anchor="middle">9 Smooth Families + 1 Branch-Free Forest</text>
+  <text x="480.0" y="138.4" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">Uniform 1/10 Mean (+0.64 BTC Lift on L26)</text>
+  <text x="480.0" y="151.6" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">tree_lin: #1 Cap25 Base (+4.36 BTC)</text>
+  <path d="M 480 176 L 480 186" fill="none" stroke="#1E8E3E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+  <rect x="342.0" y="188.0" width="276.0" height="96.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.6"/>
+  <circle cx="355.0" cy="201.0" r="9.0" fill="#1E8E3E"/>
+  <text x="355.0" y="204.4" font-size="10.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="480.0" y="220.0" font-size="10.4" font-weight="700" fill="#0D652D" text-anchor="middle">Teacher-Student Distillation (#m, #s)</text>
+  <text x="480.0" y="233.2" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">42 MB Equal10 → Tier M (2.2 MB, 0.67 ms)</text>
+  <text x="480.0" y="246.4" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">→ Tier S (30 KB, 20 µs) · tstuXL (0.45 ms)</text>
+  <text x="480.0" y="259.6" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">Mandatory Teacher-MOC Firewall (tstu:)</text>
+  <rect x="347.0" y="292.0" width="266.0" height="20.0" rx="10.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.15"/>
+  <text x="480.0" y="305.4" font-size="9.4" font-weight="600" fill="#0D652D" text-anchor="middle">Denoised OOF Targets Beat Raw Labels</text>
+  <rect x="646.0" y="54.0" width="296.0" height="266.0" rx="12" fill="#FEF7E0" fill-opacity="0.42" stroke="#E37400" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <text x="658.0" y="70.5" font-size="10.4" font-weight="700" fill="#B06000" text-anchor="start">③ Matured Online &amp; C++20 Runtime</text>
+  <rect x="658.0" y="80.0" width="272.0" height="96.0" rx="12.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.6"/>
+  <circle cx="671.0" cy="93.0" r="9.0" fill="#E37400"/>
+  <text x="671.0" y="96.4" font-size="10.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+  <text x="794.0" y="112.0" font-size="10.3" font-weight="700" fill="#B06000" text-anchor="middle">31 s BookClock (#xl, #selector-online)</text>
+  <text x="794.0" y="125.2" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">Score Only Matured Returns (t + d + 30 s)</text>
+  <text x="794.0" y="138.4" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">5-Copy Paper FTL (#xl: +21.67 BTC L26)</text>
+  <text x="794.0" y="151.6" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">Predictable BOAhedge (#selector-online)</text>
+  <rect x="658.0" y="188.0" width="272.0" height="96.0" rx="12.0" fill="#174EA6" stroke="#0D3B82" stroke-width="1.6"/>
+  <circle cx="671.0" cy="201.0" r="9.0" fill="#FFFFFF"/>
+  <text x="671.0" y="204.4" font-size="10.0" font-weight="700" fill="#0D3B82" text-anchor="middle">6</text>
+  <text x="794.0" y="220.0" font-size="9.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">64-QR RL (#scpi) &amp; 34-Model C++20 (#runtime)</text>
+  <text x="794.0" y="233.2" font-size="8.9" font-weight="500" fill="#FFFFFF" text-anchor="middle">24-DoF Joseph KF + 2-Stage 1.05 s Recourse</text>
+  <text x="794.0" y="246.4" font-size="8.9" font-weight="500" fill="#FFFFFF" text-anchor="middle">Universal Compiler: All 34 Models → ONNX</text>
+  <text x="794.0" y="259.6" font-size="8.8" font-weight="500" fill="#FFFFFF" text-anchor="middle">3.7 µs Batched ONNX · 0.79 µs Native C++20</text>
+  <rect x="663.0" y="292.0" width="262.0" height="20.0" rx="10.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.15"/>
+  <text x="794.0" y="305.4" font-size="9.4" font-weight="600" fill="#B06000" text-anchor="middle">SHA-256 Ledger Parity: Python == C++20</text>
+  <path d="M 302 118 L 340 118" fill="none" stroke="#1A73E8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+  <path d="M 302 236 L 322 236 L 322 144 L 340 144" fill="none" stroke="#9334E6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
+  <path d="M 618 118 L 656 118" fill="none" stroke="#E37400" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-amber)"/>
+  <path d="M 618 144 L 638 144 L 638 222 L 656 222" fill="none" stroke="#174EA6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-navy)"/>
+  <path d="M 618 250 L 656 250" fill="none" stroke="#1E8E3E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+  <rect x="22.0" y="334" width="12" height="12" rx="3" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2"/>
+  <text x="40.0" y="344.0" font-size="9.8" font-weight="600" fill="#334155" text-anchor="start">Zero-Gate FiLM Fusion</text>
+  <rect x="206.0" y="334" width="12" height="12" rx="3" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.2"/>
+  <text x="224.0" y="344.0" font-size="9.8" font-weight="600" fill="#334155" text-anchor="start">Cross-Attn &amp; Diversity</text>
+  <rect x="390.0" y="334" width="12" height="12" rx="3" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.2"/>
+  <text x="408.0" y="344.0" font-size="9.8" font-weight="600" fill="#334155" text-anchor="start">OOF Distillation</text>
+  <rect x="574.0" y="334" width="12" height="12" rx="3" fill="#FEF7E0" stroke="#E37400" stroke-width="1.2"/>
+  <text x="592.0" y="344.0" font-size="9.8" font-weight="600" fill="#334155" text-anchor="start">31 s Matured Online</text>
+  <rect x="758.0" y="334" width="12" height="12" rx="3" fill="#174EA6" stroke="#0D3B82" stroke-width="1.2"/>
+  <text x="776.0" y="344.0" font-size="9.8" font-weight="600" fill="#334155" text-anchor="start">64-QR RL &amp; C++20 ONNX</text>
+</svg>

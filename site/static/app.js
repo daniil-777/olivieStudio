@@ -707,14 +707,14 @@
 
   function formatVersionChip(rawVer) {
     const cleaned = cleanText(rawVer).trim().replace(/^v/i, "");
-    if (!cleaned) return "v2.5.0";
+    if (!cleaned) return "v2.5.1";
     const m = cleaned.match(/^(\d+)\.(\d+)(?:\.(\d+))?/);
     if (!m) return `v${cleaned}`;
     const maj = Number(m[1]);
     const min = Number(m[2]);
     const pat = Number(m[3] ?? "0");
-    if (maj < 2 || (maj === 2 && min < 5)) {
-      return "v2.5.0";
+    if (maj < 2 || (maj === 2 && min < 5) || (maj === 2 && min === 5 && pat < 1)) {
+      return "v2.5.1";
     }
     return `v${maj}.${min}.${pat}`;
   }
@@ -1082,6 +1082,23 @@
     window.dispatchEvent(new CustomEvent("olivie:themechange", { detail: { theme: state.theme } }));
   }
 
+  function scrollActiveTabIntoView(behavior = "smooth") {
+    const activeBtn = document.querySelector(`.m3-tab[data-tab="${state.activeTab}"]`);
+    const tabsBar = activeBtn?.closest(".primary-tabs-bar");
+    if (!activeBtn || !tabsBar) return;
+    if (tabsBar.scrollWidth <= tabsBar.clientWidth) {
+      if (tabsBar.scrollLeft !== 0) tabsBar.scrollLeft = 0;
+      return;
+    }
+    if (state.activeTab === "studio") {
+      tabsBar.scrollTo({ left: 0, behavior });
+      return;
+    }
+    const targetScroll =
+      activeBtn.offsetLeft - tabsBar.clientWidth / 2 + activeBtn.offsetWidth / 2;
+    tabsBar.scrollTo({ left: Math.max(0, targetScroll), behavior });
+  }
+
   function updateTabIndicator() {
     const activeBtn = document.querySelector(`.m3-tab[data-tab="${state.activeTab}"]`);
     const indicator = document.getElementById("m3-tab-indicator");
@@ -1117,12 +1134,7 @@
     });
 
     if (activePrimaryBtn) {
-      const tabsBar = activePrimaryBtn.closest(".primary-tabs-bar");
-      if (tabsBar && tabsBar.scrollWidth > tabsBar.clientWidth) {
-        const targetScroll =
-          activePrimaryBtn.offsetLeft - tabsBar.clientWidth / 2 + activePrimaryBtn.offsetWidth / 2;
-        tabsBar.scrollTo({ left: Math.max(0, targetScroll), behavior: "smooth" });
-      }
+      scrollActiveTabIntoView("smooth");
     }
 
     document.querySelectorAll(".tab-panel").forEach((panel) => {
@@ -1944,6 +1956,13 @@
     return { ctx, width: rect.width, height: rect.height };
   }
 
+  function getCanvasTextScale() {
+    const raw = window.OlivieTextScale?.getScale?.() ?? 1;
+    if (!Number.isFinite(raw) || raw <= 0) return 1;
+    // Scale canvas internal axis labels smoothly while keeping plot margins balanced
+    return Math.min(1.42, Math.max(0.84, 1 + (raw - 1) * 0.55));
+  }
+
   function getThemeColors() {
     const cs = window.getComputedStyle(document.documentElement);
     return {
@@ -1979,7 +1998,13 @@
       { key: "combined", label: "Combined", color: tc.isDark ? "#c58af9" : "#8430ce", values: sr.cum_pnl_combined, width: 1.8 },
     ].filter((s) => state.pnlVisibleSeries[s.key] && Array.isArray(s.values) && s.values.length > 0);
 
-    const pad = { left: 58, right: 18, top: 14, bottom: 26 };
+    const cs = getCanvasTextScale();
+    const pad = {
+      left: Math.round(58 * cs),
+      right: 18,
+      top: Math.round(14 * cs),
+      bottom: Math.round(26 * cs),
+    };
     const plotW = Math.max(20, width - pad.left - pad.right);
     const plotH = Math.max(20, height - pad.top - pad.bottom);
 
@@ -2001,7 +2026,7 @@
     const yAt = (v) => pad.top + (1 - (v - minY) / (maxY - minY)) * plotH;
 
     // Horizontal grid & Y labels
-    ctx.font = '11px "Roboto Mono", monospace';
+    ctx.font = `${(11 * cs).toFixed(1)}px "Roboto Mono", monospace`;
     ctx.textAlign = "right";
     ctx.textBaseline = "middle";
     const ticks = 4;
@@ -2119,7 +2144,13 @@
     const n = Math.min(mids.length, invs.length);
     if (n === 0) return;
 
-    const pad = { left: 58, right: 54, top: 12, bottom: 24 };
+    const cs = getCanvasTextScale();
+    const pad = {
+      left: Math.round(58 * cs),
+      right: Math.round(54 * cs),
+      top: Math.round(12 * cs),
+      bottom: Math.round(24 * cs),
+    };
     const plotW = Math.max(20, width - pad.left - pad.right);
     const totalH = Math.max(40, height - pad.top - pad.bottom);
     const midH = totalH * 0.52;
@@ -2151,7 +2182,7 @@
     });
     ctx.stroke();
 
-    ctx.font = '10.5px "Roboto Mono", monospace';
+    ctx.font = `${(10.5 * cs).toFixed(1)}px "Roboto Mono", monospace`;
     ctx.fillStyle = tc.inkSecondary;
     ctx.textAlign = "right";
     ctx.textBaseline = "top";
@@ -3113,7 +3144,13 @@
       ? ["#8ab4f8", "#81c995", "#fdd663", "#c58af9"]
       : ["#1a73e8", "#1e8e3e", "#e37400", "#8430ce"];
 
-    const pad = { left: 48, right: 14, top: 14, bottom: 26 };
+    const cs = getCanvasTextScale();
+    const pad = {
+      left: Math.round(48 * cs),
+      right: 14,
+      top: Math.round(14 * cs),
+      bottom: Math.round(26 * cs),
+    };
     const plotW = Math.max(20, width - pad.left - pad.right);
     const plotH = Math.max(20, height - pad.top - pad.bottom);
 
@@ -3134,7 +3171,7 @@
     const yAt = (v) => pad.top + (1 - (v - minV) / Math.max(0.1, maxV - minV)) * plotH;
     const y0 = yAt(0);
 
-    ctx.font = '10.5px "Roboto Mono", monospace';
+    ctx.font = `${(10.5 * cs).toFixed(1)}px "Roboto Mono", monospace`;
     ctx.textAlign = "right";
     ctx.textBaseline = "middle";
     for (let t = 0; t <= 3; t += 1) {
@@ -3698,7 +3735,13 @@
       { key: "sum4", label: "Sum4 Total" },
     ];
 
-    const pad = { left: 56, right: 20, top: 16, bottom: 28 };
+    const cs = getCanvasTextScale();
+    const pad = {
+      left: Math.round(56 * cs),
+      right: 20,
+      top: Math.round(16 * cs),
+      bottom: Math.round(28 * cs),
+    };
     const plotW = Math.max(20, width - pad.left - pad.right);
     const plotH = Math.max(20, height - pad.top - pad.bottom);
 
@@ -3716,7 +3759,7 @@
     const xAt = (i) => pad.left + ((i + 0.5) / items.length) * plotW;
     const yAt = (v) => pad.top + (1 - (v - minY) / (maxY - minY)) * plotH;
 
-    ctx.font = '11px "Roboto Mono", monospace';
+    ctx.font = `${(11 * cs).toFixed(1)}px "Roboto Mono", monospace`;
     ctx.textAlign = "right";
     ctx.textBaseline = "middle";
     for (let t = 0; t <= 4; t += 1) {
@@ -3911,8 +3954,15 @@
     const rows = state.serverBenchmarks.slice(0, 7);
     if (!rows.length) return;
 
-    const leftW = width < 480 ? Math.max(125, Math.round(width * 0.38)) : 235;
-    const pad = { left: leftW, right: 76, top: 14, bottom: 26 };
+    const cs = getCanvasTextScale();
+    const leftW =
+      width < 480 ? Math.max(125, Math.round(width * 0.39)) : Math.min(Math.round(width * 0.44), Math.round(235 * cs));
+    const pad = {
+      left: leftW,
+      right: Math.round(76 * cs),
+      top: Math.round(14 * cs),
+      bottom: Math.round(26 * cs),
+    };
     const plotW = Math.max(40, width - pad.left - pad.right);
     const plotH = Math.max(40, height - pad.top - pad.bottom);
 
@@ -3926,7 +3976,7 @@
       return pad.left + ((lv - minLog) / Math.max(1, maxLog - minLog)) * plotW;
     };
 
-    ctx.font = '10.5px "Roboto Mono", monospace';
+    ctx.font = `${(10.5 * cs).toFixed(1)}px "Roboto Mono", monospace`;
     ctx.textAlign = "center";
     ctx.textBaseline = "top";
     for (let lg = minLog; lg <= maxLog; lg += 1) {
@@ -3947,7 +3997,7 @@
       ctx.fillText(lbl, x, height - pad.bottom + 7);
     }
 
-    const maxChars = leftW < 170 ? 19 : 33;
+    const maxChars = Math.max(12, Math.floor((leftW - 14) / (6.8 * cs)));
     const rowH = plotH / rows.length;
     rows.forEach((r, i) => {
       const p50 = Math.max(0.5, numOrNull(r.p50_us) ?? 10);
@@ -3961,14 +4011,14 @@
       ctx.roundRect(pad.left, yCenter - barH / 2, barW, barH, 4);
       ctx.fill();
 
-      ctx.font = '11.5px "Google Sans", -apple-system, sans-serif';
+      ctx.font = `${(11.5 * cs).toFixed(1)}px "Google Sans", -apple-system, sans-serif`;
       ctx.fillStyle = tc.inkPrimary;
       ctx.textAlign = "right";
       ctx.textBaseline = "middle";
       const shortName = r.tier.length > maxChars + 1 ? `${r.tier.slice(0, maxChars)}…` : r.tier;
       ctx.fillText(shortName, pad.left - 10, yCenter);
 
-      ctx.font = '11px "Roboto Mono", monospace';
+      ctx.font = `${(11 * cs).toFixed(1)}px "Roboto Mono", monospace`;
       ctx.fillStyle = tc.inkPrimary;
       ctx.textAlign = "left";
       const valTxt = p50 >= 1000 ? `${(p50 / 1000).toFixed(2)} ms` : `${fmtNum(p50, 2)} µs`;
@@ -3994,7 +4044,7 @@
     } else if (state.runtimeMode === "browser") {
       state.health = {
         status: "ok",
-        version: detectedVer || "2.5.0",
+        version: detectedVer || "2.5.1",
         server_engine: "olivie-browser-webworker-simd",
         warm_models: [
           "autodrive_xl_v40",
@@ -4317,7 +4367,63 @@
         renderBenchmarksTable();
       }
 
+      const customPctMatch = q.match(/^(?:text|font|scale|size|zoom|aa)?\s*(\d{2,3})\s*%?$/i);
+      const customPctActions = [];
+      if (customPctMatch) {
+        const reqPct = Math.min(200, Math.max(70, Number(customPctMatch[1])));
+        customPctActions.push({
+          title: `Text Size · Set Exact ${reqPct}%`,
+          meta: `${(reqPct * 0.16).toFixed(1)} px base · Adaptive UI`,
+          run: () => {
+            window.OlivieTextScale?.setScale?.(reqPct / 100);
+          },
+        });
+      }
+
       const actions = [
+        ...customPctActions,
+        {
+          title: "Text Size · Open Aa Scale Panel (70%–200%)",
+          meta: "Aa Slider & Exact %",
+          run: () => {
+            window.OlivieTextScale?.openPopover?.();
+          },
+        },
+        {
+          title: "Text Size A+ · Increase +5%",
+          meta: "Alt + = · Larger UI",
+          run: () => {
+            window.OlivieTextScale?.stepScale?.(5);
+          },
+        },
+        {
+          title: "Text Size A- · Decrease -5%",
+          meta: "Alt + - · More Compact",
+          run: () => {
+            window.OlivieTextScale?.stepScale?.(-5);
+          },
+        },
+        {
+          title: "Text Size 100% · Default Scale",
+          meta: "16.0 px · Alt + 0",
+          run: () => {
+            window.OlivieTextScale?.setScale?.(1.0);
+          },
+        },
+        {
+          title: "Text Size 125% · Large Scale",
+          meta: "20.0 px · Adaptive Grid",
+          run: () => {
+            window.OlivieTextScale?.setScale?.(1.25);
+          },
+        },
+        {
+          title: "Text Size 150% · Extra-Large (XL)",
+          meta: "24.0 px · Stacked Layout",
+          run: () => {
+            window.OlivieTextScale?.setScale?.(1.5);
+          },
+        },
         {
           title: "Open Methods Book (50 Model Cards)",
           meta: "50 Chapters · ./book.html",
@@ -4969,10 +5075,17 @@
       });
     };
     window.addEventListener("resize", scheduleResponsiveRedraw);
+    window.addEventListener("olivie:textscalechange", () => {
+      updateTabIndicator();
+      scrollActiveTabIntoView("instant");
+      scheduleResponsiveRedraw();
+    });
 
     if (typeof window.ResizeObserver === "function") {
       const ro = new window.ResizeObserver(() => scheduleResponsiveRedraw());
-      document.querySelectorAll(".canvas-stage, .compare-chart-box").forEach((el) => ro.observe(el));
+      document
+        .querySelectorAll(".canvas-stage, .compare-chart-box, #primary-tablist, .primary-tabs-bar")
+        .forEach((el) => ro.observe(el));
     }
   }
 

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img">
+  <title>What Worked in Mathematics: Five Surviving Pillars of Queue Physics and Control</title>
+  <desc>Five connected Google-style blocks in runtime pipeline order: degree-1 scale homogeneity, Z2 buy-sell mirror parity, damped physics differential equations, Empirical-Bayes isotonic PAVA calibration (G1.5), and Bellman/HJB switching-cost comfort-band control (G1.4).</desc>
+  <defs>
+    <style>
+      text { font-family: 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#475569"/></marker><marker id="arr-blue" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1A73E8"/></marker><marker id="arr-purple" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#9334E6"/></marker><marker id="arr-green" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1E8E3E"/></marker><marker id="arr-amber" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#E37400"/></marker><marker id="arr-red" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#C5221F"/></marker><marker id="arr-navy" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#174EA6"/></marker>
+  </defs>
+  <rect x="2" y="2" width="956" height="356" rx="16" fill="#F8FAFD" stroke="#DCE3EE" stroke-width="1.5"/>
+  <line x1="18" y1="44" x2="942" y2="44" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="20" y="27.5" font-size="12.6" font-weight="700" fill="#0F172A" text-anchor="start">Chapter G1 · Five Mathematical Pillars That Survived 1-Day &amp; Multi-Session Stress</text>
+  <rect x="800.0" y="11" width="142.0" height="24" rx="12" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2"/>
+  <text x="871.0" y="26.5" font-size="10.0" font-weight="700" fill="#174EA6" text-anchor="middle">Synthesis · Ch. G1</text>
+  <rect x="18.0" y="54.0" width="924.0" height="232.0" rx="12" fill="#F1F5F9" fill-opacity="0.42" stroke="#64748B" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <text x="30.0" y="70.5" font-size="10.4" font-weight="700" fill="#1E293B" text-anchor="start">Runtime Mathematical Pipeline (Queue Input → Symmetry &amp; DEs → Calibrated bp → Comfort-Band Action)</text>
+  <rect x="31.0" y="80.0" width="166.0" height="158.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6"/>
+  <circle cx="44.0" cy="93.0" r="9.0" fill="#1A73E8"/>
+  <text x="44.0" y="96.4" font-size="10.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="114.0" y="129.8" font-size="10.7" font-weight="700" fill="#174EA6" text-anchor="middle">Scale Homogeneity</text>
+  <text x="114.0" y="143.0" font-size="9.4" font-weight="500" fill="#334155" text-anchor="middle">f(αx) = αf(x)  (G1.1)</text>
+  <text x="114.0" y="156.2" font-size="9.1" font-weight="500" fill="#334155" text-anchor="middle">Direction u = x / ‖x‖_rms</text>
+  <text x="114.0" y="169.4" font-size="9.1" font-weight="500" fill="#334155" text-anchor="middle">Bias-Free Linear Force</text>
+  <text x="114.0" y="182.6" font-size="9.1" font-weight="500" fill="#334155" text-anchor="middle">Exact Zero at Rest: f(0)=0</text>
+  <text x="114.0" y="195.8" font-size="9.1" font-weight="500" fill="#334155" text-anchor="middle">Survives 1x → 10x Spikes</text>
+  <rect x="35.0" y="250.0" width="158.0" height="20.0" rx="10.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.15"/>
+  <text x="114.0" y="263.4" font-size="9.4" font-weight="600" fill="#174EA6" text-anchor="middle">No Saturation Clipping</text>
+  <rect x="214.0" y="80.0" width="166.0" height="158.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6"/>
+  <circle cx="227.0" cy="93.0" r="9.0" fill="#9334E6"/>
+  <text x="227.0" y="96.4" font-size="10.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="297.0" y="129.8" font-size="10.7" font-weight="700" fill="#681DA8" text-anchor="middle">ℤ₂ Mirror Parity</text>
+  <text x="297.0" y="143.0" font-size="9.4" font-weight="500" fill="#334155" text-anchor="middle">f(−x) = −f(x)  (G1.2)</text>
+  <text x="297.0" y="156.2" font-size="9.1" font-weight="500" fill="#334155" text-anchor="middle">Swap Buy ↔ Sell Queues</text>
+  <text x="297.0" y="169.4" font-size="9.1" font-weight="500" fill="#334155" text-anchor="middle">3-Slice project_z2_v3_pair</text>
+  <text x="297.0" y="182.6" font-size="9.1" font-weight="500" fill="#334155" text-anchor="middle">Preserves −½s_t Cost</text>
+  <text x="297.0" y="195.8" font-size="9.1" font-weight="500" fill="#334155" text-anchor="middle">2x Effective Sample Power</text>
+  <rect x="218.0" y="250.0" width="158.0" height="20.0" rx="10.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.15"/>
+  <text x="297.0" y="263.4" font-size="9.4" font-weight="600" fill="#681DA8" text-anchor="middle">Zero Ghost Buy/Sell Lean</text>
+  <rect x="397.0" y="80.0" width="166.0" height="158.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6"/>
+  <circle cx="410.0" cy="93.0" r="9.0" fill="#1A73E8"/>
+  <text x="410.0" y="96.4" font-size="10.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="480.0" y="129.8" font-size="10.7" font-weight="700" fill="#174EA6" text-anchor="middle">Damped Physics DEs</text>
+  <text x="480.0" y="143.0" font-size="9.2" font-weight="500" fill="#334155" text-anchor="middle">Langevin · Kramers (x, v)</text>
+  <text x="480.0" y="156.2" font-size="9.1" font-weight="500" fill="#334155" text-anchor="middle">Telegrapher Finite Wave</text>
+  <text x="480.0" y="169.4" font-size="9.1" font-weight="500" fill="#334155" text-anchor="middle">Log-Spaced Decay Bank</text>
+  <text x="480.0" y="182.6" font-size="9.1" font-weight="500" fill="#334155" text-anchor="middle">0.1 s .. 300 s  (G1.3)</text>
+  <text x="480.0" y="195.8" font-size="9.1" font-weight="500" fill="#334155" text-anchor="middle">Inertia &gt; Static Snapshots</text>
+  <rect x="401.0" y="250.0" width="158.0" height="20.0" rx="10.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.15"/>
+  <text x="480.0" y="263.4" font-size="9.4" font-weight="600" fill="#174EA6" text-anchor="middle">Beats Snapshot Regressors</text>
+  <rect x="580.0" y="80.0" width="166.0" height="158.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.6"/>
+  <circle cx="593.0" cy="93.0" r="9.0" fill="#1E8E3E"/>
+  <text x="593.0" y="96.4" font-size="10.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="663.0" y="129.8" font-size="10.7" font-weight="700" fill="#0D652D" text-anchor="middle">Prior + Isotonic MOC</text>
+  <text x="663.0" y="143.0" font-size="9.3" font-weight="500" fill="#334155" text-anchor="middle">L2 Anchor λ‖θ − θ₀‖²</text>
+  <text x="663.0" y="156.2" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">25-Bin PAVA S-Curve (G1.5)</text>
+  <text x="663.0" y="169.4" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">Unnorm. USD Prior + Today</text>
+  <text x="663.0" y="182.6" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">31 s Maturity Clock Gate</text>
+  <text x="663.0" y="195.8" font-size="9.1" font-weight="500" fill="#334155" text-anchor="middle">+2.30 BTC Lift (Tier L)</text>
+  <rect x="584.0" y="250.0" width="158.0" height="20.0" rx="10.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.15"/>
+  <text x="663.0" y="263.4" font-size="9.4" font-weight="600" fill="#0D652D" text-anchor="middle">Tames 1-Day Overfitting</text>
+  <rect x="763.0" y="80.0" width="166.0" height="104.0" rx="12.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.6"/>
+  <circle cx="776.0" cy="93.0" r="9.0" fill="#E37400"/>
+  <text x="776.0" y="96.4" font-size="10.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+  <text x="846.0" y="116.0" font-size="10.7" font-weight="700" fill="#B06000" text-anchor="middle">Comfort-Band DP</text>
+  <text x="846.0" y="129.2" font-size="9.3" font-weight="500" fill="#334155" text-anchor="middle">Bellman &amp; HJB [L, U]</text>
+  <text x="846.0" y="142.4" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">Hold Inside Fee Zone (G1.4)</text>
+  <text x="846.0" y="155.6" font-size="9.1" font-weight="500" fill="#334155" text-anchor="middle">Stops Sub-Fee Churn</text>
+  <path d="M 846.0 184 L 846.0 196" fill="none" stroke="#174EA6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-navy)"/>
+  <rect x="763.0" y="198.0" width="166.0" height="40.0" rx="12.0" fill="#174EA6" stroke="#0D3B82" stroke-width="1.6"/>
+  <text x="846.0" y="214.6" font-size="10.2" font-weight="700" fill="#FFFFFF" text-anchor="middle">4-Scenario Net BTC</text>
+  <text x="846.0" y="229.1" font-size="8.9" font-weight="500" fill="#FFFFFF" text-anchor="middle">Flat [0, 0] at 23:50 UTC</text>
+  <rect x="767.0" y="250.0" width="158.0" height="20.0" rx="10.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.15"/>
+  <text x="846.0" y="263.4" font-size="9.4" font-weight="600" fill="#B06000" text-anchor="middle">Fee &amp; Delay Resilient</text>
+  <path d="M 198.5 159 L 212.0 159" fill="none" stroke="#9334E6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
+  <path d="M 381.5 159 L 395.0 159" fill="none" stroke="#1A73E8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+  <path d="M 564.5 159 L 578.0 159" fill="none" stroke="#1E8E3E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+  <path d="M 747.5 159 L 761.0 159" fill="none" stroke="#E37400" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-amber)"/>
+  <rect x="32.0" y="298.0" width="896.0" height="20.0" rx="10.0" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.15"/>
+  <text x="480.0" y="311.4" font-size="9.4" font-weight="600" fill="#1E293B" text-anchor="middle">Core Principle: Bake exact physical symmetries into perception, calibrate via monotone priors, and act only outside the fee comfort band.</text>
+  <rect x="22.0" y="334" width="12" height="12" rx="3" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2"/>
+  <text x="40.0" y="344.0" font-size="9.8" font-weight="600" fill="#334155" text-anchor="start">Scale &amp; Physics DEs</text>
+  <rect x="206.0" y="334" width="12" height="12" rx="3" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.2"/>
+  <text x="224.0" y="344.0" font-size="9.8" font-weight="600" fill="#334155" text-anchor="start">ℤ₂ Mirror Parity</text>
+  <rect x="390.0" y="334" width="12" height="12" rx="3" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.2"/>
+  <text x="408.0" y="344.0" font-size="9.8" font-weight="600" fill="#334155" text-anchor="start">Empirical-Bayes + PAVA</text>
+  <rect x="574.0" y="334" width="12" height="12" rx="3" fill="#FEF7E0" stroke="#E37400" stroke-width="1.2"/>
+  <text x="592.0" y="344.0" font-size="9.8" font-weight="600" fill="#334155" text-anchor="start">Bellman / HJB Band</text>
+  <rect x="758.0" y="334" width="12" height="12" rx="3" fill="#174EA6" stroke="#0D3B82" stroke-width="1.2"/>
+  <text x="776.0" y="344.0" font-size="9.8" font-weight="600" fill="#334155" text-anchor="start">4-Scenario Settlement</text>
+</svg>

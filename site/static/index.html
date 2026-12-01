@@ -4,7 +4,34 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
-  <title>Olivie Quantitative Studio v2.5.0 · Fast LOB Replay, Online Fine-Tune &amp; News Lab</title>
+  <title>Olivie Quantitative Studio v2.5.1 · Fast LOB Replay, Online Fine-Tune &amp; News Lab</title>
+  <script>
+    (function () {
+      try {
+        var docEl = document.documentElement;
+        var savedTheme = window.localStorage.getItem("olivie_studio_theme");
+        if (savedTheme === "dark" || savedTheme === "light") {
+          docEl.setAttribute("data-theme", savedTheme);
+        }
+        var rawScale = window.localStorage.getItem("olivie_studio_text_scale");
+        var scale = 1;
+        if (rawScale !== null && rawScale !== "") {
+          var s = String(rawScale).trim().toLowerCase();
+          var isPct = s.slice(-1) === "%";
+          var num = parseFloat(isPct ? s.slice(0, -1) : s);
+          if (isFinite(num) && num > 0) {
+            scale = isPct || num > 4 ? num / 100 : num;
+            if (scale < 0.7) scale = 0.7;
+            if (scale > 2.0) scale = 2.0;
+            scale = Math.round(scale * 1000) / 1000;
+          }
+        }
+        docEl.style.setProperty("--olivie-text-scale", String(scale));
+        var tier = scale >= 1.5 ? "xlarge" : scale >= 1.25 ? "large" : scale < 0.92 ? "compact" : "normal";
+        docEl.setAttribute("data-text-scale-tier", tier);
+      } catch (_e) {}
+    })();
+  </script>
   <link rel="icon" type="image/svg+xml" href="./static/olivie-icon.svg" />
   <link rel="icon" type="image/png" sizes="512x512" href="./static/olivie-icon.png" />
   <link rel="apple-touch-icon" href="./static/olivie-icon.png" />
@@ -198,7 +225,7 @@
             <span class="brand-suite">Quantitative Studio</span>
           </div>
         </a>
-        <span class="version-chip" id="app-version-chip" title="tradingOlivie v2.5.0 · safetensors + JSON · ONNX Opset-17 · C++20 · Browser WebWorker · Online Fine-Tune &amp; News Lab">v2.5.0</span>
+        <span class="version-chip" id="app-version-chip" title="tradingOlivie v2.5.1 · safetensors + JSON · ONNX Opset-17 · C++20 · Browser WebWorker · Online Fine-Tune &amp; News Lab">v2.5.1</span>
       </div>
 
       <!-- Global Omnibox / Instant Method & Command Filter -->
@@ -248,6 +275,20 @@
         <button type="button" class="engine-status-pill" id="engine-status-btn" title="View live backend telemetry &amp; C++20 / ONNX benchmarks">
           <span class="status-dot is-online" id="engine-status-dot"></span>
           <span class="engine-status-text" id="engine-status-text">Warm Pool · ONNX / C++20 Ready</span>
+        </button>
+
+        <button
+          type="button"
+          class="text-size-btn"
+          id="text-size-btn"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          aria-controls="text-size-popover"
+          aria-label="Text size and UI scale (100%)"
+          title="Adjust text size &amp; UI scale (Alt+= / Alt+- / Alt+0)"
+        >
+          <span class="text-size-aa" aria-hidden="true">Aa</span>
+          <span class="text-size-pct mono" id="text-size-btn-label">100%</span>
         </button>
 
         <button
@@ -2215,33 +2256,33 @@
               </defs>
               <!-- Stage Box 1 -->
               <rect x="12" y="18" width="252" height="68" rx="10" class="svg-box svg-box-tonal" />
-              <text x="26" y="42" class="svg-box-title">1. Streaming Tape &amp; Text Ingest</text>
-              <text x="26" y="60" class="svg-box-sub">Bounded .txt.gz / .npz stream (≤256 MiB)</text>
-              <text x="26" y="75" class="svg-box-sub">Gzip cap &amp; path guard · Zero-copy buffer</text>
+              <text x="26" y="42" font-size="12.5" class="svg-box-title">1. Streaming Tape &amp; Text Ingest</text>
+              <text x="26" y="60" font-size="9.5" class="svg-box-sub">Bounded .txt.gz / .npz stream (≤256 MiB)</text>
+              <text x="26" y="75" font-size="9.5" class="svg-box-sub">Gzip cap &amp; path guard · Zero-copy buffer</text>
 
               <!-- Stage Box 2 -->
               <rect x="296" y="18" width="252" height="68" rx="10" class="svg-box svg-box-tonal" />
-              <text x="310" y="42" class="svg-box-title">2. Causal Book &amp; Microstructure</text>
-              <text x="310" y="60" class="svg-box-sub">ExchangeAsOfIndex ($0.10 recorded tick)</text>
-              <text x="310" y="75" class="svg-box-sub">Depth-10 features, HAR-RV &amp; Z2 symmetry</text>
+              <text x="310" y="42" font-size="12.5" class="svg-box-title">2. Causal Book &amp; Microstructure</text>
+              <text x="310" y="60" font-size="9.5" class="svg-box-sub">ExchangeAsOfIndex ($0.10 recorded tick)</text>
+              <text x="310" y="75" font-size="9.5" class="svg-box-sub">Depth-10 features, HAR-RV &amp; Z2 symmetry</text>
 
               <!-- Stage Box 3 -->
               <rect x="12" y="116" width="536" height="74" rx="10" class="svg-box svg-box-blue" />
-              <text x="26" y="140" class="svg-box-title svg-ink-blue">3. Resident Pre-Warmed Multi-Tier Model Pool (Zero Pickle)</text>
-              <text x="26" y="160" class="svg-box-sub">• Autodrive XL / L (safetensors + inference_mode)  • Selector v2 Router</text>
-              <text x="26" y="177" class="svg-box-sub">• ONNX Runtime Opset-17 Session (intra-op tuned)   • Native C++20 (3.7 µs)</text>
+              <text x="26" y="140" font-size="12.5" class="svg-box-title svg-ink-blue">3. Resident Pre-Warmed Multi-Tier Model Pool (Zero Pickle)</text>
+              <text x="26" y="160" font-size="9.5" class="svg-box-sub">• Autodrive XL / L (safetensors + inference_mode)  • Selector v2 Router</text>
+              <text x="26" y="177" font-size="9.5" class="svg-box-sub">• ONNX Runtime Opset-17 Session (intra-op tuned)   • Native C++20 (3.7 µs)</text>
 
               <!-- Stage Box 4 -->
               <rect x="12" y="220" width="256" height="68" rx="10" class="svg-box svg-box-green" />
-              <text x="26" y="244" class="svg-box-title svg-ink-green">4. 4-Scenario Exact Replay</text>
-              <text x="26" y="262" class="svg-box-sub">Base · Higher Fees · 50ms · Combined</text>
-              <text x="26" y="277" class="svg-box-sub">1s memory · ±$1M cap · [0, 0] flat EOD</text>
+              <text x="26" y="244" font-size="12.5" class="svg-box-title svg-ink-green">4. 4-Scenario Exact Replay</text>
+              <text x="26" y="262" font-size="9.5" class="svg-box-sub">Base · Higher Fees · 50ms · Combined</text>
+              <text x="26" y="277" font-size="9.5" class="svg-box-sub">1s memory · ±$1M cap · [0, 0] flat EOD</text>
 
               <!-- Stage Box 5 -->
               <rect x="292" y="220" width="256" height="68" rx="10" class="svg-box svg-box-tonal" />
-              <text x="306" y="244" class="svg-box-title">5. Next-Day Conformal Forecast</text>
-              <text x="306" y="262" class="svg-box-sub">Empirical-Bayes + Student-t quantiles</text>
-              <text x="306" y="277" class="svg-box-sub">SSE stage stream → Google M3 Studio</text>
+              <text x="306" y="244" font-size="12.5" class="svg-box-title">5. Next-Day Conformal Forecast</text>
+              <text x="306" y="262" font-size="9.5" class="svg-box-sub">Empirical-Bayes + Student-t quantiles</text>
+              <text x="306" y="277" font-size="9.5" class="svg-box-sub">SSE stage stream → Google M3 Studio</text>
 
               <!-- Connectors -->
               <path d="M 264 52 L 292 52" class="svg-connector" marker-end="url(#arch-arrow)" />
@@ -2364,6 +2405,112 @@
     </button>
   </nav>
 
+  <!-- Google Material 3 Adaptive Text Size & UI Scale Popover / Mobile Sheet -->
+  <div class="text-size-backdrop" id="text-size-backdrop" hidden aria-hidden="true"></div>
+  <div
+    class="text-size-popover"
+    id="text-size-popover"
+    role="dialog"
+    aria-label="Text size and UI scale"
+    hidden
+  >
+    <div class="text-size-popover-header">
+      <div class="text-size-title-wrap">
+        <span class="text-size-title">Text Size</span>
+        <span class="text-size-live-pill mono" id="text-scale-live-readout">100% · 16.0 px</span>
+      </div>
+      <div class="text-size-header-actions">
+        <button type="button" class="text-size-reset-btn" id="text-scale-reset-btn">Reset 100%</button>
+        <button
+          type="button"
+          class="text-size-close-btn"
+          id="text-size-close-btn"
+          aria-label="Close text size panel"
+          title="Close (Esc)"
+        >×</button>
+      </div>
+    </div>
+
+    <div class="text-size-slider-row">
+      <button
+        type="button"
+        class="text-size-step-btn"
+        id="text-scale-dec-btn"
+        aria-label="Decrease text size by 5 percent"
+        title="Decrease 5% (Alt + -)"
+      >A−</button>
+      <input
+        type="range"
+        id="text-scale-slider"
+        class="text-size-slider"
+        min="70"
+        max="200"
+        step="1"
+        value="100"
+        aria-label="Continuous text size percentage from 70% to 200%"
+      />
+      <button
+        type="button"
+        class="text-size-step-btn text-size-step-lg"
+        id="text-scale-inc-btn"
+        aria-label="Increase text size by 5 percent"
+        title="Increase 5% (Alt + =)"
+      >A+</button>
+    </div>
+
+    <div class="text-size-exact-row">
+      <label class="text-size-exact-label" for="text-scale-number">Any exact size:</label>
+      <div class="text-size-exact-controls">
+        <div class="text-size-num-field">
+          <input
+            type="number"
+            id="text-scale-number"
+            class="text-size-num-input mono"
+            min="70"
+            max="200"
+            step="1"
+            value="100"
+            inputmode="numeric"
+            aria-label="Exact text size percentage (70 to 200)"
+          />
+          <span class="text-size-num-suffix mono">%</span>
+        </div>
+        <span class="text-size-px-readout mono" id="text-scale-px-readout">16.0 px base · Standard density</span>
+      </div>
+    </div>
+
+    <div class="text-size-presets-grid" role="group" aria-label="One-tap text size presets">
+      <button type="button" class="text-size-preset-chip" data-scale-preset="80" aria-pressed="false">
+        <span class="preset-pct mono">80%</span>
+        <span class="preset-name">Compact</span>
+      </button>
+      <button type="button" class="text-size-preset-chip is-active" data-scale-preset="100" aria-pressed="true">
+        <span class="preset-pct mono">100%</span>
+        <span class="preset-name">Default</span>
+      </button>
+      <button type="button" class="text-size-preset-chip" data-scale-preset="115" aria-pressed="false">
+        <span class="preset-pct mono">115%</span>
+        <span class="preset-name">Comfortable</span>
+      </button>
+      <button type="button" class="text-size-preset-chip" data-scale-preset="130" aria-pressed="false">
+        <span class="preset-pct mono">130%</span>
+        <span class="preset-name">Large</span>
+      </button>
+      <button type="button" class="text-size-preset-chip" data-scale-preset="150" aria-pressed="false">
+        <span class="preset-pct mono">150%</span>
+        <span class="preset-name">XL</span>
+      </button>
+      <button type="button" class="text-size-preset-chip" data-scale-preset="180" aria-pressed="false">
+        <span class="preset-pct mono">180%</span>
+        <span class="preset-name">Max</span>
+      </button>
+    </div>
+
+    <div class="text-size-footer">
+      <span class="text-size-shortcut-hint mono">Shortcuts: Alt + − / = / 0 · Shared with Methods Book</span>
+    </div>
+  </div>
+
   <!-- Caveat / Provenance Popover Modal (for clicking row info badges) -->
   <div class="popover-backdrop" id="caveat-modal-backdrop" hidden>
     <div class="m3-dialog" role="dialog" aria-modal="true" aria-labelledby="caveat-dialog-title">
@@ -2375,8 +2522,10 @@
     </div>
   </div>
 
+  <script src="./static/text-scale.js" defer></script>
   <script src="./static/method-architectures.js" defer></script>
   <script src="./static/finetune-ui.js" defer></script>
+  <script src="./static/repro-inspector.js" defer></script>
   <script src="./static/app.js" defer></script>
 </body>
 </html>
