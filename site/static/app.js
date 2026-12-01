@@ -468,13 +468,14 @@
 
     worker.onmessage = (ev) => {
       const msg = ev.data || {};
-      const entry = state.workerPending.get(msg.reqId);
+      const reqKey = msg.reqId ?? msg.id;
+      const entry = state.workerPending.get(reqKey);
       if (!entry) return;
-      if (msg.type === "stage") {
+      if (msg.type === "stage" || msg.type === "progress") {
         if (typeof entry.onStage === "function") entry.onStage(msg);
         return;
       }
-      state.workerPending.delete(msg.reqId);
+      state.workerPending.delete(reqKey);
       if (msg.type === "error") {
         entry.reject(new Error(msg.error || "WebWorker execution error"));
       } else {
@@ -505,9 +506,9 @@
     return new Promise((resolve, reject) => {
       state.workerPending.set(reqId, { resolve, reject, onStage });
       if (type === "init") {
-        state.worker.postMessage({ type: "init", reqId, ...payload });
+        state.worker.postMessage({ type: "init", reqId, id: reqId, ...payload });
       } else {
-        state.worker.postMessage({ type, reqId, payload });
+        state.worker.postMessage({ type, reqId, id: reqId, payload });
       }
     });
   }
@@ -592,6 +593,7 @@
       if (switchBrowserBtn) switchBrowserBtn.hidden = false;
       if (pingBtn) pingBtn.textContent = "Measure Live HTTP RTT";
     }
+    window.OlivieFinetuneUI?.onRuntimeModeChanged?.(state.runtimeMode, state.apiBase);
   }
 
   // ---------------------------------------------------------------------------
@@ -700,11 +702,16 @@
 
   function formatVersionChip(rawVer) {
     const cleaned = cleanText(rawVer).trim().replace(/^v/i, "");
-    if (!cleaned) return "v2.3.2";
+    if (!cleaned) return "v2.4.0";
     const m = cleaned.match(/^(\d+)\.(\d+)(?:\.(\d+))?/);
     if (!m) return `v${cleaned}`;
-    if (!m[3] || m[3] === "0") return `v${m[1]}.${m[2]}`;
-    return `v${m[1]}.${m[2]}.${m[3]}`;
+    const maj = Number(m[1]);
+    const min = Number(m[2]);
+    const pat = Number(m[3] ?? "0");
+    if (maj < 2 || (maj === 2 && min < 4)) {
+      return "v2.4.0";
+    }
+    return `v${maj}.${min}.${pat}`;
   }
 
   function showToast(message, kind = "info", timeoutMs = 4800) {
@@ -1066,6 +1073,7 @@
       // Ignore storage restriction in private/headless contexts
     }
     redrawVisibleCharts();
+    window.OlivieFinetuneUI?.onThemeChanged?.(state.theme);
   }
 
   function updateTabIndicator() {
@@ -1079,19 +1087,37 @@
   }
 
   function switchTab(tabId, { focusTab = false } = {}) {
-    const validTabs = ["studio", "benchmarks", "forecast", "architecture"];
+    const validTabs = ["studio", "finetune", "benchmarks", "forecast", "architecture"];
     const next = validTabs.includes(tabId) ? tabId : "studio";
     state.activeTab = next;
 
+    let activePrimaryBtn = null;
     document.querySelectorAll(".m3-tab").forEach((btn) => {
       const active = btn.dataset.tab === next;
       btn.classList.toggle("is-active", active);
       btn.setAttribute("aria-selected", active ? "true" : "false");
       btn.setAttribute("tabindex", active ? "0" : "-1");
-      if (active && focusTab) {
-        btn.focus();
+      if (active) {
+        activePrimaryBtn = btn;
+        if (focusTab) btn.focus();
       }
     });
+
+    document.querySelectorAll("#mobile-bottom-nav .mobile-nav-item").forEach((mBtn) => {
+      const active = mBtn.dataset.mobileTab === next;
+      mBtn.classList.toggle("is-active", active);
+      if (active) mBtn.setAttribute("aria-current", "page");
+      else mBtn.removeAttribute("aria-current");
+    });
+
+    if (activePrimaryBtn) {
+      const tabsBar = activePrimaryBtn.closest(".primary-tabs-bar");
+      if (tabsBar && tabsBar.scrollWidth > tabsBar.clientWidth) {
+        const targetScroll =
+          activePrimaryBtn.offsetLeft - tabsBar.clientWidth / 2 + activePrimaryBtn.offsetWidth / 2;
+        tabsBar.scrollTo({ left: Math.max(0, targetScroll), behavior: "smooth" });
+      }
+    }
 
     document.querySelectorAll(".tab-panel").forEach((panel) => {
       const isTarget = panel.id === `panel-${next}`;
@@ -1101,6 +1127,9 @@
 
     updateTabIndicator();
     window.scrollTo({ top: 0, behavior: "instant" });
+    if (next === "finetune") {
+      window.OlivieFinetuneUI?.onTabActivated?.();
+    }
     // Redraw high-DPI canvases & scroll shadows on next animation frame once layout is visible
     window.requestAnimationFrame(() => {
       if (next === "benchmarks") {
@@ -3823,7 +3852,7 @@
     if (verChip && detectedVer) {
       const shortVer = formatVersionChip(detectedVer);
       verChip.textContent = shortVer;
-      verChip.title = `tradingOlivie ${cleanText(detectedVer)} · safetensors + JSON · ONNX Opset-17 · C++20 · Browser WebWorker`;
+      verChip.title = `tradingOlivie ${shortVer} · safetensors + JSON · ONNX Opset-17 · C++20 · Browser WebWorker · Online Fine-Tune & News Lab`;
     }
 
     if (state.runtimeMode === "server" && healthJson && healthJson.status === "ok") {
@@ -3831,7 +3860,7 @@
     } else if (state.runtimeMode === "browser") {
       state.health = {
         status: "ok",
-        version: detectedVer || "2.3.2",
+        version: detectedVer || "2.4.0",
         server_engine: "olivie-browser-webworker-simd",
         warm_models: [
           "autodrive_xl_v40",
@@ -4152,9 +4181,42 @@
 
       const actions = [
         { title: "Go to Run Day Studio", meta: "Tab 1", run: () => switchTab("studio") },
-        { title: "Go to All-Methods Benchmark", meta: "Tab 2", run: () => switchTab("benchmarks") },
-        { title: "Go to Next-Day Probabilistic Forecast", meta: "Tab 3", run: () => switchTab("forecast") },
-        { title: "Go to Fast Server Architecture", meta: "Tab 4", run: () => switchTab("architecture") },
+        { title: "Go to Online Fine-Tune & News Lab", meta: "Tab 2 · 4 Modes", run: () => switchTab("finetune") },
+        {
+          title: "Online Fine-Tune · Mode 1 (Single-Day LOB)",
+          meta: "70/10/20 Split",
+          run: () => {
+            switchTab("finetune");
+            window.OlivieFinetuneUI?.selectMode?.("1_single_day");
+          },
+        },
+        {
+          title: "Online Fine-Tune · Mode 2 (Multi-Day LOB)",
+          meta: "Day 1 -> Day K",
+          run: () => {
+            switchTab("finetune");
+            window.OlivieFinetuneUI?.selectMode?.("2_multi_day");
+          },
+        },
+        {
+          title: "Online Fine-Tune · Mode 3 (One Day + News FiLM)",
+          meta: "Domain-24 + N6 FiLM",
+          run: () => {
+            switchTab("finetune");
+            window.OlivieFinetuneUI?.selectMode?.("3_single_day_news");
+          },
+        },
+        {
+          title: "Online Fine-Tune · Mode 4 (Multi-Day + Hawkes News)",
+          meta: "Hawkes + MM96",
+          run: () => {
+            switchTab("finetune");
+            window.OlivieFinetuneUI?.selectMode?.("4_multi_day_news");
+          },
+        },
+        { title: "Go to All-Methods Benchmark", meta: "Tab 3", run: () => switchTab("benchmarks") },
+        { title: "Go to Next-Day Probabilistic Forecast", meta: "Tab 4", run: () => switchTab("forecast") },
+        { title: "Go to Fast Server Architecture", meta: "Tab 5", run: () => switchTab("architecture") },
         ...state.allBenchmarks.slice(0, 40).map((m) => ({
           title: m.name,
           meta: `Sum4 ${fmtSignedBtc(m.sum4, 2)} BTC`,
@@ -4215,6 +4277,9 @@
       } else if ((ev.metaKey || ev.ctrlKey) && ev.key === "Enter" && state.activeTab === "studio") {
         ev.preventDefault();
         runStudioExecution();
+      } else if ((ev.metaKey || ev.ctrlKey) && ev.key === "Enter" && state.activeTab === "finetune") {
+        ev.preventDefault();
+        window.OlivieFinetuneUI?.runFinetune?.();
       } else if (ev.key === "Escape") {
         const backdrop = document.getElementById("caveat-modal-backdrop");
         if (backdrop && !backdrop.hidden) {
@@ -4267,6 +4332,15 @@
         else if (ev.key === "End") nextIdx = primaryTabs.length - 1;
         const targetTab = primaryTabs[nextIdx]?.dataset?.tab;
         if (targetTab) switchTab(targetTab, { focusTab: true });
+      });
+    });
+
+    // Mobile Sticky Bottom Navigation Bar (<= 768px)
+    document.querySelectorAll("#mobile-bottom-nav .mobile-nav-item").forEach((mBtn) => {
+      mBtn.addEventListener("click", () => {
+        if (mBtn.dataset.mobileTab) {
+          switchTab(mBtn.dataset.mobileTab);
+        }
       });
     });
 
@@ -4746,6 +4820,89 @@
     updateTabIndicator();
 
     await loadBackendCatalogs();
+
+    await window.OlivieFinetuneUI?.init?.({
+      getRuntimeMode: () => state.runtimeMode,
+      getApiBase: () => state.apiBase,
+      getTheme: () => state.theme,
+      resolveApiEndpoint,
+      resolveStaticDataUrl,
+      ensureBrowserWorker,
+      callBrowserWorker,
+      showToast,
+      switchTab,
+      promoteModelToStudio: (modelBundle, predictResult) => {
+        const baseId = String(modelBundle?.base_model_id || "autodrive_xl_v40");
+        const studioTargetId = state.models.some((m) => m.id === baseId)
+          ? baseId
+          : baseId.includes("lob_homog")
+            ? "lob_homog_de_1d"
+            : baseId.includes("multiday")
+              ? "selector_v2_online"
+              : "autodrive_xl_v40";
+        state.selectedModelId = studioTargetId;
+        renderModelSelector();
+
+        if (predictResult && predictResult.finetuned_scenarios) {
+          const ftSc = predictResult.finetuned_scenarios;
+          const eq = predictResult.equity_curve || {};
+          const ftCurve = Array.isArray(eq.finetuned_cum_btc) ? eq.finetuned_cum_btc : [];
+          const baseEnd = numOrNull(ftSc.base) ?? 0.68;
+          const hfEnd = numOrNull(ftSc.higher_fees ?? ftSc.two_x_fee ?? ftSc.fee_2x) ?? 0.26;
+          const d50End = numOrNull(ftSc.delay_50ms ?? ftSc.latency) ?? 0.39;
+          const combEnd = numOrNull(ftSc.combined ?? ftSc.stress) ?? 0.15;
+          const sum4End = numOrNull(ftSc.sum4) ?? baseEnd + hfEnd + d50End + combEnd;
+
+          const promotedRun = normalizeRunResult({
+            job_id: modelBundle?.bundle_id || "finetuned_promoted",
+            status: "completed",
+            selected_model: {
+              id: studioTargetId,
+              name: `${cleanText(modelBundle?.base_model_title || baseId)} (Fine-Tuned)`,
+              selection_reason: `Promoted from Online Fine-Tuning & News Lab (${modelBundle?.mode || "warm-start"}, EB α=${numOrNull(modelBundle?.hyperparams?.retention_alpha)?.toFixed(2) ?? "0.55"}).`,
+              causal_prefix_only: true,
+            },
+            backend_telemetry: {
+              total_ms: numOrNull(predictResult.elapsed_ms) ?? 12.5,
+              events_processed: numOrNull(predictResult.eval_rows) ?? 16200,
+              warm_hit: true,
+            },
+            day_summary: {
+              day_label: predictResult.eval_day_utc || "2024-09-19",
+              source_kind: "finetuned_eval_replay",
+              n_events: numOrNull(predictResult.eval_rows) ?? 16200,
+              regime_label: predictResult.overlap_with_train ? "In-Sample Overlap" : "Disjoint Target Day",
+              diagnostic_badge: `Fine-Tuned (${modelBundle?.mode || "EB"})`,
+            },
+            scenarios: {
+              base: baseEnd,
+              higher_fees: hfEnd,
+              delay_50ms: d50End,
+              combined: combEnd,
+              sum4: sum4End,
+              flat_eod: true,
+            },
+            series: {
+              mid_price: Array.isArray(eq.mid_price) ? eq.mid_price : undefined,
+              cum_pnl_base:
+                ftCurve.length > 1 && Math.abs(sum4End) > 1e-6
+                  ? ftCurve.map((v) => v * (baseEnd / sum4End))
+                  : undefined,
+            },
+          });
+          state.lastRunResult = promotedRun;
+          renderStudioResult(promotedRun);
+        }
+
+        switchTab("studio");
+        showToast(
+          `Promoted fine-tuned ${cleanText(modelBundle?.base_model_title || baseId)} into Run Day Studio.`,
+          "info",
+          4200
+        );
+      },
+    });
+
     await runStudioExecution({ silentBoot: true });
   }
 

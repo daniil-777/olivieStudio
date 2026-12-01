@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
-  <title>Olivie Quantitative Studio · Fast LOB Replay &amp; Probabilistic Outlook</title>
+  <title>Olivie Quantitative Studio v2.4.0 · Fast LOB Replay, Online Fine-Tune &amp; News Lab</title>
   <link rel="icon" type="image/svg+xml" href="./static/olivie-icon.svg" />
   <link rel="icon" type="image/png" sizes="512x512" href="./static/olivie-icon.png" />
   <link rel="apple-touch-icon" href="./static/olivie-icon.png" />
@@ -198,7 +198,7 @@
             <span class="brand-suite">Quantitative Studio</span>
           </div>
         </a>
-        <span class="version-chip" id="app-version-chip" title="tradingOlivie v2.3.2 · safetensors + JSON · ONNX Opset-17 · C++20 · Browser WebWorker">v2.3.2</span>
+        <span class="version-chip" id="app-version-chip" title="tradingOlivie v2.4.0 · safetensors + JSON · ONNX Opset-17 · C++20 · Browser WebWorker · Online Fine-Tune &amp; News Lab">v2.4.0</span>
       </div>
 
       <!-- Global Omnibox / Instant Method & Command Filter -->
@@ -269,6 +269,24 @@
             <polygon points="6 4 20 12 6 20 6 4" stroke-linejoin="round" />
           </svg>
           <span>Run Day Studio</span>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          id="tab-btn-finetune"
+          class="m3-tab"
+          aria-selected="false"
+          aria-controls="panel-finetune"
+          tabindex="-1"
+          data-tab="finetune"
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 3v3.5M12 17.5V21M4.93 4.93l2.47 2.47M16.6 16.6l2.47 2.47M3 12h3.5M17.5 12H21M4.93 19.07l2.47-2.47M16.6 7.4l2.47-2.47" stroke-linecap="round" />
+            <circle cx="12" cy="12" r="3.2" />
+          </svg>
+          <span>Online Fine-Tune &amp; News Lab</span>
+          <span class="tab-count-badge" id="finetune-tab-badge">4 Modes</span>
         </button>
 
         <button
@@ -877,7 +895,786 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- TAB 2: ALL-METHODS BENCHMARK                                        -->
+    <!-- TAB 2: ONLINE FINE-TUNING & NEWS LAB (4 SYNCHRONOUS MODES)          -->
+    <!-- =================================================================== -->
+    <section
+      id="panel-finetune"
+      class="tab-panel"
+      role="tabpanel"
+      aria-labelledby="tab-btn-finetune"
+      hidden
+    >
+      <div class="section-stack finetune-stack">
+        <!-- 1. 4 Synchronous Training Modes Selector (Material 3 Interactive Mode Cards) -->
+        <div class="m3-card finetune-modes-card" id="finetune-modes-card">
+          <div class="finetune-hero-header">
+            <div>
+              <div class="finetune-title-row">
+                <h2 class="card-title finetune-hero-title">Synchronous Online Model Fine-Tuning &amp; Multimodal News Lab</h2>
+                <span class="tonal-badge badge-blue mono" id="finetune-active-mode-pill">Mode 3 · 1-Day + News</span>
+                <span class="tonal-badge badge-pos" id="finetune-safety-pill">Zero-Pickle · Empirical-Bayes Shrinkage</span>
+              </div>
+              <p class="card-subtitle">
+                Adapt Olivie's 7 best pretrained models synchronously on 1 or multiple trading days with strict chronological validation, causal news receipt gating (<code>receipt &lt;= as_of</code>), and instant Linux / macOS / Google Colab / In-Browser portability
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="finetune-modes-grid"
+            id="finetune-mode-grid"
+            role="radiogroup"
+            aria-label="Select synchronous online training mode"
+          >
+            <button
+              type="button"
+              class="ft-mode-card"
+              data-ft-mode="1_single_day"
+              role="radio"
+              aria-checked="false"
+            >
+              <div class="ft-mode-top">
+                <span class="ft-mode-num">Mode 1</span>
+                <span class="ft-mode-tag">LOB · 1-Day</span>
+              </div>
+              <strong class="ft-mode-title">1 · Upload One Day</strong>
+              <span class="ft-mode-desc">
+                Single-day warm-started LOB fine-tuning (<code>70/10/20</code> chronological purge-val + Empirical-Bayes shrinkage)
+              </span>
+            </button>
+
+            <button
+              type="button"
+              class="ft-mode-card"
+              data-ft-mode="2_multi_day"
+              role="radio"
+              aria-checked="false"
+            >
+              <div class="ft-mode-top">
+                <span class="ft-mode-num">Mode 2</span>
+                <span class="ft-mode-tag">LOB · Multi-Day</span>
+              </div>
+              <strong class="ft-mode-title">2 · Upload Multiple Days</strong>
+              <span class="ft-mode-desc">
+                Multi-day chronological LOB adaptation (<code>Day 1 → Day K</code> expanding-window validation)
+              </span>
+            </button>
+
+            <button
+              type="button"
+              class="ft-mode-card is-selected"
+              data-ft-mode="3_single_day_news"
+              role="radio"
+              aria-checked="true"
+            >
+              <div class="ft-mode-top">
+                <span class="ft-mode-num">Mode 3</span>
+                <span class="ft-mode-tag is-news">1-Day + News FiLM</span>
+              </div>
+              <strong class="ft-mode-title">3 · One Day + Extract &amp; Encode News</strong>
+              <span class="ft-mode-desc">
+                Same-day LOB + news link harvesting + Olivie <code>Domain-24</code> &amp; <code>N6 FiLM</code> shock-gate encoding
+              </span>
+            </button>
+
+            <button
+              type="button"
+              class="ft-mode-card"
+              data-ft-mode="4_multi_day_news"
+              role="radio"
+              aria-checked="false"
+            >
+              <div class="ft-mode-top">
+                <span class="ft-mode-num">Mode 4</span>
+                <span class="ft-mode-tag is-news">Multi-Day + Hawkes</span>
+              </div>
+              <strong class="ft-mode-title">4 · Multi-Day + Cross-Day News Analysis</strong>
+              <span class="ft-mode-desc">
+                Multi-day LOB + multi-day news link gathering, <code>Hawkes</code> narrative carry &amp; <code>Macro-Mood-96</code> fusion
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2 & 3. Training Upload Zone + Best Pretrained Weights & Compute Target Bar -->
+        <div class="finetune-setup-grid">
+          <!-- 2. Stylish Light-Blue Outlined Training Upload Zone (#finetune-train-dropzone) -->
+          <div class="m3-card finetune-upload-card">
+            <div class="card-header-compact">
+              <div class="step-title-group">
+                <span class="step-num-badge">1</span>
+                <div>
+                  <h3 class="card-title" id="finetune-upload-card-title">Training Market Day(s) Upload</h3>
+                  <p class="card-subtitle" id="finetune-upload-card-sub">
+                    Chronological LOB session ingestion with zero-copy Float64 / gzip / NPZ stream parsing
+                  </p>
+                </div>
+              </div>
+              <span class="input-mode-pill" id="finetune-train-source-badge">1-Day Preset Active</span>
+            </div>
+
+            <div
+              class="upload-dropzone"
+              id="finetune-train-dropzone"
+              tabindex="0"
+              role="button"
+              aria-label="Upload training market day file or multi-day files (.npz, .gz, .txt.gz)"
+            >
+              <input
+                type="file"
+                id="finetune-train-files"
+                class="sr-only-input"
+                multiple
+                accept=".npz,.gz,.txt.gz,.txt,.csv,.json,.jsonl,application/gzip,application/octet-stream"
+              />
+              <div class="dropzone-empty" id="finetune-train-dropzone-empty">
+                <div class="dropzone-icon-badge" aria-hidden="true">
+                  <svg class="dropzone-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 18a4.5 4.5 0 0 1-.88-8.91A6 6 0 0 1 17.8 7.5 4 4 0 0 1 18.5 15.4" />
+                    <path d="M12 13v8m0-8-3.2 3.2M12 13l3.2 3.2" />
+                  </svg>
+                </div>
+                <div class="dropzone-copy">
+                  <span class="dropzone-headline" id="finetune-dropzone-headline">
+                    Drop single market day file here, or <span class="link-accent">browse local disk</span>
+                  </span>
+                  <span class="dropzone-subtitle" id="finetune-dropzone-subtitle">
+                    Mode 3 active: 1-day chronological 70% train / 10% embargo / 20% validation + same-day causal news encoding
+                  </span>
+                </div>
+                <div class="dropzone-format-pills" aria-label="Supported training file formats">
+                  <span class="format-pill mono">.txt.gz</span>
+                  <span class="format-pill mono">.npz</span>
+                  <span class="format-pill mono">.gz</span>
+                  <span class="format-pill format-pill-cap" id="finetune-dropzone-count-hint">1 Day (or Multi-Day Pack)</span>
+                </div>
+              </div>
+
+              <div class="dropzone-selected" id="finetune-train-dropzone-selected" hidden>
+                <div class="dropzone-filled-inner">
+                  <div class="selected-file-info">
+                    <div class="selected-file-badge" aria-hidden="true">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                        <path d="M14 2v6h6" />
+                        <path d="m9 15 2 2 4-4" />
+                      </svg>
+                    </div>
+                    <div class="selected-file-meta">
+                      <span class="selected-file-eyebrow" id="finetune-train-selected-eyebrow">Chronological Training Cohort</span>
+                      <span class="selected-file-name" id="finetune-train-selected-summary">1 day uploaded</span>
+                      <span class="selected-file-size" id="finetune-train-selected-bytes">0 KB</span>
+                    </div>
+                  </div>
+                  <div class="selected-file-actions">
+                    <button type="button" class="m3-tonal-btn btn-sm" id="finetune-add-more-files-btn" title="Add or replace training day files">+ Add Days</button>
+                    <button type="button" class="chip-clear-btn" id="finetune-clear-files-btn" title="Clear uploaded files and revert to sample preset" aria-label="Clear uploaded training files">×</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 1-Click Sample Training Presets -->
+            <div class="ft-preset-bar">
+              <span class="section-overline">Or Load a 1-Click Training Pack:</span>
+              <div class="ft-preset-btns">
+                <button
+                  type="button"
+                  class="m3-tonal-btn btn-sm is-selected-preset"
+                  id="ft-preset-1day-btn"
+                  data-ft-preset="preset_1day_fit"
+                >
+                  Load 1-Day Sample (2024-09-17)
+                </button>
+                <button
+                  type="button"
+                  class="m3-outlined-btn btn-sm"
+                  id="ft-preset-3day-btn"
+                  data-ft-preset="preset_3day_pack"
+                >
+                  Load 3-Day Multi-Regime Pack (Sep 16→18)
+                </button>
+              </div>
+            </div>
+
+            <!-- Chronological Uploaded / Active Day Sequence Chips (Day 1 -> Day K) -->
+            <div class="ft-days-sequence-wrap">
+              <div class="ft-sequence-header">
+                <span class="section-overline">Chronological Training Sequence (H2 Sorted)</span>
+                <span class="mono ft-split-rule-label" id="finetune-split-rule-label">70% Fit · 10% Purge · 20% Val</span>
+              </div>
+              <div class="ft-day-chips-rail" id="finetune-day-chips-rail" aria-label="Chronological training day sequence">
+                <!-- Populated dynamically by finetune-ui.js -->
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Best Pretrained Weights & Compute Target Bar -->
+          <div class="m3-card finetune-weights-card" id="finetune-weights-compute-card">
+            <div class="card-header-compact">
+              <div class="step-title-group">
+                <span class="step-num-badge">2</span>
+                <div>
+                  <h3 class="card-title">Best Pretrained Champion Weights &amp; Compute Target</h3>
+                  <p class="card-subtitle">Tikhonov L2 prior shrinkage toward frozen safetensors / JSON priors</p>
+                </div>
+              </div>
+              <span class="tonal-badge badge-blue mono" id="ft-active-bundle-badge">Warm-Start Ready</span>
+            </div>
+
+            <!-- Pretrained Base Model Selector + Digest / Params Readout -->
+            <div class="ft-field-block">
+              <label class="field-inline-label" for="finetune-base-model-select">Pretrained Base Architecture (7 Olivie Champions):</label>
+              <select
+                id="finetune-base-model-select"
+                class="m3-select ft-full-select"
+                aria-label="Select pretrained Olivie base model for warm-start fine-tuning"
+              >
+                <option value="n6_film_news_de">N6 FiLM News + Homog-DE Residual Fusion (n6_film_news_de)</option>
+                <option value="autodrive_xl_v40">Autodrive Tier XL · Equal-10 + MoC + 5-Copy FTL (autodrive_xl_v40)</option>
+                <option value="mm96_mood_dp_de">Macro-Mood-96 + Homog-DE + Bellman DP (mm96_mood_dp_de)</option>
+                <option value="resattn_mm_dp_de">ResAttn Multimodal + Homog-DE + Bellman DP (resattn_mm_dp_de)</option>
+                <option value="lob_homog_de_dv">Dual-Venue Deep LOB + Homogeneous DE (lob_homog_de_dv)</option>
+                <option value="multiday_lob_ts28">Multi-Day LOB Temporal State-28 (multiday_lob_ts28)</option>
+                <option value="autodrive_l_v40">Autodrive Tier L · Fast MoC Ensemble (autodrive_l_v40)</option>
+              </select>
+
+              <div class="ft-base-meta-strip" id="finetune-base-meta-strip">
+                <span class="ft-meta-pill mono" id="ft-base-sha256" title="Pretrained checkpoint SHA-256">SHA-256: —</span>
+                <span class="ft-meta-pill mono" id="ft-base-params">Params: —</span>
+                <span class="ft-meta-pill" id="ft-base-family">Family: —</span>
+                <span class="ft-meta-pill is-accent" id="ft-base-modalities">LOB + News FiLM</span>
+              </div>
+            </div>
+
+            <!-- L2 Prior Shrinkage Lambda Control -->
+            <div class="ft-lambda-row">
+              <div class="ft-lambda-top">
+                <label class="field-inline-label" for="finetune-lambda-slider">
+                  Empirical-Bayes L2 Prior Shrinkage <code>λ ‖θ − θ₀‖₂²</code>:
+                </label>
+                <div class="ft-lambda-readout-group">
+                  <span class="mono ft-lambda-badge" id="finetune-lambda-display">λ = 24.0</span>
+                  <input
+                    type="number"
+                    id="finetune-lambda-input"
+                    class="m3-input-compact mono ft-lambda-num"
+                    min="0.5"
+                    max="250"
+                    step="0.5"
+                    value="24.0"
+                    aria-label="L2 prior shrinkage lambda value"
+                  />
+                </div>
+              </div>
+              <input
+                type="range"
+                id="finetune-lambda-slider"
+                class="ft-range-slider"
+                min="1"
+                max="200"
+                step="0.5"
+                value="24"
+                aria-label="Adjust L2 prior shrinkage strength toward pretrained weights"
+              />
+              <div class="ft-lambda-scale mono">
+                <span>1.0 (Data-Driven)</span>
+                <span>24.0 (Balanced Prior)</span>
+                <span>200.0 (Strong θ₀ Anchor)</span>
+              </div>
+            </div>
+
+            <!-- Compute Target Selector Pills -->
+            <div class="ft-compute-section">
+              <span class="section-overline">Compute Target &amp; Portable Training Environment</span>
+              <div
+                class="ft-compute-pills"
+                id="finetune-compute-targets"
+                role="radiogroup"
+                aria-label="Select fine-tuning compute target"
+              >
+                <button
+                  type="button"
+                  class="ft-compute-pill is-active"
+                  data-compute-target="browser_worker"
+                  role="radio"
+                  aria-checked="true"
+                >
+                  <span class="ft-compute-name">In-Browser Sync Engine</span>
+                  <span class="ft-compute-sub">Zero-Install · Float64 Worker</span>
+                </button>
+                <button
+                  type="button"
+                  class="ft-compute-pill"
+                  data-compute-target="linux"
+                  role="radio"
+                  aria-checked="false"
+                >
+                  <span class="ft-compute-name">Linux</span>
+                  <span class="ft-compute-sub">x86_64 / aarch64 Python + C++20</span>
+                </button>
+                <button
+                  type="button"
+                  class="ft-compute-pill"
+                  data-compute-target="macos"
+                  role="radio"
+                  aria-checked="false"
+                >
+                  <span class="ft-compute-name">macOS</span>
+                  <span class="ft-compute-sub">Apple Silicon Accelerate</span>
+                </button>
+                <button
+                  type="button"
+                  class="ft-compute-pill"
+                  data-compute-target="colab"
+                  role="radio"
+                  aria-checked="false"
+                >
+                  <span class="ft-compute-name">Google Colab</span>
+                  <span class="ft-compute-sub">T4 / A100 GPU Notebook</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Primary & Portability Action Toolbar -->
+            <div class="ft-actions-toolbar">
+              <button type="button" class="m3-filled-btn ft-run-primary-btn" id="run-finetune-btn">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z" />
+                </svg>
+                <span id="run-finetune-btn-label">Run Synchronous Fine-Tuning</span>
+              </button>
+
+              <div class="ft-secondary-actions">
+                <button type="button" class="m3-tonal-btn btn-sm" id="download-colab-ipynb-btn" title="Generate and download self-contained Google Colab .ipynb notebook">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>Download Google Colab Notebook (.ipynb)</span>
+                </button>
+
+                <button type="button" class="m3-outlined-btn btn-sm" id="copy-cli-cmd-btn" title="Reveal and copy native Linux / macOS CLI fine-tuning command">
+                  <span>Copy Linux / macOS CLI Command</span>
+                </button>
+
+                <button type="button" class="m3-outlined-btn btn-sm" id="export-ready-model-btn" title="Download SHA-256 authenticated .olivie.json ready model bundle">
+                  <span>Export Ready Model (.olivie.json)</span>
+                </button>
+
+                <button type="button" class="m3-outlined-btn btn-sm" id="import-ready-model-btn" title="Import a fine-tuned .olivie.json model trained on Linux, macOS, or Google Colab">
+                  <span>Import Ready Model (Linux / macOS / Colab)</span>
+                </button>
+                <input
+                  type="file"
+                  id="import-ready-model-input"
+                  class="sr-only-input"
+                  accept=".json,.olivie.json,application/json"
+                />
+              </div>
+            </div>
+
+            <!-- Native Linux / macOS CLI Command Drawer -->
+            <div class="ft-cli-drawer" id="finetune-cli-panel" hidden>
+              <div class="ft-cli-header">
+                <span class="mono ft-cli-label">Native Terminal Fine-Tuning Commands (Zero-Pickle .olivie.json)</span>
+                <button type="button" class="chip-clear-btn" id="close-cli-panel-btn" aria-label="Close CLI command box">×</button>
+              </div>
+              <div class="ft-cli-row">
+                <span class="prov-tag">Linux</span>
+                <code class="ft-cli-code mono" id="ft-cli-linux-code">trading-olivie finetune --mode 3_single_day_news --base n6_film_news_de --out model_finetuned.olivie.json</code>
+              </div>
+              <div class="ft-cli-row">
+                <span class="prov-tag">macOS</span>
+                <code class="ft-cli-code mono" id="ft-cli-macos-code">trading-olivie finetune --mode 3_single_day_news --base n6_film_news_de --device accelerate --out model_finetuned.olivie.json</code>
+              </div>
+            </div>
+
+            <!-- Live Synchronous Step Progress Rail -->
+            <div class="ft-progress-rail" id="finetune-progress-rail" aria-live="polite">
+              <div class="ft-progress-top">
+                <div class="ft-progress-status">
+                  <span class="exec-state-badge is-complete" id="ft-exec-badge">Ready</span>
+                  <span class="ft-progress-msg" id="ft-exec-message">Select mode &amp; click Run Synchronous Fine-Tuning.</span>
+                </div>
+                <div class="ft-progress-pills">
+                  <span class="telemetry-pill" id="ft-runtime-pill">In-Browser Sync</span>
+                  <span class="telemetry-pill mono" id="ft-elapsed-pill">— ms</span>
+                </div>
+              </div>
+              <div class="ft-progress-bar-track">
+                <div class="ft-progress-bar-fill" id="ft-progress-fill" style="width: 100%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Dedicated Stylish Section for Modes 3 & 4: Same-Day & Multi-Day News Extraction & Olivie Encoders -->
+        <div class="m3-card finetune-news-card is-news-active" id="finetune-news-lab-card">
+          <div class="ft-news-header">
+            <div>
+              <div class="finetune-title-row">
+                <span class="step-num-badge">3</span>
+                <h3 class="card-title">Same-Day &amp; Multi-Day News Link Extractor &amp; Olivie Multimodal Encoders</h3>
+                <span class="tonal-badge badge-blue" id="ft-news-mode-status-badge">Active in Modes 3 &amp; 4 · 1-Click Ready</span>
+              </div>
+              <p class="card-subtitle">
+                Gathers date-aligned financial, macro, regulatory &amp; venue headlines with clickable source links, enforces strict causal exchange receipt gating, and computes Olivie's 4 multimodal representations
+              </p>
+            </div>
+            <div class="ft-news-controls">
+              <label class="ft-live-toggle" for="finetune-fetch-live-toggle" title="Attempt 2.0s CORS-safe live feed fetch before merging historical archive">
+                <input type="checkbox" id="finetune-fetch-live-toggle" />
+                <span>Live Public RSS Probe</span>
+              </label>
+              <button type="button" class="m3-tonal-btn" id="extract-news-now-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 0 0 18M12 3a14.5 14.5 0 0 1 0 18" stroke-linecap="round" />
+                </svg>
+                <span id="extract-news-btn-label">Extract &amp; Encode News Links Now</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 4-Stage Olivie News Pipeline Diagram Strip -->
+          <div class="ft-news-pipeline-strip" id="finetune-news-pipeline-strip" aria-label="Four-stage causal news encoding pipeline">
+            <div class="ft-pipe-stage">
+              <span class="ft-pipe-step">Stage 1</span>
+              <strong class="ft-pipe-title">1. Day &amp; Exchange As-Of Clock</strong>
+              <span class="ft-pipe-sub">UTC trading session bounds &amp; monotone <code>ExchangeAsOfIndex</code></span>
+            </div>
+            <div class="ft-pipe-arrow" aria-hidden="true">→</div>
+            <div class="ft-pipe-stage">
+              <span class="ft-pipe-step">Stage 2</span>
+              <strong class="ft-pipe-title">2. News Link Gatherer</strong>
+              <span class="ft-pipe-sub">SEC, Fed/BLS, Reuters, CoinDesk, BitMEX &amp; custom RSS/JSONL URLs</span>
+            </div>
+            <div class="ft-pipe-arrow" aria-hidden="true">→</div>
+            <div class="ft-pipe-stage is-gate">
+              <span class="ft-pipe-step">Stage 3</span>
+              <strong class="ft-pipe-title">3. Causal Receipt Gate (<code>receipt &lt;= as_of</code>)</strong>
+              <span class="ft-pipe-sub">Quarantines post-close items so zero future text leaks intraday</span>
+            </div>
+            <div class="ft-pipe-arrow" aria-hidden="true">→</div>
+            <div class="ft-pipe-stage is-encoders">
+              <span class="ft-pipe-step">Stage 4</span>
+              <strong class="ft-pipe-title">4. Olivie Best Encoders</strong>
+              <span class="ft-pipe-sub"><code>Domain-24</code> · <code>Macro-Mood-96</code> · <code>N6 FiLM γ/β</code> · <code>Hawkes Kernel</code></span>
+            </div>
+          </div>
+
+          <!-- Collapsible Custom News URLs / JSONL / RSS Input -->
+          <details class="ft-custom-news-details" id="finetune-custom-news-details">
+            <summary class="ft-custom-news-summary">
+              <span>+ Add Custom News URLs / JSONL / RSS Headlines (Optional)</span>
+              <span class="aux-file-indicator mono" id="ft-custom-news-indicator">Archive + Auto</span>
+            </summary>
+            <div class="ft-custom-news-body">
+              <textarea
+                id="finetune-custom-news-input"
+                class="m3-textarea mono"
+                rows="3"
+                placeholder="Paste URL | Headline lines, JSONL objects ({&quot;url&quot;: &quot;https://...&quot;, &quot;title&quot;: &quot;...&quot;, &quot;receipt_utc&quot;: &quot;...&quot;}), or RSS XML..."
+                aria-label="Custom news URLs, JSONL records, or RSS XML"
+              ></textarea>
+              <div class="sample-headline-chips">
+                <button type="button" class="tonal-action-chip" data-ft-news-sample="sec_etf">+ SEC Spot BTC Filing Link</button>
+                <button type="button" class="tonal-action-chip" data-ft-news-sample="fed_fomc">+ Federal Reserve FOMC Statement Link</button>
+                <button type="button" class="tonal-action-chip" data-ft-news-sample="post_close_test">+ Post-Close Receipt Exclusion Test</button>
+                <button type="button" class="tonal-action-chip is-muted" data-ft-news-sample="clear">Clear</button>
+              </div>
+            </div>
+          </details>
+
+          <!-- Per-Day Encoder Summary Strip -->
+          <div class="ft-news-days-strip" id="finetune-news-days-strip" aria-label="Per-day multimodal news encoder summary">
+            <!-- Populated by finetune-ui.js -->
+          </div>
+
+          <!-- Cross-Day Hawkes Mood & Shock Trajectory Chart (Mode 4 / Multi-Day + Single-Day Pulse) -->
+          <div class="ft-hawkes-chart-box" id="finetune-hawkes-chart-box">
+            <div class="ft-subchart-header">
+              <div>
+                <h4 class="chart-title" id="finetune-hawkes-title">Cross-Day Hawkes Narrative Carry &amp; Macro-Mood-96 Trajectory</h4>
+                <p class="chart-subtitle" id="finetune-hawkes-subtitle">
+                  Exponential Hawkes intensity <code>I(t) = Σ s_k exp(-κ(t - t_k))</code>, mood polarity, and volatility shock clusters
+                </p>
+              </div>
+              <div class="ft-hawkes-badges" id="finetune-hawkes-badges"></div>
+            </div>
+            <div class="ft-svg-stage">
+              <svg
+                id="finetune-hawkes-svg"
+                class="ft-responsive-svg"
+                viewBox="0 0 760 196"
+                role="img"
+                aria-label="Hawkes narrative carry and mood trajectory chart"
+              ></svg>
+            </div>
+          </div>
+
+          <!-- Live Gathered & Processed News Links Ledger -->
+          <div class="ft-news-table-section">
+            <div class="ft-subtable-header">
+              <span class="section-overline">Live Gathered &amp; Causally Encoded News Links Ledger</span>
+              <span class="rows-showing-count mono" id="finetune-news-count-badge">0 articles</span>
+            </div>
+            <div class="table-scroll-container ft-news-table-scroll">
+              <table class="m3-data-table ft-news-table" id="finetune-news-links-table" aria-label="Gathered and encoded news links ledger">
+                <thead>
+                  <tr>
+                    <th scope="col">Headline &amp; Clickable Source Link</th>
+                    <th scope="col">Trading Day</th>
+                    <th scope="col">Published → Exchange Receipt (UTC)</th>
+                    <th scope="col">Causal Receipt Gate</th>
+                    <th class="num-th" scope="col">Sentiment &amp; Shock σ</th>
+                    <th class="num-th" scope="col">Norm &amp; N6 FiLM (γ, β)</th>
+                  </tr>
+                </thead>
+                <tbody id="finetune-news-links-tbody">
+                  <!-- Populated by finetune-ui.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Fine-Tuning Convergence & Anti-Overfit Diagnostics Card -->
+        <div class="m3-card finetune-diag-card" id="finetune-diagnostics-card">
+          <div class="ft-diag-header">
+            <div>
+              <div class="finetune-title-row">
+                <span class="step-num-badge">4</span>
+                <h3 class="card-title">Fine-Tuning Convergence &amp; Anti-Overfit Diagnostics</h3>
+                <span class="tonal-badge badge-pos" id="ft-overfit-guard-badge">✓ Overfit Guard Passed</span>
+                <span class="tonal-badge badge-pos" id="ft-causal-audit-badge">✓ Causal Audit Passed</span>
+              </div>
+              <p class="card-subtitle">
+                Purged validation trajectory, Empirical-Bayes retention <code>θ_final = (1 − α)θ₀ + α θ_fit</code>, and adapted parameter shifts
+              </p>
+            </div>
+            <div class="ft-diag-kpis" id="finetune-diag-kpis">
+              <span class="telemetry-pill mono" id="ft-diag-alpha">EB Retention α = —</span>
+              <span class="telemetry-pill mono" id="ft-diag-lambda">λ = —</span>
+              <span class="telemetry-pill mono" id="ft-diag-dof">Eff. DoF = —</span>
+              <span class="telemetry-pill is-warm mono" id="ft-diag-val-pnl">Val Δ = — BTC</span>
+              <span class="telemetry-pill mono" id="ft-bundle-sha-badge">Weights SHA: —</span>
+            </div>
+          </div>
+
+          <div class="finetune-diag-grid">
+            <div class="ft-loss-chart-pane">
+              <div class="ft-subchart-header">
+                <div>
+                  <h4 class="chart-title">Train vs Purged-Validation Loss &amp; Validation BTC PnL</h4>
+                  <p class="chart-subtitle">Chronological out-of-fold validation selects shrinkage retention α</p>
+                </div>
+                <div class="chart-legend-inline">
+                  <span class="legend-item"><span class="series-swatch swatch-base"></span>Train Loss</span>
+                  <span class="legend-item"><span class="series-swatch swatch-comb"></span>Purged Val Loss</span>
+                  <span class="legend-item"><span class="series-swatch swatch-delay"></span>Val PnL (BTC)</span>
+                </div>
+              </div>
+              <div class="ft-svg-stage">
+                <svg
+                  id="finetune-loss-curve-svg"
+                  class="ft-responsive-svg"
+                  viewBox="0 0 680 228"
+                  role="img"
+                  aria-label="Train versus purged validation loss and PnL convergence chart"
+                ></svg>
+              </div>
+              <div class="ft-audit-notes-list" id="finetune-audit-notes"></div>
+            </div>
+
+            <div class="ft-deltas-pane">
+              <div class="ft-subtable-header">
+                <span class="section-overline">Adapted Parameter Deltas (<code>θ₀ → θ*</code>)</span>
+                <span class="mono ft-small-muted" id="ft-deltas-count-label">Warm-Started Heads</span>
+              </div>
+              <div class="table-scroll-container ft-deltas-scroll">
+                <table class="m3-data-table ft-deltas-table" id="finetune-param-deltas-table" aria-label="Adapted model parameter deltas">
+                  <thead>
+                    <tr>
+                      <th scope="col">Parameter</th>
+                      <th scope="col">Group</th>
+                      <th class="num-th" scope="col">Pretrained (θ₀)</th>
+                      <th class="num-th" scope="col">Fine-Tuned (θ*)</th>
+                      <th class="num-th" scope="col">Δ Shift</th>
+                    </tr>
+                  </thead>
+                  <tbody id="finetune-param-deltas-tbody">
+                    <!-- Populated by finetune-ui.js -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Target Evaluation Day Upload & Synchronous Side-by-Side Prediction (#finetune-predict-card) -->
+        <div class="m3-card finetune-predict-card" id="finetune-predict-card">
+          <div class="ft-predict-header">
+            <div>
+              <div class="finetune-title-row">
+                <span class="step-num-badge">5</span>
+                <h3 class="card-title">Target Evaluation Day Upload &amp; Side-by-Side A/B Replay</h3>
+                <span class="tonal-badge badge-pos" id="finetune-disjoint-badge">✓ Strictly Disjoint Day</span>
+              </div>
+              <p class="card-subtitle">
+                Upload any target market day (or load the disjoint holdout session) to compare Pretrained Base vs Best Fine-Tuned Model across all 4 stress scenarios
+              </p>
+            </div>
+            <button type="button" class="m3-tonal-btn" id="promote-finetuned-studio-btn">
+              <span>Promote Fine-Tuned Model to Run Day Studio →</span>
+            </button>
+          </div>
+
+          <div class="finetune-predict-grid">
+            <!-- Left: Stylish Light-Blue Dashed Target Evaluation Upload Zone (#finetune-eval-dropzone) -->
+            <div class="ft-eval-upload-col">
+              <div
+                class="upload-dropzone"
+                id="finetune-eval-dropzone"
+                tabindex="0"
+                role="button"
+                aria-label="Upload target evaluation day file (.npz, .gz, .txt.gz) to predict with fine-tuned model"
+              >
+                <input
+                  type="file"
+                  id="finetune-eval-file"
+                  class="sr-only-input"
+                  accept=".npz,.gz,.txt.gz,.txt,.csv,.json,application/gzip,application/octet-stream"
+                />
+                <div class="dropzone-empty" id="finetune-eval-dropzone-empty">
+                  <div class="dropzone-icon-badge" aria-hidden="true">
+                    <svg class="dropzone-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M7 18a4.5 4.5 0 0 1-.88-8.91A6 6 0 0 1 17.8 7.5 4 4 0 0 1 18.5 15.4" />
+                      <path d="M12 13v8m0-8-3.2 3.2M12 13l3.2 3.2" />
+                    </svg>
+                  </div>
+                  <div class="dropzone-copy">
+                    <span class="dropzone-headline">
+                      Upload Any Target Day to Predict with Best Fine-Tuned Model
+                    </span>
+                    <span class="dropzone-subtitle" id="finetune-eval-dropzone-sub">
+                      Drop target <code>.txt.gz</code> / <code>.npz</code> session or use the disjoint 2024-09-19 holdout preset below
+                    </span>
+                  </div>
+                  <div class="dropzone-format-pills">
+                    <span class="format-pill mono">.txt.gz</span>
+                    <span class="format-pill mono">.npz</span>
+                    <span class="format-pill format-pill-cap">Disjointness Checked</span>
+                  </div>
+                </div>
+
+                <div class="dropzone-selected" id="finetune-eval-dropzone-selected" hidden>
+                  <div class="dropzone-filled-inner">
+                    <div class="selected-file-info">
+                      <div class="selected-file-badge" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                          <path d="M14 2v6h6" />
+                          <path d="m9 15 2 2 4-4" />
+                        </svg>
+                      </div>
+                      <div class="selected-file-meta">
+                        <span class="selected-file-eyebrow">Target Evaluation Day</span>
+                        <span class="selected-file-name" id="finetune-eval-file-name">target_day.txt.gz</span>
+                        <span class="selected-file-size" id="finetune-eval-file-size">0 KB</span>
+                      </div>
+                    </div>
+                    <div class="selected-file-actions">
+                      <button type="button" class="m3-tonal-btn btn-sm" id="finetune-replace-eval-btn">Replace</button>
+                      <button type="button" class="chip-clear-btn" id="finetune-clear-eval-btn" aria-label="Clear target evaluation file">×</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ft-eval-presets-row">
+                <button
+                  type="button"
+                  class="m3-tonal-btn btn-sm is-selected-preset"
+                  id="ft-load-holdout-btn"
+                  data-eval-preset="preset_eval_unseen_day"
+                >
+                  Load Disjoint Holdout Day (2024-09-19)
+                </button>
+                <button
+                  type="button"
+                  class="m3-outlined-btn btn-sm"
+                  id="ft-test-overlap-btn"
+                  data-eval-preset="preset_1day_fit"
+                  title="Evaluate on training day 2024-09-17 to verify train/eval overlap warning guard"
+                >
+                  Test Overlap Guard (2024-09-17)
+                </button>
+              </div>
+
+              <button type="button" class="m3-filled-btn ft-run-primary-btn" id="run-finetune-predict-btn">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z" />
+                </svg>
+                <span id="run-finetune-predict-label">Run Fine-Tuned Model on Target Day</span>
+              </button>
+
+              <div class="ft-eval-session-meta mono" id="finetune-eval-session-meta">
+                Target Session: 2024-09-19 · Disjoint from training set
+              </div>
+            </div>
+
+            <!-- Right: Side-by-Side 4-Scenario Comparison & Dual Equity Curve SVG -->
+            <div class="ft-eval-results-col">
+              <div class="ft-overlap-banner" id="finetune-overlap-banner" hidden role="alert"></div>
+
+              <div class="table-scroll-container ft-ab-table-scroll">
+                <table class="m3-data-table ft-ab-table" id="finetune-ab-comparison-table" aria-label="Side-by-side pretrained versus fine-tuned scenario comparison">
+                  <thead>
+                    <tr>
+                      <th scope="col">Model Variant</th>
+                      <th class="num-th" scope="col">Base (BTC)</th>
+                      <th class="num-th" scope="col">Stress (BTC)</th>
+                      <th class="num-th" scope="col">2× Fee (BTC)</th>
+                      <th class="num-th" scope="col">Latency (BTC)</th>
+                      <th class="num-th" scope="col">Sum4 Total (BTC)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="finetune-predict-tbody">
+                    <!-- Populated by finetune-ui.js -->
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="ft-equity-chart-box">
+                <div class="ft-subchart-header">
+                  <div>
+                    <h4 class="chart-title">Intraday Cumulative BTC Equity Curve (Target Evaluation Day)</h4>
+                    <p class="chart-subtitle">Pretrained Base (dashed) vs Best Fine-Tuned Model (solid) flat-to-flat [0, 0] replay</p>
+                  </div>
+                  <div class="chart-legend-inline">
+                    <span class="legend-item"><span class="ft-line-swatch is-dashed"></span>Pretrained Base</span>
+                    <span class="legend-item"><span class="ft-line-swatch is-solid"></span>Best Fine-Tuned</span>
+                  </div>
+                </div>
+                <div class="ft-svg-stage">
+                  <svg
+                    id="finetune-equity-curve-svg"
+                    class="ft-responsive-svg"
+                    viewBox="0 0 760 228"
+                    role="img"
+                    aria-label="Dual intraday cumulative BTC equity curve comparing pretrained base and fine-tuned model"
+                  ></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: ALL-METHODS BENCHMARK                                        -->
     <!-- =================================================================== -->
     <section
       id="panel-benchmarks"
@@ -1472,6 +2269,85 @@
     </section>
   </main>
 
+  <!-- Google Material 3 Sticky Mobile Bottom Navigation Bar (<= 768px) -->
+  <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Mobile workspace sections">
+    <button
+      type="button"
+      class="mobile-nav-item is-active"
+      data-mobile-tab="studio"
+      aria-current="page"
+      aria-label="Run Day Studio"
+    >
+      <span class="mobile-nav-pill" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="6 4 20 12 6 20 6 4" stroke-linejoin="round" />
+        </svg>
+      </span>
+      <span class="mobile-nav-label">Studio</span>
+    </button>
+
+    <button
+      type="button"
+      class="mobile-nav-item"
+      data-mobile-tab="finetune"
+      aria-label="Online Fine-Tune and News Lab"
+    >
+      <span class="mobile-nav-pill" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 3v3.5M12 17.5V21M4.93 4.93l2.47 2.47M16.6 16.6l2.47 2.47M3 12h3.5M17.5 12H21M4.93 19.07l2.47-2.47M16.6 7.4l2.47-2.47" stroke-linecap="round" />
+          <circle cx="12" cy="12" r="3.2" />
+        </svg>
+      </span>
+      <span class="mobile-nav-label">Fine-Tune</span>
+    </button>
+
+    <button
+      type="button"
+      class="mobile-nav-item"
+      data-mobile-tab="benchmarks"
+      aria-label="All-Methods Benchmark"
+    >
+      <span class="mobile-nav-pill" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 5h18M3 10h18M3 15h18M3 20h18" stroke-linecap="round" />
+        </svg>
+      </span>
+      <span class="mobile-nav-label">Benchmarks</span>
+    </button>
+
+    <button
+      type="button"
+      class="mobile-nav-item"
+      data-mobile-tab="forecast"
+      aria-label="Next-Day Probabilistic Forecast"
+    >
+      <span class="mobile-nav-pill" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 17l5-5 4 3 8-9" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M16 6h4v4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </span>
+      <span class="mobile-nav-label">Forecast</span>
+    </button>
+
+    <button
+      type="button"
+      class="mobile-nav-item"
+      data-mobile-tab="architecture"
+      aria-label="Fast Server Architecture"
+    >
+      <span class="mobile-nav-pill" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="4" width="18" height="6" rx="1.5" />
+          <rect x="3" y="14" width="18" height="6" rx="1.5" />
+          <circle cx="7" cy="7" r="1" fill="currentColor" />
+          <circle cx="7" cy="17" r="1" fill="currentColor" />
+        </svg>
+      </span>
+      <span class="mobile-nav-label">Server</span>
+    </button>
+  </nav>
+
   <!-- Caveat / Provenance Popover Modal (for clicking row info badges) -->
   <div class="popover-backdrop" id="caveat-modal-backdrop" hidden>
     <div class="m3-dialog" role="dialog" aria-modal="true" aria-labelledby="caveat-dialog-title">
@@ -1484,6 +2360,7 @@
   </div>
 
   <script src="./static/method-architectures.js" defer></script>
+  <script src="./static/finetune-ui.js" defer></script>
   <script src="./static/app.js" defer></script>
 </body>
 </html>
