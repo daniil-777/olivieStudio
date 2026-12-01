@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img">
+  <title>Card 36 Architecture: Autodrive Tier L Unsupervised Fast Stack</title>
+  <desc>Equal10 perception plus causal BookClock isotonic MOC recalibration and a fixed +0.50 bp margin shift without the 5-copy shadow fleet.</desc>
+  <defs>
+    <style>
+      text { font-family: 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#475569"/></marker><marker id="arr-blue" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1A73E8"/></marker><marker id="arr-purple" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#9334E6"/></marker><marker id="arr-green" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1E8E3E"/></marker><marker id="arr-amber" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#E37400"/></marker><marker id="arr-red" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#C5221F"/></marker><marker id="arr-navy" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#174EA6"/></marker>
+  </defs>
+  <rect x="2" y="2" width="956" height="356" rx="16" fill="#F8FAFD" stroke="#DCE3EE" stroke-width="1.5"/>
+  <line x1="18" y1="44" x2="942" y2="44" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="20" y="27.5" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Card 36 · Autodrive Tier L — Equal10 + Causal Isotonic MOC + Constant +0.50 bp Margin</text>
+  <rect x="697.8" y="11" width="244.2" height="24" rx="12" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.2"/>
+  <text x="819.9" y="26.5" font-size="10.0" font-weight="700" fill="#0D652D" text-anchor="middle">Shipped Fast Tier · L26 1s: +20.41 BTC</text>
+  <rect x="22.0" y="100.0" width="174.0" height="124.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6"/>
+  <circle cx="35.0" cy="113.0" r="9.5" fill="#1A73E8"/>
+  <text x="35.0" y="116.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="109.0" y="139.8" font-size="11.5" font-weight="700" fill="#174EA6" text-anchor="middle">Equal10 Model Bank</text>
+  <text x="109.0" y="152.8" font-size="9.8" font-weight="500" fill="#334155" text-anchor="middle">9 Neural/DE + tree_lin</text>
+  <text x="109.0" y="165.8" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">42 MB Safetensors</text>
+  <text x="109.0" y="178.8" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">Uniform 1/10 Average</text>
+  <text x="109.0" y="191.8" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">[N x 74] Raw Volatility</text>
+  <path d="M 196 162 L 234 162" fill="none" stroke="#1A73E8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+  <rect x="236.0" y="106.0" width="162.0" height="112.0" rx="12.0" fill="#F1F5F9" stroke="#64748B" stroke-width="1.6"/>
+  <circle cx="249.0" cy="119.0" r="9.5" fill="#64748B"/>
+  <text x="249.0" y="122.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="317.0" y="146.3" font-size="11.2" font-weight="700" fill="#1E293B" text-anchor="middle">Frozen 6-Block</text>
+  <text x="317.0" y="159.3" font-size="9.8" font-weight="500" fill="#334155" text-anchor="middle">JointLeverageCalibrator</text>
+  <text x="317.0" y="172.3" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">s_5ms, s_50ms Slopes</text>
+  <text x="317.0" y="185.3" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">Base Touch Signal e1</text>
+  <path d="M 398 162 L 436 162" fill="none" stroke="#1E8E3E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+  <rect x="438.0" y="76.0" width="224.0" height="162.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.6"/>
+  <circle cx="451.0" cy="89.0" r="9.5" fill="#1E8E3E"/>
+  <text x="451.0" y="92.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="550.0" y="128.3" font-size="11.5" font-weight="700" fill="#0D652D" text-anchor="middle">Causal Monotone Map (MOC)</text>
+  <text x="550.0" y="141.3" font-size="9.8" font-weight="500" fill="#334155" text-anchor="middle">25 Quantile Bins + PAVA</text>
+  <text x="550.0" y="154.3" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle"></text>
+  <text x="550.0" y="167.3" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle"></text>
+  <text x="550.0" y="180.3" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle"></text>
+  <text x="550.0" y="193.3" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">Supported Firewall + Flat Tail</text>
+  <rect x="476.0" y="134.0" width="148.0" height="46.0" rx="6" fill="#FFFFFF" stroke="#A8DAB5" stroke-width="1.1"/>
+  <line x1="482.0" y1="172.0" x2="618.0" y2="172.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <line x1="527.8" y1="140.0" x2="527.8" y2="174.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <polyline points="484.0,170.0 513.0,169.0 538.2,163.9 561.8,154.2 588.5,147.0 616.0,146.0" fill="none" stroke="#1E8E3E" stroke-width="2.1"/>
+  <rect x="438.0" y="260.0" width="224.0" height="54.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <text x="550.0" y="276.3" font-size="10.5" font-weight="700" fill="#0D652D" text-anchor="middle">Matured 30s Touch Outcomes</text>
+  <text x="550.0" y="290.8" font-size="9.3" font-weight="500" fill="#334155" text-anchor="middle">BookClock &gt;= 31s · Refresh 10s</text>
+  <text x="550.0" y="305.3" font-size="9.3" font-weight="500" fill="#334155" text-anchor="middle">In-Day Update Adds +3.01 BTC vs Static</text>
+  <path d="M 550 260 L 550 240" fill="none" stroke="#1E8E3E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,4" marker-end="url(#arr-green)"/>
+  <path d="M 662 162 L 704 162" fill="none" stroke="#E37400" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-amber)"/>
+  <circle cx="720.0" cy="162.0" r="15.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.8"/>
+  <text x="720.0" y="166.5" font-size="13.5" font-weight="700" fill="#B06000" text-anchor="middle">⊕</text>
+  <rect x="667.0" y="112.0" width="106.0" height="20.0" rx="10" fill="#FEF7E0" stroke="#E37400" stroke-width="1.1"/>
+  <text x="720.0" y="125.6" font-size="9.8" font-weight="600" fill="#B06000" text-anchor="middle">+0.50 bp Shift</text>
+  <rect x="661.0" y="194.0" width="118.0" height="20.0" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.1"/>
+  <text x="720.0" y="207.6" font-size="9.8" font-weight="600" fill="#1E293B" text-anchor="middle">No 5-Copy Fleet</text>
+  <path d="M 735 162 L 778 162" fill="none" stroke="#174EA6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-navy)"/>
+  <rect x="780.0" y="96.0" width="160.0" height="132.0" rx="12.0" fill="#174EA6" stroke="#0D3B82" stroke-width="1.6"/>
+  <circle cx="793.0" cy="109.0" r="9.5" fill="#FFFFFF"/>
+  <text x="793.0" y="112.5" font-size="10.5" font-weight="700" fill="#0D3B82" text-anchor="middle">4</text>
+  <text x="860.0" y="133.3" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Single Direct HJB</text>
+  <text x="860.0" y="146.3" font-size="10.0" font-weight="500" fill="#FFFFFF" text-anchor="middle">RationalHJBController</text>
+  <text x="860.0" y="159.3" font-size="9.6" font-weight="500" fill="#FFFFFF" text-anchor="middle">2.07 ms / Event</text>
+  <text x="860.0" y="172.3" font-size="9.6" font-weight="500" fill="#FFFFFF" text-anchor="middle">388 ms Warm Studio</text>
+  <text x="860.0" y="185.3" font-size="9.8" font-weight="500" fill="#FFFFFF" text-anchor="middle">L26 1s: +20.41 BTC</text>
+  <text x="860.0" y="198.3" font-size="9.8" font-weight="500" fill="#FFFFFF" text-anchor="middle">Base: +10.54 BTC</text>
+  <path d="M 860 228 L 860 287 L 664 287" fill="none" stroke="#1E8E3E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,4" marker-end="url(#arr-green)"/>
+  <text x="768.0" y="279.0" font-size="9.6" font-weight="600" fill="#0D652D" text-anchor="middle">Venue Tape BookClock</text>
+  <rect x="22.0" y="334" width="12" height="12" rx="3" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2"/>
+  <text x="40.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Equal10 10-Family Input</text>
+  <rect x="252.0" y="334" width="12" height="12" rx="3" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.2"/>
+  <text x="270.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Causal 25-Bin PAVA MOC (+2.30 BTC)</text>
+  <rect x="482.0" y="334" width="12" height="12" rx="3" fill="#FEF7E0" stroke="#E37400" stroke-width="1.2"/>
+  <text x="500.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Constant +0.50 bp Hurdle</text>
+  <rect x="712.0" y="334" width="12" height="12" rx="3" fill="#174EA6" stroke="#0D3B82" stroke-width="1.2"/>
+  <text x="730.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Single-Pass Execution (No Shadow Fleet)</text>
+</svg>

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img">
+  <title>Card 43 Architecture: AdaptiveMethodSelector v2 Static Frozen Baseline</title>
+  <desc>Offline multi-fidelity screening, stationary-bootstrap MCS pruning, and clone-clustered Paired Empirical-Bayes weights frozen 100 percent after 2023-01-30.</desc>
+  <defs>
+    <style>
+      text { font-family: 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#475569"/></marker><marker id="arr-blue" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1A73E8"/></marker><marker id="arr-purple" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#9334E6"/></marker><marker id="arr-green" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1E8E3E"/></marker><marker id="arr-amber" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#E37400"/></marker><marker id="arr-red" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#C5221F"/></marker><marker id="arr-navy" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#174EA6"/></marker>
+  </defs>
+  <rect x="2" y="2" width="956" height="356" rx="16" fill="#F8FAFD" stroke="#DCE3EE" stroke-width="1.5"/>
+  <line x1="18" y1="44" x2="942" y2="44" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="20" y="27.5" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Card 43 · AdaptiveMethodSelector v2 Static — MCS + Paired-EB with Frozen Calibration</text>
+  <rect x="686.0" y="11" width="256.0" height="24" rx="12" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2"/>
+  <text x="814.0" y="26.5" font-size="10.0" font-weight="700" fill="#174EA6" text-anchor="middle">Shipped Static · 02-01: +1.91 BTC (4/4+)</text>
+  <rect x="18.0" y="56.0" width="548.0" height="256.0" rx="12" fill="#E8F0FE" fill-opacity="0.42" stroke="#1A73E8" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <text x="30.0" y="72.0" font-size="10.5" font-weight="700" fill="#174EA6" text-anchor="start">Phase A — Fit Day Only (2023-01-30 · 450s Purged Cross-Validation)</text>
+  <rect x="32.0" y="92.0" width="156.0" height="118.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6"/>
+  <circle cx="45.0" cy="105.0" r="9.5" fill="#1A73E8"/>
+  <text x="45.0" y="108.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="110.0" y="128.8" font-size="11.0" font-weight="700" fill="#174EA6" text-anchor="middle">Rung 0 -&gt; Rung 1</text>
+  <text x="110.0" y="141.8" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">Successive Halving</text>
+  <text x="110.0" y="154.8" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">&gt;=1 Per Pillar</text>
+  <text x="110.0" y="167.8" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">6-Block OOB + Clip</text>
+  <text x="110.0" y="180.8" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">[q_0.001, q_0.999]</text>
+  <path d="M 188 151 L 216 151" fill="none" stroke="#1E8E3E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+  <rect x="218.0" y="92.0" width="158.0" height="118.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.6"/>
+  <circle cx="231.0" cy="105.0" r="9.5" fill="#1E8E3E"/>
+  <text x="231.0" y="108.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="297.0" y="128.8" font-size="11.0" font-weight="700" fill="#0D652D" text-anchor="middle">Scenario MCS</text>
+  <text x="297.0" y="141.8" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">Bootstrap T_max</text>
+  <text x="297.0" y="154.8" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">alpha = 0.20 Prune</text>
+  <text x="297.0" y="167.8" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">5ms vs 50ms Slot</text>
+  <text x="297.0" y="180.8" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">1.15 vs 3.65 Hurdle</text>
+  <path d="M 376 151 L 404 151" fill="none" stroke="#9334E6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
+  <rect x="406.0" y="92.0" width="146.0" height="118.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6"/>
+  <circle cx="419.0" cy="105.0" r="9.5" fill="#9334E6"/>
+  <text x="419.0" y="108.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="479.0" y="128.8" font-size="10.8" font-weight="700" fill="#681DA8" text-anchor="middle">Paired-EB Weights</text>
+  <text x="479.0" y="141.8" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">Clone rho &gt;= 0.95</text>
+  <text x="479.0" y="154.8" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">Block-Demeaned JS</text>
+  <text x="479.0" y="167.8" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">+ 6-Part Linear Cal</text>
+  <text x="479.0" y="180.8" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">w_EB, s_0 Saved</text>
+  <rect x="52.0" y="236.0" width="480.0" height="20.0" rx="10" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.1"/>
+  <text x="292.0" y="249.6" font-size="9.8" font-weight="600" fill="#681DA8" text-anchor="middle">Paired Demeaning: s_tilde_{m,b} = s_{m,b} - sum_k pi_k s_{k,b} cancels 10x vol swings</text>
+  <rect x="52.0" y="270.0" width="480.0" height="20.0" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.1"/>
+  <text x="292.0" y="283.6" font-size="9.8" font-weight="600" fill="#1E293B" text-anchor="middle">Zero-Pickle safetensors + selection_report.json (PBO &amp; Deflated SR)</text>
+  <line x1="586.0" y1="58.0" x2="586.0" y2="312.0" stroke="#E37400" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <rect x="539.0" y="141.0" width="94.0" height="20.0" rx="10" fill="#FEF7E0" stroke="#E37400" stroke-width="1.1"/>
+  <text x="586.0" y="154.6" font-size="9.8" font-weight="600" fill="#B06000" text-anchor="middle">FROZEN</text>
+  <path d="M 552 182 L 620 182" fill="none" stroke="#E37400" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-amber)"/>
+  <rect x="608.0" y="56.0" width="334.0" height="256.0" rx="12" fill="#E6F4EA" fill-opacity="0.42" stroke="#1E8E3E" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <text x="620.0" y="72.0" font-size="10.5" font-weight="700" fill="#0D652D" text-anchor="start">Phase B — Post-Fit Stateless Replay</text>
+  <rect x="622.0" y="92.0" width="148.0" height="118.0" rx="12.0" fill="#F1F5F9" stroke="#64748B" stroke-width="1.6"/>
+  <circle cx="635.0" cy="105.0" r="9.5" fill="#64748B"/>
+  <text x="635.0" y="108.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="696.0" y="128.8" font-size="11.0" font-weight="700" fill="#1E293B" text-anchor="middle">Zero Online State</text>
+  <text x="696.0" y="141.8" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">recal_mode = &#x27;none&#x27;</text>
+  <text x="696.0" y="154.8" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">No BOA · No MOC</text>
+  <text x="696.0" y="167.8" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">Order-Invariant</text>
+  <text x="696.0" y="180.8" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">2.10 ms / Event</text>
+  <path d="M 770 151 L 794 151" fill="none" stroke="#174EA6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-navy)"/>
+  <rect x="796.0" y="92.0" width="132.0" height="118.0" rx="12.0" fill="#174EA6" stroke="#0D3B82" stroke-width="1.6"/>
+  <circle cx="809.0" cy="105.0" r="9.5" fill="#FFFFFF"/>
+  <text x="809.0" y="108.5" font-size="10.5" font-weight="700" fill="#0D3B82" text-anchor="middle">5</text>
+  <text x="862.0" y="128.8" font-size="11.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">4-Scen Policy</text>
+  <text x="862.0" y="141.8" font-size="9.8" font-weight="500" fill="#FFFFFF" text-anchor="middle">02-01: +1.91</text>
+  <text x="862.0" y="154.8" font-size="9.6" font-weight="500" fill="#FFFFFF" text-anchor="middle">(All 4 Pos!)</text>
+  <text x="862.0" y="167.8" font-size="9.8" font-weight="500" fill="#FFFFFF" text-anchor="middle">2-Day: +8.54</text>
+  <text x="862.0" y="180.8" font-size="9.8" font-weight="500" fill="#FFFFFF" text-anchor="middle">L26: +16.96</text>
+  <rect x="622.0" y="228.0" width="306.0" height="70.0" rx="12.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.6"/>
+  <text x="775.0" y="252.3" font-size="10.4" font-weight="700" fill="#B06000" text-anchor="middle">Clean Ablation vs Selector v2 Online</text>
+  <text x="775.0" y="266.8" font-size="9.3" font-weight="500" fill="#334155" text-anchor="middle">Proves +4.38 BTC of v41 L26 gain (+16.96 -&gt; +21.34)</text>
+  <text x="775.0" y="281.3" font-size="9.3" font-weight="500" fill="#334155" text-anchor="middle">comes strictly from causal online MOC adaptation</text>
+  <rect x="22.0" y="334" width="12" height="12" rx="3" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2"/>
+  <text x="40.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Purged Multi-Fidelity Search</text>
+  <rect x="252.0" y="334" width="12" height="12" rx="3" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.2"/>
+  <text x="270.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Econometric MCS Survival Set</text>
+  <rect x="482.0" y="334" width="12" height="12" rx="3" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.2"/>
+  <text x="500.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Paired James-Stein Shrinkage</text>
+  <rect x="712.0" y="334" width="12" height="12" rx="3" fill="#FEF7E0" stroke="#E37400" stroke-width="1.2"/>
+  <text x="730.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Frozen Barrier Isolates Online Lift</text>
+</svg>

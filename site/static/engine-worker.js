@@ -2802,20 +2802,35 @@
       const aCols = aSzArr && aSzArr.shape.length === 2 ? aSzArr.shape[1] : 1;
 
       const nRows = Math.min(recvD.length, bid0D.length, sprTicks.length);
+      if (nRows <= 0) {
+        throw new Error(`Day file ${cleanName} contains empty compact order-book arrays`);
+      }
       let cumRecvNs = 0.0;
       let cumBidTicks = 0.0;
       for (let i = 0; i < nRows; i += 1) {
-        cumRecvNs += recvD[i];
-        cumBidTicks += bid0D[i];
+        const rd = Number(recvD[i]);
+        const bd = Number(bid0D[i]);
+        if (!Number.isFinite(rd) || !Number.isFinite(bd)) continue;
+        cumRecvNs += rd;
+        cumBidTicks += bd;
         const b0 = cumBidTicks * tickSize;
-        const a0 = (cumBidTicks + sprTicks[i]) * tickSize;
-        const bSz0 = bSzArr ? bSzArr.data[i * bCols] : 25000.0;
-        const aSz0 = aSzArr ? aSzArr.data[i * aCols] : 25000.0;
+        const sprRaw = Number(sprTicks[i]);
+        const a0 = (cumBidTicks + Math.max(1.0, Number.isFinite(sprRaw) ? sprRaw : 1.0)) * tickSize;
+        const rawBs0 = bSzArr ? Number(bSzArr.data[i * bCols]) : 25000.0;
+        const rawAs0 = aSzArr ? Number(aSzArr.data[i * aCols]) : 25000.0;
+        const bSz0 = Number.isFinite(rawBs0) ? Math.max(rawBs0, 0.0) : 25000.0;
+        const aSz0 = Number.isFinite(rawAs0) ? Math.max(rawAs0, 0.0) : 25000.0;
         let bSum5 = 0.0;
         let aSum5 = 0.0;
         if (bSzArr && aSzArr) {
-          for (let k = 0; k < Math.min(5, bCols); k += 1) bSum5 += bSzArr.data[i * bCols + k];
-          for (let k = 0; k < Math.min(5, aCols); k += 1) aSum5 += aSzArr.data[i * aCols + k];
+          for (let k = 0; k < Math.min(5, bCols); k += 1) {
+            const v = Number(bSzArr.data[i * bCols + k]);
+            if (Number.isFinite(v) && v > 0.0) bSum5 += v;
+          }
+          for (let k = 0; k < Math.min(5, aCols); k += 1) {
+            const v = Number(aSzArr.data[i * aCols + k]);
+            if (Number.isFinite(v) && v > 0.0) aSum5 += v;
+          }
         } else {
           bSum5 = bSz0;
           aSum5 = aSz0;
@@ -2831,9 +2846,11 @@
         const trSide = parsed.get("bx_tr_side_label").data;
         const nTr = Math.min(trRecv.length, trSz.length, trSide.length);
         for (let i = 0; i < nTr; i += 1) {
+          const szVal = Number(trSz[i]);
+          if (!Number.isFinite(szVal) || szVal < 0.0) continue;
           const sec = nsOrTsToSecOfDay(trRecv[i], collector.originSec, i);
           const sgn = trSide[i] >= 0 ? 1.0 : -1.0;
-          collector.addTrade(sec, sgn * trSz[i], sgn);
+          collector.addTrade(sec, sgn * szVal, sgn);
         }
       }
 
@@ -2842,11 +2859,13 @@
 
     // Case 2: bid_px + ask_px or mid_price / mid_px arrays
     if ((parsed.has("bid_px") && parsed.has("ask_px")) || parsed.has("mid_price") || parsed.has("mid_px")) {
-      const tickSize = parsed.has("tick_size")
-        ? Math.max(0.01, parsed.get("tick_size").data[0] || inferTickSize(dayCode, 0))
-        : inferTickSize(dayCode, 0);
+      const rawTsVal = parsed.has("tick_size") ? Number(parsed.get("tick_size").data[0]) : NaN;
+      const tickSize =
+        Number.isFinite(rawTsVal) && rawTsVal > 0.0
+          ? Math.max(0.01, rawTsVal)
+          : inferTickSize(dayCode, 0);
       const collector = new SnapshotCollector(dayCode, tickSize);
-      const recvArr = parsed.get("recv_ns") || parsed.get("t") || null;
+      const recvArr = parsed.get("recv_ns") || parsed.get("t") || parsed.get("timestamp_ns") || null;
 
       if (parsed.has("bid_px") && parsed.has("ask_px")) {
         const bpObj = parsed.get("bid_px");
@@ -2857,7 +2876,10 @@
         const aCols = apObj.shape.length === 2 ? apObj.shape[1] : 1;
         const bsCols = bsObj && bsObj.shape.length === 2 ? bsObj.shape[1] : 1;
         const asCols = asObj && asObj.shape.length === 2 ? asObj.shape[1] : 1;
-        const nRows = bpObj.shape[0] || bpObj.data.length;
+        const nRows = bpObj.shape.length >= 1 ? bpObj.shape[0] : bpObj.data.length;
+        if (nRows <= 0) {
+          throw new Error(`Day file ${cleanName} contains empty bid_px/ask_px arrays`);
+        }
 
         // Match Python engine_runner.py: floating with median > 100 is USD, else integer ticks * tickSize
         const sampleCol = [];
@@ -2866,16 +2888,19 @@
           if (Number.isFinite(v)) sampleCol.push(v);
         }
         sampleCol.sort((a, b) => a - b);
-        const isUsd = bpObj.isFloating && arrayMedianSorted(sampleCol) > 100.0;
+        const isUsd = bpObj.isFloating && sampleCol.length > 0 && arrayMedianSorted(sampleCol) > 100.0;
         const pxMult = isUsd ? 1.0 : tickSize;
 
         for (let i = 0; i < nRows; i += 1) {
           const b0 = bpObj.data[i * bCols] * pxMult;
           const rawA0 = apObj.data[i * aCols] * pxMult;
-          const a0 = Math.max(rawA0, b0 + tickSize);
-          const bSz0 = bsObj ? bsObj.data[i * bsCols] : 20000.0;
-          const aSz0 = asObj ? asObj.data[i * asCols] : 20000.0;
-          const sec = recvArr
+          if (!Number.isFinite(b0) || b0 <= 0.0) continue;
+          const a0 = Number.isFinite(rawA0) ? Math.max(rawA0, b0 + tickSize) : b0 + tickSize;
+          const rawBs0 = bsObj ? Number(bsObj.data[i * bsCols]) : 20000.0;
+          const rawAs0 = asObj ? Number(asObj.data[i * asCols]) : 20000.0;
+          const bSz0 = Number.isFinite(rawBs0) ? Math.max(rawBs0, 0.0) : 20000.0;
+          const aSz0 = Number.isFinite(rawAs0) ? Math.max(rawAs0, 0.0) : 20000.0;
+          const sec = recvArr && i < recvArr.data.length
             ? nsOrTsToSecOfDay(recvArr.data[i], collector.originSec, i)
             : 300.0 + (85560.0 * i) / Math.max(nRows - 1, 1);
           const imb = bSz0 + aSz0 > 0.0 ? (bSz0 - aSz0) / (bSz0 + aSz0) : 0.0;
@@ -2884,10 +2909,13 @@
       } else {
         const mObj = parsed.get("mid_price") || parsed.get("mid_px");
         const nRows = mObj.data.length;
+        if (nRows <= 0) {
+          throw new Error(`Day file ${cleanName} contains empty mid_price array`);
+        }
         for (let i = 0; i < nRows; i += 1) {
           const mid = mObj.data[i];
           if (Number.isFinite(mid) && mid > 0.0) {
-            const sec = recvArr
+            const sec = recvArr && i < recvArr.data.length
               ? nsOrTsToSecOfDay(recvArr.data[i], collector.originSec, i)
               : 300.0 + (85560.0 * i) / Math.max(nRows - 1, 1);
             collector.addBook(sec, mid - 0.5 * tickSize, mid + 0.5 * tickSize, 25000.0, 25000.0, 0.0);
@@ -2901,7 +2929,11 @@
     // Case 3: Feature matrix bundle (`x` or `features`)
     if (parsed.has("x") || parsed.has("features")) {
       const fObj = parsed.get("x") || parsed.get("features");
-      const nRows = clamp(fObj.shape[0] || 480, 120, 2400);
+      const rawNRows = fObj.shape.length >= 1 ? fObj.shape[0] : fObj.data.length;
+      if (rawNRows <= 0 || fObj.data.length === 0) {
+        throw new Error(`Day file ${cleanName} contains empty feature matrix`);
+      }
+      const nRows = clamp(rawNRows, 120, 2400);
       const cols = fObj.shape.length >= 2 ? fObj.shape[1] : 1;
       const tickSize = inferTickSize(dayCode, 0);
       const collector = new SnapshotCollector(dayCode, tickSize);
@@ -3463,30 +3495,35 @@
       );
     }
 
-    // Summary-dictionary fallback (matches model_selector.py lines 536-585)
+    // Summary-dictionary fallback (matches model_selector.py lines 536-585, preserving explicit 0.0 values)
     const ds = daySummary && typeof daySummary === "object" ? daySummary : {};
-    const sp = clamp(Number(ds.median_spread_bps || 0.35), 0.002, 50.0);
-    const rv = Math.max(0.5, Number(ds.realized_vol_bps || 180.0));
+    const finiteOr = (val, defVal) => {
+      if (val === undefined || val === null || val === "" || typeof val === "boolean") return defVal;
+      const n = Number(val);
+      return Number.isFinite(n) ? n : defVal;
+    };
+    const sp = clamp(finiteOr(ds.median_spread_bps, 0.35), 0.002, 50.0);
+    const rv = Math.max(0.5, finiteOr(ds.realized_vol_bps, 180.0));
 
     const hrBv =
       ds.hourly_bipower_vol_bps !== undefined && ds.hourly_bipower_vol_bps !== null
-        ? clamp(Number(ds.hourly_bipower_vol_bps), 0.1, 500.0)
+        ? clamp(finiteOr(ds.hourly_bipower_vol_bps, rv / Math.sqrt(24.0)), 0.1, 500.0)
         : clamp(rv / Math.sqrt(24.0), 0.1, 500.0);
 
     let tBind;
     if (ds.tick_binding_ratio !== undefined && ds.tick_binding_ratio !== null) {
-      tBind = clamp(Number(ds.tick_binding_ratio), 0.0, 1.0);
+      tBind = clamp(finiteOr(ds.tick_binding_ratio, 0.5), 0.0, 1.0);
     } else if (ds.tick_binding_fraction !== undefined && ds.tick_binding_fraction !== null) {
-      tBind = clamp(Number(ds.tick_binding_fraction), 0.0, 1.0);
+      tBind = clamp(finiteOr(ds.tick_binding_fraction, 0.5), 0.0, 1.0);
     } else {
       tBind = 1.0 / (1.0 + Math.exp(clamp(2.2 * (sp - 0.85), -20.0, 20.0)));
     }
 
     let jShare;
     if (ds.jump_variation_share !== undefined && ds.jump_variation_share !== null) {
-      jShare = clamp(Number(ds.jump_variation_share), 0.0, 1.0);
+      jShare = clamp(finiteOr(ds.jump_variation_share, 0.14), 0.0, 1.0);
     } else if (ds.jump_burst_fraction !== undefined && ds.jump_burst_fraction !== null) {
-      jShare = clamp(Number(ds.jump_burst_fraction), 0.0, 1.0);
+      jShare = clamp(finiteOr(ds.jump_burst_fraction, 0.14), 0.0, 1.0);
     } else {
       const regLbl = String(ds.regime_label || "").trim().toLowerCase();
       let baseJ = 0.07 + 0.24 / (1.0 + Math.exp(-clamp((rv - 235.0) / 28.0, -20.0, 20.0)));
@@ -3496,10 +3533,11 @@
       jShare = clamp(baseJ, 0.0, 1.0);
     }
 
-    const ofiP = clamp(Number(ds.ofi_persistence ?? ds.sign_autocorr ?? 0.18) || 0.18, -1.0, 1.0);
+    const rawOfi = ds.ofi_persistence !== undefined && ds.ofi_persistence !== null ? ds.ofi_persistence : ds.sign_autocorr;
+    const ofiP = clamp(finiteOr(rawOfi, 0.18), -1.0, 1.0);
     let dualF;
     if (ds.dual_venue_complete !== undefined && ds.dual_venue_complete !== null) {
-      dualF = Number(ds.dual_venue_complete) >= 0.5 ? 1.0 : 0.0;
+      dualF = finiteOr(ds.dual_venue_complete, 0.0) >= 0.5 ? 1.0 : 0.0;
     } else {
       dualF = inferDualVenueCompleteFromKind(effSk) ? 1.0 : 0.0;
     }
@@ -3513,7 +3551,7 @@
       dual_venue_complete: dualF,
       causal_prefix_only: false,
       prefix_events_used: 0,
-      total_events: Math.floor(Number(ds.n_events || 0)),
+      total_events: Math.max(0, Math.floor(finiteOr(ds.n_events, 0))),
       warmup_fraction: Number(warmupFraction),
     };
   }
@@ -4241,6 +4279,9 @@
 
     if (promotedBundle) {
       const ftEng = ensureFinetuneEngine();
+      if (promotedBundle.bundle_id) {
+        promotedFinetunedBundles.set(promotedBundle.bundle_id, promotedBundle);
+      }
       const tFt0 = performance.now();
       if (!silentBoot) {
         emitStage(reqId, "ingest", 1, 20, `Ingesting session for promoted fine-tuned model (${promotedBundle.bundle_id})...`, null);
@@ -4259,20 +4300,36 @@
       });
       const ftSc = predRes.finetuned_scenarios;
       const ec = predRes.equity_curve;
+      const evalDs = predRes.eval_day_summary || {};
       const totalMsFt = roundDec(Math.max(1.5, performance.now() - tFt0), 3);
-      const nEv = Math.max(1, predRes.eval_rows || 960);
-      const midOpen = ec.mid_price.length > 0 ? ec.mid_price[0] : 58500.0;
-      const midClose = ec.mid_price.length > 0 ? ec.mid_price[ec.mid_price.length - 1] : 58500.0;
+      const nEv = Math.max(1, predRes.eval_rows || evalDs.n_events || 960);
+      const midOpen =
+        evalDs.mid_open !== undefined
+          ? evalDs.mid_open
+          : ec.mid_price.length > 0
+            ? ec.mid_price[0]
+            : 58500.0;
+      const midClose =
+        evalDs.mid_close !== undefined
+          ? evalDs.mid_close
+          : ec.mid_price.length > 0
+            ? ec.mid_price[ec.mid_price.length - 1]
+            : 58500.0;
       const daySummary = {
         day_label: predRes.eval_day_utc,
         source_kind: evalFiles ? "uploaded_finetuned_eval" : `preset:${presetId}`,
         n_events: nEv,
         mid_open: midOpen,
         mid_close: midClose,
-        return_bps: midOpen > 0 ? roundDec(((midClose - midOpen) / midOpen) * 1e4, 2) : 0.0,
-        realized_vol_bps: 118.4,
-        median_spread_bps: 0.12,
-        regime_label: "Fine-Tuned Policy Replay",
+        return_bps:
+          evalDs.return_bps !== undefined
+            ? evalDs.return_bps
+            : midOpen > 0
+              ? roundDec(((midClose - midOpen) / midOpen) * 1e4, 2)
+              : 0.0,
+        realized_vol_bps: evalDs.realized_vol_bps ?? 118.4,
+        median_spread_bps: evalDs.median_spread_bps ?? 0.12,
+        regime_label: evalDs.regime_label || "Fine-Tuned Policy Replay",
         diagnostic_badge: `Promoted Fine-Tuned Bundle (${promotedBundle.bundle_id})`,
       };
       const mktFeats = mergeMarketFeaturesOverride(DEMO_PRESET_MARKET_FEATURES[presetId] || PRIOR_MARKET_FEATURES, daySummary);
@@ -4295,7 +4352,7 @@
         selected_model: {
           id: promotedBundle.bundle_id,
           name: `${promotedBundle.base_model_title} (Fine-Tuned)`,
-          selection_reason: `Promoted fine-tuned bundle ${promotedBundle.bundle_id} (${promotedBundle.mode}, trained on ${promotedBundle.train_days_utc.join(", ") || "session"}).`,
+          selection_reason: `Promoted fine-tuned bundle ${promotedBundle.bundle_id} (${promotedBundle.mode}, trained on ${(promotedBundle.train_days_utc || []).join(", ") || "session"}).`,
           preference: normalizeLatencyPreference(latencyPref),
           stability_pct: 100.0,
           utility_score: 1.0,
@@ -4309,10 +4366,10 @@
           prefix_events_used: Math.min(192, nEv),
           prefix_warmup_fraction: 0.15,
           prefix_features: {
-            median_spread_bps: 0.12,
-            tick_binding_ratio: 0.88,
-            hourly_bipower_vol_bps: 36.0,
-            jump_variation_share: 0.1,
+            median_spread_bps: daySummary.median_spread_bps,
+            tick_binding_ratio: daySummary.median_spread_bps <= 0.15 ? 0.88 : 0.54,
+            hourly_bipower_vol_bps: roundDec(daySummary.realized_vol_bps / Math.sqrt(24.0), 2),
+            jump_variation_share: daySummary.realized_vol_bps >= 200.0 ? 0.24 : 0.1,
             ofi_persistence: 0.22,
             dual_venue_complete: 1.0,
           },
@@ -4349,10 +4406,10 @@
           timestamps_utc: ec.timestamps_utc,
           mid_price: ec.mid_price,
           cum_pnl_base: ec.finetuned_base_cum_btc || ratioScale(ftSc.base),
-          cum_pnl_higher_fees: ratioScale(ftSc.higher_fees),
-          cum_pnl_delay_50ms: ratioScale(ftSc.delay_50ms),
-          cum_pnl_combined: ratioScale(ftSc.combined),
-          inventory_usd: ec.timestamps_utc.map(() => 0.0),
+          cum_pnl_higher_fees: ec.finetuned_higher_fees_cum_btc || ratioScale(ftSc.higher_fees),
+          cum_pnl_delay_50ms: ec.finetuned_delay_50ms_cum_btc || ratioScale(ftSc.delay_50ms),
+          cum_pnl_combined: ec.finetuned_combined_cum_btc || ratioScale(ftSc.combined),
+          inventory_usd: ec.finetuned_pos_usd || ec.timestamps_utc.map(() => 0.0),
         },
         next_day_forecast: nextDay,
       };
@@ -4690,7 +4747,7 @@
           result: {
             ok: true,
             status: "ok",
-            engine: "olivie-webworker-v2.4.0",
+            engine: "olivie-webworker-v2.5.0",
             finetuneReady: Boolean(self.OlivieFinetuneNewsEngine),
           },
         });

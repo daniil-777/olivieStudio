@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <title>5-Day Few-Shot Queue + Differential-Equation Controlled Ablation (five-day)</title>
+  <desc>Architecture diagram for Rung 2 5-Day Pure LOB + DE: stacks 5 pre-cutoff sessions with &gt;=900s overnight buffers, runs 5-fold leave-one-day-out training on the identical 139-dim Rung-1 DE architecture without TS28 or news.</desc>
+  <defs>
+    <filter id="soft-shadow" x="-4%" y="-6%" width="108%" height="114%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.8" flood-color="#174EA6" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#3C4043"/></marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#1A73E8"/></marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#9334E6"/></marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#1E8E3E"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#E37400"/></marker>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#174EA6"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#C5221F"/></marker>
+  </defs>
+  <rect x="4" y="4" width="952" height="352" rx="14" fill="#F8FAFD" stroke="#D2E3FC" stroke-width="1.5"/>
+  <rect x="4" y="4" width="952" height="46" rx="14" fill="#FFFFFF"/>
+  <rect x="4" y="34" width="952" height="16" fill="#FFFFFF"/>
+  <line x1="4" y1="50" x2="956" y2="50" stroke="#E0E6ED" stroke-width="1.2"/>
+  <rect x="20" y="14" width="135.0" height="24" rx="12" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2"/>
+  <text x="87.5" y="30" text-anchor="middle" font-size="10.5" font-weight="700" fill="#174EA6">CARD 11 · FAMILY 2</text>
+  <text x="171.0" y="26" text-anchor="start" font-size="13.5" font-weight="700" fill="#202124">5-Day Few-Shot Queue + Differential-Equation Controlled Ablation (five-day)</text>
+  <text x="171.0" y="42" text-anchor="start" font-size="10.2" font-weight="500" fill="#5F6368">Isolates the pure sample-size effect (1 day -&gt; 5 days) before adding slow TS28 memory or text streams</text>
+  <rect x="20.0" y="64.0" width="168.0" height="228.0" rx="12.0" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.3"/>
+  <text x="32.0" y="80.0" font-size="10" font-weight="700" fill="#5F6368" letter-spacing="0.3">① 5 PRE-CUTOFF DAYS (&lt;= JAN 30)</text>
+  <rect x="31.0" y="85.0" width="146.0" height="26.0" rx="13.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.3"/><text x="104.0" y="101.4" text-anchor="middle" font-size="9.8" font-weight="600" fill="#174EA6">Session d=1 (Train Fold)</text>
+  <rect x="31.0" y="121.0" width="146.0" height="26.0" rx="13.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.3"/><text x="104.0" y="137.4" text-anchor="middle" font-size="9.8" font-weight="600" fill="#174EA6">Session d=2 (Train Fold)</text>
+  <rect x="31.0" y="157.0" width="146.0" height="26.0" rx="13.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.3"/><text x="104.0" y="173.4" text-anchor="middle" font-size="9.8" font-weight="600" fill="#174EA6">Session d=3 (Train Fold)</text>
+  <rect x="31.0" y="193.0" width="146.0" height="26.0" rx="13.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.3"/><text x="104.0" y="209.4" text-anchor="middle" font-size="9.8" font-weight="600" fill="#174EA6">Session d=4 (Train Fold)</text>
+  <rect x="31.0" y="229.0" width="146.0" height="26.0" rx="13.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.3"/><text x="104.0" y="245.4" text-anchor="middle" font-size="9.8" font-weight="600" fill="#B06000">Session d=5 (Held-Out Val)</text>
+  <text x="104.0" y="280.0" text-anchor="middle" font-size="9.2" font-weight="600" fill="#0D652D">&gt;= 900s overnight flat buffer</text>
+  <rect x="216.0" y="110.0" width="160.0" height="136.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.8" filter="url(#soft-shadow)"/>
+  <circle cx="234.0" cy="110.0" r="10.5" fill="#1A73E8" stroke="#FFFFFF" stroke-width="1.8"/><text x="234.0" y="113.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="296.0" y="146.2" text-anchor="middle" font-size="11.5" font-weight="700" fill="#174EA6">Pure Short-Horizon Queue</text>
+  <text x="296.0" y="160.8" text-anchor="middle" font-size="10" font-weight="500" fill="#1967D2">Same 139-dim features</text>
+  <text x="296.0" y="175.2" text-anchor="middle" font-size="10" font-weight="500" fill="#1967D2">as 1-Day Rung 1!</text>
+  <text x="296.0" y="189.8" text-anchor="middle" font-size="10" font-weight="500" fill="#1967D2">NO slow TS28 states</text>
+  <text x="296.0" y="204.2" text-anchor="middle" font-size="10" font-weight="500" fill="#1967D2">NO text / headlines</text>
+  <rect x="236.9" y="210.2" width="118.2" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1"/><text x="296.0" y="219.8" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#174EA6">[5 Days x T x 139]</text>
+  <line x1="188.0" y1="178.0" x2="214.0" y2="178.0" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <rect x="404.0" y="110.0" width="172.0" height="136.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.8" filter="url(#soft-shadow)"/>
+  <circle cx="422.0" cy="110.0" r="10.5" fill="#9334E6" stroke="#FFFFFF" stroke-width="1.8"/><text x="422.0" y="113.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="490.0" y="146.2" text-anchor="middle" font-size="11.5" font-weight="700" fill="#681DA8">Pooled 5-Day Huber + DE</text>
+  <text x="490.0" y="160.8" text-anchor="middle" font-size="10" font-weight="500" fill="#7627BB">min 1/5 sum_d L_Huber(d)</text>
+  <text x="490.0" y="175.2" text-anchor="middle" font-size="10" font-weight="500" fill="#7627BB">+ lambda ||theta||_2^2</text>
+  <text x="490.0" y="189.8" text-anchor="middle" font-size="10" font-weight="500" fill="#7627BB">Identical PDE/SDE bank</text>
+  <text x="490.0" y="204.2" text-anchor="middle" font-size="10" font-weight="500" fill="#7627BB">as Card 02 (Rung 1)</text>
+  <rect x="427.9" y="210.2" width="124.1" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#9334E6" stroke-width="1"/><text x="490.0" y="219.8" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#681DA8">Controlled Ablation</text>
+  <line x1="376.0" y1="178.0" x2="402.0" y2="178.0" stroke="#9334E6" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <rect x="604.0" y="110.0" width="158.0" height="136.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.8" filter="url(#soft-shadow)"/>
+  <circle cx="622.0" cy="110.0" r="10.5" fill="#1E8E3E" stroke="#FFFFFF" stroke-width="1.8"/><text x="622.0" y="113.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">4</text>
+  <text x="683.0" y="153.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0D652D">5-Fold Day-Disjoint Cal</text>
+  <text x="683.0" y="168.0" text-anchor="middle" font-size="10" font-weight="500" fill="#137333">train_days cap val_day = 0</text>
+  <text x="683.0" y="182.5" text-anchor="middle" font-size="10" font-weight="500" fill="#137333">Cross-day sqrt-leverage</text>
+  <text x="683.0" y="197.0" text-anchor="middle" font-size="10" font-weight="500" fill="#137333">Static vol threshold</text>
+  <rect x="638.6" y="203.0" width="88.7" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#1E8E3E" stroke-width="1"/><text x="683.0" y="212.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#0D652D">5-Fold Day CV</text>
+  <line x1="576.0" y1="178.0" x2="602.0" y2="178.0" stroke="#1E8E3E" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <rect x="790.0" y="96.0" width="150.0" height="164.0" rx="12.0" fill="#174EA6" stroke="#0B2E6B" stroke-width="1.8" filter="url(#soft-shadow)"/>
+  <circle cx="808.0" cy="96.0" r="10.5" fill="#FFFFFF" stroke="#0B2E6B" stroke-width="1.8"/><text x="808.0" y="99.5" text-anchor="middle" font-size="10" font-weight="700" fill="#174EA6">5</text>
+  <text x="865.0" y="146.2" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">Bellman QVI &amp; Lesson</text>
+  <text x="865.0" y="160.8" text-anchor="middle" font-size="10" font-weight="500" fill="#D2E3FC">Strong calm-day transfer</text>
+  <text x="865.0" y="175.2" text-anchor="middle" font-size="10" font-weight="500" fill="#D2E3FC">Overfits narrow spreads</text>
+  <text x="865.0" y="189.8" text-anchor="middle" font-size="10" font-weight="500" fill="#D2E3FC">on shock days without</text>
+  <text x="865.0" y="204.2" text-anchor="middle" font-size="10" font-weight="500" fill="#D2E3FC">TS28 regime memory!</text>
+  <rect x="811.8" y="210.2" width="106.4" height="13.5" rx="6.5" fill="#0F3B82" stroke="#8AB4F8" stroke-width="1"/><text x="865.0" y="219.8" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#E8F0FE">fewdays-champion</text>
+  <line x1="762.0" y1="178.0" x2="788.0" y2="178.0" stroke="#174EA6" stroke-width="1.8" marker-end="url(#arrow-navy)"/>
+  <line x1="22" y1="331" x2="938" y2="331" stroke="#E0E6ED" stroke-width="1"/>
+  <text x="24" y="347" text-anchor="start" font-size="9.8" font-weight="600" fill="#5F6368">Modules: data/splits.py (make_multiday_lodo_folds) · models/de_physics.py</text>
+  <text x="936" y="347" text-anchor="end" font-size="9.8" font-weight="600" fill="#174EA6">5 Pre-Cutoff Days &lt;= 2023-01-30 (Not 1-Day Task-Eligible)</text>
+</svg>

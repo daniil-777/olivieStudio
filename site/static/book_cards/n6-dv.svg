@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <title>Two-Queue Homogeneous DE + Zero-Gate FiLM Text Fusion (n6-dv)</title>
+  <desc>Architecture diagram for N6 DV: paired Queue A (BitMEX) and Queue B (Deribit) tapes plus receipt-gated text feed a two-venue Homogeneous DE trunk modulated by zero-initialized FiLM gates into a Dual-Venue Bellman QVI controller.</desc>
+  <defs>
+    <filter id="soft-shadow" x="-4%" y="-6%" width="108%" height="114%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.8" flood-color="#174EA6" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#3C4043"/></marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#1A73E8"/></marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#9334E6"/></marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#1E8E3E"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#E37400"/></marker>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#174EA6"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#C5221F"/></marker>
+  </defs>
+  <rect x="4" y="4" width="952" height="352" rx="14" fill="#F8FAFD" stroke="#D2E3FC" stroke-width="1.5"/>
+  <rect x="4" y="4" width="952" height="46" rx="14" fill="#FFFFFF"/>
+  <rect x="4" y="34" width="952" height="16" fill="#FFFFFF"/>
+  <line x1="4" y1="50" x2="956" y2="50" stroke="#E0E6ED" stroke-width="1.2"/>
+  <rect x="20" y="14" width="135.0" height="24" rx="12" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2"/>
+  <text x="87.5" y="30" text-anchor="middle" font-size="10.5" font-weight="700" fill="#174EA6">CARD 13 · FAMILY 3</text>
+  <text x="171.0" y="26" text-anchor="start" font-size="13.5" font-weight="700" fill="#202124">Two-Queue Homogeneous DE + Zero-Gate FiLM Text Fusion (n6-dv)</text>
+  <text x="171.0" y="42" text-anchor="start" font-size="10.2" font-weight="500" fill="#5F6368">Combines coupled two-venue queue capacity with zero-initialized text modulation &amp; fee-aware 2D DP</text>
+  <rect x="20.0" y="68.0" width="148.0" height="74.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.8" filter="url(#soft-shadow)"/>
+  <circle cx="38.0" cy="68.0" r="10.5" fill="#1A73E8" stroke="#FFFFFF" stroke-width="1.8"/><text x="38.0" y="71.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="94.0" y="87.8" text-anchor="middle" font-size="11.5" font-weight="700" fill="#174EA6">Queue A + Queue B</text>
+  <text x="94.0" y="102.2" text-anchor="middle" font-size="10" font-weight="500" fill="#1967D2">Paired depth-10 tapes</text>
+  <text x="94.0" y="116.8" text-anchor="middle" font-size="10" font-weight="500" fill="#1967D2">As-of lead-lag sync</text>
+  <rect x="34.9" y="122.8" width="118.2" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1"/><text x="94.0" y="132.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#174EA6">2 Venues [T x 143]</text>
+  <rect x="20.0" y="198.0" width="148.0" height="86.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.8" filter="url(#soft-shadow)"/>
+  <text x="94.0" y="223.8" text-anchor="middle" font-size="11.5" font-weight="700" fill="#174EA6">Receipt-Causal Text</text>
+  <text x="94.0" y="238.2" text-anchor="middle" font-size="10" font-weight="500" fill="#1967D2">Nanosecond t_recv &lt;= t</text>
+  <text x="94.0" y="252.8" text-anchor="middle" font-size="10" font-weight="500" fill="#1967D2">Pooled semantic tokens</text>
+  <rect x="37.8" y="258.8" width="112.3" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1"/><text x="94.0" y="268.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#174EA6">[T x 96] intraday</text>
+  <rect x="196.0" y="68.0" width="178.0" height="88.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.8" filter="url(#soft-shadow)"/>
+  <circle cx="214.0" cy="68.0" r="10.5" fill="#9334E6" stroke="#FFFFFF" stroke-width="1.8"/><text x="214.0" y="71.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="285.0" y="94.8" text-anchor="middle" font-size="11.5" font-weight="700" fill="#681DA8">2-Queue Homog DE Trunk</text>
+  <text x="285.0" y="109.2" text-anchor="middle" font-size="10" font-weight="500" fill="#7627BB">Cross-queue ADI + Wave</text>
+  <text x="285.0" y="123.8" text-anchor="middle" font-size="10" font-weight="500" fill="#7627BB">Exact f(c*x) = c*f(x)</text>
+  <rect x="225.9" y="129.8" width="118.2" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#9334E6" stroke-width="1"/><text x="285.0" y="139.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#681DA8">Baseline when mm=0</text>
+  <line x1="168.0" y1="108.0" x2="194.0" y2="108.0" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <rect x="196.0" y="196.0" width="178.0" height="92.0" rx="12.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.8" filter="url(#soft-shadow)"/>
+  <circle cx="214.0" cy="196.0" r="10.5" fill="#E37400" stroke="#FFFFFF" stroke-width="1.8"/><text x="214.0" y="199.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="285.0" y="217.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B06000">Zero-Init FiLM (γ_0, β_0)</text>
+  <text x="285.0" y="232.0" text-anchor="middle" font-size="10" font-weight="500" fill="#A65100">gamma_0 = 0, beta_0 = 0</text>
+  <text x="285.0" y="246.5" text-anchor="middle" font-size="10" font-weight="500" fill="#A65100">(1 + gamma_0) * h + beta_0</text>
+  <text x="285.0" y="261.0" text-anchor="middle" font-size="10" font-weight="500" fill="#A65100">Non-zero step-0 grad</text>
+  <rect x="231.8" y="267.0" width="106.4" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#E37400" stroke-width="1"/><text x="285.0" y="276.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#B06000">Zero-Saddle Init</text>
+  <line x1="168.0" y1="242.0" x2="194.0" y2="242.0" stroke="#E37400" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+  <circle cx="418.0" cy="112.0" r="14.0" fill="#FFFFFF" stroke="#E37400" stroke-width="2" filter="url(#soft-shadow)"/><text x="418.0" y="116.5" text-anchor="middle" font-size="14" font-weight="700" fill="#E37400">⊗</text>
+  <text x="418.0" y="92.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#3C4043">FiLM Modulate</text>
+  <line x1="374.0" y1="112.0" x2="402.0" y2="112.0" stroke="#9334E6" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <path d="M 374 242 L 418 242 L 418 128" fill="none" stroke="#E37400" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+  <rect x="462.0" y="96.0" width="152.0" height="142.0" rx="12.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.8" filter="url(#soft-shadow)"/>
+  <circle cx="480.0" cy="96.0" r="10.5" fill="#E37400" stroke="#FFFFFF" stroke-width="1.8"/><text x="480.0" y="99.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">4</text>
+  <text x="538.0" y="135.2" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B06000">Venue Fee Hurdles</text>
+  <text x="538.0" y="149.8" text-anchor="middle" font-size="10" font-weight="500" fill="#A65100">Queue A: 0.5 / 1.75 bp</text>
+  <text x="538.0" y="164.2" text-anchor="middle" font-size="10" font-weight="500" fill="#A65100">Queue B: 1.0 / 5.0 bp</text>
+  <text x="538.0" y="178.8" text-anchor="middle" font-size="10" font-weight="500" fill="#A65100">Purged 6-block DV cal</text>
+  <text x="538.0" y="193.2" text-anchor="middle" font-size="10" font-weight="500" fill="#A65100">Suppresses B in stress</text>
+  <rect x="490.7" y="199.2" width="94.6" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#E37400" stroke-width="1"/><text x="538.0" y="208.8" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#B06000">Fee-Aware Gate</text>
+  <line x1="434.0" y1="112.0" x2="452.0" y2="112.0" stroke="#9334E6" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <rect x="638.0" y="96.0" width="148.0" height="142.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.8" filter="url(#soft-shadow)"/>
+  <text x="712.0" y="142.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0D652D">Dual-Venue QVI DP</text>
+  <text x="712.0" y="157.0" text-anchor="middle" font-size="10" font-weight="500" fill="#137333">Joint (q_A, q_B) grid</text>
+  <text x="712.0" y="171.5" text-anchor="middle" font-size="10" font-weight="500" fill="#137333">1s &amp; 3s depletion</text>
+  <text x="712.0" y="186.0" text-anchor="middle" font-size="10" font-weight="500" fill="#137333">Patient refill exits</text>
+  <rect x="667.6" y="192.0" width="88.7" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#1E8E3E" stroke-width="1"/><text x="712.0" y="201.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#0D652D">2x ±$1.0M Cap</text>
+  <line x1="614.0" y1="167.0" x2="636.0" y2="167.0" stroke="#1E8E3E" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <rect x="810.0" y="96.0" width="130.0" height="142.0" rx="12.0" fill="#174EA6" stroke="#0B2E6B" stroke-width="1.8" filter="url(#soft-shadow)"/>
+  <circle cx="828.0" cy="96.0" r="10.5" fill="#FFFFFF" stroke="#0B2E6B" stroke-width="1.8"/><text x="828.0" y="99.5" text-anchor="middle" font-size="10" font-weight="700" fill="#174EA6">5</text>
+  <text x="875.0" y="142.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">2-Queue Execution</text>
+  <text x="875.0" y="157.0" text-anchor="middle" font-size="10" font-weight="500" fill="#D2E3FC">Unlocks 2nd-queue</text>
+  <text x="875.0" y="171.5" text-anchor="middle" font-size="10" font-weight="500" fill="#D2E3FC">monthly capacity</text>
+  <text x="875.0" y="186.0" text-anchor="middle" font-size="10" font-weight="500" fill="#D2E3FC">Flat [0,0] 23:50</text>
+  <rect x="852.0" y="192.0" width="46.0" height="13.5" rx="6.5" fill="#0F3B82" stroke="#8AB4F8" stroke-width="1"/><text x="875.0" y="201.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#E8F0FE">N6 DV</text>
+  <line x1="786.0" y1="167.0" x2="808.0" y2="167.0" stroke="#174EA6" stroke-width="1.8" marker-end="url(#arrow-navy)"/>
+  <line x1="22" y1="331" x2="938" y2="331" stroke="#E0E6ED" stroke-width="1"/>
+  <text x="24" y="347" text-anchor="start" font-size="9.8" font-weight="600" fill="#5F6368">Modules: models/multimodal.py · controllers/dp_bellman.py</text>
+  <text x="936" y="347" text-anchor="end" font-size="9.8" font-weight="600" fill="#174EA6">Fitted on 1 paired day (2023-01-30) · Fixed $0.50 &amp; Manifest $0.10</text>
+</svg>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img">
+  <title>Card 40 Architecture: tstuXL Single 357k Teacher-Distilled Student</title>
+  <desc>Single 6-fold SwiGLU student network (nXL, width 152, depth 3, ~357k total weights) distilled from Equal10 held-block forecasts and paired with the teacher&#x27;s calibrator and MOC firewall.</desc>
+  <defs>
+    <style>
+      text { font-family: 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#475569"/></marker><marker id="arr-blue" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1A73E8"/></marker><marker id="arr-purple" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#9334E6"/></marker><marker id="arr-green" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1E8E3E"/></marker><marker id="arr-amber" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#E37400"/></marker><marker id="arr-red" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#C5221F"/></marker><marker id="arr-navy" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#174EA6"/></marker>
+  </defs>
+  <rect x="2" y="2" width="956" height="356" rx="16" fill="#F8FAFD" stroke="#DCE3EE" stroke-width="1.5"/>
+  <line x1="18" y1="44" x2="942" y2="44" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="20" y="27.5" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Card 40 · tstuXL (stu1) — Single 357k Distilled SwiGLU Student + Teacher MOC Firewall</text>
+  <rect x="715.5" y="11" width="226.5" height="24" rx="12" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.2"/>
+  <text x="828.8" y="26.5" font-size="10.0" font-weight="700" fill="#681DA8" text-anchor="middle">v41 Reporting · HF2: +6.96 BTC (#1)</text>
+  <rect x="20.0" y="66.0" width="224.0" height="92.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6"/>
+  <circle cx="33.0" cy="79.0" r="9.5" fill="#1A73E8"/>
+  <text x="33.0" y="82.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="132.0" y="96.3" font-size="11.0" font-weight="700" fill="#174EA6" text-anchor="middle">10-Family Teacher (2023-01-30)</text>
+  <text x="132.0" y="109.3" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">Equal10 6-Block Purged OOF</text>
+  <text x="132.0" y="122.3" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">Soft Targets Y_teach [N x 74]</text>
+  <text x="132.0" y="135.3" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">Denoised Volatility-Unit Labels</text>
+  <path d="M 132 158 L 132 194" fill="none" stroke="#9334E6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,4" marker-end="url(#arr-purple)"/>
+  <text x="182.0" y="180.0" font-size="9.6" font-weight="600" fill="#681DA8" text-anchor="middle">Imitate OOF</text>
+  <rect x="20.0" y="196.0" width="224.0" height="112.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6"/>
+  <circle cx="33.0" cy="209.0" r="9.5" fill="#9334E6"/>
+  <text x="33.0" y="212.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="132.0" y="236.3" font-size="11.0" font-weight="700" fill="#681DA8" text-anchor="middle">Single Student Bag (nXL, core95)</text>
+  <text x="132.0" y="249.3" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">homog_swiglu_mlp (w=152, d=3)</text>
+  <text x="132.0" y="262.3" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">6 Purged Folds (~357k Params)</text>
+  <text x="132.0" y="275.3" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">0.45 ms Inference · Zero-Init Skip</text>
+  <rect x="286.0" y="66.0" width="236.0" height="92.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.6"/>
+  <circle cx="299.0" cy="79.0" r="9.5" fill="#1E8E3E"/>
+  <text x="299.0" y="82.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="404.0" y="96.3" font-size="11.0" font-weight="700" fill="#0D652D" text-anchor="middle">Teacher Calibrator &amp; Prior MOC</text>
+  <text x="404.0" y="109.3" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">Fitted Strictly on Teacher 01-30 OOF</text>
+  <text x="404.0" y="122.3" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">Transferred Intact (tstu: Rule)</text>
+  <text x="404.0" y="135.3" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">+ BookClock Online 10s Refresh</text>
+  <path d="M 244 112 L 284 112" fill="none" stroke="#1E8E3E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+  <rect x="286.0" y="196.0" width="236.0" height="112.0" rx="12.0" fill="#FCE8E6" stroke="#C5221F" stroke-width="1.6"/>
+  <text x="404.0" y="236.3" font-size="10.8" font-weight="700" fill="#A50E0E" text-anchor="middle">Blocked Stacking Leak (stu: Bug)</text>
+  <text x="404.0" y="249.3" font-size="9.5" font-weight="500" fill="#7F1D1D" text-anchor="middle">Student&#x27;s own 01-30 OOF carries</text>
+  <text x="404.0" y="262.3" font-size="9.5" font-weight="500" fill="#7F1D1D" text-anchor="middle">2nd-order trace of all 6 blocks!</text>
+  <text x="404.0" y="275.3" font-size="9.5" font-weight="500" fill="#7F1D1D" text-anchor="middle">Inflated 01-30 to +8.24 -&gt; Blocked</text>
+  <path d="M 244 252 L 284 252" fill="none" stroke="#C5221F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,4" marker-end="url(#arr-red)"/>
+  <path d="M 244 226 C 268 226, 264 134, 284 134" fill="none" stroke="#9334E6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
+  <path d="M 522 112 L 568 112" fill="none" stroke="#174EA6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-navy)"/>
+  <rect x="570.0" y="66.0" width="180.0" height="118.0" rx="12.0" fill="#174EA6" stroke="#0D3B82" stroke-width="1.6"/>
+  <circle cx="583.0" cy="79.0" r="9.5" fill="#FFFFFF"/>
+  <text x="583.0" y="82.5" font-size="10.5" font-weight="700" fill="#0D3B82" text-anchor="middle">4</text>
+  <text x="660.0" y="96.3" font-size="11.4" font-weight="700" fill="#FFFFFF" text-anchor="middle">4-Scenario HJB</text>
+  <text x="660.0" y="109.3" font-size="9.6" font-weight="500" fill="#FFFFFF" text-anchor="middle">(+0.50 bp, No FTL)</text>
+  <text x="660.0" y="122.3" font-size="9.8" font-weight="500" fill="#FFFFFF" text-anchor="middle">L26 1s: +22.70 BTC</text>
+  <text x="660.0" y="135.3" font-size="9.7" font-weight="500" fill="#FFFFFF" text-anchor="middle">Fees1: +4.25 BTC</text>
+  <text x="660.0" y="148.3" font-size="9.7" font-weight="500" fill="#FFFFFF" text-anchor="middle">Comb: +2.70 BTC</text>
+  <text x="660.0" y="161.3" font-size="9.8" font-weight="500" fill="#FFFFFF" text-anchor="middle">HF2: +6.9564 (#1)</text>
+  <rect x="570.0" y="202.0" width="370.0" height="106.0" rx="12.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.6"/>
+  <text x="755.0" y="239.3" font-size="10.8" font-weight="700" fill="#B06000" text-anchor="middle">Why Reporting Row Only (Not Promoted Over XL)?</text>
+  <text x="755.0" y="252.3" font-size="9.4" font-weight="500" fill="#334155" text-anchor="middle">1. Scored +0.0120 BTC on 2023-02-01 (-0.11 Fees1 / -0.72 50ms)</text>
+  <text x="755.0" y="265.3" font-size="9.4" font-weight="500" fill="#334155" text-anchor="middle">2. Missed pre-registered P7 design gate (9.56 vs 11.50 ref)</text>
+  <text x="755.0" y="278.3" font-size="9.4" font-weight="500" fill="#334155" text-anchor="middle">3. Paired +1.02 [-4.58..+6.15] BTC vs XL (statistically level)</text>
+  <rect x="768.0" y="66.0" width="172.0" height="118.0" rx="12.0" fill="#F1F5F9" stroke="#64748B" stroke-width="1.6"/>
+  <text x="854.0" y="102.8" font-size="10.8" font-weight="700" fill="#1E293B" text-anchor="middle">Capacity vs Outcome</text>
+  <text x="854.0" y="115.8" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">357k Outcome-Trained:</text>
+  <text x="854.0" y="128.8" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">+15.27 BTC (Overfits!)</text>
+  <text x="854.0" y="141.8" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">357k Teacher-Taught:</text>
+  <text x="854.0" y="154.8" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">+22.70 BTC (Stable!)</text>
+  <rect x="22.0" y="334" width="12" height="12" rx="3" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2"/>
+  <text x="40.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Equal10 Soft Targets</text>
+  <rect x="252.0" y="334" width="12" height="12" rx="3" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.2"/>
+  <text x="270.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">357k SwiGLU Student (0.45 ms)</text>
+  <rect x="482.0" y="334" width="12" height="12" rx="3" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.2"/>
+  <text x="500.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Teacher MOC Prevents Stacking Leak</text>
+  <rect x="712.0" y="334" width="12" height="12" rx="3" fill="#FEF7E0" stroke="#E37400" stroke-width="1.2"/>
+  <text x="730.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Non-Promoted Reporting Row</text>
+</svg>

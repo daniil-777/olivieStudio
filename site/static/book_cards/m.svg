@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img">
+  <title>Card 37 Architecture: Autodrive Tier M Zero-Neural Distilled Stack</title>
+  <desc>Offline teacher distillation from Equal10 into Scale-Free Ridge and 6-Bag Z2 Linear-Leaf Trees, paired with online causal MOC recalibration and zero neural networks at runtime.</desc>
+  <defs>
+    <style>
+      text { font-family: 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#475569"/></marker><marker id="arr-blue" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1A73E8"/></marker><marker id="arr-purple" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#9334E6"/></marker><marker id="arr-green" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1E8E3E"/></marker><marker id="arr-amber" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#E37400"/></marker><marker id="arr-red" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#C5221F"/></marker><marker id="arr-navy" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#174EA6"/></marker>
+  </defs>
+  <rect x="2" y="2" width="956" height="356" rx="16" fill="#F8FAFD" stroke="#DCE3EE" stroke-width="1.5"/>
+  <line x1="18" y1="44" x2="942" y2="44" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="20" y="27.5" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Card 37 · Autodrive Tier M — Teacher-Distilled Ridge + Z2 Trees + Causal MOC (Zero Neural Nets)</text>
+  <rect x="715.5" y="11" width="226.5" height="24" rx="12" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.2"/>
+  <text x="828.8" y="26.5" font-size="10.0" font-weight="700" fill="#681DA8" text-anchor="middle">2.2 MB · 0.67 ms · Cap25: +3.91 BTC</text>
+  <rect x="196.0" y="56.0" width="370.0" height="52.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <text x="381.0" y="78.5" font-size="10.6" font-weight="700" fill="#681DA8" text-anchor="middle">Offline Teacher (2023-01-30 Only): Equal10 Held-Block OOF</text>
+  <text x="381.0" y="93.0" font-size="9.2" font-weight="500" fill="#334155" text-anchor="middle">Soft Targets Y_teach [N x 74] (Denoises 30s Labels -&gt; +2.83 BTC)</text>
+  <path d="M 310 108 L 310 136" fill="none" stroke="#9334E6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,4" marker-end="url(#arr-purple)"/>
+  <path d="M 450 108 L 450 214" fill="none" stroke="#9334E6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,4" marker-end="url(#arr-purple)"/>
+  <text x="356.0" y="125.0" font-size="9.6" font-weight="600" fill="#681DA8" text-anchor="middle">Distill</text>
+  <rect x="20.0" y="152.0" width="146.0" height="96.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6"/>
+  <circle cx="33.0" cy="165.0" r="9.5" fill="#1A73E8"/>
+  <text x="33.0" y="168.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="93.0" y="184.3" font-size="11.2" font-weight="700" fill="#174EA6" text-anchor="middle">Compact Odd State</text>
+  <text x="93.0" y="197.3" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">core95 Tabular L2</text>
+  <text x="93.0" y="210.3" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">Zero PyTorch NN</text>
+  <text x="93.0" y="223.3" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">[N x 95]</text>
+  <path d="M 166 184 L 208 164" fill="none" stroke="#1A73E8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+  <path d="M 166 212 L 208 242" fill="none" stroke="#1A73E8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+  <rect x="210.0" y="138.0" width="224.0" height="54.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6"/>
+  <circle cx="223.0" cy="151.0" r="9.5" fill="#1A73E8"/>
+  <text x="223.0" y="154.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="322.0" y="161.6" font-size="10.8" font-weight="700" fill="#174EA6" text-anchor="middle">Student 1: ScaleFreeRidgeModel</text>
+  <text x="322.0" y="176.1" font-size="9.4" font-weight="500" fill="#334155" text-anchor="middle">Vol-Deflated Closed-Form Ridge (ridge_d)</text>
+  <rect x="210.0" y="216.0" width="224.0" height="56.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6"/>
+  <circle cx="223.0" cy="229.0" r="9.5" fill="#9334E6"/>
+  <text x="223.0" y="232.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="322.0" y="240.6" font-size="10.8" font-weight="700" fill="#681DA8" text-anchor="middle">Student 2: Z2BaggedTreeModel</text>
+  <text x="322.0" y="255.1" font-size="9.4" font-weight="500" fill="#334155" text-anchor="middle">6-Bag Linear-Leaf CompiledForest (2.2 MB)</text>
+  <path d="M 434 165 L 492 194" fill="none" stroke="#1A73E8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+  <path d="M 434 244 L 492 208" fill="none" stroke="#9334E6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
+  <circle cx="506.0" cy="201.0" r="14.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.8"/>
+  <text x="506.0" y="205.5" font-size="13.5" font-weight="700" fill="#681DA8" text-anchor="middle">⊕</text>
+  <rect x="449.0" y="226.0" width="114.0" height="20.0" rx="10" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.1"/>
+  <text x="506.0" y="239.6" font-size="9.8" font-weight="600" fill="#681DA8" text-anchor="middle">classic_dd Blend</text>
+  <path d="M 520 201 L 562 201" fill="none" stroke="#1E8E3E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+  <rect x="564.0" y="134.0" width="188.0" height="134.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.6"/>
+  <circle cx="577.0" cy="147.0" r="9.5" fill="#1E8E3E"/>
+  <text x="577.0" y="150.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="658.0" y="178.8" font-size="11.2" font-weight="700" fill="#0D652D" text-anchor="middle">Causal 25-Bin MOC</text>
+  <text x="658.0" y="191.8" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">BookClock &gt;= 31s Loop</text>
+  <text x="658.0" y="204.8" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle"></text>
+  <text x="658.0" y="217.8" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle"></text>
+  <text x="658.0" y="230.8" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">Updates Every 10s</text>
+  <rect x="592.0" y="182.0" width="132.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#A8DAB5" stroke-width="1.1"/>
+  <line x1="598.0" y1="228.0" x2="718.0" y2="228.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <line x1="638.2" y1="188.0" x2="638.2" y2="230.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <polyline points="600.0,226.0 625.0,225.0 647.4,217.1 668.6,205.8 692.3,195.0 716.0,194.0" fill="none" stroke="#1E8E3E" stroke-width="2.1"/>
+  <path d="M 752 201 L 792 201" fill="none" stroke="#174EA6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-navy)"/>
+  <rect x="794.0" y="134.0" width="148.0" height="134.0" rx="12.0" fill="#174EA6" stroke="#0D3B82" stroke-width="1.6"/>
+  <circle cx="807.0" cy="147.0" r="9.5" fill="#FFFFFF"/>
+  <text x="807.0" y="150.5" font-size="10.5" font-weight="700" fill="#0D3B82" text-anchor="middle">5</text>
+  <text x="868.0" y="172.3" font-size="11.4" font-weight="700" fill="#FFFFFF" text-anchor="middle">Zero-NN HJB</text>
+  <text x="868.0" y="185.3" font-size="9.8" font-weight="500" fill="#FFFFFF" text-anchor="middle">+0.50 bp Margin</text>
+  <text x="868.0" y="198.3" font-size="9.6" font-weight="500" fill="#FFFFFF" text-anchor="middle">0.67 ms / Event</text>
+  <text x="868.0" y="211.3" font-size="9.6" font-weight="500" fill="#FFFFFF" text-anchor="middle">L26 1s: +17.99</text>
+  <text x="868.0" y="224.3" font-size="9.8" font-weight="500" fill="#FFFFFF" text-anchor="middle">Cap25: +3.91 BTC</text>
+  <text x="868.0" y="237.3" font-size="9.4" font-weight="500" fill="#FFFFFF" text-anchor="middle">(43.6% Vol Share)</text>
+  <rect x="572.0" y="72.0" width="232.0" height="20.0" rx="10" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.1"/>
+  <text x="688.0" y="85.6" font-size="9.8" font-weight="600" fill="#0D652D" text-anchor="middle">19x Smaller &amp; 3.2x Faster Than Tier XL</text>
+  <rect x="197.0" y="290.0" width="250.0" height="20.0" rx="10" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.1"/>
+  <text x="322.0" y="303.6" font-size="9.8" font-weight="600" fill="#681DA8" text-anchor="middle">Trained on Labels: +15.16 -&gt; Distilled: +17.99</text>
+  <rect x="22.0" y="334" width="12" height="12" rx="3" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.2"/>
+  <text x="40.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Offline Teacher Distillation</text>
+  <rect x="252.0" y="334" width="12" height="12" rx="3" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2"/>
+  <text x="270.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Zero-NN Linear + Compiled Trees</text>
+  <rect x="482.0" y="334" width="12" height="12" rx="3" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.2"/>
+  <text x="500.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Online Causal MOC Link</text>
+  <rect x="712.0" y="334" width="12" height="12" rx="3" fill="#174EA6" stroke="#0D3B82" stroke-width="1.2"/>
+  <text x="730.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Beats XL Under 25% Volume Cap</text>
+</svg>

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <title>Two-Sided Priority Queue, Causal Clocks &amp; Comfort-Band Control Loop</title>
+  <desc>Google-style block diagram of the digital waiting-line problem: two-sided priority queue, mirror symmetry, multi-horizon forecaster, comfort-band controller, 50 ms wire delay, and 4 parallel evaluation accounts.</desc>
+  <defs>
+    <filter id="soft-shadow" x="-4%" y="-6%" width="108%" height="114%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.8" flood-color="#174EA6" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#3C4043"/></marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#1A73E8"/></marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#9334E6"/></marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#1E8E3E"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#E37400"/></marker>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#174EA6"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#C5221F"/></marker>
+  </defs>
+  <rect x="4" y="4" width="952" height="352" rx="14" fill="#F8FAFD" stroke="#D2E3FC" stroke-width="1.5"/>
+  <rect x="4" y="4" width="952" height="46" rx="14" fill="#FFFFFF"/>
+  <rect x="4" y="34" width="952" height="16" fill="#FFFFFF"/>
+  <line x1="4" y1="50" x2="956" y2="50" stroke="#E0E6ED" stroke-width="1.2"/>
+  <rect x="20" y="14" width="68.0" height="24" rx="12" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2"/>
+  <text x="54.0" y="30" text-anchor="middle" font-size="10.5" font-weight="700" fill="#174EA6">CH. 0</text>
+  <text x="104.0" y="26" text-anchor="start" font-size="13.5" font-weight="700" fill="#202124">Two-Sided Priority Queue, Causal Clocks &amp; Comfort-Band Control Loop</text>
+  <text x="104.0" y="42" text-anchor="start" font-size="10.2" font-weight="500" fill="#5F6368">Zero-jargon mental model: how waiting buy/sell queues, wire delay, service fees &amp; inventory bands interact</text>
+  <rect x="20.0" y="64.0" width="176.0" height="200.0" rx="12.0" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.3"/>
+  <text x="32.0" y="80.0" font-size="10" font-weight="700" fill="#5F6368" letter-spacing="0.3">① TWO-SIDED DIGITAL QUEUE</text>
+  <rect x="34" y="88" width="94" height="12" rx="3" fill="#FCE8E6" stroke="#C5221F" stroke-width="1"/>
+  <text x="136.0" y="98.0" text-anchor="start" font-size="9.2" font-weight="600" fill="#A50E0E">Ask L2</text>
+  <rect x="34" y="106" width="68" height="12" rx="3" fill="#FCE8E6" stroke="#C5221F" stroke-width="1"/>
+  <text x="110.0" y="116.0" text-anchor="start" font-size="9.2" font-weight="600" fill="#A50E0E">Ask L1</text>
+  <line x1="30" y1="131" x2="184" y2="131" stroke="#E37400" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <text x="108.0" y="144.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B06000">Midpoint m_t · Gap s_t</text>
+  <rect x="34" y="154" width="84" height="12" rx="3" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1"/>
+  <text x="126.0" y="164.0" text-anchor="start" font-size="9.2" font-weight="600" fill="#0D652D">Bid L1</text>
+  <rect x="34" y="172" width="108" height="12" rx="3" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1"/>
+  <text x="150.0" y="182.0" text-anchor="start" font-size="9.2" font-weight="600" fill="#0D652D">Bid L2</text>
+  <rect x="34.0" y="198.0" width="148.0" height="20.0" rx="10.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.3"/><text x="108.0" y="211.4" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" font-weight="600" fill="#174EA6">10 Levels + Arrivals</text>
+  <text x="108.0" y="240.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#174EA6">Observed at t_recv &lt;= t</text>
+  <rect x="224.0" y="92.0" width="152.0" height="118.0" rx="12.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.8" filter="url(#soft-shadow)"/>
+  <circle cx="242.0" cy="92.0" r="10.5" fill="#E37400" stroke="#FFFFFF" stroke-width="1.8"/><text x="242.0" y="95.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="300.0" y="126.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B06000">Mirror Symmetry</text>
+  <text x="300.0" y="141.0" text-anchor="middle" font-size="10" font-weight="500" fill="#A65100">Swap Buy &lt;-&gt; Sell</text>
+  <text x="300.0" y="155.5" text-anchor="middle" font-size="10" font-weight="500" fill="#A65100">f(-x) = -f(x)</text>
+  <text x="300.0" y="170.0" text-anchor="middle" font-size="10" font-weight="500" fill="#A65100">Scale-free x / s_t</text>
+  <rect x="246.8" y="176.0" width="106.4" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#E37400" stroke-width="1"/><text x="300.0" y="185.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#B06000">[T x D] odd/even</text>
+  <line x1="196.0" y1="151.0" x2="222.0" y2="151.0" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <rect x="404.0" y="92.0" width="168.0" height="118.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.8" filter="url(#soft-shadow)"/>
+  <circle cx="422.0" cy="92.0" r="10.5" fill="#9334E6" stroke="#FFFFFF" stroke-width="1.8"/><text x="422.0" y="95.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="488.0" y="126.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#681DA8">Physics / AI Model</text>
+  <text x="488.0" y="141.0" text-anchor="middle" font-size="10" font-weight="500" fill="#7627BB">Differential Eq / Flow</text>
+  <text x="488.0" y="155.5" text-anchor="middle" font-size="10" font-weight="500" fill="#7627BB">Predicts net move</text>
+  <text x="488.0" y="170.0" text-anchor="middle" font-size="10" font-weight="500" fill="#7627BB">over 0.3s .. 300s</text>
+  <rect x="431.9" y="176.0" width="112.3" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#9334E6" stroke-width="1"/><text x="488.0" y="185.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#681DA8">[T x 74] horizons</text>
+  <line x1="376.0" y1="151.0" x2="402.0" y2="151.0" stroke="#E37400" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+  <rect x="600.0" y="92.0" width="166.0" height="118.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.8" filter="url(#soft-shadow)"/>
+  <circle cx="618.0" cy="92.0" r="10.5" fill="#1E8E3E" stroke="#FFFFFF" stroke-width="1.8"/><text x="618.0" y="95.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">4</text>
+  <text x="683.0" y="126.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0D652D">Comfort-Band DP</text>
+  <text x="683.0" y="141.0" text-anchor="middle" font-size="10" font-weight="500" fill="#137333">No-action zone [L, U]</text>
+  <text x="683.0" y="155.5" text-anchor="middle" font-size="10" font-weight="500" fill="#137333">Weighs fee c vs edge</text>
+  <text x="683.0" y="170.0" text-anchor="middle" font-size="10" font-weight="500" fill="#137333">Tracks inventory q_t</text>
+  <rect x="621.0" y="176.0" width="124.1" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#1E8E3E" stroke-width="1"/><text x="683.0" y="185.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#0D652D">q_t in [-$1M, +$1M]</text>
+  <line x1="572.0" y1="151.0" x2="598.0" y2="151.0" stroke="#9334E6" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <rect x="794.0" y="66.0" width="146.0" height="170.0" rx="12.0" fill="#174EA6" stroke="#0B2E6B" stroke-width="1.8" filter="url(#soft-shadow)"/>
+  <circle cx="812.0" cy="66.0" r="10.5" fill="#FFFFFF" stroke="#0B2E6B" stroke-width="1.8"/><text x="812.0" y="69.5" text-anchor="middle" font-size="10" font-weight="700" fill="#174EA6">5</text>
+  <text x="867.0" y="112.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">4 Stress Accounts</text>
+  <text x="867.0" y="126.5" text-anchor="middle" font-size="10" font-weight="500" fill="#D2E3FC">1. Base (0.5bp, 5ms)</text>
+  <text x="867.0" y="141.0" text-anchor="middle" font-size="10" font-weight="500" fill="#D2E3FC">2. High Fee (1.75bp)</text>
+  <text x="867.0" y="155.5" text-anchor="middle" font-size="10" font-weight="500" fill="#D2E3FC">3. Slow Wire (50ms)</text>
+  <text x="867.0" y="170.0" text-anchor="middle" font-size="10" font-weight="500" fill="#D2E3FC">4. Both (1.75bp, 50ms)</text>
+  <text x="867.0" y="184.5" text-anchor="middle" font-size="10" font-weight="500" fill="#D2E3FC">Flat 0 at 23:50 UTC</text>
+  <rect x="831.5" y="190.5" width="71.0" height="13.5" rx="6.5" fill="#0F3B82" stroke="#8AB4F8" stroke-width="1"/><text x="867.0" y="200.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#E8F0FE">Sum4 Score</text>
+  <line x1="766.0" y1="151.0" x2="792.0" y2="151.0" stroke="#174EA6" stroke-width="1.8" marker-end="url(#arrow-navy)"/>
+  <rect x="336.0" y="252.0" width="296.0" height="64.0" rx="12.0" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1.8" filter="url(#soft-shadow)"/>
+  <text x="484.0" y="275.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#202124">Physical Wire Delay &amp; Queue Depletion Feedback</text>
+  <text x="484.0" y="288.5" text-anchor="middle" font-size="10" font-weight="500" fill="#5F6368">Order arrives at t_exec = t_recv + 5ms or 50ms</text>
+  <text x="484.0" y="302.0" text-anchor="middle" font-size="10" font-weight="500" fill="#5F6368">Units taken stay depleted for 1s (or 3s) memory</text>
+  <path d="M 867 236 L 867 284 L 634 284" fill="none" stroke="#E37400" stroke-width="1.8" stroke-dasharray="5,3.5" marker-end="url(#arrow-amber)"/>
+  <text x="752.0" y="276.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#E37400">Order travels Δt (5ms / 50ms)</text>
+  <path d="M 336 284 L 108 284 L 108 266" fill="none" stroke="#1E8E3E" stroke-width="1.8" stroke-dasharray="5,3.5" marker-end="url(#arrow-green)"/>
+  <text x="224.0" y="302.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1E8E3E">Matches as-of t_exec &amp; depletes queue</text>
+  <line x1="22" y1="331" x2="938" y2="331" stroke="#E0E6ED" stroke-width="1"/>
+  <text x="24" y="347" text-anchor="start" font-size="9.8" font-weight="600" fill="#5F6368">Core Principle: Only act when predicted move exceeds service fee + delay risk.</text>
+  <text x="936" y="347" text-anchor="end" font-size="9.8" font-weight="600" fill="#174EA6">Zero Future Lookahead: t_recv &lt;= t_exec</text>
+</svg>

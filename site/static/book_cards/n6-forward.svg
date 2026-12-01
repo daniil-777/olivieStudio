@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <title>Strictly Past-Only Expanding Intraday Fit from 04:00 UTC (n6-forward)</title>
+  <desc>Architecture diagram for n6-forward: shows a 24-hour causal timeline starting with a 00:00-04:00 UTC warmup prefix, enforcing a 450s label-maturity barrier t_i + h &lt;= t_k - 450s before sequential expanding N6 refits.</desc>
+  <defs>
+    <filter id="soft-shadow" x="-4%" y="-6%" width="108%" height="114%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.8" flood-color="#174EA6" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#3C4043"/></marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#1A73E8"/></marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#9334E6"/></marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#1E8E3E"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#E37400"/></marker>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#174EA6"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#C5221F"/></marker>
+  </defs>
+  <rect x="4" y="4" width="952" height="352" rx="14" fill="#F8FAFD" stroke="#D2E3FC" stroke-width="1.5"/>
+  <rect x="4" y="4" width="952" height="46" rx="14" fill="#FFFFFF"/>
+  <rect x="4" y="34" width="952" height="16" fill="#FFFFFF"/>
+  <line x1="4" y1="50" x2="956" y2="50" stroke="#E0E6ED" stroke-width="1.2"/>
+  <rect x="20" y="14" width="135.0" height="24" rx="12" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2"/>
+  <text x="87.5" y="30" text-anchor="middle" font-size="10.5" font-weight="700" fill="#174EA6">CARD 15 · FAMILY 3</text>
+  <text x="171.0" y="26" text-anchor="start" font-size="13.5" font-weight="700" fill="#202124">Strictly Past-Only Expanding Intraday Fit from 04:00 UTC (n6-forward)</text>
+  <text x="171.0" y="42" text-anchor="start" font-size="10.2" font-weight="500" fill="#5F6368">Removes all future-block regime sharing: every intraday decision uses only matured earlier labels</text>
+  <rect x="20.0" y="62.0" width="920.0" height="78.0" rx="12.0" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.3"/>
+  <text x="32.0" y="78.0" font-size="10" font-weight="700" fill="#5F6368" letter-spacing="0.3">CAUSAL 24-HOUR INTRADAY TIMELINE (2023-01-30, ZERO LATER ROWS)</text>
+  <rect x="38.0" y="94.0" width="148.0" height="28.0" rx="14.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.3"/><text x="112.0" y="111.4" text-anchor="middle" font-size="9.8" font-weight="600" fill="#174EA6">00:00..04:00 Warmup</text>
+  <rect x="208.0" y="94.0" width="132.0" height="28.0" rx="14.0" fill="#FCE8E6" stroke="#C5221F" stroke-width="1.3"/><text x="274.0" y="111.4" text-anchor="middle" font-size="9.8" font-weight="600" fill="#A50E0E">450s Maturity Gap</text>
+  <rect x="373.0" y="94.0" width="146.0" height="28.0" rx="14.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.3"/><text x="446.0" y="111.4" text-anchor="middle" font-size="9.8" font-weight="600" fill="#681DA8">04:00..08:00 Fit #1</text>
+  <rect x="544.0" y="94.0" width="164.0" height="28.0" rx="14.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.3"/><text x="626.0" y="111.4" text-anchor="middle" font-size="9.8" font-weight="600" fill="#681DA8">08:00..16:00 Expanding</text>
+  <rect x="738.0" y="94.0" width="168.0" height="28.0" rx="14.0" fill="#174EA6" stroke="#0B2E6B" stroke-width="1.3"/><text x="822.0" y="111.4" text-anchor="middle" font-size="9.8" font-weight="600" fill="#FFFFFF">16:00..23:50 Flat [0]</text>
+  <line x1="186.0" y1="108.0" x2="206.0" y2="108.0" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <line x1="340.0" y1="108.0" x2="371.0" y2="108.0" stroke="#C5221F" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+  <line x1="519.0" y1="108.0" x2="542.0" y2="108.0" stroke="#9334E6" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <line x1="708.0" y1="108.0" x2="736.0" y2="108.0" stroke="#174EA6" stroke-width="1.8" marker-end="url(#arrow-navy)"/>
+  <rect x="20.0" y="166.0" width="198.0" height="132.0" rx="12.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.8" filter="url(#soft-shadow)"/>
+  <circle cx="38.0" cy="166.0" r="10.5" fill="#E37400" stroke="#FFFFFF" stroke-width="1.8"/><text x="38.0" y="169.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="119.0" y="200.2" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B06000">Label Maturity Filter</text>
+  <text x="119.0" y="214.8" text-anchor="middle" font-size="10" font-weight="500" fill="#A65100">Keep sample (x_i, y_{i,h}) iff:</text>
+  <text x="119.0" y="229.2" text-anchor="middle" font-size="10" font-weight="500" fill="#A65100">t_i + h &lt;= t_k - 450 s</text>
+  <text x="119.0" y="243.8" text-anchor="middle" font-size="10" font-weight="500" fill="#A65100">Prevents unsettled horizon</text>
+  <text x="119.0" y="258.2" text-anchor="middle" font-size="10" font-weight="500" fill="#A65100">targets from entering fit!</text>
+  <rect x="65.8" y="264.2" width="106.4" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#E37400" stroke-width="1"/><text x="119.0" y="273.8" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#B06000">0 Future Leakage</text>
+  <rect x="248.0" y="166.0" width="206.0" height="132.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.8" filter="url(#soft-shadow)"/>
+  <circle cx="266.0" cy="166.0" r="10.5" fill="#9334E6" stroke="#FFFFFF" stroke-width="1.8"/><text x="266.0" y="169.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="351.0" y="207.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#681DA8">Expanding N6 Zero-Gate FiLM</text>
+  <text x="351.0" y="222.0" text-anchor="middle" font-size="10" font-weight="500" fill="#7627BB">Refits sequentially at t_k &gt;= 04:00</text>
+  <text x="351.0" y="236.5" text-anchor="middle" font-size="10" font-weight="500" fill="#7627BB">Homog DE + alpha=0 News FiLM</text>
+  <text x="351.0" y="251.0" text-anchor="middle" font-size="10" font-weight="500" fill="#7627BB">Growing prefix sample N(t_k)</text>
+  <rect x="294.9" y="257.0" width="112.3" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#9334E6" stroke-width="1"/><text x="351.0" y="266.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#681DA8">Past-Only Weights</text>
+  <line x1="218.0" y1="232.0" x2="246.0" y2="232.0" stroke="#E37400" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+  <rect x="484.0" y="166.0" width="202.0" height="132.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.8" filter="url(#soft-shadow)"/>
+  <circle cx="502.0" cy="166.0" r="10.5" fill="#1E8E3E" stroke="#FFFFFF" stroke-width="1.8"/><text x="502.0" y="169.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="585.0" y="207.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0D652D">Prefix-Only Calibrator</text>
+  <text x="585.0" y="222.0" text-anchor="middle" font-size="10" font-weight="500" fill="#137333">Leverage &amp; thresholds fit</text>
+  <text x="585.0" y="236.5" text-anchor="middle" font-size="10" font-weight="500" fill="#137333">strictly on completed</text>
+  <text x="585.0" y="251.0" text-anchor="middle" font-size="10" font-weight="500" fill="#137333">earlier intraday blocks</text>
+  <rect x="523.0" y="257.0" width="124.1" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#1E8E3E" stroke-width="1"/><text x="585.0" y="266.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#0D652D">Causal Prefix Slope</text>
+  <line x1="454.0" y1="232.0" x2="482.0" y2="232.0" stroke="#9334E6" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <rect x="716.0" y="166.0" width="224.0" height="132.0" rx="12.0" fill="#174EA6" stroke="#0B2E6B" stroke-width="1.8" filter="url(#soft-shadow)"/>
+  <circle cx="734.0" cy="166.0" r="10.5" fill="#FFFFFF" stroke="#0B2E6B" stroke-width="1.8"/><text x="734.0" y="169.5" text-anchor="middle" font-size="10" font-weight="700" fill="#174EA6">4</text>
+  <text x="828.0" y="207.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">Stock Bellman DP + Feb 1</text>
+  <text x="828.0" y="222.0" text-anchor="middle" font-size="10" font-weight="500" fill="#D2E3FC">Positive in all 4 scenarios!</text>
+  <text x="828.0" y="236.5" text-anchor="middle" font-size="10" font-weight="500" fill="#D2E3FC">Jan 30: +1.77 Base / +3.35 Sum4</text>
+  <text x="828.0" y="251.0" text-anchor="middle" font-size="10" font-weight="500" fill="#D2E3FC">Frozen Feb 01: +2.37 Sum4</text>
+  <rect x="768.9" y="257.0" width="118.2" height="13.5" rx="6.5" fill="#0F3B82" stroke="#8AB4F8" stroke-width="1"/><text x="828.0" y="266.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#E8F0FE">Sum4 +5.72 (2-Day)</text>
+  <line x1="686.0" y1="232.0" x2="714.0" y2="232.0" stroke="#174EA6" stroke-width="1.8" marker-end="url(#arrow-navy)"/>
+  <line x1="22" y1="331" x2="938" y2="331" stroke="#E0E6ED" stroke-width="1"/>
+  <text x="24" y="347" text-anchor="start" font-size="9.8" font-weight="600" fill="#5F6368">Modules: data/splits.py · models/lob_de_news_fusion.py · controllers/dp_bellman.py</text>
+  <text x="936" y="347" text-anchor="end" font-size="9.8" font-weight="600" fill="#174EA6">Strictest Same-Day Chronological Protocol · 0 Post-t_k Rows</text>
+</svg>

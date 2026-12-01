@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img">
+  <title>Card 42 Architecture: AdaptiveMethodSelector v2 Scenario-Online Router</title>
+  <desc>Successive Halving with pillar diversity, stationary-bootstrap Model Confidence Set, Paired Empirical-Bayes weights, Bernstein Online Aggregation, and tail-preserving BookClock MOC.</desc>
+  <defs>
+    <style>
+      text { font-family: 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#475569"/></marker><marker id="arr-blue" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1A73E8"/></marker><marker id="arr-purple" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#9334E6"/></marker><marker id="arr-green" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1E8E3E"/></marker><marker id="arr-amber" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#E37400"/></marker><marker id="arr-red" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#C5221F"/></marker><marker id="arr-navy" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#174EA6"/></marker>
+  </defs>
+  <rect x="2" y="2" width="956" height="356" rx="16" fill="#F8FAFD" stroke="#DCE3EE" stroke-width="1.5"/>
+  <line x1="18" y1="44" x2="942" y2="44" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="20" y="27.5" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Card 42 · AdaptiveMethodSelector v2 Online — MCS + Paired-EB + BOA + Tail-Slope MOC</text>
+  <rect x="733.2" y="11" width="208.8" height="24" rx="12" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.2"/>
+  <text x="837.6" y="26.5" font-size="10.0" font-weight="700" fill="#0D652D" text-anchor="middle">Shipped v41 · L26 1s: +21.34 BTC</text>
+  <rect x="18.0" y="84.0" width="152.0" height="118.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6"/>
+  <circle cx="31.0" cy="97.0" r="9.5" fill="#1A73E8"/>
+  <text x="31.0" y="100.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="94.0" y="120.8" font-size="11.0" font-weight="700" fill="#174EA6" text-anchor="middle">26-Family Catalog</text>
+  <text x="94.0" y="133.8" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">Rung 0 Halving (35%)</text>
+  <text x="94.0" y="146.8" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">Pillar Diversity Guard</text>
+  <text x="94.0" y="159.8" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">Rung 1: 6-Blk 450s</text>
+  <text x="94.0" y="172.8" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">+ OutputRange Clip</text>
+  <path d="M 170 143 L 204 143" fill="none" stroke="#1E8E3E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+  <rect x="206.0" y="84.0" width="174.0" height="118.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.6"/>
+  <circle cx="219.0" cy="97.0" r="9.5" fill="#1E8E3E"/>
+  <text x="219.0" y="100.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="293.0" y="120.8" font-size="11.2" font-weight="700" fill="#0D652D" text-anchor="middle">Bootstrap MCS</text>
+  <text x="293.0" y="133.8" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">Hansen-Lunde-Nason</text>
+  <text x="293.0" y="146.8" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">alpha = 0.20 Stepdown</text>
+  <text x="293.0" y="159.8" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">Per-Scenario Slot</text>
+  <text x="293.0" y="172.8" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">+ PBO / DSR Audit</text>
+  <path d="M 380 143 L 414 143" fill="none" stroke="#9334E6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
+  <rect x="416.0" y="84.0" width="178.0" height="118.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6"/>
+  <circle cx="429.0" cy="97.0" r="9.5" fill="#9334E6"/>
+  <text x="429.0" y="100.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="505.0" y="120.8" font-size="11.0" font-weight="700" fill="#681DA8" text-anchor="middle">Clone Cluster + EB</text>
+  <text x="505.0" y="133.8" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">UPGMA rho &gt;= 0.95</text>
+  <text x="505.0" y="146.8" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">Paired-Demeaned JS</text>
+  <text x="505.0" y="159.8" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle"> + BOA Online Simplex</text>
+  <text x="505.0" y="172.8" font-size="9.3" font-weight="500" fill="#334155" text-anchor="middle">exp(-eta * l * (1+eta*l))</text>
+  <path d="M 594 143 L 628 143" fill="none" stroke="#1E8E3E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+  <rect x="630.0" y="74.0" width="168.0" height="146.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.6"/>
+  <circle cx="643.0" cy="87.0" r="9.5" fill="#1E8E3E"/>
+  <text x="643.0" y="90.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="714.0" y="118.3" font-size="10.8" font-weight="700" fill="#0D652D" text-anchor="middle">Tail-Preserving MOC</text>
+  <text x="714.0" y="131.3" font-size="9.4" font-weight="500" fill="#334155" text-anchor="middle">slope=0.75 · lin=0.25</text>
+  <text x="714.0" y="144.3" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle"></text>
+  <text x="714.0" y="157.3" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle"></text>
+  <text x="714.0" y="170.3" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle"></text>
+  <text x="714.0" y="183.3" font-size="9.2" font-weight="500" fill="#334155" text-anchor="middle">Prior: 0.50 Low / 0.15 High</text>
+  <rect x="650.0" y="122.0" width="128.0" height="56.0" rx="6" fill="#FFFFFF" stroke="#A8DAB5" stroke-width="1.1"/>
+  <line x1="656.0" y1="170.0" x2="772.0" y2="170.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <line x1="694.8" y1="128.0" x2="694.8" y2="172.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <polyline points="658.0,168.0 682.0,167.0 703.8,158.4 724.2,146.6 747.3,135.0 770.0,129.0" fill="none" stroke="#1E8E3E" stroke-width="2.1"/>
+  <path d="M 798 143 L 826 143" fill="none" stroke="#174EA6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-navy)"/>
+  <rect x="828.0" y="84.0" width="114.0" height="136.0" rx="12.0" fill="#174EA6" stroke="#0D3B82" stroke-width="1.6"/>
+  <circle cx="841.0" cy="97.0" r="9.5" fill="#FFFFFF"/>
+  <text x="841.0" y="100.5" font-size="10.5" font-weight="700" fill="#0D3B82" text-anchor="middle">5</text>
+  <text x="885.0" y="123.3" font-size="11.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">4 Scenarios</text>
+  <text x="885.0" y="136.3" font-size="9.5" font-weight="500" fill="#FFFFFF" text-anchor="middle">All Beat Ref!</text>
+  <text x="885.0" y="149.3" font-size="9.8" font-weight="500" fill="#FFFFFF" text-anchor="middle">1s: +21.34</text>
+  <text x="885.0" y="162.3" font-size="9.8" font-weight="500" fill="#FFFFFF" text-anchor="middle">3s: +18.90</text>
+  <text x="885.0" y="175.3" font-size="9.6" font-weight="500" fill="#FFFFFF" text-anchor="middle">17/26 Wins</text>
+  <text x="885.0" y="188.3" font-size="9.6" font-weight="500" fill="#FFFFFF" text-anchor="middle">t = 2.83</text>
+  <rect x="206.0" y="244.0" width="592.0" height="68.0" rx="12.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <text x="502.0" y="267.3" font-size="10.6" font-weight="700" fill="#B06000" text-anchor="middle">Receipt-Causal BookClock &amp; Live DayTapes Outcome Loop (Zero External Cache)</text>
+  <text x="502.0" y="281.8" font-size="9.4" font-weight="500" fill="#334155" text-anchor="middle">tau_mat = max(t + 31s, BookClock.known_at(t + lat + 30s))  |  2023-08-01 (114s feed lag): 0.0 bp 12h-cut error</text>
+  <text x="502.0" y="296.3" font-size="9.4" font-weight="500" fill="#334155" text-anchor="middle">Leave-One-Family-Out (10/10 subsets beat 02-01 ref: Sum4 +1.61..+2.56 BTC) · White RC p = 0.0812</text>
+  <path d="M 885 220 L 885 278 L 800 278" fill="none" stroke="#E37400" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,4" marker-end="url(#arr-amber)"/>
+  <path d="M 505 244 L 505 204" fill="none" stroke="#9334E6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,4" marker-end="url(#arr-purple)"/>
+  <path d="M 714 244 L 714 222" fill="none" stroke="#1E8E3E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,4" marker-end="url(#arr-green)"/>
+  <rect x="22.0" y="334" width="12" height="12" rx="3" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2"/>
+  <text x="40.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Multi-Fidelity Pillar Screen</text>
+  <rect x="252.0" y="334" width="12" height="12" rx="3" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.2"/>
+  <text x="270.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">MCS Pruning + Linear-Tail MOC</text>
+  <rect x="482.0" y="334" width="12" height="12" rx="3" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.2"/>
+  <text x="500.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Paired-EB + 2nd-Order BOA</text>
+  <rect x="712.0" y="334" width="12" height="12" rx="3" fill="#FEF7E0" stroke="#E37400" stroke-width="1.2"/>
+  <text x="730.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">114s Lag-Safe BookClock Loop</text>
+</svg>

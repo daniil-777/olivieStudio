@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img">
+  <title>Card 35 Architecture: Autodrive Tier XL Incumbent Stack</title>
+  <desc>Ten-family Equal10 perception feeding causal BookClock isotonic MOC recalibration and a 5-copy paper-account Follow-The-Leader Simplex supervisor.</desc>
+  <defs>
+    <style>
+      text { font-family: 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#475569"/></marker><marker id="arr-blue" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1A73E8"/></marker><marker id="arr-purple" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#9334E6"/></marker><marker id="arr-green" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1E8E3E"/></marker><marker id="arr-amber" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#E37400"/></marker><marker id="arr-red" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#C5221F"/></marker><marker id="arr-navy" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#174EA6"/></marker>
+  </defs>
+  <rect x="2" y="2" width="956" height="356" rx="16" fill="#F8FAFD" stroke="#DCE3EE" stroke-width="1.5"/>
+  <line x1="18" y1="44" x2="942" y2="44" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="20" y="27.5" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Card 35 · Autodrive Tier XL — Equal10 + Causal Isotonic MOC + 5-Copy Paper FTL Supervisor</text>
+  <rect x="697.8" y="11" width="244.2" height="24" rx="12" fill="#FEF7E0" stroke="#E37400" stroke-width="1.2"/>
+  <text x="819.9" y="26.5" font-size="10.0" font-weight="700" fill="#B06000" text-anchor="middle">Shipped Incumbent · L26 1s: +21.67 BTC</text>
+  <rect x="18.0" y="86.0" width="152.0" height="134.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6"/>
+  <circle cx="31.0" cy="99.0" r="9.5" fill="#1A73E8"/>
+  <text x="31.0" y="102.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="94.0" y="124.3" font-size="11.4" font-weight="700" fill="#174EA6" text-anchor="middle">Equal10 Perception</text>
+  <text x="94.0" y="137.3" font-size="9.7" font-weight="500" fill="#334155" text-anchor="middle">9 Neural/DE + tree_lin</text>
+  <text x="94.0" y="150.3" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">42 MB Safetensors</text>
+  <text x="94.0" y="163.3" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">1/10 Uniform Blend</text>
+  <text x="94.0" y="176.3" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">+ 6-Blk Line Slope</text>
+  <text x="94.0" y="189.3" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">[N x 2 x 2] Touch</text>
+  <path d="M 170 153 L 208 153" fill="none" stroke="#1E8E3E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+  <rect x="210.0" y="74.0" width="206.0" height="158.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.6"/>
+  <circle cx="223.0" cy="87.0" r="9.5" fill="#1E8E3E"/>
+  <text x="223.0" y="90.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="313.0" y="124.3" font-size="11.6" font-weight="700" fill="#0D652D" text-anchor="middle">Causal 25-Bin MOC</text>
+  <text x="313.0" y="137.3" font-size="10.0" font-weight="500" fill="#334155" text-anchor="middle">PAVA Step S-Curve</text>
+  <text x="313.0" y="150.3" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle"></text>
+  <text x="313.0" y="163.3" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle"></text>
+  <text x="313.0" y="176.3" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle"></text>
+  <text x="313.0" y="189.3" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">Prior 0.5 · Refresh 10s</text>
+  <rect x="242.0" y="126.0" width="142.0" height="68.0" rx="6" fill="#FFFFFF" stroke="#A8DAB5" stroke-width="1.1"/>
+  <line x1="248.0" y1="186.0" x2="378.0" y2="186.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <line x1="291.7" y1="132.0" x2="291.7" y2="188.0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <polyline points="250.0,184.0 277.5,183.0 301.6,170.2 324.4,155.9 349.9,139.0 376.0,138.0" fill="none" stroke="#1E8E3E" stroke-width="2.1"/>
+  <rect x="210.0" y="258.0" width="206.0" height="56.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <text x="313.0" y="275.3" font-size="10.6" font-weight="700" fill="#0D652D" text-anchor="middle">BookClock Maturity Gate</text>
+  <text x="313.0" y="289.8" font-size="9.2" font-weight="500" fill="#334155" text-anchor="middle">tau_mat = max(t+31s, recv(t+lat+30s))</text>
+  <text x="313.0" y="304.3" font-size="9.2" font-weight="500" fill="#334155" text-anchor="middle">0 Pre-Cut Diffs Across 24 Cuts</text>
+  <path d="M 313 258 L 313 234" fill="none" stroke="#1E8E3E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,4" marker-end="url(#arr-green)"/>
+  <path d="M 416 153 L 456 153" fill="none" stroke="#E37400" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-amber)"/>
+  <rect x="458.0" y="60.0" width="290.0" height="254.0" rx="12" fill="#FEF7E0" fill-opacity="0.42" stroke="#E37400" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <text x="470.0" y="76.0" font-size="10.5" font-weight="700" fill="#B06000" text-anchor="start">③ 5-Copy Paper Shadow Fleet (Per Fee Tier)</text>
+  <rect x="472.0" y="84.0" width="208.0" height="28.0" rx="7.0" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="576.0" y="101.8" font-size="9.8" font-weight="700" fill="#1E293B" text-anchor="middle">Copy 0: shift +0.00 bp (Aggressive)</text>
+  <path d="M 680 98 L 714 166" fill="none" stroke="#475569" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-slate)"/>
+  <rect x="472.0" y="118.0" width="208.0" height="28.0" rx="7.0" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="576.0" y="135.8" font-size="9.8" font-weight="700" fill="#1E293B" text-anchor="middle">Copy 1: shift +0.25 bp (Mild)</text>
+  <path d="M 680 132 L 714 166" fill="none" stroke="#475569" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-slate)"/>
+  <rect x="472.0" y="152.0" width="208.0" height="28.0" rx="7.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.6"/>
+  <text x="576.0" y="169.8" font-size="9.8" font-weight="700" fill="#B06000" text-anchor="middle">Copy 2: shift +0.50 bp (0-2h Default)</text>
+  <path d="M 680 166 L 714 166" fill="none" stroke="#E37400" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-amber)"/>
+  <rect x="472.0" y="186.0" width="208.0" height="28.0" rx="7.0" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="576.0" y="203.8" font-size="9.8" font-weight="700" fill="#1E293B" text-anchor="middle">Copy 3: shift +0.75 bp (Selective)</text>
+  <path d="M 680 200 L 714 166" fill="none" stroke="#475569" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-slate)"/>
+  <rect x="472.0" y="220.0" width="208.0" height="28.0" rx="7.0" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <text x="576.0" y="237.8" font-size="9.8" font-weight="700" fill="#1E293B" text-anchor="middle">Copy 4: shift +1.00 bp (Conservative)</text>
+  <path d="M 680 234 L 714 166" fill="none" stroke="#475569" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-slate)"/>
+  <circle cx="726.0" cy="166.0" r="14.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.8"/>
+  <text x="726.0" y="170.5" font-size="13.5" font-weight="700" fill="#B06000" text-anchor="middle">★</text>
+  <rect x="472.0" y="262.0" width="262.0" height="20.0" rx="10" fill="#FEF7E0" stroke="#E37400" stroke-width="1.1"/>
+  <text x="603.0" y="275.6" font-size="9.8" font-weight="600" fill="#B06000" text-anchor="middle">FTL z=0 · 2h Warmup · 30m Step · 10m Buckets</text>
+  <rect x="472.0" y="287.0" width="262.0" height="20.0" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.1"/>
+  <text x="603.0" y="300.6" font-size="9.8" font-weight="600" fill="#1E293B" text-anchor="middle">Causal Equity: c - q/m via FillLog.knowable_ns</text>
+  <path d="M 740 166 L 784 166" fill="none" stroke="#174EA6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-navy)"/>
+  <rect x="786.0" y="92.0" width="156.0" height="148.0" rx="12.0" fill="#174EA6" stroke="#0D3B82" stroke-width="1.6"/>
+  <circle cx="799.0" cy="105.0" r="9.5" fill="#FFFFFF"/>
+  <text x="799.0" y="108.5" font-size="10.5" font-weight="700" fill="#0D3B82" text-anchor="middle">4</text>
+  <text x="864.0" y="137.3" font-size="11.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">Supervised Live</text>
+  <text x="864.0" y="150.3" font-size="10.4" font-weight="500" fill="#FFFFFF" text-anchor="middle">Scheduled HJB</text>
+  <text x="864.0" y="163.3" font-size="9.6" font-weight="500" fill="#FFFFFF" text-anchor="middle">check_domain Guard</text>
+  <text x="864.0" y="176.3" font-size="9.6" font-weight="500" fill="#FFFFFF" text-anchor="middle">2.17 ms / Decision</text>
+  <text x="864.0" y="189.3" font-size="9.8" font-weight="500" fill="#FFFFFF" text-anchor="middle">1s: +21.67 BTC</text>
+  <text x="864.0" y="202.3" font-size="9.8" font-weight="500" fill="#FFFFFF" text-anchor="middle">3s: +20.24 BTC</text>
+  <rect x="788.0" y="258.0" width="152.0" height="20.0" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.1"/>
+  <text x="864.0" y="271.6" font-size="9.8" font-weight="600" fill="#1E293B" text-anchor="middle">Cap25 Base: +2.71 BTC</text>
+  <rect x="788.0" y="284.0" width="152.0" height="20.0" rx="10" fill="#FCE8E6" stroke="#C5221F" stroke-width="1.1"/>
+  <text x="864.0" y="297.6" font-size="9.8" font-weight="600" fill="#A50E0E" text-anchor="middle">2025 9d Blind: -1.14</text>
+  <rect x="22.0" y="334" width="12" height="12" rx="3" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2"/>
+  <text x="40.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Equal10 (+0.64 BTC)</text>
+  <rect x="252.0" y="334" width="12" height="12" rx="3" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.2"/>
+  <text x="270.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Causal MOC (+2.30 BTC)</text>
+  <rect x="482.0" y="334" width="12" height="12" rx="3" fill="#FEF7E0" stroke="#E37400" stroke-width="1.2"/>
+  <text x="500.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">5-Copy Paper FTL (+1.26 BTC)</text>
+  <rect x="712.0" y="334" width="12" height="12" rx="3" fill="#174EA6" stroke="#0D3B82" stroke-width="1.2"/>
+  <text x="730.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">10/10 Byte-Identical Live Replay</text>
+</svg>

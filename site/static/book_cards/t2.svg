@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img">
+  <title>Card 49 Architecture: T2+XL Event-Deduplicated High-Fee Calibration Negative Control</title>
+  <desc>Scenario-split calibration keeping XL dollar-weighted MOC on low-fee accounts while applying an event-deduplicated per-decision T2 map on high-fee accounts, illustrating a 2-day mirage that collapsed over 26 months.</desc>
+  <defs>
+    <style>
+      text { font-family: 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#475569"/></marker><marker id="arr-blue" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1A73E8"/></marker><marker id="arr-purple" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#9334E6"/></marker><marker id="arr-green" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1E8E3E"/></marker><marker id="arr-amber" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#E37400"/></marker><marker id="arr-red" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#C5221F"/></marker><marker id="arr-navy" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#174EA6"/></marker>
+  </defs>
+  <rect x="2" y="2" width="956" height="356" rx="16" fill="#F8FAFD" stroke="#DCE3EE" stroke-width="1.5"/>
+  <line x1="18" y1="44" x2="942" y2="44" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="20" y="27.5" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Card 49 · T2+XL — Event-Deduplicated Per-Decision High-Fee Map (v42 Negative Control)</text>
+  <rect x="656.5" y="11" width="285.5" height="24" rx="12" fill="#FCE8E6" stroke="#C5221F" stroke-width="1.2"/>
+  <text x="799.2" y="26.5" font-size="10.0" font-weight="700" fill="#A50E0E" text-anchor="middle">v42 Negative Ctrl · 02-01 +2.97 -&gt; L26 +17.14</text>
+  <rect x="18.0" y="106.0" width="164.0" height="114.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6"/>
+  <circle cx="31.0" cy="119.0" r="9.5" fill="#1A73E8"/>
+  <text x="31.0" y="122.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="100.0" y="147.3" font-size="11.2" font-weight="700" fill="#174EA6" text-anchor="middle">Equal10 + Line Cal</text>
+  <text x="100.0" y="160.3" font-size="9.7" font-weight="500" fill="#334155" text-anchor="middle">Identical 10-Family</text>
+  <text x="100.0" y="173.3" font-size="9.7" font-weight="500" fill="#334155" text-anchor="middle">Raw Stream as XL</text>
+  <text x="100.0" y="186.3" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">Fitted on 2023-01-30</text>
+  <path d="M 182 134 L 234 98" fill="none" stroke="#1E8E3E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+  <path d="M 182 190 L 234 214" fill="none" stroke="#9334E6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
+  <rect x="236.0" y="62.0" width="260.0" height="76.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.6"/>
+  <circle cx="249.0" cy="75.0" r="9.5" fill="#1E8E3E"/>
+  <text x="249.0" y="78.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="366.0" y="89.3" font-size="10.6" font-weight="700" fill="#0D652D" text-anchor="middle">Low-Fee Accounts (Base &amp; 50ms, 0.5 bp)</text>
+  <text x="366.0" y="103.8" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">Standard XL Dollar-Weighted MOC + FTL</text>
+  <text x="366.0" y="118.3" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">Exact Parity: +10.2863 / +5.5005 BTC</text>
+  <rect x="236.0" y="162.0" width="260.0" height="118.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6"/>
+  <circle cx="249.0" cy="175.0" r="9.5" fill="#9334E6"/>
+  <text x="249.0" y="178.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="366.0" y="205.3" font-size="10.5" font-weight="700" fill="#681DA8" text-anchor="middle">High-Fee Accounts (Fees1 &amp; Comb, 1.75 bp)</text>
+  <text x="366.0" y="218.3" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">T2 Per-Decision / Burst-Deduplicated Map</text>
+  <text x="366.0" y="231.3" font-size="9.4" font-weight="500" fill="#334155" text-anchor="middle">Collapses contiguous 30s signal burst</text>
+  <text x="366.0" y="244.3" font-size="9.4" font-weight="500" fill="#334155" text-anchor="middle">into 1 equal count (strips burst $ weight)</text>
+  <path d="M 496 100 L 542 100" fill="none" stroke="#174EA6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-navy)"/>
+  <rect x="544.0" y="62.0" width="184.0" height="76.0" rx="12.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.6"/>
+  <text x="636.0" y="89.3" font-size="10.8" font-weight="700" fill="#B06000" text-anchor="middle">The 2-Day Mirage!</text>
+  <text x="636.0" y="103.8" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">01-30: +5.39 | 02-01: +2.97</text>
+  <text x="636.0" y="118.3" font-size="9.4" font-weight="500" fill="#334155" text-anchor="middle">2-Day Sum4: +8.37 (+1.03 &gt; XL)</text>
+  <rect x="742.0" y="62.0" width="200.0" height="76.0" rx="12.0" fill="#174EA6" stroke="#0D3B82" stroke-width="1.6"/>
+  <text x="842.0" y="89.3" font-size="10.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">Full 26-Month Reality</text>
+  <text x="842.0" y="103.8" font-size="9.6" font-weight="500" fill="#FFFFFF" text-anchor="middle">L26 Sum4: +17.1352 BTC</text>
+  <text x="842.0" y="118.3" font-size="9.5" font-weight="500" fill="#FFFFFF" text-anchor="middle">(-4.54 BTC Below XL!)</text>
+  <path d="M 728 100 L 740 100" fill="none" stroke="#C5221F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-red)"/>
+  <path d="M 496 221 L 542 221" fill="none" stroke="#C5221F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-red)"/>
+  <rect x="544.0" y="156.0" width="398.0" height="156.0" rx="12.0" fill="#FCE8E6" stroke="#C5221F" stroke-width="1.6"/>
+  <circle cx="557.0" cy="169.0" r="9.5" fill="#C5221F"/>
+  <text x="557.0" y="172.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="743.0" y="205.3" font-size="10.6" font-weight="700" fill="#A50E0E" text-anchor="middle">Why T2 Collapsed on High-Fee Regimes (HF2: +5.89 -&gt; +1.35 BTC)</text>
+  <text x="743.0" y="218.3" font-size="9.5" font-weight="500" fill="#7F1D1D" text-anchor="middle">Fees1 fell +3.59 -&gt; +0.95 BTC | Combined fell +2.29 -&gt; +0.40 BTC</text>
+  <text x="743.0" y="231.3" font-size="9.3" font-weight="500" fill="#7F1D1D" text-anchor="middle">1. Clearing a 3.65 bp round-trip hurdle requires rare volatility bursts</text>
+  <text x="743.0" y="244.3" font-size="9.3" font-weight="500" fill="#7F1D1D" text-anchor="middle">2. Deduplicating bursts into 1 vote starved the map of burst weight,</text>
+  <text x="743.0" y="257.3" font-size="9.3" font-weight="500" fill="#7F1D1D" text-anchor="middle">   pulling upper-bin calibrated edges below the 3.65 bp hurdle!</text>
+  <text x="743.0" y="270.3" font-size="9.4" font-weight="500" fill="#7F1D1D" text-anchor="middle">3. Textbook proof that 2-day gains (+8.37) can reverse on 26 months</text>
+  <rect x="22.0" y="334" width="12" height="12" rx="3" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.2"/>
+  <text x="40.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Low-Fee Exact XL Parity</text>
+  <rect x="252.0" y="334" width="12" height="12" rx="3" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.2"/>
+  <text x="270.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">T2 Burst-Deduplicated High-Fee Map</text>
+  <rect x="482.0" y="334" width="12" height="12" rx="3" fill="#FEF7E0" stroke="#E37400" stroke-width="1.2"/>
+  <text x="500.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Deceptive 2-Day Gain (+2.97 on 02-01)</text>
+  <rect x="712.0" y="334" width="12" height="12" rx="3" fill="#FCE8E6" stroke="#C5221F" stroke-width="1.2"/>
+  <text x="730.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">90% CI [-9.15..-0.36] Below XL on L26</text>
+</svg>

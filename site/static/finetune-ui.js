@@ -1,5 +1,5 @@
 /**
- * Olivie Quantitative Studio v2.4.0 — Online Fine-Tuning & Multimodal News Lab Controller
+ * Olivie Quantitative Studio v2.5.0 — Online Fine-Tuning & Multimodal News Lab Controller
  *
  * Coordinates all 4 synchronous online adaptation modes (`#panel-finetune`):
  *   1. `1_single_day`:      Single-day warm-started LOB fine-tuning (70/10/20 chronological split + EB shrinkage)
@@ -15,93 +15,120 @@
 (() => {
   "use strict";
 
+  const DOMAIN24_DIMS = [
+    "newspapers_press",
+    "central_banks",
+    "banks_credit",
+    "politics_regulation",
+    "geopolitics",
+    "financial_crisis",
+    "nature_energy_crisis",
+    "technology_updates",
+    "top_companies",
+    "crypto_ecosystem",
+    "cat_sec_etf",
+    "cat_fed_macro",
+    "cat_exchange_microstructure",
+    "cat_onchain_miner",
+    "cat_geopolitical",
+    "cred_tier1_official_wire",
+    "cred_tier2_specialist_desk",
+    "cred_tier3_intl_press",
+    "cred_tier4_syndicated_web",
+    "signed_macro_polarity",
+    "rate_surprise_norm",
+    "volatility_shock_energy",
+    "etf_liquidity_impulse",
+    "regulatory_stress_impulse",
+  ];
+
   // ---------------------------------------------------------------------------
   // 7 Pretrained Olivie Champion Base Models Catalog (Hydrated from API/Worker)
   // ---------------------------------------------------------------------------
   const DEFAULT_BASE_MODELS = [
     {
       model_id: "n6_film_news_de",
-      title: "N6 FiLM News + Homog-DE Residual Fusion",
-      family: "1-Day Multimodal LOB+DE",
-      param_count: 148224,
+      title: "1-Day LOB + Homog DE + N6 FiLM News",
+      family: "lob_de_news_fusion",
+      param_count: 196480,
       pretrained_sha256: "9f42c8e1d7034ab28c61f09b3e47d12a88c5019f4e21b7a6c309d8e5124fa910",
       supports_news: true,
       supports_multiday: true,
-      default_lambda: 24.0,
+      default_lambda: 5.0,
       studio_model_id: "autodrive_xl_v40",
-      theta0: [0.412, 0.285, 0.194, -0.148, -0.112, 0.226, 0.168, 0.135],
+      theta0: [0.30, 0.26, 0.19, 0.17, 0.27, 0.15, 0.29, 0.24, 0.16, 0.13],
     },
     {
       model_id: "autodrive_xl_v40",
-      title: "Autodrive Tier XL (Equal-10 + MoC + 5-Copy FTL)",
-      family: "Autodrive 1-Day Incumbent",
+      title: "Autodrive Tier XL (v40)",
+      family: "autodrive_ftl",
       param_count: 284640,
       pretrained_sha256: "3a81e590c42b77d19f08a612e4c9b83177d4021a6c95e804b123f7a9d501e622",
       supports_news: true,
       supports_multiday: true,
-      default_lambda: 32.0,
+      default_lambda: 6.0,
       studio_model_id: "autodrive_xl_v40",
-      theta0: [0.468, 0.312, 0.215, -0.162, -0.128, 0.241, 0.092, 0.074],
+      theta0: [0.34, 0.28, 0.21, 0.19, 0.31, 0.16, 0.12, 0.10, 0.18, 0.14],
     },
     {
       model_id: "mm96_mood_dp_de",
-      title: "Macro-Mood-96 + Homog-DE + Bellman DP",
-      family: "Multi-Day Multimodal DP",
-      param_count: 312960,
+      title: "Multi-Day MM96 + Mood + Bellman DP",
+      family: "multimodal_dp",
+      param_count: 342912,
       pretrained_sha256: "7c19d402b85e31a64f9201c8d73e55a190b4f823c61e709a4d82b51f3c09a418",
       supports_news: true,
       supports_multiday: true,
-      default_lambda: 28.0,
+      default_lambda: 4.5,
       studio_model_id: "autodrive_xl_v40",
-      theta0: [0.395, 0.274, 0.208, -0.155, -0.134, 0.264, 0.195, 0.182],
+      theta0: [0.28, 0.24, 0.22, 0.18, 0.33, 0.17, 0.26, 0.22, 0.15, 0.18],
     },
     {
       model_id: "resattn_mm_dp_de",
-      title: "ResAttn Multimodal + Homog-DE + Bellman DP",
-      family: "Cross-Attention Multimodal",
-      param_count: 226432,
+      title: "ResAttnHomog Multimodal + Bellman DP",
+      family: "res_attn_multimodal",
+      param_count: 228160,
       pretrained_sha256: "5e70a318f94c12d86b03e741a9c285f034d1e872b609c415e8a3d720f194b805",
       supports_news: true,
       supports_multiday: true,
-      default_lambda: 26.0,
+      default_lambda: 5.5,
       studio_model_id: "autodrive_xl_v40",
-      theta0: [0.402, 0.268, 0.189, -0.141, -0.119, 0.238, 0.176, 0.154],
+      theta0: [0.31, 0.25, 0.20, 0.16, 0.29, 0.14, 0.27, 0.20, 0.17, 0.15],
     },
     {
       model_id: "lob_homog_de_dv",
-      title: "Dual-Venue Deep LOB + Homogeneous DE",
-      family: "1-Day LOB Differential Eq.",
-      param_count: 119808,
+      title: "Deep LOB + Homogeneous DE (Dual-Venue)",
+      family: "differential_equations",
+      param_count: 153029,
       pretrained_sha256: "b204f916c83d47e21a509c84f712d3689a05e142c783b960d41e527a8f30c194",
       supports_news: false,
       supports_multiday: true,
-      default_lambda: 20.0,
+      default_lambda: 7.0,
       studio_model_id: "lob_homog_de_1d",
-      theta0: [0.436, 0.298, 0.224, -0.168, -0.105, 0.272, 0.0, 0.0],
+      theta0: [0.36, 0.30, 0.24, 0.20, 0.34, 0.18, 0.0, 0.0, 0.21, 0.16],
     },
     {
       model_id: "multiday_lob_ts28",
-      title: "Multi-Day LOB Temporal State-28",
-      family: "Multi-Day Temporal Trunk",
-      param_count: 194560,
+      title: "Multi-Day LOB + DE + TS28",
+      family: "multiday_lob",
+      param_count: 264800,
       pretrained_sha256: "d813a705e29b64c18f402d93a751c8204e96b137f520d849c317a602e485f931",
       supports_news: false,
       supports_multiday: true,
-      default_lambda: 22.0,
+      default_lambda: 5.0,
       studio_model_id: "selector_v2_online",
-      theta0: [0.421, 0.289, 0.212, -0.152, -0.121, 0.258, 0.0, 0.0],
+      theta0: [0.32, 0.27, 0.23, 0.22, 0.35, 0.21, 0.0, 0.0, 0.19, 0.17],
     },
     {
       model_id: "autodrive_l_v40",
-      title: "Autodrive Tier L (Fast Equal-10 + Causal MoC)",
-      family: "Autodrive Fast Tier",
-      param_count: 164120,
+      title: "Autodrive Tier L (v40 Fast)",
+      family: "autodrive_ftl",
+      param_count: 130275,
       pretrained_sha256: "6f92b108d47e35a92c180f64b539d7128c04e631a975b280d64c193e7a20b547",
       supports_news: true,
       supports_multiday: true,
-      default_lambda: 18.0,
+      default_lambda: 6.5,
       studio_model_id: "autodrive_l_v40",
-      theta0: [0.448, 0.304, 0.201, -0.149, -0.116, 0.219, 0.065, 0.052],
+      theta0: [0.33, 0.27, 0.20, 0.18, 0.29, 0.15, 0.10, 0.08, 0.17, 0.13],
     },
   ];
 
@@ -201,7 +228,8 @@
     mode: "3_single_day_news",
     baseModels: [...DEFAULT_BASE_MODELS],
     baseModelId: "n6_film_news_de",
-    shrinkageLambda: 24.0,
+    shrinkageLambda: 5.0,
+    userTouchedLambda: false,
     computeTarget: "browser_worker",
     trainPreset: "preset_1day_fit",
     trainFiles: [], // Array<{ file: File, filename: string, size: number, day_utc: string }>
@@ -326,7 +354,7 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Deterministic Local Fallback (Used ONLY if Worker lacks v2.4.0 commands)
+  // Deterministic Local Fallback (Used ONLY if Worker lacks v2.5.0 commands)
   // ---------------------------------------------------------------------------
   const HISTORICAL_NEWS_CATALOG = {
     "2024-09-16": [
@@ -638,7 +666,10 @@
         mood_index: moodIdx,
         hawkes_carry: hawkesCarry,
         dominant_narrative: maxShock >= 2.2 ? "Fed Rate Recalibration" : meanSent >= 0.28 ? "Institutional ETF & Macro Bid" : "Balanced Two-Sided Liquidity",
-        domain24_top_dims: maxShock >= 2.0 ? ["fed_rates", "macro_vol", "lob_replenish"] : ["etf_flow", "perp_basis", "maker_depth"],
+        domain24_top_dims:
+          maxShock >= 2.0
+            ? ["central_banks", "cat_fed_macro", "volatility_shock_energy"]
+            : ["crypto_ecosystem", "cat_sec_etf", "etf_liquidity_impulse"],
         film_gamma: dayGamma,
         film_beta: dayBeta,
       });
@@ -646,8 +677,8 @@
 
     const drift =
       moodSeries.length >= 2
-        ? Number((moodSeries[moodSeries.length - 1].mood_index - moodSeries[0].mood_index).toFixed(4))
-        : Number((moodSeries[0]?.mood_index ?? 0).toFixed(4));
+        ? Math.max(-2.0, Math.min(2.0, Number((moodSeries[moodSeries.length - 1].mood_index - moodSeries[0].mood_index).toFixed(4))))
+        : 0.0;
 
     return {
       mode: mode || ftState.mode,
@@ -656,7 +687,7 @@
       encoders_used: ["Domain-24 Lexical/Entity", "Macro-Mood-96 State", "N6 FiLM Shock Gate", "Hawkes Cross-Day Kernel"],
       cross_day_trajectory: {
         narrative_drift: drift,
-        hawkes_half_life_min: 390,
+        hawkes_half_life_min: 360,
         mood_series: moodSeries,
         shock_clusters: shockClusters,
       },
@@ -668,7 +699,7 @@
     const mode = payload.mode || ftState.mode;
     const baseModel =
       ftState.baseModels.find((m) => m.model_id === payload.base_model_id) || getActiveBaseModel();
-    const lam = Math.max(0.5, num(payload.shrinkage_lambda, baseModel.default_lambda || 24.0));
+    const lam = Math.max(0.5, num(payload.shrinkage_lambda, baseModel.default_lambda || 5.0));
     const daysMeta = getActiveDaysMeta();
     const usesNews = MODE_SPECS[mode]?.usesNews ?? false;
     const newsRes = localFallbackExtractNews({
@@ -699,16 +730,16 @@
     });
 
     const canonicalFeatures = [
-      ["ofi_l1", "LOB Signal Head", baseModel.theta0?.[0] ?? 0.42, 0.058],
-      ["microprice_skew", "LOB Signal Head", baseModel.theta0?.[1] ?? 0.29, 0.041],
-      ["queue_imbalance_l5", "LOB Signal Head", baseModel.theta0?.[2] ?? 0.20, 0.033],
-      ["trade_flow_ema", "LOB Signal Head", 0.24, 0.029],
-      ["cross_venue_lead_lag", "LOB Signal Head", 0.31, 0.036],
-      ["short_momentum_ema", "LOB Signal Head", 0.16, 0.021],
-      ["news_hawkes_sentiment", "Multimodal News", usesNews ? 0.19 : 0.0, usesNews ? 0.072 : 0.0],
-      ["news_film_shift_beta", "Multimodal News", usesNews ? 0.14 : 0.0, usesNews ? 0.054 : 0.0],
-      ["spread_regime_interact", "LOB Signal Head", baseModel.theta0?.[3] ?? -0.15, -0.024],
-      ["bipower_vol_gate", "LOB Signal Head", baseModel.theta0?.[4] ?? -0.12, -0.019],
+      ["ofi_l1", "LOB Signal Head", baseModel.theta0?.[0] ?? 0.30, 0.058],
+      ["microprice_skew", "LOB Signal Head", baseModel.theta0?.[1] ?? 0.26, 0.041],
+      ["queue_imbalance_l5", "LOB Signal Head", baseModel.theta0?.[2] ?? 0.19, 0.033],
+      ["trade_flow_ema", "LOB Signal Head", baseModel.theta0?.[3] ?? 0.17, 0.029],
+      ["cross_venue_lead_lag", "LOB Signal Head", baseModel.theta0?.[4] ?? 0.27, 0.036],
+      ["short_momentum_ema", "LOB Signal Head", baseModel.theta0?.[5] ?? 0.15, 0.021],
+      ["news_hawkes_sentiment", "Multimodal News", usesNews ? (baseModel.theta0?.[6] ?? 0.19) : 0.0, usesNews ? 0.072 : 0.0],
+      ["news_film_shift_beta", "Multimodal News", usesNews ? (baseModel.theta0?.[7] ?? 0.14) : 0.0, usesNews ? 0.054 : 0.0],
+      ["spread_regime_interact", "LOB Signal Head", baseModel.theta0?.[8] ?? 0.16, -0.024],
+      ["bipower_vol_gate", "LOB Signal Head", baseModel.theta0?.[9] ?? 0.13, -0.019],
     ];
 
     const theta0Vec = canonicalFeatures.map(([, , preV]) => Number(preV.toFixed(6)));
@@ -976,7 +1007,7 @@
           cell_type: "markdown",
           metadata: {},
           source: [
-            `# Olivie Quantitative Studio v2.4.0 — Online Warm-Start Fine-Tuning (${baseId})\n`,
+            `# Olivie Quantitative Studio v2.5.0 — Online Warm-Start Fine-Tuning (${baseId})\n`,
             `- **Mode:** \`${mode}\` · **L2 Prior Shrinkage $\\lambda$:** \`${lam}\`\n`,
             "- **Zero-Pickle Security:** Exports SHA-256 signed `model_finetuned.olivie.json` ready for instant import into Olivie Studio.\n",
           ],
@@ -1154,9 +1185,28 @@
     }
   }
 
+  function syncLambdaUI(rawVal, { markTouched = false } = {}) {
+    const clamped = Math.max(0.5, Math.min(250, num(rawVal, 5.0)));
+    ftState.shrinkageLambda = clamped;
+    if (markTouched) {
+      ftState.userTouchedLambda = true;
+    }
+    const lamSlider = document.getElementById("finetune-lambda-slider");
+    const lamInput = document.getElementById("finetune-lambda-input");
+    const disp = document.getElementById("finetune-lambda-display");
+    if (lamSlider) lamSlider.value = String(Math.min(200, Math.max(0.5, clamped)));
+    if (lamInput) lamInput.value = clamped.toFixed(1);
+    if (disp) disp.textContent = `λ = ${clamped.toFixed(1)}`;
+  }
+
   function applyBaseModelsList(rawList) {
     ftState.baseModels = rawList.map((m, idx) => {
       const def = DEFAULT_BASE_MODELS.find((d) => d.model_id === (m.model_id || m.id)) || DEFAULT_BASE_MODELS[idx % DEFAULT_BASE_MODELS.length];
+      const rawTheta = Array.isArray(m.theta0)
+        ? m.theta0
+        : Array.isArray(m.theta_0)
+          ? m.theta_0
+          : def.theta0;
       return {
         ...def,
         ...m,
@@ -1168,10 +1218,18 @@
         supports_news: Boolean(m.supports_news ?? def.supports_news),
         supports_multiday: Boolean(m.supports_multiday ?? def.supports_multiday),
         default_lambda: num(m.default_lambda, def.default_lambda),
+        theta0: Array.isArray(rawTheta) && rawTheta.length === 10 ? rawTheta.map((x) => num(x, 0)) : def.theta0.slice(),
       };
     });
     if (!ftState.baseModels.some((m) => m.model_id === ftState.baseModelId)) {
       ftState.baseModelId = ftState.baseModels[0].model_id;
+      ftState.userTouchedLambda = false;
+    }
+    if (!ftState.userTouchedLambda) {
+      const active = getActiveBaseModel();
+      if (active?.default_lambda) {
+        syncLambdaUI(active.default_lambda, { markTouched: false });
+      }
     }
     renderBaseModelSelector();
   }
@@ -1600,7 +1658,7 @@
     if (Math.abs(n) > 2.0) {
       return Math.max(-2.0, Math.min(2.0, n / 50.0));
     }
-    return n;
+    return Math.max(-2.0, Math.min(2.0, n));
   }
 
   // ---------------------------------------------------------------------------
@@ -1775,7 +1833,7 @@
 
     if (badgesEl) {
       const drift = normalizeDriftValue(traj?.narrative_drift);
-      const halfLife = num(traj?.hawkes_half_life_min, 390);
+      const halfLife = num(traj?.hawkes_half_life_min, 360);
       badgesEl.innerHTML = `
         <span class="telemetry-pill mono">Drift: ${fmtSigned(drift, 3)}</span>
         <span class="telemetry-pill mono">Hawkes t½: ${Math.round(halfLife)} min</span>
@@ -2530,14 +2588,55 @@
   function handleTrainFilesAdded(fileList, { append = false } = {}) {
     const incoming = Array.from(fileList || []).filter(Boolean);
     if (!incoming.length) return;
-    const mapped = incoming.map((f, idx) => ({
-      file: f,
-      filename: f.name,
-      size: f.size,
-      day_utc: inferDayUtcFromFilename(f.name, ftState.trainFiles.length + idx),
-    }));
-    const merged = append ? [...ftState.trainFiles, ...mapped] : mapped;
-    ftState.trainFiles = sortTrainFilesChronologically(merged);
+
+    const fileIdentity = (f) => `${String(f.name || "").toLowerCase()}::${Number(f.size) || 0}::${Number(f.lastModified) || 0}`;
+    const baseItems = append ? [...ftState.trainFiles] : [];
+    const seenKeys = new Set(baseItems.map((it) => fileIdentity(it.file || { name: it.filename, size: it.size, lastModified: 0 })));
+    let skippedDuplicates = 0;
+
+    for (let idx = 0; idx < incoming.length; idx += 1) {
+      const f = incoming[idx];
+      const key = fileIdentity(f);
+      if (seenKeys.has(key)) {
+        skippedDuplicates += 1;
+        continue;
+      }
+      seenKeys.add(key);
+      baseItems.push({
+        file: f,
+        filename: f.name,
+        size: f.size,
+        day_utc: inferDayUtcFromFilename(f.name, baseItems.length),
+      });
+    }
+
+    if (skippedDuplicates > 0 && baseItems.length === ftState.trainFiles.length && append) {
+      ftState.bridge?.showToast?.(
+        `Skipped ${skippedDuplicates} duplicate file${skippedDuplicates > 1 ? "s" : ""} already in training cohort.`,
+        "info",
+        3000
+      );
+      return;
+    }
+
+    // Ensure distinct anonymous uploads without date tokens get sequential UTC dates
+    const usedPrimDates = new Set();
+    const usedCompDates = new Set();
+    for (const item of baseItems) {
+      const lower = String(item.filename || "").toLowerCase();
+      const isComp = lower.includes("binance") || lower.includes("deribit");
+      const pool = isComp ? usedCompDates : usedPrimDates;
+      let d = item.day_utc;
+      while (pool.has(d)) {
+        const nextMs = Date.parse(`${d}T00:00:00Z`) + 86400 * 1000;
+        d = Number.isFinite(nextMs) ? new Date(nextMs).toISOString().slice(0, 10) : d;
+        if (pool.has(d)) break;
+      }
+      item.day_utc = d;
+      pool.add(d);
+    }
+
+    ftState.trainFiles = sortTrainFilesChronologically(baseItems);
 
     if (ftState.trainFiles.length >= 2 && !MODE_SPECS[ftState.mode].isMultiDay) {
       ftState.mode = ftState.mode === "3_single_day_news" ? "4_multi_day_news" : "2_multi_day";
@@ -2545,6 +2644,12 @@
         `Sorted ${ftState.trainFiles.length} uploaded days chronologically and switched to ${MODE_SPECS[ftState.mode].shortBadge}.`,
         "info",
         3800
+      );
+    } else if (skippedDuplicates > 0) {
+      ftState.bridge?.showToast?.(
+        `Added new session(s); skipped ${skippedDuplicates} duplicate file${skippedDuplicates > 1 ? "s" : ""}.`,
+        "info",
+        3000
       );
     }
     renderModesAndDropzoneUI();
@@ -2640,23 +2745,16 @@
     const baseSel = document.getElementById("finetune-base-model-select");
     baseSel?.addEventListener("change", () => {
       ftState.baseModelId = baseSel.value;
+      ftState.userTouchedLambda = false;
       const m = getActiveBaseModel();
-      if (m?.default_lambda) setLambdaValue(m.default_lambda);
+      if (m?.default_lambda) syncLambdaUI(m.default_lambda, { markTouched: false });
       updateBaseModelMetadataUI();
     });
 
     const lamSlider = document.getElementById("finetune-lambda-slider");
     const lamInput = document.getElementById("finetune-lambda-input");
-    const setLambdaValue = (rawVal) => {
-      const clamped = Math.max(0.5, Math.min(250, num(rawVal, 24.0)));
-      ftState.shrinkageLambda = clamped;
-      if (lamSlider) lamSlider.value = String(Math.min(200, Math.max(1, clamped)));
-      if (lamInput) lamInput.value = clamped.toFixed(1);
-      const disp = document.getElementById("finetune-lambda-display");
-      if (disp) disp.textContent = `λ = ${clamped.toFixed(1)}`;
-    };
-    lamSlider?.addEventListener("input", () => setLambdaValue(lamSlider.value));
-    lamInput?.addEventListener("change", () => setLambdaValue(lamInput.value));
+    lamSlider?.addEventListener("input", () => syncLambdaUI(lamSlider.value, { markTouched: true }));
+    lamInput?.addEventListener("change", () => syncLambdaUI(lamInput.value, { markTouched: true }));
 
     document.querySelectorAll("#finetune-compute-targets .ft-compute-pill").forEach((pill) => {
       pill.addEventListener("click", () => {
@@ -2785,11 +2883,16 @@
     ftState.bridge = bridge;
     if (!ftState.initialized) {
       ftState.initialized = true;
+      const initialModel = getActiveBaseModel();
+      if (initialModel?.default_lambda) {
+        syncLambdaUI(initialModel.default_lambda, { markTouched: false });
+      }
       renderBaseModelSelector();
       renderModesAndDropzoneUI();
       renderComputeTargetsUI();
       updateEvalDropzoneUI();
       bindEvents();
+      window.addEventListener("olivie:themechange", () => onThemeChanged());
     }
     await loadBaseModelsCatalog();
   }
@@ -2814,6 +2917,8 @@
   }
 
   window.OlivieFinetuneUI = {
+    DEFAULT_BASE_MODELS,
+    DOMAIN24_DIMS,
     init,
     onTabActivated,
     onThemeChanged,
@@ -2822,6 +2927,7 @@
     extractNewsNow,
     runTargetPrediction,
     selectMode,
+    syncLambdaUI,
     getState: () => ftState,
   };
 })();

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img">
+  <title>Card 41 Architecture: tstus4 Four-Student Multi-Scale Distilled Ensemble</title>
+  <desc>Four heterogeneous teacher-distilled SwiGLU students (nM, nL, nL#1, nXL) averaged with uniform 1/4 weights and calibrated through the teacher&#x27;s causal MOC map.</desc>
+  <defs>
+    <style>
+      text { font-family: 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#475569"/></marker><marker id="arr-blue" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1A73E8"/></marker><marker id="arr-purple" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#9334E6"/></marker><marker id="arr-green" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1E8E3E"/></marker><marker id="arr-amber" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#E37400"/></marker><marker id="arr-red" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#C5221F"/></marker><marker id="arr-navy" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#174EA6"/></marker>
+  </defs>
+  <rect x="2" y="2" width="956" height="356" rx="16" fill="#F8FAFD" stroke="#DCE3EE" stroke-width="1.5"/>
+  <line x1="18" y1="44" x2="942" y2="44" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="20" y="27.5" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Card 41 · tstus4 (stu4) — 4-Student Multi-Scale Distilled Ensemble + Teacher Causal MOC</text>
+  <rect x="721.4" y="11" width="220.6" height="24" rx="12" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.2"/>
+  <text x="831.7" y="26.5" font-size="10.0" font-weight="700" fill="#681DA8" text-anchor="middle">v41 Reporting · L26 1s: +23.21 BTC</text>
+  <rect x="18.0" y="96.0" width="152.0" height="128.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6"/>
+  <circle cx="31.0" cy="109.0" r="9.5" fill="#1A73E8"/>
+  <text x="31.0" y="112.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="94.0" y="137.8" font-size="11.2" font-weight="700" fill="#174EA6" text-anchor="middle">core95 Odd State</text>
+  <text x="94.0" y="150.8" font-size="9.8" font-weight="500" fill="#334155" text-anchor="middle">+ Offline Teacher</text>
+  <text x="94.0" y="163.8" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">Equal10 OOF [N x 74]</text>
+  <text x="94.0" y="176.8" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">Distilled on 01-30</text>
+  <text x="94.0" y="189.8" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">0.22 ms Batch Run</text>
+  <rect x="208.0" y="62.0" width="254.0" height="42.0" rx="9.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6"/>
+  <text x="335.0" y="79.5" font-size="10.5" font-weight="700" fill="#681DA8" text-anchor="middle">Student 1: nM (w=38, d=2, gate=14)</text>
+  <text x="335.0" y="94.0" font-size="9.2" font-weight="500" fill="#334155" text-anchor="middle">Compact Fast Inductive Bias</text>
+  <path d="M 170 160 C 188 160, 188 83, 206 83" fill="none" stroke="#9334E6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
+  <path d="M 462 83 C 488 83, 490 160, 510 160" fill="none" stroke="#9334E6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
+  <rect x="208.0" y="114.0" width="254.0" height="42.0" rx="9.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6"/>
+  <text x="335.0" y="131.6" font-size="10.5" font-weight="700" fill="#681DA8" text-anchor="middle">Student 2: nL (w=76, d=2, Seed 0)</text>
+  <text x="335.0" y="146.1" font-size="9.2" font-weight="500" fill="#334155" text-anchor="middle">Published a1 Width · Run 0</text>
+  <path d="M 170 160 C 188 160, 188 135, 206 135" fill="none" stroke="#9334E6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
+  <path d="M 462 135 C 488 135, 490 160, 510 160" fill="none" stroke="#9334E6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
+  <rect x="208.0" y="166.0" width="254.0" height="42.0" rx="9.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6"/>
+  <text x="335.0" y="183.6" font-size="10.5" font-weight="700" fill="#681DA8" text-anchor="middle">Student 3: nL#1 (w=76, d=2, Seed +1000)</text>
+  <text x="335.0" y="198.1" font-size="9.2" font-weight="500" fill="#334155" text-anchor="middle">Independent Init Variance Reduction</text>
+  <path d="M 170 160 C 188 160, 188 187, 206 187" fill="none" stroke="#9334E6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
+  <path d="M 462 187 C 488 187, 490 160, 510 160" fill="none" stroke="#9334E6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
+  <rect x="208.0" y="218.0" width="254.0" height="42.0" rx="9.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6"/>
+  <text x="335.0" y="235.6" font-size="10.5" font-weight="700" fill="#681DA8" text-anchor="middle">Student 4: nXL (w=152, d=3, gate=56)</text>
+  <text x="335.0" y="250.1" font-size="9.2" font-weight="500" fill="#334155" text-anchor="middle">Deep High-Capacity SwiGLU Trunk</text>
+  <path d="M 170 160 C 188 160, 188 239, 206 239" fill="none" stroke="#9334E6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
+  <path d="M 462 239 C 488 239, 490 160, 510 160" fill="none" stroke="#9334E6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
+  <circle cx="526.0" cy="160.0" r="15.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.8"/>
+  <text x="526.0" y="164.5" font-size="13.5" font-weight="700" fill="#681DA8" text-anchor="middle">Σ</text>
+  <text x="526.0" y="134.0" font-size="9.8" font-weight="600" fill="#681DA8" text-anchor="middle">1/4 Student Mean</text>
+  <path d="M 541 160 L 578 160" fill="none" stroke="#1E8E3E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+  <rect x="580.0" y="92.0" width="176.0" height="136.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.6"/>
+  <circle cx="593.0" cy="105.0" r="9.5" fill="#1E8E3E"/>
+  <text x="593.0" y="108.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="668.0" y="137.8" font-size="11.2" font-weight="700" fill="#0D652D" text-anchor="middle">Teacher Causal MOC</text>
+  <text x="668.0" y="150.8" font-size="9.7" font-weight="500" fill="#334155" text-anchor="middle">Inherited jan_state</text>
+  <text x="668.0" y="163.8" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">BookClock &gt;= 31s</text>
+  <text x="668.0" y="176.8" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">10s PAVA Refresh</text>
+  <text x="668.0" y="189.8" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">Zero Stacking Leak</text>
+  <path d="M 756 160 L 792 160" fill="none" stroke="#174EA6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-navy)"/>
+  <rect x="794.0" y="92.0" width="148.0" height="136.0" rx="12.0" fill="#174EA6" stroke="#0D3B82" stroke-width="1.6"/>
+  <circle cx="807.0" cy="105.0" r="9.5" fill="#FFFFFF"/>
+  <text x="807.0" y="108.5" font-size="10.5" font-weight="700" fill="#0D3B82" text-anchor="middle">4</text>
+  <text x="868.0" y="137.8" font-size="11.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">Single HJB (+0.5 bp)</text>
+  <text x="868.0" y="150.8" font-size="9.8" font-weight="500" fill="#FFFFFF" text-anchor="middle">L26 1s: +23.21 BTC</text>
+  <text x="868.0" y="163.8" font-size="9.6" font-weight="500" fill="#FFFFFF" text-anchor="middle">18/26 Ahead of XL</text>
+  <text x="868.0" y="176.8" font-size="9.6" font-weight="500" fill="#FFFFFF" text-anchor="middle">HF2: +6.23 BTC</text>
+  <text x="868.0" y="189.8" font-size="9.6" font-weight="500" fill="#FFFFFF" text-anchor="middle">Base: +11.23 BTC</text>
+  <rect x="208.0" y="272.0" width="734.0" height="48.0" rx="12.0" fill="#FCE8E6" stroke="#C5221F" stroke-width="1.6"/>
+  <text x="575.0" y="292.6" font-size="10.5" font-weight="700" fill="#A50E0E" text-anchor="middle">Scientific Discipline Callout: Highest L26 Row (+23.21), Yet Strictly NOT Promoted!</text>
+  <text x="575.0" y="307.1" font-size="9.4" font-weight="500" fill="#7F1D1D" text-anchor="middle">Scored -0.0730 BTC on 2023-02-01, missed P7 design gate (10.56..11.00 vs 11.50), and 13-member hybrid failed Seed 2</text>
+  <rect x="22.0" y="334" width="12" height="12" rx="3" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2"/>
+  <text x="40.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">95-Dim Odd Features + Teacher</text>
+  <rect x="252.0" y="334" width="12" height="12" rx="3" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.2"/>
+  <text x="270.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Multi-Width + Multi-Seed Students</text>
+  <rect x="482.0" y="334" width="12" height="12" rx="3" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.2"/>
+  <text x="500.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Honest Teacher Calibrator &amp; MOC</text>
+  <rect x="712.0" y="334" width="12" height="12" rx="3" fill="#FCE8E6" stroke="#C5221F" stroke-width="1.2"/>
+  <text x="730.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Pre-Registered Gate Beats Post-Hoc Rank</text>
+</svg>

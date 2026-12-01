@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img">
+  <title>Part III and Part IV Capstone Map: Autonomous-Driving Ladder, Studio Router, and Negative Controls</title>
+  <desc>Overview diagram connecting causal opening-prefix routing, the S-M-L-XL autonomy compression ladder, online adaptive selection, and scientific negative controls.</desc>
+  <defs>
+    <style>
+      text { font-family: 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#475569"/></marker><marker id="arr-blue" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1A73E8"/></marker><marker id="arr-purple" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#9334E6"/></marker><marker id="arr-green" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1E8E3E"/></marker><marker id="arr-amber" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#E37400"/></marker><marker id="arr-red" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#C5221F"/></marker><marker id="arr-navy" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#174EA6"/></marker>
+  </defs>
+  <rect x="2" y="2" width="956" height="356" rx="16" fill="#F8FAFD" stroke="#DCE3EE" stroke-width="1.5"/>
+  <line x1="18" y1="44" x2="942" y2="44" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="20" y="27.5" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Autonomous-Driving Ladder (S -&gt; M -&gt; L -&gt; XL), auto_best Router &amp; Negative Controls</text>
+  <rect x="768.6" y="11" width="173.4" height="24" rx="12" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2"/>
+  <text x="855.3" y="26.5" font-size="10.0" font-weight="700" fill="#174EA6" text-anchor="middle">Capstone Map · Cards 34-50</text>
+  <rect x="18.0" y="54.0" width="206.0" height="268.0" rx="12" fill="#E8F0FE" fill-opacity="0.42" stroke="#1A73E8" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <text x="30.0" y="70.0" font-size="10.5" font-weight="700" fill="#174EA6" text-anchor="start">① Studio auto_best Prefix Router</text>
+  <rect x="30.0" y="80.0" width="182.0" height="52.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6"/>
+  <text x="121.0" y="95.3" font-size="11.2" font-weight="700" fill="#174EA6" text-anchor="middle">Opening 15% Tape Prefix</text>
+  <text x="121.0" y="109.8" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">2-Pass Despike + 6 Scale-Free</text>
+  <text x="121.0" y="124.3" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">Descriptors (0% EOD Lookahead)</text>
+  <path d="M 121 132 L 121 150" fill="none" stroke="#1A73E8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+  <rect x="30.0" y="152.0" width="182.0" height="54.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.6"/>
+  <text x="121.0" y="168.3" font-size="11.2" font-weight="700" fill="#0D652D" text-anchor="middle">DomainGate + EB Utility</text>
+  <text x="121.0" y="182.8" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">tanh z in (-2.5, 2.5) · Novelty w</text>
+  <text x="121.0" y="197.3" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">Prior - Risk - LogLat + Tilt</text>
+  <path d="M 121 206 L 121 224" fill="none" stroke="#E37400" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-amber)"/>
+  <rect x="30.0" y="226.0" width="182.0" height="52.0" rx="12.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.6"/>
+  <text x="121.0" y="241.3" font-size="11.0" font-weight="700" fill="#B06000" text-anchor="middle">B = 32 Antithetic Halton QMC</text>
+  <text x="121.0" y="255.8" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">Perturbation Stability &gt;= 65%</text>
+  <text x="121.0" y="270.3" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">Hysteresis Safe-Prior Fallback</text>
+  <rect x="34.0" y="290.0" width="174.0" height="20.0" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.1"/>
+  <text x="121.0" y="303.6" font-size="9.8" font-weight="600" fill="#1E293B" text-anchor="middle">0.34 ms · Python == Browser JS</text>
+  <rect x="242.0" y="54.0" width="444.0" height="268.0" rx="12" fill="#F3E8FD" fill-opacity="0.42" stroke="#9334E6" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <text x="254.0" y="70.0" font-size="10.5" font-weight="700" fill="#681DA8" text-anchor="start">② Autonomous-Driving Stack Ladder &amp; Online Selector (Fitted on 2023-01-30)</text>
+  <rect x="256.0" y="80.0" width="416.0" height="42.0" rx="12.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.6"/>
+  <text x="464.0" y="97.5" font-size="10.4" font-weight="700" fill="#B06000" text-anchor="middle">Tier XL (Incumbent · 42 MB · 2.17 ms): Equal10 + MOC + 5-Copy FTL</text>
+  <text x="464.0" y="112.0" font-size="9.4" font-weight="500" fill="#334155" text-anchor="middle">L26 1s Sum4: +21.67 BTC | 3s: +20.24 | HF2: +5.89 | Cap25: +2.71</text>
+  <rect x="256.0" y="130.0" width="416.0" height="42.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.6"/>
+  <text x="464.0" y="147.6" font-size="10.4" font-weight="700" fill="#0D652D" text-anchor="middle">Selector v2 Online (2.19 ms): MCS + Paired-EB + BOA + Tail MOC</text>
+  <text x="464.0" y="162.1" font-size="9.4" font-weight="500" fill="#334155" text-anchor="middle">L26 1s Sum4: +21.34 BTC | Ahead of 9-Fam Ref in All 4 Scenarios</text>
+  <rect x="256.0" y="180.0" width="416.0" height="42.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6"/>
+  <text x="464.0" y="197.6" font-size="10.4" font-weight="700" fill="#681DA8" text-anchor="middle">Tier L (Fast · 42 MB · 2.07 ms): Equal10 + Causal MOC (+0.5 bp)</text>
+  <text x="464.0" y="212.1" font-size="9.4" font-weight="500" fill="#334155" text-anchor="middle">L26 1s Sum4: +20.41 BTC | Isolates +2.30 BTC MOC Lift (No FTL)</text>
+  <rect x="256.0" y="230.0" width="202.0" height="42.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6"/>
+  <text x="357.0" y="247.6" font-size="10.6" font-weight="700" fill="#174EA6" text-anchor="middle">Tier M (2.2 MB · 0.67 ms · 0 NN)</text>
+  <text x="357.0" y="262.1" font-size="9.3" font-weight="500" fill="#334155" text-anchor="middle">Distilled Ridge+Trees+MOC · Cap25 +3.91</text>
+  <rect x="470.0" y="230.0" width="202.0" height="42.0" rx="12.0" fill="#F1F5F9" stroke="#64748B" stroke-width="1.6"/>
+  <text x="571.0" y="247.6" font-size="10.6" font-weight="700" fill="#1E293B" text-anchor="middle">Tier S (30 KB · 0.02 ms · ONNX)</text>
+  <text x="571.0" y="262.1" font-size="9.3" font-weight="500" fill="#334155" text-anchor="middle">Distilled Ridge · Frozen Cal · +7.34</text>
+  <rect x="259.0" y="288.0" width="410.0" height="20.0" rx="10" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.1"/>
+  <text x="464.0" y="301.6" font-size="9.8" font-weight="600" fill="#0D652D" text-anchor="middle">Paired 90% Bootstrap vs 9-Fam Ref (+17.47): XL +4.21 [-1.26..+9.48] (Level)</text>
+  <path d="M 212 106 L 254 101" fill="none" stroke="#E37400" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-amber)"/>
+  <path d="M 212 179 L 254 151" fill="none" stroke="#1E8E3E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+  <path d="M 212 252 L 254 201" fill="none" stroke="#9334E6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
+  <rect x="704.0" y="54.0" width="238.0" height="268.0" rx="12" fill="#FCE8E6" fill-opacity="0.42" stroke="#C5221F" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <text x="716.0" y="70.0" font-size="10.5" font-weight="700" fill="#A50E0E" text-anchor="start">③ Governance &amp; Negative Controls</text>
+  <rect x="716.0" y="80.0" width="214.0" height="52.0" rx="12.0" fill="#FCE8E6" stroke="#C5221F" stroke-width="1.6"/>
+  <text x="823.0" y="95.3" font-size="11.0" font-weight="700" fill="#A50E0E" text-anchor="middle">Honest Exits (V43-A, V43-P)</text>
+  <text x="823.0" y="109.8" font-size="9.4" font-weight="500" fill="#7F1D1D" text-anchor="middle">IRLS Huber -0.05 vs XL (p=1.00)</text>
+  <text x="823.0" y="124.3" font-size="9.4" font-weight="500" fill="#7F1D1D" text-anchor="middle">H1a Pacer -1.22 Cap25 -&gt; Keep XL</text>
+  <rect x="716.0" y="140.0" width="214.0" height="54.0" rx="12.0" fill="#FCE8E6" stroke="#C5221F" stroke-width="1.6"/>
+  <text x="823.0" y="156.3" font-size="11.0" font-weight="700" fill="#A50E0E" text-anchor="middle">1-Day Overfit &amp; Gate Traps</text>
+  <text x="823.0" y="170.8" font-size="9.4" font-weight="500" fill="#7F1D1D" text-anchor="middle">ProbNet M (+9.45) · 84% Gate (+13.89)</text>
+  <text x="823.0" y="185.3" font-size="9.4" font-weight="500" fill="#7F1D1D" text-anchor="middle">Live RLS fam03q (+20.76, level)</text>
+  <rect x="716.0" y="202.0" width="214.0" height="52.0" rx="12.0" fill="#FCE8E6" stroke="#C5221F" stroke-width="1.6"/>
+  <text x="823.0" y="217.3" font-size="11.0" font-weight="700" fill="#A50E0E" text-anchor="middle">Mirage &amp; Scope Controls</text>
+  <text x="823.0" y="231.8" font-size="9.4" font-weight="500" fill="#7F1D1D" text-anchor="middle">T2+XL (02-01 +2.97 -&gt; HF2 +1.35)</text>
+  <text x="823.0" y="246.3" font-size="9.4" font-weight="500" fill="#7F1D1D" text-anchor="middle">Fusion F (Multi-Day, Not Eligible)</text>
+  <rect x="716.0" y="262.0" width="214.0" height="48.0" rx="12.0" fill="#174EA6" stroke="#0D3B82" stroke-width="1.6"/>
+  <text x="823.0" y="275.3" font-size="10.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">4-Scenario Exact Replay</text>
+  <text x="823.0" y="289.8" font-size="9.3" font-weight="500" fill="#FFFFFF" text-anchor="middle">Zero-Import Fill &amp; 24-Cut Audit</text>
+  <text x="823.0" y="304.3" font-size="9.3" font-weight="500" fill="#FFFFFF" text-anchor="middle">2025 9d Blind Read: -1.14 BTC</text>
+  <path d="M 672 101 L 714 282" fill="none" stroke="#174EA6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-navy)"/>
+  <rect x="22.0" y="334" width="12" height="12" rx="3" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2"/>
+  <text x="40.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Inputs &amp; Diverse Families</text>
+  <rect x="206.0" y="334" width="12" height="12" rx="3" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.2"/>
+  <text x="224.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Distillation &amp; Ensembles</text>
+  <rect x="390.0" y="334" width="12" height="12" rx="3" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.2"/>
+  <text x="408.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">MOC / MCS / BookClock</text>
+  <rect x="574.0" y="334" width="12" height="12" rx="3" fill="#FEF7E0" stroke="#E37400" stroke-width="1.2"/>
+  <text x="592.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">FTL Supervisor &amp; QMC Guard</text>
+  <rect x="758.0" y="334" width="12" height="12" rx="3" fill="#FCE8E6" stroke="#C5221F" stroke-width="1.2"/>
+  <text x="776.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Honest Negative Controls</text>
+</svg>

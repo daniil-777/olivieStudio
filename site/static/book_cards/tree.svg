@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-labelledby="title-tree desc-tree">
+  <title id="title-tree">Card 32: Z2BaggedTreeModel (tree_lin): Sign-Symmetric Linear-Leaf Bagged Trees</title>
+  <desc id="desc-tree">Purged 6-block bagged gradient-boosted decision trees with ridge-regularized linear leaves, compiled to pure float32/int32 tensors and evaluated on paired (+x, -x) views so f(-x) = -f(x) holds identically.</desc>
+  <defs>
+    <style type="text/css"><![CDATA[
+      .f-sans { font-family: "Google Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      .f-mono { font-family: "Roboto Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    ]]></style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#5F6368"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1A73E8"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#9334E6"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1E8E3E"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#E37400"/>
+    </marker>
+  </defs>
+  <rect x="4" y="4" width="952" height="352" rx="14" fill="#F8FAFD" stroke="#D2E3FC" stroke-width="1.5"/>
+  <rect x="14" y="12" width="932" height="32" rx="8" fill="#FFFFFF" stroke="#E0E6ED" stroke-width="1"/>
+  <rect x="22" y="17" width="136" height="22" rx="6" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1"/>
+  <text x="90" y="32" text-anchor="middle" font-size="10.5" font-weight="700" fill="#174EA6" class="f-sans">CARD 32 · FAMILY 6</text>
+  <text x="170" y="32" text-anchor="start" font-size="13" font-weight="700" fill="#202124" class="f-sans">Z2BaggedTreeModel (tree_lin): Sign-Symmetric Linear-Leaf Bagged Trees</text>
+  <rect x="736" y="17" width="202" height="22" rx="6" fill="#F1F3F4" stroke="#DADCE0" stroke-width="1"/>
+  <text x="837" y="31.5" text-anchor="middle" font-size="10" font-weight="600" fill="#3C4043" class="f-mono">0.28 ms · Zero Neural Nets</text>
+  <rect x="20" y="64" width="194" height="240" rx="12" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6"/>
+  <circle cx="34" cy="78" r="8.5" fill="#1A73E8"/>
+  <text x="34" y="81.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF" class="f-sans">1</text>
+  <text x="122" y="82" text-anchor="middle" font-size="10.5" font-weight="700" fill="#174EA6" class="f-sans">Purged Block Bagging</text>
+  <rect x="34" y="96" width="166" height="22" rx="4" fill="#FFFFFF" stroke="#8AB4F8" stroke-width="1"/>
+  <text x="117" y="110.5" text-anchor="middle" font-size="9" font-weight="600" fill="#202124" class="f-mono">Train</text>
+  <rect x="34" y="123" width="166" height="22" rx="4" fill="#FEF7E0" stroke="#8AB4F8" stroke-width="1"/>
+  <text x="117" y="137.5" text-anchor="middle" font-size="9" font-weight="600" fill="#202124" class="f-mono">450s Purge</text>
+  <rect x="34" y="150" width="166" height="22" rx="4" fill="#FCE8E6" stroke="#8AB4F8" stroke-width="1"/>
+  <text x="117" y="164.5" text-anchor="middle" font-size="9" font-weight="600" fill="#202124" class="f-mono">Held OOB</text>
+  <rect x="34" y="177" width="166" height="22" rx="4" fill="#FEF7E0" stroke="#8AB4F8" stroke-width="1"/>
+  <text x="117" y="191.5" text-anchor="middle" font-size="9" font-weight="600" fill="#202124" class="f-mono">450s Purge</text>
+  <rect x="34" y="204" width="166" height="22" rx="4" fill="#FFFFFF" stroke="#8AB4F8" stroke-width="1"/>
+  <text x="117" y="218.5" text-anchor="middle" font-size="9" font-weight="600" fill="#202124" class="f-mono">Train</text>
+  <rect x="34" y="231" width="166" height="22" rx="4" fill="#FFFFFF" stroke="#8AB4F8" stroke-width="1"/>
+  <text x="117" y="245.5" text-anchor="middle" font-size="9" font-weight="600" fill="#202124" class="f-mono">Train</text>
+  <text x="117" y="280" text-anchor="middle" font-size="9.2" font-weight="600" fill="#174EA6" class="f-sans">95 Tabular Queue Ratios</text>
+  <text x="117" y="295" text-anchor="middle" font-size="9" font-weight="600" fill="#3C4043" class="f-mono">6 Bags · min_leaf = 4000</text>
+  <rect x="248.0" y="66.0" width="256.0" height="108.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6"/>
+  <circle cx="261.5" cy="79.5" r="8.0" fill="#9334E6"/>
+  <text x="261.5" y="82.8" text-anchor="middle" font-size="9.2" font-weight="700" fill="#FFFFFF" class="f-sans">2</text>
+  <rect x="383.6" y="70.5" width="114.4" height="15.5" rx="5" fill="#FFFFFF" stroke="#9334E6" stroke-width="0.9"/>
+  <text x="440.8" y="81.5" text-anchor="middle" font-size="8.8" font-weight="600" fill="#9334E6" class="f-mono">200 Trees x 5 Dirs</text>
+  <text x="376.0" y="117.8" text-anchor="middle" font-size="11.0" font-weight="700" fill="#681DA8" class="f-sans">Buyer View +x -&gt; CompiledForest</text>
+  <text x="376.0" y="133.0" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">Depth 3 · 8 Leaves · Downward f32</text>
+  <text x="376.0" y="148.2" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">Linear Leaf: c_l + beta_l^T x</text>
+  <rect x="248.0" y="194.0" width="256.0" height="108.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6"/>
+  <circle cx="261.5" cy="207.5" r="8.0" fill="#9334E6"/>
+  <text x="261.5" y="210.8" text-anchor="middle" font-size="9.2" font-weight="700" fill="#FFFFFF" class="f-sans">3</text>
+  <rect x="406.8" y="198.5" width="91.2" height="15.5" rx="5" fill="#FFFFFF" stroke="#9334E6" stroke-width="0.9"/>
+  <text x="452.4" y="209.5" text-anchor="middle" font-size="8.8" font-weight="600" fill="#9334E6" class="f-mono">Shared Weights</text>
+  <text x="376.0" y="245.8" text-anchor="middle" font-size="11.0" font-weight="700" fill="#681DA8" class="f-sans">Mirrored Sell View -x -&gt; Same Forest</text>
+  <text x="376.0" y="261.0" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">Trained on Stacked (+x, y_b) &amp; (-x, y_s)</text>
+  <text x="376.0" y="276.2" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">Linear Leaf: c_l + beta_l^T (-x)</text>
+  <circle cx="548.0" cy="182.0" r="14.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.7"/>
+  <text x="548.0" y="186.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B06000" class="f-sans">−</text>
+  <text x="548.0" y="209.0" text-anchor="middle" font-size="9.2" font-weight="600" fill="#B06000" class="f-sans">0.5*(F(x) - F(-x))</text>
+  <rect x="596.0" y="84.0" width="152.0" height="196.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.6"/>
+  <circle cx="609.5" cy="97.5" r="8.0" fill="#1E8E3E"/>
+  <text x="609.5" y="100.8" text-anchor="middle" font-size="9.2" font-weight="700" fill="#FFFFFF" class="f-sans">4</text>
+  <text x="672.0" y="156.5" text-anchor="middle" font-size="11.0" font-weight="700" fill="#0D652D" class="f-sans">Exact Z2 Parity</text>
+  <text x="672.0" y="171.7" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-mono">T(-x) = -T(x)</text>
+  <text x="672.0" y="186.9" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">+ OOB Line Cal</text>
+  <text x="672.0" y="202.1" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">Bounded Splits:</text>
+  <text x="672.0" y="217.3" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">No Runaway Spikes</text>
+  <text x="672.0" y="232.5" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">on Volatile Days</text>
+  <rect x="776.0" y="98.0" width="164.0" height="168.0" rx="12.0" fill="#174EA6" stroke="#0D3B82" stroke-width="1.6"/>
+  <circle cx="789.5" cy="111.5" r="8.0" fill="#FFFFFF"/>
+  <text x="789.5" y="114.8" text-anchor="middle" font-size="9.2" font-weight="700" fill="#174EA6" class="f-sans">5</text>
+  <text x="858.0" y="164.1" text-anchor="middle" font-size="11.0" font-weight="700" fill="#FFFFFF" class="f-sans">tree_lin Standalone</text>
+  <text x="858.0" y="179.3" text-anchor="middle" font-size="9.8" font-weight="500" fill="#E8F0FE" class="f-sans">Zero Neural Nets</text>
+  <text x="858.0" y="194.5" text-anchor="middle" font-size="9.8" font-weight="500" fill="#E8F0FE" class="f-sans">0.28 ms Tensor Eval</text>
+  <text x="858.0" y="209.7" text-anchor="middle" font-size="9.8" font-weight="500" fill="#E8F0FE" class="f-sans">#1 Cap25: +4.36 BTC</text>
+  <text x="858.0" y="224.9" text-anchor="middle" font-size="9.8" font-weight="500" fill="#E8F0FE" class="f-sans">+3.66 Feb 1 Sum4</text>
+  <path d="M 214 130 L 246 122" fill="none" stroke="#1A73E8" stroke-width="1.7" marker-end="url(#arr-blue)"/>
+  <text x="230.0" y="114.0" text-anchor="middle" font-size="9.2" font-weight="600" fill="#1A73E8" class="f-mono">+x</text>
+  <path d="M 214 238 L 246 246" fill="none" stroke="#1A73E8" stroke-width="1.7" marker-end="url(#arr-blue)"/>
+  <text x="230.0" y="260.0" text-anchor="middle" font-size="9.2" font-weight="600" fill="#1A73E8" class="f-mono">-x</text>
+  <path d="M 504 122 L 538 172" fill="none" stroke="#9334E6" stroke-width="1.7" marker-end="url(#arr-purple)"/>
+  <path d="M 504 246 L 538 192" fill="none" stroke="#9334E6" stroke-width="1.7" marker-end="url(#arr-purple)"/>
+  <path d="M 562 182 L 594 182" fill="none" stroke="#E37400" stroke-width="1.7" marker-end="url(#arr-amber)"/>
+  <path d="M 748 182 L 774 182" fill="none" stroke="#1E8E3E" stroke-width="1.7" marker-end="url(#arr-green)"/>
+  <line x1="20" y1="328" x2="940" y2="328" stroke="#E0E6ED" stroke-width="1"/>
+  <rect x="24" y="335" width="10" height="10" rx="2" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2"/>
+  <text x="40" y="344" text-anchor="start" font-size="9.5" fill="#3C4043" class="f-sans">Inputs &amp; Queues</text>
+  <rect x="155" y="335" width="10" height="10" rx="2" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.2"/>
+  <text x="171" y="344" text-anchor="start" font-size="9.5" fill="#3C4043" class="f-sans">Neural / Attention / Trees / RL</text>
+  <rect x="355" y="335" width="10" height="10" rx="2" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.2"/>
+  <text x="371" y="344" text-anchor="start" font-size="9.5" fill="#3C4043" class="f-sans">Bellman DP / HJB / Kalman</text>
+  <rect x="545" y="335" width="10" height="10" rx="2" fill="#FEF7E0" stroke="#E37400" stroke-width="1.2"/>
+  <text x="561" y="344" text-anchor="start" font-size="9.5" fill="#3C4043" class="f-sans">Router / Gate / Safety</text>
+  <rect x="710" y="335" width="10" height="10" rx="2" fill="#174EA6" stroke="#0D3B82" stroke-width="1.2"/>
+  <text x="726" y="344" text-anchor="start" font-size="9.5" fill="#3C4043" class="f-sans">Output Control Action</text>
+</svg>

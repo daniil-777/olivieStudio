@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img">
+  <title>Card 46 Architecture: Live Readout fam03q Information-Form Bayesian Filter Negative Control</title>
+  <desc>Online information-form Bayesian linear readout updating every 10 seconds with 4.1x sandwich overlap tempering, showing why +16 percent open-loop row gains vanish inside full-position bursts.</desc>
+  <defs>
+    <style>
+      text { font-family: 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#475569"/></marker><marker id="arr-blue" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1A73E8"/></marker><marker id="arr-purple" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#9334E6"/></marker><marker id="arr-green" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1E8E3E"/></marker><marker id="arr-amber" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#E37400"/></marker><marker id="arr-red" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#C5221F"/></marker><marker id="arr-navy" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#174EA6"/></marker>
+  </defs>
+  <rect x="2" y="2" width="956" height="356" rx="16" fill="#F8FAFD" stroke="#DCE3EE" stroke-width="1.5"/>
+  <line x1="18" y1="44" x2="942" y2="44" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="20" y="27.5" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Card 46 · Live Readout fam03q — Online Bayesian Last-Layer Filter on Tier L (Negative Ctrl)</text>
+  <rect x="668.3" y="11" width="273.7" height="24" rx="12" fill="#FCE8E6" stroke="#C5221F" stroke-width="1.2"/>
+  <text x="805.1" y="26.5" font-size="10.0" font-weight="700" fill="#A50E0E" text-anchor="middle">v41 Negative Ctrl · L26: +20.76 BTC (Level)</text>
+  <rect x="18.0" y="72.0" width="166.0" height="106.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6"/>
+  <circle cx="31.0" cy="85.0" r="9.5" fill="#1A73E8"/>
+  <text x="31.0" y="88.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="101.0" y="109.3" font-size="10.8" font-weight="700" fill="#174EA6" text-anchor="middle">Tier L Base + Features</text>
+  <text x="101.0" y="122.3" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">Frozen MOC Edge e_L(t)</text>
+  <text x="101.0" y="135.3" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">+ Standardised x_t [D]</text>
+  <text x="101.0" y="148.3" font-size="9.3" font-weight="500" fill="#334155" text-anchor="middle">(10 Fam Dev / 16 Hidden)</text>
+  <path d="M 184 104 L 460 104" fill="none" stroke="#1E8E3E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+  <path d="M 184 152 L 224 214" fill="none" stroke="#9334E6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
+  <rect x="226.0" y="156.0" width="244.0" height="154.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6"/>
+  <circle cx="239.0" cy="169.0" r="9.5" fill="#9334E6"/>
+  <text x="239.0" y="172.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="348.0" y="204.3" font-size="10.8" font-weight="700" fill="#681DA8" text-anchor="middle">Information-Form Kalman Readout</text>
+  <text x="348.0" y="217.3" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">Predict: A &lt;- lam*A, b &lt;- lam*b</text>
+  <text x="348.0" y="230.3" font-size="9.4" font-weight="500" fill="#334155" text-anchor="middle">Update (mature &gt;= 31s, 10s grid):</text>
+  <text x="348.0" y="243.3" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">A += X&#x27; W_rob X,  b += X&#x27; W_rob r</text>
+  <text x="348.0" y="256.3" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">Sigma = (P0^-1 + A / s2_temp)^-1</text>
+  <text x="348.0" y="269.3" font-size="9.4" font-weight="500" fill="#334155" text-anchor="middle">Sandwich Temper: s2 *= 3.4x..4.1x</text>
+  <path d="M 470 196 L 494 120" fill="none" stroke="#9334E6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
+  <circle cx="500.0" cy="104.0" r="14.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.8"/>
+  <text x="500.0" y="108.5" font-size="13.5" font-weight="700" fill="#B06000" text-anchor="middle">⊕</text>
+  <text x="500.0" y="78.0" font-size="9.8" font-weight="600" fill="#B06000" text-anchor="middle">e_L + x_t . theta_t</text>
+  <path d="M 514 104 L 552 104" fill="none" stroke="#174EA6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-navy)"/>
+  <rect x="554.0" y="62.0" width="174.0" height="88.0" rx="12.0" fill="#174EA6" stroke="#0D3B82" stroke-width="1.6"/>
+  <circle cx="567.0" cy="75.0" r="9.5" fill="#FFFFFF"/>
+  <text x="567.0" y="78.5" font-size="10.5" font-weight="700" fill="#0D3B82" text-anchor="middle">3</text>
+  <text x="641.0" y="90.3" font-size="11.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">Single HJB Policy</text>
+  <text x="641.0" y="103.3" font-size="9.7" font-weight="500" fill="#FFFFFF" text-anchor="middle">L26 1s: +20.76 BTC</text>
+  <text x="641.0" y="116.3" font-size="9.6" font-weight="500" fill="#FFFFFF" text-anchor="middle">vs Tier L: +20.41</text>
+  <text x="641.0" y="129.3" font-size="9.5" font-weight="500" fill="#FFFFFF" text-anchor="middle">(+0.35, p=0.52 Level)</text>
+  <rect x="744.0" y="62.0" width="198.0" height="88.0" rx="12.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.6"/>
+  <text x="843.0" y="90.3" font-size="10.5" font-weight="700" fill="#B06000" text-anchor="middle">Untempered v1 Bug Caught</text>
+  <text x="843.0" y="103.3" font-size="9.3" font-weight="500" fill="#334155" text-anchor="middle">Naive row variance was 4.1x</text>
+  <text x="843.0" y="116.3" font-size="9.3" font-weight="500" fill="#334155" text-anchor="middle">over-confident -&gt; +17.48 BTC</text>
+  <text x="843.0" y="129.3" font-size="9.3" font-weight="500" fill="#334155" text-anchor="middle">Tempered fixed to +20.76</text>
+  <rect x="494.0" y="166.0" width="448.0" height="144.0" rx="12.0" fill="#FCE8E6" stroke="#C5221F" stroke-width="1.6"/>
+  <circle cx="507.0" cy="179.0" r="9.5" fill="#C5221F"/>
+  <text x="507.0" y="182.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="718.0" y="215.8" font-size="10.7" font-weight="700" fill="#A50E0E" text-anchor="middle">Core Failure Mechanism: The Open-Loop vs Full-Inventory Burst Paradox</text>
+  <text x="718.0" y="228.8" font-size="9.5" font-weight="500" fill="#7F1D1D" text-anchor="middle">Open-loop all-rows score rose +16%, yet closed-loop BTC barely moved (+0.35)!</text>
+  <text x="718.0" y="241.8" font-size="9.4" font-weight="500" fill="#7F1D1D" text-anchor="middle">Why? During a 30s burst, 19..34 consecutive rows fire while position is ALREADY</text>
+  <text x="718.0" y="254.8" font-size="9.4" font-weight="500" fill="#7F1D1D" text-anchor="middle">capped at $1,000,000. Only the FIRST entry row of a burst changes trades — and on</text>
+  <text x="718.0" y="267.8" font-size="9.4" font-weight="500" fill="#7F1D1D" text-anchor="middle">first-entry rows, open-loop gain flipped from +16% to -6% (trailed XL +21.67)!</text>
+  <rect x="22.0" y="334" width="12" height="12" rx="3" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2"/>
+  <text x="40.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Tier L Baseline + Latent x_t</text>
+  <rect x="252.0" y="334" width="12" height="12" rx="3" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.2"/>
+  <text x="270.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Tempered Information-Form RLS</text>
+  <rect x="482.0" y="334" width="12" height="12" rx="3" fill="#FEF7E0" stroke="#E37400" stroke-width="1.2"/>
+  <text x="500.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">4.1x Overlap Variance Repair</text>
+  <rect x="712.0" y="334" width="12" height="12" rx="3" fill="#FCE8E6" stroke="#C5221F" stroke-width="1.2"/>
+  <text x="730.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Corrections Land Inside Maxed-Out Bursts</text>
+</svg>

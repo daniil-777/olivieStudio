@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
-  <title>Olivie Quantitative Studio v2.4.0 · Fast LOB Replay, Online Fine-Tune &amp; News Lab</title>
+  <title>Olivie Quantitative Studio v2.5.0 · Fast LOB Replay, Online Fine-Tune &amp; News Lab</title>
   <link rel="icon" type="image/svg+xml" href="./static/olivie-icon.svg" />
   <link rel="icon" type="image/png" sizes="512x512" href="./static/olivie-icon.png" />
   <link rel="apple-touch-icon" href="./static/olivie-icon.png" />
@@ -198,7 +198,7 @@
             <span class="brand-suite">Quantitative Studio</span>
           </div>
         </a>
-        <span class="version-chip" id="app-version-chip" title="tradingOlivie v2.4.0 · safetensors + JSON · ONNX Opset-17 · C++20 · Browser WebWorker · Online Fine-Tune &amp; News Lab">v2.4.0</span>
+        <span class="version-chip" id="app-version-chip" title="tradingOlivie v2.5.0 · safetensors + JSON · ONNX Opset-17 · C++20 · Browser WebWorker · Online Fine-Tune &amp; News Lab">v2.5.0</span>
       </div>
 
       <!-- Global Omnibox / Instant Method & Command Filter -->
@@ -221,6 +221,22 @@
 
       <!-- Right Status & Theme Controls -->
       <div class="top-bar-actions">
+        <a
+          href="./book.html"
+          class="methods-book-pill"
+          id="top-methods-book-link"
+          title="Open Google-Style Interactive Methods Book — 50 Model Cards, Equations &amp; Architecture Diagrams"
+          aria-label="Open Methods Book (50 Cards)"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M8.5 7h7M8.5 11h5" stroke-linecap="round" />
+          </svg>
+          <span class="methods-book-label-full">Methods Book (50 Cards)</span>
+          <span class="methods-book-label-compact" aria-hidden="true">Book</span>
+        </a>
+
         <span class="clock-regime-pill" title="Recorded BitMEX $0.10 ticks from 2024-08 + monotone ExchangeAsOfIndex">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="12" cy="12" r="9" />
@@ -1154,7 +1170,7 @@
                   Empirical-Bayes L2 Prior Shrinkage <code>λ ‖θ − θ₀‖₂²</code>:
                 </label>
                 <div class="ft-lambda-readout-group">
-                  <span class="mono ft-lambda-badge" id="finetune-lambda-display">λ = 24.0</span>
+                  <span class="mono ft-lambda-badge" id="finetune-lambda-display">λ = 5.0</span>
                   <input
                     type="number"
                     id="finetune-lambda-input"
@@ -1162,7 +1178,7 @@
                     min="0.5"
                     max="250"
                     step="0.5"
-                    value="24.0"
+                    value="5.0"
                     aria-label="L2 prior shrinkage lambda value"
                   />
                 </div>
@@ -1171,15 +1187,15 @@
                 type="range"
                 id="finetune-lambda-slider"
                 class="ft-range-slider"
-                min="1"
+                min="0.5"
                 max="200"
                 step="0.5"
-                value="24"
+                value="5.0"
                 aria-label="Adjust L2 prior shrinkage strength toward pretrained weights"
               />
               <div class="ft-lambda-scale mono">
-                <span>1.0 (Data-Driven)</span>
-                <span>24.0 (Balanced Prior)</span>
+                <span>0.5 (Data-Driven)</span>
+                <span>5.0 (Balanced Prior)</span>
                 <span>200.0 (Strong θ₀ Anchor)</span>
               </div>
             </div>

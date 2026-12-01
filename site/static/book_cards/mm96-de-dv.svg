@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-labelledby="title-mm96-de-dv desc-mm96-de-dv">
+  <title id="title-mm96-de-dv">Card 18: Multi-Day 10-Topic MM96 + Homogeneous DE + Dual-Queue Bellman DP</title>
+  <desc id="desc-mm96-de-dv">Ten structured news topic domains and two scale-homogeneous waiting-line queues fuse through zero-initialized domain gates into a dual-queue Bellman QVI and patient timeout controller.</desc>
+  <defs>
+    <style type="text/css"><![CDATA[
+      .f-sans { font-family: "Google Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      .f-mono { font-family: "Roboto Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    ]]></style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#5F6368"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1A73E8"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#9334E6"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1E8E3E"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#E37400"/>
+    </marker>
+  </defs>
+  <rect x="4" y="4" width="952" height="352" rx="14" fill="#F8FAFD" stroke="#D2E3FC" stroke-width="1.5"/>
+  <rect x="14" y="12" width="932" height="32" rx="8" fill="#FFFFFF" stroke="#E0E6ED" stroke-width="1"/>
+  <rect x="22" y="17" width="136" height="22" rx="6" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1"/>
+  <text x="90" y="32" text-anchor="middle" font-size="10.5" font-weight="700" fill="#174EA6" class="f-sans">CARD 18 · FAMILY 4</text>
+  <text x="170" y="32" text-anchor="start" font-size="13" font-weight="700" fill="#202124" class="f-sans">Multi-Day 10-Topic MM96 + Homogeneous DE + Dual-Queue Bellman DP</text>
+  <rect x="736" y="17" width="202" height="22" rx="6" fill="#F1F3F4" stroke="#DADCE0" stroke-width="1"/>
+  <text x="837" y="31.5" text-anchor="middle" font-size="10" font-weight="600" fill="#3C4043" class="f-mono">[T x 96] + [T x 143]</text>
+  <rect x="20" y="56" width="212" height="162" rx="12" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.5"/>
+  <circle cx="34" cy="70" r="8.5" fill="#1A73E8"/>
+  <text x="34" y="73.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF" class="f-sans">1</text>
+  <text x="128" y="74" text-anchor="middle" font-size="10.8" font-weight="700" fill="#174EA6" class="f-sans">10 News Topics -> MM96</text>
+  <rect x="28" y="84" width="94" height="21" rx="5" fill="#FFFFFF" stroke="#8AB4F8" stroke-width="1"/>
+  <text x="75" y="98" text-anchor="middle" font-size="9.2" font-weight="600" fill="#174EA6" class="f-sans">Press</text>
+  <rect x="128" y="84" width="96" height="21" rx="5" fill="#FFFFFF" stroke="#8AB4F8" stroke-width="1"/>
+  <text x="176" y="98" text-anchor="middle" font-size="9.2" font-weight="600" fill="#174EA6" class="f-sans">CentBks</text>
+  <rect x="28" y="109" width="94" height="21" rx="5" fill="#FFFFFF" stroke="#8AB4F8" stroke-width="1"/>
+  <text x="75" y="123" text-anchor="middle" font-size="9.2" font-weight="600" fill="#174EA6" class="f-sans">Banks</text>
+  <rect x="128" y="109" width="96" height="21" rx="5" fill="#FFFFFF" stroke="#8AB4F8" stroke-width="1"/>
+  <text x="176" y="123" text-anchor="middle" font-size="9.2" font-weight="600" fill="#174EA6" class="f-sans">Policy</text>
+  <rect x="28" y="134" width="94" height="21" rx="5" fill="#FFFFFF" stroke="#8AB4F8" stroke-width="1"/>
+  <text x="75" y="148" text-anchor="middle" font-size="9.2" font-weight="600" fill="#174EA6" class="f-sans">Geopol</text>
+  <rect x="128" y="134" width="96" height="21" rx="5" fill="#FFFFFF" stroke="#8AB4F8" stroke-width="1"/>
+  <text x="176" y="148" text-anchor="middle" font-size="9.2" font-weight="600" fill="#174EA6" class="f-sans">Crisis</text>
+  <rect x="28" y="159" width="94" height="21" rx="5" fill="#FFFFFF" stroke="#8AB4F8" stroke-width="1"/>
+  <text x="75" y="173" text-anchor="middle" font-size="9.2" font-weight="600" fill="#174EA6" class="f-sans">Energy</text>
+  <rect x="128" y="159" width="96" height="21" rx="5" fill="#FFFFFF" stroke="#8AB4F8" stroke-width="1"/>
+  <text x="176" y="173" text-anchor="middle" font-size="9.2" font-weight="600" fill="#174EA6" class="f-sans">Tech</text>
+  <rect x="28" y="184" width="94" height="21" rx="5" fill="#FFFFFF" stroke="#8AB4F8" stroke-width="1"/>
+  <text x="75" y="198" text-anchor="middle" font-size="9.2" font-weight="600" fill="#174EA6" class="f-sans">TopCorp</text>
+  <rect x="128" y="184" width="96" height="21" rx="5" fill="#FFFFFF" stroke="#8AB4F8" stroke-width="1"/>
+  <text x="176" y="198" text-anchor="middle" font-size="9.2" font-weight="600" fill="#174EA6" class="f-sans">Crypto</text>
+  <rect x="20.0" y="232.0" width="212.0" height="82.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6"/>
+  <circle cx="33.5" cy="245.5" r="8.0" fill="#1A73E8"/>
+  <text x="33.5" y="248.8" text-anchor="middle" font-size="9.2" font-weight="700" fill="#FFFFFF" class="f-sans">2</text>
+  <text x="126.0" y="270.3" text-anchor="middle" font-size="11.0" font-weight="700" fill="#174EA6" class="f-sans">Dual Waiting-Line Tapes</text>
+  <text x="126.0" y="285.5" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">Queue A + Queue B Depth-10</text>
+  <text x="126.0" y="300.7" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">Scale-Homog [T x 143]</text>
+  <rect x="268.0" y="64.0" width="186.0" height="110.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6"/>
+  <circle cx="281.5" cy="77.5" r="8.0" fill="#9334E6"/>
+  <text x="281.5" y="80.8" text-anchor="middle" font-size="9.2" font-weight="700" fill="#FFFFFF" class="f-sans">3</text>
+  <text x="361.0" y="116.3" text-anchor="middle" font-size="11.0" font-weight="700" fill="#681DA8" class="f-sans">10-Topic Hawkes &amp; Gates</text>
+  <text x="361.0" y="131.5" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-mono">36 Odd + 60 Even = [T x 96]</text>
+  <text x="361.0" y="146.7" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">LorentzNorm + Group Enc</text>
+  <rect x="268.0" y="210.0" width="186.0" height="100.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6"/>
+  <rect x="391.6" y="214.5" width="56.4" height="15.5" rx="5" fill="#FFFFFF" stroke="#9334E6" stroke-width="0.9"/>
+  <text x="419.8" y="225.5" text-anchor="middle" font-size="8.8" font-weight="600" fill="#9334E6" class="f-mono">[T x 74]</text>
+  <text x="361.0" y="257.8" text-anchor="middle" font-size="11.0" font-weight="700" fill="#681DA8" class="f-sans">Degree-1 Homog DE-4</text>
+  <text x="361.0" y="273.0" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-mono">f(c*x) = c*f(x) Scale Law</text>
+  <text x="361.0" y="288.2" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">2D ADI-Prony + Wave</text>
+  <circle cx="492.0" cy="145.0" r="13.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.7"/>
+  <text x="492.0" y="149.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B06000" class="f-sans">⊗</text>
+  <text x="492.0" y="127.0" text-anchor="middle" font-size="9.2" font-weight="600" fill="#B06000" class="f-sans">tanh(g_dom)</text>
+  <circle cx="492.0" cy="235.0" r="13.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.7"/>
+  <text x="492.0" y="239.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#681DA8" class="f-sans">⊕</text>
+  <text x="492.0" y="260.0" text-anchor="middle" font-size="9.2" font-weight="600" fill="#681DA8" class="f-sans">FiLM + Meso</text>
+  <rect x="534.0" y="86.0" width="196.0" height="102.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.6"/>
+  <circle cx="547.5" cy="99.5" r="8.0" fill="#1E8E3E"/>
+  <text x="547.5" y="102.8" text-anchor="middle" font-size="9.2" font-weight="700" fill="#FFFFFF" class="f-sans">4</text>
+  <text x="632.0" y="134.3" text-anchor="middle" font-size="11.0" font-weight="700" fill="#0D652D" class="f-sans">Dual-Queue Bellman QVI</text>
+  <text x="632.0" y="149.5" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">5-Stage Horizon Tree</text>
+  <text x="632.0" y="164.7" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">Lead-Lag Basis Hurdle</text>
+  <rect x="534.0" y="206.0" width="196.0" height="98.0" rx="12.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.6"/>
+  <text x="632.0" y="243.3" text-anchor="middle" font-size="11.0" font-weight="700" fill="#B06000" class="f-sans">Patient Timeout Slicer</text>
+  <text x="632.0" y="258.5" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-mono">1.05s Refill Epochs (&lt;=60s)</text>
+  <text x="632.0" y="273.7" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">0..2 Steps vs 10-Step Sweep</text>
+  <rect x="764.0" y="118.0" width="176.0" height="136.0" rx="12.0" fill="#174EA6" stroke="#0D3B82" stroke-width="1.6"/>
+  <circle cx="777.5" cy="131.5" r="8.0" fill="#FFFFFF"/>
+  <text x="777.5" y="134.8" text-anchor="middle" font-size="9.2" font-weight="700" fill="#174EA6" class="f-sans">5</text>
+  <text x="852.0" y="168.1" text-anchor="middle" font-size="11.0" font-weight="700" fill="#FFFFFF" class="f-sans">Coupled Two-Queue</text>
+  <text x="852.0" y="183.3" text-anchor="middle" font-size="9.8" font-weight="500" fill="#E8F0FE" class="f-sans">Control Orders</text>
+  <text x="852.0" y="198.5" text-anchor="middle" font-size="9.8" font-weight="500" fill="#E8F0FE" class="f-sans">Queue A: ±$1M Cap</text>
+  <text x="852.0" y="213.7" text-anchor="middle" font-size="9.8" font-weight="500" fill="#E8F0FE" class="f-sans">Queue B: ±$1M Cap</text>
+  <text x="852.0" y="228.9" text-anchor="middle" font-size="9.8" font-weight="500" fill="#E8F0FE" class="f-sans">23:50 UTC Flat [0,0]</text>
+  <path d="M 232 130 L 266 130" fill="none" stroke="#1A73E8" stroke-width="1.7" marker-end="url(#arr-blue)"/>
+  <path d="M 232 265 L 266 265" fill="none" stroke="#1A73E8" stroke-width="1.7" marker-end="url(#arr-blue)"/>
+  <path d="M 454 125 L 478 140" fill="none" stroke="#9334E6" stroke-width="1.7" marker-end="url(#arr-purple)"/>
+  <path d="M 492 159 L 492 221" fill="none" stroke="#E37400" stroke-width="1.7" marker-end="url(#arr-amber)"/>
+  <path d="M 454 255 L 478 240" fill="none" stroke="#9334E6" stroke-width="1.7" marker-end="url(#arr-purple)"/>
+  <path d="M 506 235 L 520 235 L 520 142 L 532 142" fill="none" stroke="#9334E6" stroke-width="1.7" marker-end="url(#arr-purple)"/>
+  <path d="M 632 188 L 632 204" fill="none" stroke="#1E8E3E" stroke-width="1.7" marker-end="url(#arr-green)"/>
+  <path d="M 730 142 L 762 162" fill="none" stroke="#1E8E3E" stroke-width="1.7" marker-end="url(#arr-green)"/>
+  <path d="M 730 252 L 762 212" fill="none" stroke="#E37400" stroke-width="1.7" marker-end="url(#arr-amber)"/>
+  <line x1="20" y1="328" x2="940" y2="328" stroke="#E0E6ED" stroke-width="1"/>
+  <rect x="24" y="335" width="10" height="10" rx="2" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2"/>
+  <text x="40" y="344" text-anchor="start" font-size="9.5" fill="#3C4043" class="f-sans">Inputs &amp; Queues</text>
+  <rect x="155" y="335" width="10" height="10" rx="2" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.2"/>
+  <text x="171" y="344" text-anchor="start" font-size="9.5" fill="#3C4043" class="f-sans">Neural / Attention / Trees / RL</text>
+  <rect x="355" y="335" width="10" height="10" rx="2" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.2"/>
+  <text x="371" y="344" text-anchor="start" font-size="9.5" fill="#3C4043" class="f-sans">Bellman DP / HJB / Kalman</text>
+  <rect x="545" y="335" width="10" height="10" rx="2" fill="#FEF7E0" stroke="#E37400" stroke-width="1.2"/>
+  <text x="561" y="344" text-anchor="start" font-size="9.5" fill="#3C4043" class="f-sans">Router / Gate / Safety</text>
+  <rect x="710" y="335" width="10" height="10" rx="2" fill="#174EA6" stroke="#0D3B82" stroke-width="1.2"/>
+  <text x="726" y="344" text-anchor="start" font-size="9.5" fill="#3C4043" class="f-sans">Output Control Action</text>
+</svg>

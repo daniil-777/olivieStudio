@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <title>1-Day Homogeneous DE + Zero-Gate FiLM Text Modulation (n6-sv)</title>
+  <desc>Architecture diagram for N6 SV (A3_homog_de_zerogate_film): top unbroken pure-queue Homog DE trunk passes through multiplicative (1 + tanh(alpha_s)*gamma) and additive r_LOB*tanh(alpha_r)*beta zero-initialized FiLM gates driven by receipt-causal news.</desc>
+  <defs>
+    <filter id="soft-shadow" x="-4%" y="-6%" width="108%" height="114%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.8" flood-color="#174EA6" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#3C4043"/></marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#1A73E8"/></marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#9334E6"/></marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#1E8E3E"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#E37400"/></marker>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#174EA6"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#C5221F"/></marker>
+  </defs>
+  <rect x="4" y="4" width="952" height="352" rx="14" fill="#F8FAFD" stroke="#D2E3FC" stroke-width="1.5"/>
+  <rect x="4" y="4" width="952" height="46" rx="14" fill="#FFFFFF"/>
+  <rect x="4" y="34" width="952" height="16" fill="#FFFFFF"/>
+  <line x1="4" y1="50" x2="956" y2="50" stroke="#E0E6ED" stroke-width="1.2"/>
+  <rect x="20" y="14" width="135.0" height="24" rx="12" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2"/>
+  <text x="87.5" y="30" text-anchor="middle" font-size="10.5" font-weight="700" fill="#174EA6">CARD 12 · FAMILY 3</text>
+  <text x="171.0" y="26" text-anchor="start" font-size="13.5" font-weight="700" fill="#202124">1-Day Homogeneous DE + Zero-Gate FiLM Text Modulation (n6-sv)</text>
+  <text x="171.0" y="42" text-anchor="start" font-size="10.2" font-weight="500" fill="#5F6368">Identity-initialized residual highway (alpha_init = 0) ensures exact pure-queue behavior at step 0</text>
+  <rect x="20.0" y="74.0" width="142.0" height="88.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.8" filter="url(#soft-shadow)"/>
+  <circle cx="38.0" cy="74.0" r="10.5" fill="#1A73E8" stroke="#FFFFFF" stroke-width="1.8"/><text x="38.0" y="77.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="91.0" y="100.8" text-anchor="middle" font-size="11.5" font-weight="700" fill="#174EA6">1-Day Queue Tape</text>
+  <text x="91.0" y="115.2" text-anchor="middle" font-size="10" font-weight="500" fill="#1967D2">Depth-10 book &amp; flow</text>
+  <text x="91.0" y="129.8" text-anchor="middle" font-size="10" font-weight="500" fill="#1967D2">Radius r_LOB = ||z||_rms</text>
+  <rect x="58.5" y="135.8" width="65.1" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1"/><text x="91.0" y="145.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#174EA6">[T x 143]</text>
+  <rect x="190.0" y="74.0" width="172.0" height="88.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.8" filter="url(#soft-shadow)"/>
+  <circle cx="208.0" cy="74.0" r="10.5" fill="#9334E6" stroke="#FFFFFF" stroke-width="1.8"/><text x="208.0" y="77.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="276.0" y="100.8" text-anchor="middle" font-size="11.5" font-weight="700" fill="#681DA8">Homogeneous DE Trunk</text>
+  <text x="276.0" y="115.2" text-anchor="middle" font-size="10" font-weight="500" fill="#7627BB">ADI-Prony + Telegrapher</text>
+  <text x="276.0" y="129.8" text-anchor="middle" font-size="10" font-weight="500" fill="#7627BB">Frozen pure-queue f_DE(x)</text>
+  <rect x="219.8" y="135.8" width="112.3" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#9334E6" stroke-width="1"/><text x="276.0" y="145.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#681DA8">[T x 74] degree-1</text>
+  <line x1="162.0" y1="118.0" x2="188.0" y2="118.0" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <rect x="20.0" y="206.0" width="142.0" height="92.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.8" filter="url(#soft-shadow)"/>
+  <text x="91.0" y="227.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#174EA6">Causal Text Stream</text>
+  <text x="91.0" y="242.0" text-anchor="middle" font-size="10" font-weight="500" fill="#1967D2">t_recv &lt;= t_wake</text>
+  <text x="91.0" y="256.5" text-anchor="middle" font-size="10" font-weight="500" fill="#1967D2">Intraday-only mask</text>
+  <text x="91.0" y="271.0" text-anchor="middle" font-size="10" font-weight="500" fill="#1967D2">36 odd + 60 even</text>
+  <rect x="49.6" y="277.0" width="82.8" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1"/><text x="91.0" y="286.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#174EA6">[T x 96] PIT</text>
+  <rect x="190.0" y="206.0" width="172.0" height="92.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.8" filter="url(#soft-shadow)"/>
+  <circle cx="208.0" cy="206.0" r="10.5" fill="#9334E6" stroke="#FFFFFF" stroke-width="1.8"/><text x="208.0" y="209.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="276.0" y="227.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#681DA8">7-Token Pooled Encoder</text>
+  <text x="276.0" y="242.0" text-anchor="middle" font-size="10" font-weight="500" fill="#7627BB">Dual-LLM + Hawkes decay</text>
+  <text x="276.0" y="256.5" text-anchor="middle" font-size="10" font-weight="500" fill="#7627BB">Cross-attn OFF (A3 FiLM)</text>
+  <text x="276.0" y="271.0" text-anchor="middle" font-size="10" font-weight="500" fill="#7627BB">f_mm(0) = 0 (bias=False)</text>
+  <rect x="222.8" y="277.0" width="106.4" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#9334E6" stroke-width="1"/><text x="276.0" y="286.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#681DA8">[T x 48] context</text>
+  <line x1="162.0" y1="252.0" x2="188.0" y2="252.0" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <rect x="392.0" y="206.0" width="196.0" height="92.0" rx="12.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.8" filter="url(#soft-shadow)"/>
+  <circle cx="410.0" cy="206.0" r="10.5" fill="#E37400" stroke="#FFFFFF" stroke-width="1.8"/><text x="410.0" y="209.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">4</text>
+  <text x="490.0" y="227.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B06000">Zero-Initialized FiLM Gates</text>
+  <text x="490.0" y="242.0" text-anchor="middle" font-size="10" font-weight="500" fill="#A65100">alpha_scale = 0, alpha_res = 0</text>
+  <text x="490.0" y="256.5" text-anchor="middle" font-size="10" font-weight="500" fill="#A65100">Scale: 1 + tanh(a_s) * gamma</text>
+  <text x="490.0" y="271.0" text-anchor="middle" font-size="10" font-weight="500" fill="#A65100">Shift: r_LOB * tanh(a_r) * beta</text>
+  <rect x="427.9" y="277.0" width="124.1" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#E37400" stroke-width="1"/><text x="490.0" y="286.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#B06000">Step-0 = Exact f_DE</text>
+  <line x1="362.0" y1="252.0" x2="390.0" y2="252.0" stroke="#E37400" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+  <circle cx="438.0" cy="118.0" r="14.0" fill="#FFFFFF" stroke="#E37400" stroke-width="2" filter="url(#soft-shadow)"/><text x="438.0" y="122.5" text-anchor="middle" font-size="14" font-weight="700" fill="#E37400">⊗</text>
+  <text x="438.0" y="98.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#3C4043">1 + γ_eff</text>
+  <circle cx="540.0" cy="118.0" r="14.0" fill="#FFFFFF" stroke="#E37400" stroke-width="2" filter="url(#soft-shadow)"/><text x="540.0" y="122.5" text-anchor="middle" font-size="14" font-weight="700" fill="#E37400">⊕</text>
+  <text x="540.0" y="98.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#3C4043">+ r_LOB·β_eff</text>
+  <line x1="362.0" y1="118.0" x2="422.0" y2="118.0" stroke="#9334E6" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <line x1="454.0" y1="118.0" x2="524.0" y2="118.0" stroke="#9334E6" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <path d="M 438 206 L 438 134" fill="none" stroke="#E37400" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+  <path d="M 540 206 L 540 134" fill="none" stroke="#E37400" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+  <rect x="618.0" y="86.0" width="144.0" height="136.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.8" filter="url(#soft-shadow)"/>
+  <text x="690.0" y="129.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0D652D">Purged Cal + QVI DP</text>
+  <text x="690.0" y="144.0" text-anchor="middle" font-size="10" font-weight="500" fill="#137333">6-block 450s gap</text>
+  <text x="690.0" y="158.5" text-anchor="middle" font-size="10" font-weight="500" fill="#137333">News dampens churn</text>
+  <text x="690.0" y="173.0" text-anchor="middle" font-size="10" font-weight="500" fill="#137333">in high-fee stress</text>
+  <rect x="630.9" y="179.0" width="118.2" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#1E8E3E" stroke-width="1"/><text x="690.0" y="188.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#0D652D">Locked SV0 / Regen</text>
+  <line x1="556.0" y1="118.0" x2="616.0" y2="118.0" stroke="#1E8E3E" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <rect x="788.0" y="86.0" width="152.0" height="136.0" rx="12.0" fill="#174EA6" stroke="#0B2E6B" stroke-width="1.8" filter="url(#soft-shadow)"/>
+  <circle cx="806.0" cy="86.0" r="10.5" fill="#FFFFFF" stroke="#0B2E6B" stroke-width="1.8"/><text x="806.0" y="89.5" text-anchor="middle" font-size="10" font-weight="700" fill="#174EA6">5</text>
+  <text x="864.0" y="129.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">Single-Queue Action</text>
+  <text x="864.0" y="144.0" text-anchor="middle" font-size="10" font-weight="500" fill="#D2E3FC">±$1M cap · Flat 23:50</text>
+  <text x="864.0" y="158.5" text-anchor="middle" font-size="10" font-weight="500" fill="#D2E3FC">Fixed $0.50 &amp; $0.10</text>
+  <text x="864.0" y="173.0" text-anchor="middle" font-size="10" font-weight="500" fill="#D2E3FC">amazon-mm-champion</text>
+  <rect x="841.0" y="179.0" width="46.0" height="13.5" rx="6.5" fill="#0F3B82" stroke="#8AB4F8" stroke-width="1"/><text x="864.0" y="188.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#E8F0FE">N6 SV</text>
+  <line x1="762.0" y1="154.0" x2="786.0" y2="154.0" stroke="#174EA6" stroke-width="1.8" marker-end="url(#arrow-navy)"/>
+  <line x1="22" y1="331" x2="938" y2="331" stroke="#E0E6ED" stroke-width="1"/>
+  <text x="24" y="347" text-anchor="start" font-size="9.8" font-weight="600" fill="#5F6368">Modules: models/lob_de_news_fusion.py · processors/multimodal_sync.py</text>
+  <text x="936" y="347" text-anchor="end" font-size="9.8" font-weight="600" fill="#174EA6">Fitted on 1 day (2023-01-30) · Silence Nesting: mm=0 -&gt; Exact Pure-Queue Output</text>
+</svg>

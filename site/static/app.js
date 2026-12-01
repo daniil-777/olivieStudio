@@ -438,6 +438,11 @@
     serverBenchmarks: [...FALLBACK_SERVER_BENCHMARKS],
     serverArchNotes: [],
     hardwareProfile: null,
+
+    // Promoted Fine-Tuned Model & Modal Focus state
+    promotedModelBundle: null,
+    promotedPredictResult: null,
+    lastModalTriggerEl: null,
   };
 
   function resolveStaticAssetUrl(relFromStaticDir) {
@@ -702,14 +707,14 @@
 
   function formatVersionChip(rawVer) {
     const cleaned = cleanText(rawVer).trim().replace(/^v/i, "");
-    if (!cleaned) return "v2.4.0";
+    if (!cleaned) return "v2.5.0";
     const m = cleaned.match(/^(\d+)\.(\d+)(?:\.(\d+))?/);
     if (!m) return `v${cleaned}`;
     const maj = Number(m[1]);
     const min = Number(m[2]);
     const pat = Number(m[3] ?? "0");
-    if (maj < 2 || (maj === 2 && min < 4)) {
-      return "v2.4.0";
+    if (maj < 2 || (maj === 2 && min < 5)) {
+      return "v2.5.0";
     }
     return `v${maj}.${min}.${pat}`;
   }
@@ -1074,6 +1079,7 @@
     }
     redrawVisibleCharts();
     window.OlivieFinetuneUI?.onThemeChanged?.(state.theme);
+    window.dispatchEvent(new CustomEvent("olivie:themechange", { detail: { theme: state.theme } }));
   }
 
   function updateTabIndicator() {
@@ -1155,62 +1161,139 @@
   // ---------------------------------------------------------------------------
   // Studio Left Rail: Presets, Upload Dropzones & Model Selector
   // ---------------------------------------------------------------------------
+  function getActivePromotedBundle() {
+    if (
+      state.promotedModelBundle &&
+      state.promotedModelBundle.bundle_id &&
+      state.selectedModelId === state.promotedModelBundle.bundle_id
+    ) {
+      return state.promotedModelBundle;
+    }
+    return null;
+  }
+
   function renderModelSelector() {
     const container = document.getElementById("model-selector-list");
     if (!container) return;
 
-    container.innerHTML = state.models
-      .map((m) => {
-        const selected = m.id === state.selectedModelId;
-        const isAuto = m.id === "auto_best";
-        const sum4Ref = numOrNull(m.reference_l26_sum4_btc ?? m.reference_2day_sum4_btc);
-        const latencyBadge = m.latency_class ? String(m.latency_class) : "";
-        return `
-          <div
-            class="model-option-card ${selected ? "is-selected" : ""}"
-            role="radio"
-            aria-checked="${selected ? "true" : "false"}"
-            tabindex="0"
-            data-model-id="${escapeHtml(m.id)}"
-          >
-            <span class="model-radio-dot" aria-hidden="true"></span>
-            <div class="model-option-body">
-              <div class="model-option-top">
-                <span class="model-option-name" style="display:inline-flex; align-items:center; gap:7px;">
-                  ${renderMethodIconHtml(m)}
-                  <span>${escapeHtml(m.name)}</span>
-                </span>
-                <span class="model-option-badges">
-                  ${isAuto ? '<span class="mini-pill is-rec">Recommended</span>' : ""}
-                  ${
-                    sum4Ref !== null && !isAuto
-                      ? `<span class="mini-pill is-pos">${fmtSignedBtc(sum4Ref, 2)} BTC</span>`
-                      : ""
-                  }
-                  ${
-                    latencyBadge
-                      ? `<span class="mini-pill">${escapeHtml(latencyBadge)}</span>`
-                      : ""
-                  }
-                </span>
-              </div>
-              <div class="model-option-desc">${escapeHtml(m.description ?? m.tier ?? "")}</div>
+    let promotedCardHtml = "";
+    if (state.promotedModelBundle && state.promotedModelBundle.bundle_id) {
+      const pb = state.promotedModelBundle;
+      const selected = pb.bundle_id === state.selectedModelId;
+      const alphaVal = numOrNull(pb.hyperparams?.retention_alpha ?? pb.val_summary?.retention_alpha);
+      const alphaTxt = alphaVal !== null ? `α=${alphaVal.toFixed(2)}` : "EB Shrunk";
+      const pbTitle = `${cleanText(pb.base_model_title || pb.base_model_id || "Custom Policy")} (Fine-Tuned)`;
+      const pbStub = {
+        id: pb.base_model_id || "autodrive_xl_v40",
+        base_model_id: pb.base_model_id || "autodrive_xl_v40",
+        name: pbTitle,
+      };
+      promotedCardHtml = `
+        <div
+          class="model-option-card ${selected ? "is-selected" : ""}"
+          role="radio"
+          aria-checked="${selected ? "true" : "false"}"
+          tabindex="0"
+          data-model-id="${escapeHtml(pb.bundle_id)}"
+          data-promoted-card="true"
+        >
+          <span class="model-radio-dot" aria-hidden="true"></span>
+          <div class="model-option-body">
+            <div class="model-option-top">
+              <span class="model-option-name" style="display:inline-flex; align-items:center; gap:7px;">
+                ${renderMethodIconHtml(pbStub)}
+                <span>${escapeHtml(pbTitle)}</span>
+              </span>
+              <span class="model-option-badges">
+                <span class="mini-pill is-finetuned">Fine-Tuned</span>
+                <span class="mini-pill">${escapeHtml(alphaTxt)}</span>
+                <button
+                  type="button"
+                  class="promoted-model-clear-btn"
+                  id="clear-promoted-model-btn"
+                  title="Remove promoted fine-tuned model and revert to Auto-Select"
+                  aria-label="Remove promoted fine-tuned model"
+                >×</button>
+              </span>
             </div>
+            <div class="model-option-desc">Promoted bundle ${escapeHtml(pb.bundle_id)} · Mode ${escapeHtml(pb.mode || "warm-start")} · Ready for live preset or uploaded session replay.</div>
           </div>
-        `;
-      })
-      .join("");
+        </div>
+      `;
+    }
+
+    container.innerHTML =
+      promotedCardHtml +
+      state.models
+        .map((m) => {
+          const selected = m.id === state.selectedModelId;
+          const isAuto = m.id === "auto_best";
+          const sum4Ref = numOrNull(m.reference_l26_sum4_btc ?? m.reference_2day_sum4_btc);
+          const latencyBadge = m.latency_class ? String(m.latency_class) : "";
+          return `
+            <div
+              class="model-option-card ${selected ? "is-selected" : ""}"
+              role="radio"
+              aria-checked="${selected ? "true" : "false"}"
+              tabindex="0"
+              data-model-id="${escapeHtml(m.id)}"
+            >
+              <span class="model-radio-dot" aria-hidden="true"></span>
+              <div class="model-option-body">
+                <div class="model-option-top">
+                  <span class="model-option-name" style="display:inline-flex; align-items:center; gap:7px;">
+                    ${renderMethodIconHtml(m)}
+                    <span>${escapeHtml(m.name)}</span>
+                  </span>
+                  <span class="model-option-badges">
+                    ${isAuto ? '<span class="mini-pill is-rec">Recommended</span>' : ""}
+                    ${
+                      sum4Ref !== null && !isAuto
+                        ? `<span class="mini-pill is-pos">${fmtSignedBtc(sum4Ref, 2)} BTC</span>`
+                        : ""
+                    }
+                    ${
+                      latencyBadge
+                        ? `<span class="mini-pill">${escapeHtml(latencyBadge)}</span>`
+                        : ""
+                    }
+                  </span>
+                </div>
+                <div class="model-option-desc">${escapeHtml(m.description ?? m.tier ?? "")}</div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+    document.getElementById("clear-promoted-model-btn")?.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      const wasSelected = Boolean(getActivePromotedBundle());
+      state.promotedModelBundle = null;
+      state.promotedPredictResult = null;
+      if (wasSelected) {
+        state.selectedModelId = "auto_best";
+      }
+      renderModelSelector();
+      if (wasSelected) {
+        runStudioExecution();
+      }
+    });
 
     container.querySelectorAll(".model-option-card").forEach((card) => {
-      const selectCard = () => {
-        state.selectedModelId = card.dataset.modelId || "auto_best";
+      const selectCard = (ev) => {
+        if (ev?.target?.closest?.("#clear-promoted-model-btn")) return;
+        const nextId = card.dataset.modelId || "auto_best";
+        if (state.selectedModelId === nextId) return;
+        state.selectedModelId = nextId;
         renderModelSelector();
       };
       card.addEventListener("click", selectCard);
       card.addEventListener("keydown", (ev) => {
+        if (ev.target?.closest?.("#clear-promoted-model-btn")) return;
         if (ev.key === "Enter" || ev.key === " ") {
           ev.preventDefault();
-          selectCard();
+          selectCard(ev);
         }
       });
     });
@@ -1347,6 +1430,7 @@
       overrideNotes !== null
         ? overrideNotes
         : document.getElementById("studio-text-notes")?.value?.trim() ?? "";
+    const activePromoted = getActivePromotedBundle();
 
     if (state.primaryFile || state.auxFile) {
       const fd = new FormData();
@@ -1354,6 +1438,9 @@
       if (state.auxFile) fd.append("aux_file", state.auxFile);
       fd.append("model_id", state.selectedModelId);
       fd.append("latency_preference", state.latencyPreference);
+      if (activePromoted) {
+        fd.append("model_bundle", JSON.stringify(activePromoted));
+      }
       if (!state.primaryFile) {
         fd.append("preset", state.selectedPreset);
         fd.append("preset_id", state.selectedPreset);
@@ -1365,16 +1452,21 @@
       return { body: fd, headers: {} };
     }
 
+    const reqBody = {
+      model_id: state.selectedModelId,
+      preset: state.selectedPreset,
+      preset_id: state.selectedPreset,
+      latency_preference: state.latencyPreference,
+      text_notes: textNotes,
+      text_items: textNotes,
+    };
+    if (activePromoted) {
+      reqBody.model_bundle = activePromoted;
+    }
+
     return {
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        model_id: state.selectedModelId,
-        preset: state.selectedPreset,
-        preset_id: state.selectedPreset,
-        latency_preference: state.latencyPreference,
-        text_notes: textNotes,
-        text_items: textNotes,
-      }),
+      body: JSON.stringify(reqBody),
     };
   }
 
@@ -1415,11 +1507,13 @@
 
       if (isBrowser) {
         await ensureBrowserWorker();
+        const activePromoted = getActivePromotedBundle();
         finalPayload = await callBrowserWorker(
           "run_day",
           {
             preset: state.selectedPreset,
             modelId: state.selectedModelId,
+            modelBundle: activePromoted || undefined,
             latencyPreference: state.latencyPreference,
             textNotes: syncNotes,
             primaryFile: state.primaryFile,
@@ -2501,6 +2595,13 @@
         ? resolveStaticAssetUrl(`./method_icons/${cleanIconBase}`)
         : null;
 
+    const bookSlug = cleanText(
+      (reg && typeof reg.getBookSlug === "function" ? reg.getBookSlug(row) : "") ||
+        ext?.bookSlug ||
+        "xl"
+    );
+    const bookUrl = `./book.html#${bookSlug}`;
+
     return {
       iconUrl,
       glyph: cleanText(ext?.glyph || fallbackGlyph).slice(0, 4),
@@ -2508,6 +2609,8 @@
       familyTitle: cleanText(ext?.familyTitle || row.family || ""),
       archAnchor: cleanText(ext?.archAnchor || ext?.anchor || ""),
       docsUrl: cleanText(ext?.docsUrl || ""),
+      bookSlug,
+      bookUrl,
       pipelineStages:
         Array.isArray(ext?.pipelineStages) && ext.pipelineStages.length > 0
           ? ext.pipelineStages
@@ -2720,7 +2823,7 @@
     tbody.querySelectorAll("[data-info-id]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const row = state.allBenchmarks.find((x) => x.id === btn.dataset.infoId);
-        if (row) openCaveatModal(row);
+        if (row) openCaveatModal(row, btn);
       });
     });
 
@@ -2906,7 +3009,7 @@
     tbody.querySelectorAll("[data-info-id]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const row = state.allBenchmarks.find((x) => x.id === btn.dataset.infoId);
-        if (row) openCaveatModal(row);
+        if (row) openCaveatModal(row, btn);
       });
     });
 
@@ -3109,13 +3212,26 @@
     URL.revokeObjectURL(url);
   }
 
-  function openCaveatModal(row) {
+  function closeCaveatModal() {
+    const backdrop = document.getElementById("caveat-modal-backdrop");
+    if (!backdrop || backdrop.hidden) return;
+    backdrop.hidden = true;
+    const prevFocus = state.lastModalTriggerEl;
+    state.lastModalTriggerEl = null;
+    if (prevFocus && typeof prevFocus.focus === "function" && document.contains(prevFocus)) {
+      prevFocus.focus();
+    }
+  }
+
+  function openCaveatModal(row, triggerEl = null) {
     const backdrop = document.getElementById("caveat-modal-backdrop");
     const title = document.getElementById("caveat-dialog-title");
     const body = document.getElementById("caveat-dialog-body");
     if (!backdrop || !title || !body) return;
 
+    state.lastModalTriggerEl = triggerEl || document.activeElement;
     const arch = resolveMethodArchitecture(row);
+    const bookHref = arch.bookUrl || `./book.html#${arch.bookSlug || "xl"}`;
     title.textContent = row.name;
     body.innerHTML = `
       <div class="modal-arch-hero">
@@ -3130,6 +3246,25 @@
             ${row.sum4 !== null ? `<span class="pnl-badge ${row.sum4 >= 0 ? "is-pos" : "is-neg"}">Sum4 ${fmtSignedBtc(row.sum4, 4)} BTC</span>` : ""}
           </div>
           <div style="color:var(--ink-primary); font-size:0.84rem; line-height:1.4;">${escapeHtml(arch.intuition)}</div>
+        </div>
+      </div>
+
+      <div class="modal-book-cta-bar">
+        <div class="modal-book-cta-meta">
+          <strong>Interactive Methods Book · Chapter <code>#${escapeHtml(arch.bookSlug || "xl")}</code></strong>
+          <span>Full Model Card, step-by-step derivation, vector diagram, and protocol notes</span>
+        </div>
+        <div class="modal-book-cta-actions">
+          <a
+            href="${escapeHtml(bookHref)}"
+            class="m3-filled-btn modal-book-cta-btn"
+            id="modal-open-book-chapter-link"
+          >Read Full Chapter &amp; Math in Methods Book ↗</a>
+          ${
+            arch.docsUrl
+              ? `<a href="${escapeHtml(arch.docsUrl)}" target="_blank" rel="noopener noreferrer" class="m3-tonal-btn btn-sm" style="text-decoration:none;">Open Full Architecture Guide ↗</a>`
+              : ""
+          }
         </div>
       </div>
 
@@ -3197,19 +3332,18 @@
       ${row.notes ? `<div class="modal-kv-box"><strong>Method Provenance Notes</strong><span>${escapeHtml(row.notes)}</span></div>` : ""}
       ${row.caveat ? `<div class="modal-kv-box"><strong>Statistical Disclosure</strong><span>${escapeHtml(row.caveat)}</span></div>` : ""}
       ${
-        arch.docsUrl || arch.archAnchor
+        arch.archAnchor
           ? `<div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:0.78rem; color:var(--ink-secondary); padding-top:2px;">
                <span>Encyclopedia Anchor: <code>docs/METHOD_MINI_ARCHITECTURES.md#${escapeHtml(arch.archAnchor || row.id)}</code></span>
-               ${
-                 arch.docsUrl
-                   ? `<a href="${escapeHtml(arch.docsUrl)}" target="_blank" rel="noopener noreferrer" class="m3-tonal-btn btn-sm" style="text-decoration:none;">Open Full Architecture Guide ↗</a>`
-                   : ""
-               }
+               <span>Book Card Slug: <code>./book.html#${escapeHtml(arch.bookSlug || "xl")}</code></span>
              </div>`
           : ""
       }
     `;
     backdrop.hidden = false;
+    window.requestAnimationFrame(() => {
+      document.getElementById("close-caveat-modal-btn")?.focus();
+    });
   }
 
   // ---------------------------------------------------------------------------
@@ -3860,7 +3994,7 @@
     } else if (state.runtimeMode === "browser") {
       state.health = {
         status: "ok",
-        version: detectedVer || "2.4.0",
+        version: detectedVer || "2.5.0",
         server_engine: "olivie-browser-webworker-simd",
         warm_models: [
           "autodrive_xl_v40",
@@ -3891,7 +4025,11 @@
         tier: cleanText(m.tier ?? ""),
         description: cleanText(m.description ?? ""),
       }));
-      if (modelsJson.default_model_id && !state.models.some((m) => m.id === state.selectedModelId)) {
+      if (
+        modelsJson.default_model_id &&
+        !state.models.some((m) => m.id === state.selectedModelId) &&
+        !getActivePromotedBundle()
+      ) {
         state.selectedModelId = modelsJson.default_model_id;
       }
       renderModelSelector();
@@ -4180,6 +4318,13 @@
       }
 
       const actions = [
+        {
+          title: "Open Methods Book (50 Model Cards)",
+          meta: "50 Chapters · ./book.html",
+          run: () => {
+            window.location.href = "./book.html";
+          },
+        },
         { title: "Go to Run Day Studio", meta: "Tab 1", run: () => switchTab("studio") },
         { title: "Go to Online Fine-Tune & News Lab", meta: "Tab 2 · 4 Modes", run: () => switchTab("finetune") },
         {
@@ -4217,18 +4362,30 @@
         { title: "Go to All-Methods Benchmark", meta: "Tab 3", run: () => switchTab("benchmarks") },
         { title: "Go to Next-Day Probabilistic Forecast", meta: "Tab 4", run: () => switchTab("forecast") },
         { title: "Go to Fast Server Architecture", meta: "Tab 5", run: () => switchTab("architecture") },
-        ...state.allBenchmarks.slice(0, 40).map((m) => ({
-          title: m.name,
-          meta: `Sum4 ${fmtSignedBtc(m.sum4, 2)} BTC`,
-          run: () => {
-            switchTab("benchmarks");
-            state.benchmarkSearch = m.name;
-            const bInput = document.getElementById("benchmark-search-input");
-            if (bInput) bInput.value = m.name;
-            renderBenchmarksTable();
-          },
-        })),
-      ].filter((a) => `${a.title} ${a.meta}`.toLowerCase().includes(q)).slice(0, 7);
+        ...state.allBenchmarks.slice(0, 40).flatMap((m) => {
+          const arch = resolveMethodArchitecture(m);
+          return [
+            {
+              title: m.name,
+              meta: `Sum4 ${fmtSignedBtc(m.sum4, 2)} BTC`,
+              run: () => {
+                switchTab("benchmarks");
+                state.benchmarkSearch = m.name;
+                const bInput = document.getElementById("benchmark-search-input");
+                if (bInput) bInput.value = m.name;
+                renderBenchmarksTable();
+              },
+            },
+            {
+              title: `Methods Book Chapter · ${m.name}`,
+              meta: `./book.html#${arch.bookSlug || "xl"}`,
+              run: () => {
+                window.location.href = arch.bookUrl || `./book.html#${arch.bookSlug || "xl"}`;
+              },
+            },
+          ];
+        }),
+      ].filter((a) => `${a.title} ${a.meta}`.toLowerCase().includes(q)).slice(0, 8);
 
       if (!actions.length) {
         dropdown.hidden = true;
@@ -4280,10 +4437,30 @@
       } else if ((ev.metaKey || ev.ctrlKey) && ev.key === "Enter" && state.activeTab === "finetune") {
         ev.preventDefault();
         window.OlivieFinetuneUI?.runFinetune?.();
+      } else if (ev.key === "Tab") {
+        const backdrop = document.getElementById("caveat-modal-backdrop");
+        if (backdrop && !backdrop.hidden) {
+          const focusables = Array.from(
+            backdrop.querySelectorAll(
+              'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+            )
+          ).filter((el) => el.offsetParent !== null);
+          if (focusables.length > 0) {
+            const firstEl = focusables[0];
+            const lastEl = focusables[focusables.length - 1];
+            if (ev.shiftKey && document.activeElement === firstEl) {
+              ev.preventDefault();
+              lastEl.focus();
+            } else if (!ev.shiftKey && document.activeElement === lastEl) {
+              ev.preventDefault();
+              firstEl.focus();
+            }
+          }
+        }
       } else if (ev.key === "Escape") {
         const backdrop = document.getElementById("caveat-modal-backdrop");
         if (backdrop && !backdrop.hidden) {
-          backdrop.hidden = true;
+          closeCaveatModal();
           return;
         }
         if (!dropdown.hidden) {
@@ -4774,10 +4951,10 @@
     // Caveat Modal Close
     const backdrop = document.getElementById("caveat-modal-backdrop");
     document.getElementById("close-caveat-modal-btn")?.addEventListener("click", () => {
-      if (backdrop) backdrop.hidden = true;
+      closeCaveatModal();
     });
     backdrop?.addEventListener("click", (ev) => {
-      if (ev.target === backdrop) backdrop.hidden = true;
+      if (ev.target === backdrop) closeCaveatModal();
     });
 
     // Responsive Resize Handler & ResizeObserver on all Canvas Stages
@@ -4832,47 +5009,68 @@
       showToast,
       switchTab,
       promoteModelToStudio: (modelBundle, predictResult) => {
-        const baseId = String(modelBundle?.base_model_id || "autodrive_xl_v40");
-        const studioTargetId = state.models.some((m) => m.id === baseId)
-          ? baseId
-          : baseId.includes("lob_homog")
-            ? "lob_homog_de_1d"
-            : baseId.includes("multiday")
-              ? "selector_v2_online"
-              : "autodrive_xl_v40";
-        state.selectedModelId = studioTargetId;
+        if (!modelBundle || typeof modelBundle !== "object") return;
+        const baseId = String(modelBundle.base_model_id || "autodrive_xl_v40");
+        const bundleId = String(modelBundle.bundle_id || `ft_${baseId}_${Date.now().toString(36)}`);
+        const normalizedBundle = { ...modelBundle, bundle_id: bundleId };
+
+        state.promotedModelBundle = normalizedBundle;
+        state.promotedPredictResult = predictResult || null;
+        state.selectedModelId = bundleId;
         renderModelSelector();
 
         if (predictResult && predictResult.finetuned_scenarios) {
           const ftSc = predictResult.finetuned_scenarios;
           const eq = predictResult.equity_curve || {};
-          const ftCurve = Array.isArray(eq.finetuned_cum_btc) ? eq.finetuned_cum_btc : [];
+          const evalDs = predictResult.eval_day_summary || {};
+          const ftSum4Curve = Array.isArray(eq.finetuned_cum_btc) ? eq.finetuned_cum_btc : [];
           const baseEnd = numOrNull(ftSc.base) ?? 0.68;
           const hfEnd = numOrNull(ftSc.higher_fees ?? ftSc.two_x_fee ?? ftSc.fee_2x) ?? 0.26;
           const d50End = numOrNull(ftSc.delay_50ms ?? ftSc.latency) ?? 0.39;
           const combEnd = numOrNull(ftSc.combined ?? ftSc.stress) ?? 0.15;
           const sum4End = numOrNull(ftSc.sum4) ?? baseEnd + hfEnd + d50End + combEnd;
+          const scaleSum4Curve = (targetVal) =>
+            ftSum4Curve.length > 1 && Math.abs(sum4End) > 1e-6
+              ? ftSum4Curve.map((v, idx) =>
+                  idx === ftSum4Curve.length - 1 ? targetVal : v * (targetVal / sum4End)
+                )
+              : undefined;
 
           const promotedRun = normalizeRunResult({
-            job_id: modelBundle?.bundle_id || "finetuned_promoted",
+            job_id: bundleId,
             status: "completed",
             selected_model: {
-              id: studioTargetId,
-              name: `${cleanText(modelBundle?.base_model_title || baseId)} (Fine-Tuned)`,
-              selection_reason: `Promoted from Online Fine-Tuning & News Lab (${modelBundle?.mode || "warm-start"}, EB α=${numOrNull(modelBundle?.hyperparams?.retention_alpha)?.toFixed(2) ?? "0.55"}).`,
+              id: bundleId,
+              name: `${cleanText(normalizedBundle.base_model_title || baseId)} (Fine-Tuned)`,
+              selection_reason: `Promoted from Online Fine-Tuning & News Lab (${normalizedBundle.mode || "warm-start"}, EB α=${numOrNull(normalizedBundle.hyperparams?.retention_alpha)?.toFixed(2) ?? "0.55"}). Click Run Model anytime to execute this fine-tuned bundle on any Studio preset or uploaded session.`,
+              stability_pct: 100.0,
+              runner_up_id: baseId,
+              runner_up_name: cleanText(normalizedBundle.base_model_title || baseId),
+              utility_margin: numOrNull(predictResult.delta_scenarios?.sum4),
               causal_prefix_only: true,
             },
             backend_telemetry: {
               total_ms: numOrNull(predictResult.elapsed_ms) ?? 12.5,
-              events_processed: numOrNull(predictResult.eval_rows) ?? 16200,
+              events_processed: numOrNull(predictResult.eval_rows ?? evalDs.n_events) ?? 960,
               warm_hit: true,
             },
             day_summary: {
-              day_label: predictResult.eval_day_utc || "2024-09-19",
-              source_kind: "finetuned_eval_replay",
-              n_events: numOrNull(predictResult.eval_rows) ?? 16200,
-              regime_label: predictResult.overlap_with_train ? "In-Sample Overlap" : "Disjoint Target Day",
-              diagnostic_badge: `Fine-Tuned (${modelBundle?.mode || "EB"})`,
+              day_label: predictResult.eval_day_utc || evalDs.day_utc || "2024-09-19",
+              source_kind: evalDs.source_kind || "finetuned_eval_replay",
+              n_events: numOrNull(predictResult.eval_rows ?? evalDs.n_events) ?? 960,
+              mid_open: numOrNull(evalDs.mid_open ?? eq.mid_price?.[0]) ?? undefined,
+              mid_close:
+                numOrNull(
+                  evalDs.mid_close ??
+                    (Array.isArray(eq.mid_price) && eq.mid_price.length > 0
+                      ? eq.mid_price[eq.mid_price.length - 1]
+                      : null)
+                ) ?? undefined,
+              return_bps: numOrNull(evalDs.return_bps) ?? undefined,
+              realized_vol_bps: numOrNull(evalDs.realized_vol_bps) ?? undefined,
+              median_spread_bps: numOrNull(evalDs.median_spread_bps) ?? undefined,
+              regime_label: predictResult.overlap_with_train ? "In-Sample Overlap" : evalDs.regime_label || "Disjoint Target Day",
+              diagnostic_badge: `Promoted Fine-Tuned (${normalizedBundle.mode || "EB"})`,
             },
             scenarios: {
               base: baseEnd,
@@ -4880,23 +5078,38 @@
               delay_50ms: d50End,
               combined: combEnd,
               sum4: sum4End,
-              flat_eod: true,
+              fills_count: numOrNull(ftSc.fills_count) ?? undefined,
+              flat_eod: Boolean(ftSc.flat_eod ?? true),
+              peak_abs_usd: numOrNull(ftSc.peak_abs_usd) ?? undefined,
             },
             series: {
+              timestamps_utc: Array.isArray(eq.timestamps_utc) ? eq.timestamps_utc : undefined,
               mid_price: Array.isArray(eq.mid_price) ? eq.mid_price : undefined,
-              cum_pnl_base:
-                ftCurve.length > 1 && Math.abs(sum4End) > 1e-6
-                  ? ftCurve.map((v) => v * (baseEnd / sum4End))
-                  : undefined,
+              cum_pnl_base: Array.isArray(eq.finetuned_base_cum_btc)
+                ? eq.finetuned_base_cum_btc
+                : scaleSum4Curve(baseEnd),
+              cum_pnl_higher_fees: Array.isArray(eq.finetuned_higher_fees_cum_btc)
+                ? eq.finetuned_higher_fees_cum_btc
+                : scaleSum4Curve(hfEnd),
+              cum_pnl_delay_50ms: Array.isArray(eq.finetuned_delay_50ms_cum_btc)
+                ? eq.finetuned_delay_50ms_cum_btc
+                : scaleSum4Curve(d50End),
+              cum_pnl_combined: Array.isArray(eq.finetuned_combined_cum_btc)
+                ? eq.finetuned_combined_cum_btc
+                : scaleSum4Curve(combEnd),
+              inventory_usd: Array.isArray(eq.finetuned_pos_usd) ? eq.finetuned_pos_usd : undefined,
             },
           });
           state.lastRunResult = promotedRun;
           renderStudioResult(promotedRun);
+          switchTab("studio");
+        } else {
+          switchTab("studio");
+          runStudioExecution();
         }
 
-        switchTab("studio");
         showToast(
-          `Promoted fine-tuned ${cleanText(modelBundle?.base_model_title || baseId)} into Run Day Studio.`,
+          `Promoted fine-tuned ${cleanText(normalizedBundle.base_model_title || baseId)} into Run Day Studio (${bundleId}).`,
           "info",
           4200
         );

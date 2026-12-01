@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <title>Queue-Queried Cross-Attention + Degree-1 Residual Highway (resattn-sv)</title>
+  <desc>Architecture diagram for ResAttnHomogMultimodalModel: exact degree-1 Homogeneous DE trunk produces hidden state h_DE and even query Q_LOB=u_DE^2, attending over 6 credibility-gated news tokens (K_even, V_odd, V_even) with curved zero-gate residual highways.</desc>
+  <defs>
+    <filter id="soft-shadow" x="-4%" y="-6%" width="108%" height="114%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.8" flood-color="#174EA6" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#3C4043"/></marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#1A73E8"/></marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#9334E6"/></marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#1E8E3E"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#E37400"/></marker>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#174EA6"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#C5221F"/></marker>
+  </defs>
+  <rect x="4" y="4" width="952" height="352" rx="14" fill="#F8FAFD" stroke="#D2E3FC" stroke-width="1.5"/>
+  <rect x="4" y="4" width="952" height="46" rx="14" fill="#FFFFFF"/>
+  <rect x="4" y="34" width="952" height="16" fill="#FFFFFF"/>
+  <line x1="4" y1="50" x2="956" y2="50" stroke="#E0E6ED" stroke-width="1.2"/>
+  <rect x="20" y="14" width="135.0" height="24" rx="12" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2"/>
+  <text x="87.5" y="30" text-anchor="middle" font-size="10.5" font-weight="700" fill="#174EA6">CARD 16 · FAMILY 3</text>
+  <text x="171.0" y="26" text-anchor="start" font-size="13.5" font-weight="700" fill="#202124">Queue-Queried Cross-Attention + Degree-1 Residual Highway (resattn-sv)</text>
+  <text x="171.0" y="42" text-anchor="start" font-size="10.2" font-weight="500" fill="#5F6368">Vaswani-style Multi-Head Cross-Attention where even queue energy Q_LOB = u_DE^2 queries 6 news tokens</text>
+  <rect x="20.0" y="72.0" width="134.0" height="82.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.8" filter="url(#soft-shadow)"/>
+  <circle cx="38.0" cy="72.0" r="10.5" fill="#1A73E8" stroke="#FFFFFF" stroke-width="1.8"/><text x="38.0" y="75.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="87.0" y="95.8" text-anchor="middle" font-size="11.5" font-weight="700" fill="#174EA6">Queue State x_t</text>
+  <text x="87.0" y="110.2" text-anchor="middle" font-size="10" font-weight="500" fill="#1967D2">Depth-10 waiting line</text>
+  <text x="87.0" y="124.8" text-anchor="middle" font-size="10" font-weight="500" fill="#1967D2">r_LOB = ||x_t||_rms</text>
+  <rect x="54.5" y="130.8" width="65.1" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1"/><text x="87.0" y="140.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#174EA6">[T x 143]</text>
+  <rect x="20.0" y="206.0" width="134.0" height="88.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.8" filter="url(#soft-shadow)"/>
+  <text x="87.0" y="232.8" text-anchor="middle" font-size="11.5" font-weight="700" fill="#174EA6">MM96 Text Stream</text>
+  <text x="87.0" y="247.2" text-anchor="middle" font-size="10" font-weight="500" fill="#1967D2">36 odd + 60 even</text>
+  <text x="87.0" y="261.8" text-anchor="middle" font-size="10" font-weight="500" fill="#1967D2">Credibility tiers 1..4</text>
+  <rect x="57.4" y="267.8" width="59.2" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1"/><text x="87.0" y="277.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#174EA6">[T x 96]</text>
+  <rect x="178.0" y="72.0" width="158.0" height="82.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.8" filter="url(#soft-shadow)"/>
+  <circle cx="196.0" cy="72.0" r="10.5" fill="#9334E6" stroke="#FFFFFF" stroke-width="1.8"/><text x="196.0" y="75.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="257.0" y="95.8" text-anchor="middle" font-size="11.5" font-weight="700" fill="#681DA8">Homog DE + Wave Recoil</text>
+  <text x="257.0" y="110.2" text-anchor="middle" font-size="10" font-weight="500" fill="#7627BB">ADI-Prony + recoil h_DE</text>
+  <text x="257.0" y="124.8" text-anchor="middle" font-size="10" font-weight="500" fill="#7627BB">Even query Q = u_DE^2</text>
+  <rect x="209.7" y="130.8" width="94.6" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#9334E6" stroke-width="1"/><text x="257.0" y="140.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#681DA8">Degree-1 Trunk</text>
+  <rect x="178.0" y="206.0" width="158.0" height="88.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.8" filter="url(#soft-shadow)"/>
+  <circle cx="196.0" cy="206.0" r="10.5" fill="#9334E6" stroke="#FFFFFF" stroke-width="1.8"/><text x="196.0" y="209.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="257.0" y="225.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#681DA8">6 Semantic News Tokens</text>
+  <text x="257.0" y="240.0" text-anchor="middle" font-size="10" font-weight="500" fill="#7627BB">CB · Dual-LLM · Crisis</text>
+  <text x="257.0" y="254.5" text-anchor="middle" font-size="10" font-weight="500" fill="#7627BB">Tech · XAsset · Sync</text>
+  <text x="257.0" y="269.0" text-anchor="middle" font-size="10" font-weight="500" fill="#7627BB">Parity Self-Attention</text>
+  <rect x="206.8" y="275.0" width="100.5" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#9334E6" stroke-width="1"/><text x="257.0" y="284.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#681DA8">[T x 6 x d_tok]</text>
+  <line x1="154.0" y1="113.0" x2="176.0" y2="113.0" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <line x1="154.0" y1="250.0" x2="176.0" y2="250.0" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <rect x="372.0" y="152.0" width="196.0" height="128.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.8" filter="url(#soft-shadow)"/>
+  <circle cx="390.0" cy="152.0" r="10.5" fill="#9334E6" stroke="#FFFFFF" stroke-width="1.8"/><text x="390.0" y="155.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">4</text>
+  <text x="470.0" y="191.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#681DA8">Multi-Head Cross-Attention</text>
+  <text x="470.0" y="206.0" text-anchor="middle" font-size="10" font-weight="500" fill="#7627BB">Softmax(Q_LOB K_even^T / sqrt(d))</text>
+  <text x="470.0" y="220.5" text-anchor="middle" font-size="10" font-weight="500" fill="#7627BB">* [V_odd, V_even]</text>
+  <text x="470.0" y="235.0" text-anchor="middle" font-size="10" font-weight="500" fill="#7627BB">Identical attn on +x &amp; -x!</text>
+  <rect x="407.9" y="241.0" width="124.1" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#9334E6" stroke-width="1"/><text x="470.0" y="250.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#681DA8">4 Heads · Cred Bias</text>
+  <path d="M 336 130 L 354 130 L 354 188 L 370 188" fill="none" stroke="#9334E6" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <text x="346.0" y="170.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#9334E6">Q</text>
+  <path d="M 336 250 L 354 250 L 354 232 L 370 232" fill="none" stroke="#9334E6" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <text x="345.0" y="264.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#9334E6">K, V</text>
+  <circle cx="614.0" cy="96.0" r="14.0" fill="#FFFFFF" stroke="#E37400" stroke-width="2" filter="url(#soft-shadow)"/><text x="614.0" y="100.5" text-anchor="middle" font-size="14" font-weight="700" fill="#E37400">⊗</text>
+  <circle cx="682.0" cy="96.0" r="14.0" fill="#FFFFFF" stroke="#E37400" stroke-width="2" filter="url(#soft-shadow)"/><text x="682.0" y="100.5" text-anchor="middle" font-size="14" font-weight="700" fill="#E37400">⊕</text>
+  <text x="648.0" y="72.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B06000">Zero-Gate Residual Highway (alpha=0)</text>
+  <line x1="336.0" y1="96.0" x2="598.0" y2="96.0" stroke="#E37400" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+  <text x="467.0" y="90.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#E37400">Skip h_DE</text>
+  <line x1="630.0" y1="96.0" x2="666.0" y2="96.0" stroke="#E37400" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+  <path d="M 568 192 L 614 192 L 614 112" fill="none" stroke="#E37400" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+  <text x="586.0" y="148.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#E37400">ctx_even</text>
+  <path d="M 568 232 L 682 232 L 682 112" fill="none" stroke="#E37400" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+  <text x="650.0" y="246.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#E37400">r_LOB*ctx_odd</text>
+  <rect x="724.0" y="74.0" width="102.0" height="92.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.8" filter="url(#soft-shadow)"/>
+  <text x="775.0" y="102.8" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0D652D">SwiGLU + Cal</text>
+  <text x="775.0" y="117.2" text-anchor="middle" font-size="10" font-weight="500" fill="#137333">Exact f(cx)=cf(x)</text>
+  <text x="775.0" y="131.8" text-anchor="middle" font-size="10" font-weight="500" fill="#137333">6-block OOB</text>
+  <rect x="745.4" y="137.8" width="59.2" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#1E8E3E" stroke-width="1"/><text x="775.0" y="147.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#0D652D">[T x 74]</text>
+  <line x1="698.0" y1="96.0" x2="722.0" y2="96.0" stroke="#1E8E3E" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <rect x="844.0" y="74.0" width="98.0" height="196.0" rx="12.0" fill="#174EA6" stroke="#0B2E6B" stroke-width="1.8" filter="url(#soft-shadow)"/>
+  <circle cx="862.0" cy="74.0" r="10.5" fill="#FFFFFF" stroke="#0B2E6B" stroke-width="1.8"/><text x="862.0" y="77.5" text-anchor="middle" font-size="10" font-weight="700" fill="#174EA6">5</text>
+  <text x="893.0" y="140.2" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">Bellman DP</text>
+  <text x="893.0" y="154.8" text-anchor="middle" font-size="10" font-weight="500" fill="#D2E3FC">50ms delay</text>
+  <text x="893.0" y="169.2" text-anchor="middle" font-size="10" font-weight="500" fill="#D2E3FC">resilient</text>
+  <text x="893.0" y="183.8" text-anchor="middle" font-size="10" font-weight="500" fill="#D2E3FC">Single-venue</text>
+  <text x="893.0" y="198.2" text-anchor="middle" font-size="10" font-weight="500" fill="#D2E3FC">±$1M cap</text>
+  <rect x="857.5" y="204.2" width="71.0" height="13.5" rx="6.5" fill="#0F3B82" stroke="#8AB4F8" stroke-width="1"/><text x="893.0" y="213.8" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#E8F0FE">resattn-sv</text>
+  <line x1="826.0" y1="120.0" x2="842.0" y2="120.0" stroke="#174EA6" stroke-width="1.8" marker-end="url(#arrow-navy)"/>
+  <line x1="22" y1="331" x2="938" y2="331" stroke="#E0E6ED" stroke-width="1"/>
+  <text x="24" y="347" text-anchor="start" font-size="9.8" font-weight="600" fill="#5F6368">Modules: models/multimodal.py (ResAttnHomogMultimodalModel) · controllers/dp_bellman.py</text>
+  <text x="936" y="347" text-anchor="end" font-size="9.8" font-weight="600" fill="#174EA6">Exact Joint Radial Covariance: F(c*X, c*Xm, mm) = c * F(X, Xm, mm)</text>
+</svg>

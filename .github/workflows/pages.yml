@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --check site/static/app.js && node --check site/static/finetune-ui.js && node --check site/static/finetune-news-engine.js && node --check site/static/engine-worker.js && node --check site/static/method-architectures.js && test -f site/index.html && test -f site/static/data/benchmarks.json && test -f site/static/pretrained-finetune-manifest.json && test -f site/static/news-archive-catalog.json
+      - run: node --check site/static/app.js && node --check site/static/finetune-ui.js && node --check site/static/finetune-news-engine.js && node --check site/static/engine-worker.js && node --check site/static/method-architectures.js && node --check site/static/book-app.js && node --check site/static/book-data.js && test -f site/index.html && test -f site/book.html && test -f site/static/data/benchmarks.json && test -f site/static/pretrained-finetune-manifest.json && test -f site/static/news-archive-catalog.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

@@ -1,5 +1,5 @@
 /**
- * Olivie Quantitative Studio v2.4.0 — Synchronous In-Browser Online Fine-Tuning,
+ * Olivie Quantitative Studio v2.5.0 — Synchronous In-Browser Online Fine-Tuning,
  * Causal Multimodal News Encoder & Target-Day A/B Predictor (ES2022, Zero Dependencies)
  *
  * Works seamlessly via:
@@ -159,30 +159,30 @@
     ];
 
     const DOMAIN24_DIMS = [
-      "central_banks_rates",
-      "macro_cpi_pce_inflation",
-      "labor_nfp_growth",
-      "sec_etf_filings",
-      "politics_fiscal_policy",
-      "banks_credit_liquidity",
-      "financial_crisis_stress",
-      "crypto_spot_etf_flows",
-      "exchange_microstructure",
-      "derivatives_funding_oi",
-      "stablecoin_mint_redemption",
-      "custody_institutional_alloc",
-      "onchain_miner_halving",
-      "technology_protocol_infra",
-      "top_companies_treasury",
-      "geopolitics_sanctions",
-      "nature_energy_supply",
-      "newspapers_tier1_wires",
-      "scheduled_release_anticipation",
-      "intraday_velocity_surprise",
-      "lexical_polarity_signed",
-      "uncertainty_hedging_density",
-      "regulatory_enforcement_risk",
-      "cross_venue_liquidity_tone",
+      "newspapers_press",
+      "central_banks",
+      "banks_credit",
+      "politics_regulation",
+      "geopolitics",
+      "financial_crisis",
+      "nature_energy_crisis",
+      "technology_updates",
+      "top_companies",
+      "crypto_ecosystem",
+      "cat_sec_etf",
+      "cat_fed_macro",
+      "cat_exchange_microstructure",
+      "cat_onchain_miner",
+      "cat_geopolitical",
+      "cred_tier1_official_wire",
+      "cred_tier2_specialist_desk",
+      "cred_tier3_intl_press",
+      "cred_tier4_syndicated_web",
+      "signed_macro_polarity",
+      "rate_surprise_norm",
+      "volatility_shock_energy",
+      "etf_liquidity_impulse",
+      "regulatory_stress_impulse",
     ];
 
     // -------------------------------------------------------------------------
@@ -370,7 +370,7 @@
           param_count: 148480,
           supports_news: true,
           supports_multiday: true,
-          default_lambda: 28.0,
+          default_lambda: 6.0,
           theta0: [0.88, 1.42, 1.08, 0.32, -0.38, 0.46, 0.24, 0.18, 0.20, -0.22],
           film_prior: { gamma0: 1.0, beta0: 0.0, shock_deleveraging0: 0.25 },
           controller_prior: { entry_threshold_bp: 1.38, inv_skew_damping: 1.36 },
@@ -384,7 +384,7 @@
           param_count: 96512,
           supports_news: true,
           supports_multiday: true,
-          default_lambda: 22.0,
+          default_lambda: 5.0,
           theta0: [0.82, 1.28, 1.14, 0.28, -0.44, 0.42, 0.56, 0.38, 0.48, -0.40],
           film_prior: { gamma0: 1.06, beta0: 0.02, shock_deleveraging0: 0.36 },
           controller_prior: { entry_threshold_bp: 1.32, inv_skew_damping: 1.40 },
@@ -398,7 +398,7 @@
           param_count: 184320,
           supports_news: true,
           supports_multiday: true,
-          default_lambda: 24.0,
+          default_lambda: 4.5,
           theta0: [0.86, 1.34, 1.18, 0.34, -0.46, 0.52, 0.44, 0.62, 0.54, -0.36],
           film_prior: { gamma0: 1.04, beta0: 0.01, shock_deleveraging0: 0.34 },
           controller_prior: { entry_threshold_bp: 1.40, inv_skew_damping: 1.50 },
@@ -412,7 +412,7 @@
           param_count: 132096,
           supports_news: true,
           supports_multiday: true,
-          default_lambda: 25.0,
+          default_lambda: 5.5,
           theta0: [0.84, 1.30, 1.12, 0.30, -0.42, 0.44, 0.50, 0.46, 0.42, -0.34],
           film_prior: { gamma0: 1.03, beta0: 0.0, shock_deleveraging0: 0.32 },
           controller_prior: { entry_threshold_bp: 1.36, inv_skew_damping: 1.46 },
@@ -426,7 +426,7 @@
           param_count: 68608,
           supports_news: false,
           supports_multiday: true,
-          default_lambda: 32.0,
+          default_lambda: 7.0,
           theta0: [0.92, 1.18, 1.32, 0.38, -0.52, 0.58, 0.0, 0.0, 0.0, 0.0],
           film_prior: { gamma0: 1.0, beta0: 0.0, shock_deleveraging0: 0.20 },
           controller_prior: { entry_threshold_bp: 1.48, inv_skew_damping: 1.58 },
@@ -440,7 +440,7 @@
           param_count: 112640,
           supports_news: false,
           supports_multiday: true,
-          default_lambda: 30.0,
+          default_lambda: 5.0,
           theta0: [0.94, 1.36, 1.22, 0.35, -0.40, 0.48, 0.0, 0.0, 0.0, 0.0],
           film_prior: { gamma0: 1.0, beta0: 0.0, shock_deleveraging0: 0.22 },
           controller_prior: { entry_threshold_bp: 1.38, inv_skew_damping: 1.44 },
@@ -452,10 +452,10 @@
           title: "Autodrive Tier L (v40 Fast)",
           family: "autodrive_fast",
           param_count: 82944,
-          supports_news: false,
+          supports_news: true,
           supports_multiday: true,
-          default_lambda: 34.0,
-          theta0: [0.85, 1.38, 1.04, 0.26, -0.34, 0.38, 0.0, 0.0, 0.0, 0.0],
+          default_lambda: 6.5,
+          theta0: [0.85, 1.38, 1.04, 0.26, -0.34, 0.38, 0.16, 0.12, 0.14, -0.12],
           film_prior: { gamma0: 1.0, beta0: 0.0, shock_deleveraging0: 0.18 },
           controller_prior: { entry_threshold_bp: 1.30, inv_skew_damping: 1.30 },
           description:
@@ -1148,13 +1148,19 @@
         const srcIdx = indices[k];
         const prevSrc = k > 0 ? indices[k - 1] + 1 : srcIdx;
         let aggFlow = 0.0;
-        for (let j = prevSrc; j <= srcIdx; j += 1) aggFlow += tfList[j] || 0.0;
+        for (let j = prevSrc; j <= srcIdx; j += 1) {
+          const tfv = Number(tfList[j]);
+          if (Number.isFinite(tfv)) aggFlow += tfv;
+        }
+        const rawBs = Number(bsList[srcIdx]);
+        const rawAs = Number(asList[srcIdx]);
+        const rawImb = Number(i5List[srcIdx]);
         tSec[k] = tList[srcIdx];
         bid0[k] = b0List[srcIdx];
         ask0[k] = Math.max(a0List[srcIdx], b0List[srcIdx] + tickSize);
-        bidSz0[k] = Math.max(bsList[srcIdx], 100.0);
-        askSz0[k] = Math.max(asList[srcIdx], 100.0);
-        imb5[k] = i5List[srcIdx];
+        bidSz0[k] = Math.max(Number.isFinite(rawBs) ? rawBs : 25000.0, 100.0);
+        askSz0[k] = Math.max(Number.isFinite(rawAs) ? rawAs : 25000.0, 100.0);
+        imb5[k] = Number.isFinite(rawImb) ? clamp(rawImb, -1.0, 1.0) : 0.0;
         trdFlow[k] = aggFlow;
       }
 
@@ -1338,20 +1344,35 @@
           const bCols = bSz && bSz.shape.length === 2 ? bSz.shape[1] : 1;
           const aCols = aSz && aSz.shape.length === 2 ? aSz.shape[1] : 1;
           const nRows = Math.min(recvD.length, bid0D.length, sprT.length);
+          if (nRows <= 0) {
+            throw new Error(`Day file ${filename} contains empty compact order-book arrays`);
+          }
           let cumNs = 0.0;
           let cumTicks = 0.0;
           for (let i = 0; i < nRows; i += 1) {
-            cumNs += recvD[i];
-            cumTicks += bid0D[i];
+            const rd = Number(recvD[i]);
+            const bd = Number(bid0D[i]);
+            if (!Number.isFinite(rd) || !Number.isFinite(bd)) continue;
+            cumNs += rd;
+            cumTicks += bd;
             const b0 = cumTicks * tickSize;
-            const a0 = (cumTicks + Math.max(1.0, sprT[i])) * tickSize;
-            const bs0 = bSz ? bSz.data[i * bCols] : 25000.0;
-            const as0 = aSz ? aSz.data[i * aCols] : 25000.0;
+            const sprRaw = Number(sprT[i]);
+            const a0 = (cumTicks + Math.max(1.0, Number.isFinite(sprRaw) ? sprRaw : 1.0)) * tickSize;
+            const rawBs0 = bSz ? Number(bSz.data[i * bCols]) : 25000.0;
+            const rawAs0 = aSz ? Number(aSz.data[i * aCols]) : 25000.0;
+            const bs0 = Number.isFinite(rawBs0) ? Math.max(rawBs0, 0.0) : 25000.0;
+            const as0 = Number.isFinite(rawAs0) ? Math.max(rawAs0, 0.0) : 25000.0;
             let bSum = 0.0;
             let aSum = 0.0;
             if (bSz && aSz) {
-              for (let k = 0; k < Math.min(5, bCols); k += 1) bSum += bSz.data[i * bCols + k];
-              for (let k = 0; k < Math.min(5, aCols); k += 1) aSum += aSz.data[i * aCols + k];
+              for (let k = 0; k < Math.min(5, bCols); k += 1) {
+                const v = Number(bSz.data[i * bCols + k]);
+                if (Number.isFinite(v) && v > 0.0) bSum += v;
+              }
+              for (let k = 0; k < Math.min(5, aCols); k += 1) {
+                const v = Number(aSz.data[i * aCols + k]);
+                if (Number.isFinite(v) && v > 0.0) aSum += v;
+              }
             } else {
               bSum = bs0;
               aSum = as0;
@@ -1393,11 +1414,13 @@
           }
           const finalDay = dayUtc || `2024-09-${String(16 + (fallbackIndex % 10)).padStart(2, "0")}`;
           const originSec = dayOriginSecFromUtc(finalDay);
-          const tickSize = parsed.has("tick_size")
-            ? Math.max(0.01, parsed.get("tick_size").data[0] || 0.1)
-            : finalDay >= "2024-08-01"
-              ? 0.1
-              : 0.5;
+          const rawTickVal = parsed.has("tick_size") ? Number(parsed.get("tick_size").data[0]) : NaN;
+          const tickSize =
+            Number.isFinite(rawTickVal) && rawTickVal > 0.0
+              ? Math.max(0.01, rawTickVal)
+              : finalDay >= "2024-08-01"
+                ? 0.1
+                : 0.5;
 
           if (parsed.has("bid_px") && parsed.has("ask_px")) {
             const bpObj = parsed.get("bid_px");
@@ -1409,7 +1432,10 @@
             const aCols = apObj.shape.length === 2 ? apObj.shape[1] : 1;
             const bsCols = bsObj && bsObj.shape.length === 2 ? bsObj.shape[1] : 1;
             const asCols = asObj && asObj.shape.length === 2 ? asObj.shape[1] : 1;
-            const nRows = bpObj.shape[0] || bpObj.data.length;
+            const nRows = bpObj.shape.length >= 1 ? bpObj.shape[0] : bpObj.data.length;
+            if (nRows <= 0) {
+              throw new Error(`Day file ${filename} contains empty bid_px/ask_px arrays`);
+            }
 
             const sample = [];
             for (let i = 0; i < Math.min(nRows, 128); i += 1) {
@@ -1417,23 +1443,33 @@
               if (Number.isFinite(v)) sample.push(v);
             }
             sample.sort((a, b) => a - b);
-            const pxMult = bpObj.isFloating && arrayMedianSorted(sample) > 100.0 ? 1.0 : tickSize;
+            const pxMult = bpObj.isFloating && sample.length > 0 && arrayMedianSorted(sample) > 100.0 ? 1.0 : tickSize;
 
             for (let i = 0; i < nRows; i += 1) {
               const b0 = bpObj.data[i * bCols] * pxMult;
-              const a0 = Math.max(apObj.data[i * aCols] * pxMult, b0 + tickSize);
-              const bs0 = bsObj ? bsObj.data[i * bsCols] : 25000.0;
-              const as0 = asObj ? asObj.data[i * asCols] : 25000.0;
+              const rawA0 = apObj.data[i * aCols] * pxMult;
+              if (!Number.isFinite(b0) || b0 <= 0.0) continue;
+              const a0 = Number.isFinite(rawA0) ? Math.max(rawA0, b0 + tickSize) : b0 + tickSize;
+              const rawBs0 = bsObj ? Number(bsObj.data[i * bsCols]) : 25000.0;
+              const rawAs0 = asObj ? Number(asObj.data[i * asCols]) : 25000.0;
+              const bs0 = Number.isFinite(rawBs0) ? Math.max(rawBs0, 0.0) : 25000.0;
+              const as0 = Number.isFinite(rawAs0) ? Math.max(rawAs0, 0.0) : 25000.0;
               let bSum = 0.0;
               let aSum = 0.0;
               if (bsObj && asObj) {
-                for (let k = 0; k < Math.min(5, bsCols); k += 1) bSum += bsObj.data[i * bsCols + k];
-                for (let k = 0; k < Math.min(5, asCols); k += 1) aSum += asObj.data[i * asCols + k];
+                for (let k = 0; k < Math.min(5, bsCols); k += 1) {
+                  const v = Number(bsObj.data[i * bsCols + k]);
+                  if (Number.isFinite(v) && v > 0.0) bSum += v;
+                }
+                for (let k = 0; k < Math.min(5, asCols); k += 1) {
+                  const v = Number(asObj.data[i * asCols + k]);
+                  if (Number.isFinite(v) && v > 0.0) aSum += v;
+                }
               } else {
                 bSum = bs0;
                 aSum = as0;
               }
-              const sec = recvArr
+              const sec = recvArr && i < recvArr.data.length
                 ? nsOrTsToSecOfDay(recvArr.data[i], originSec, i)
                 : 300.0 + (85500.0 * i) / Math.max(nRows - 1, 1);
               if (b0 > 0.0 && Number.isFinite(b0) && Number.isFinite(a0)) {
@@ -1443,7 +1479,8 @@
                 bsList.push(bs0);
                 asList.push(as0);
                 i5List.push(bSum + aSum > 0.0 ? (bSum - aSum) / (bSum + aSum) : 0.0);
-                tfList.push(tfObj ? tfObj.data[i] || 0.0 : 0.0);
+                const tfVal = tfObj && i < tfObj.data.length ? Number(tfObj.data[i]) : 0.0;
+                tfList.push(Number.isFinite(tfVal) ? tfVal : 0.0);
               }
             }
             return {
@@ -1468,10 +1505,13 @@
 
           const mObj = parsed.get("mid_price") || parsed.get("mid_px");
           const nRows = mObj.data.length;
+          if (nRows <= 0) {
+            throw new Error(`Day file ${filename} contains empty mid_price array`);
+          }
           for (let i = 0; i < nRows; i += 1) {
             const mid = mObj.data[i];
             if (Number.isFinite(mid) && mid > 0.0) {
-              const sec = recvArr
+              const sec = recvArr && i < recvArr.data.length
                 ? nsOrTsToSecOfDay(recvArr.data[i], originSec, i)
                 : 300.0 + (85500.0 * i) / Math.max(nRows - 1, 1);
               tList.push(sec);
@@ -1505,7 +1545,11 @@
 
         if (parsed.has("x") || parsed.has("features")) {
           const fObj = parsed.get("x") || parsed.get("features");
-          const nRows = clamp(fObj.shape[0] || 480, 64, 2400);
+          const rawNRows = fObj.shape.length >= 1 ? fObj.shape[0] : fObj.data.length;
+          if (rawNRows <= 0 || fObj.data.length === 0) {
+            throw new Error(`Day file ${filename} contains empty feature matrix`);
+          }
+          const nRows = clamp(rawNRows, 64, 2400);
           const cols = fObj.shape.length >= 2 ? fObj.shape[1] : 1;
           const finalDay = dayUtc || `2024-09-${String(16 + (fallbackIndex % 10)).padStart(2, "0")}`;
           const tickSize = finalDay >= "2024-08-01" ? 0.1 : 0.5;
@@ -2096,14 +2140,62 @@
           : [];
 
       if (items.length > 0) {
-        const parsedItems = items.map((item, idx) => {
+        const rawParsedItems = items.map((item, idx) => {
           const fname = item.filename || item.name || `day_${idx + 1}.npz`;
           const buf = item.buffer || item.data || item.bytes;
           if (!buf) {
             throw new Error(`File payload for ${fname} is missing binary buffer`);
           }
-          return parseSingleFileBufferSync(fname, buf, idx);
+          const res = parseSingleFileBufferSync(fname, buf, idx);
+          const explicitDayHint = item.day_utc ? inferDateUtcFromFilename(String(item.day_utc)) : null;
+          if (explicitDayHint && !inferDateUtcFromFilename(fname)) {
+            res.session.day_utc = explicitDayHint;
+            res.session.dayCode = explicitDayHint.replace(/-/g, "");
+            res.session.asof_start_utc = secOfDayToIsoUtc(explicitDayHint, res.session.asofStartSec);
+            res.session.asof_end_utc = secOfDayToIsoUtc(explicitDayHint, res.session.asofEndSec);
+            res.session.day_summary.day_utc = explicitDayHint;
+            res.session.day_summary.day_label = explicitDayHint;
+            res.session.day_summary.asof_start_utc = res.session.asof_start_utc;
+            res.session.day_summary.asof_end_utc = res.session.asof_end_utc;
+          }
+          return res;
         });
+
+        // Deduplicate exact duplicate uploads (same venue role + filename + SHA-256 fingerprint)
+        const seenUploadKeys = new Set();
+        const parsedItems = [];
+        for (const entry of rawParsedItems) {
+          const dedupKey = `${entry.isCompanionVenue ? "comp" : "prim"}::${entry.session.filename.toLowerCase()}::${entry.session.fingerprint}`;
+          if (seenUploadKeys.has(dedupKey)) continue;
+          seenUploadKeys.add(dedupKey);
+          parsedItems.push(entry);
+        }
+
+        // Advance sequential dates when multiple distinct anonymous files collide on the same UTC date
+        const addUtcDays = (isoDay, deltaDays) => {
+          const ms = dayOriginSecFromUtc(isoDay) * 1000 + deltaDays * 86400 * 1000;
+          return new Date(ms).toISOString().slice(0, 10);
+        };
+        const usedPrimaryDates = new Set();
+        const usedCompanionDates = new Set();
+        for (const entry of parsedItems) {
+          const pool = entry.isCompanionVenue ? usedCompanionDates : usedPrimaryDates;
+          let d = entry.session.day_utc;
+          while (pool.has(d)) {
+            d = addUtcDays(d, 1);
+          }
+          if (d !== entry.session.day_utc) {
+            entry.session.day_utc = d;
+            entry.session.dayCode = d.replace(/-/g, "");
+            entry.session.asof_start_utc = secOfDayToIsoUtc(d, entry.session.asofStartSec);
+            entry.session.asof_end_utc = secOfDayToIsoUtc(d, entry.session.asofEndSec);
+            entry.session.day_summary.day_utc = d;
+            entry.session.day_summary.day_label = d;
+            entry.session.day_summary.asof_start_utc = entry.session.asof_start_utc;
+            entry.session.day_summary.asof_end_utc = entry.session.asof_end_utc;
+          }
+          pool.add(d);
+        }
 
         // Pair primary (BitMEX/default) + companion (Binance/Deribit) files sharing the same UTC date
         const byDate = new Map();
@@ -2520,6 +2612,63 @@
       const defaultDay = sortedDays[sortedDays.length - 1]?.day_utc || "2024-09-17";
       const out = [];
 
+      const pushParsedNewsObj = (obj, idxHint) => {
+        if (!obj || typeof obj !== "object" || Array.isArray(obj)) return;
+        const title = String(obj.title ?? obj.headline ?? obj.text ?? "").trim();
+        if (!title) return;
+        const rawUrl = String(obj.url ?? obj.link ?? "https://www.coindesk.com/markets/").trim();
+        const url = /^https?:\/\//i.test(rawUrl) ? rawUrl : "https://www.coindesk.com/markets/";
+        const dayHint =
+          obj.day_utc ||
+          inferDateUtcFromFilename(String(obj.receipt_utc || obj.published_utc || "")) ||
+          defaultDay;
+        const pubMs = parseIsoMs(
+          obj.published_utc || obj.published_at || obj.receipt_utc,
+          dayHint,
+          50400 + idxHint * 300
+        );
+        const recMs =
+          obj.receipt_utc || obj.received_at
+            ? parseIsoMs(obj.receipt_utc || obj.received_at, dayHint, 50403 + idxHint * 300)
+            : pubMs + 2000;
+        const recDay = toIsoUtc(recMs).slice(0, 10);
+        out.push({
+          day_utc:
+            obj.day_utc ||
+            (sortedDays.some((d) => d.day_utc === recDay) ? recDay : dayHint),
+          published_utc: toIsoUtc(pubMs),
+          receipt_utc: toIsoUtc(recMs),
+          title,
+          url,
+          publisher: String(obj.publisher ?? obj.source ?? "Custom JSONL"),
+          category: String(obj.category ?? "newspapers_press"),
+          summary: String(obj.summary ?? title),
+        });
+      };
+
+      // 0. JSON array `[...]` or multi-line JSON object `{"articles": [...]}` / `{...}`
+      if ((raw.startsWith("[") && raw.endsWith("]")) || (raw.startsWith("{") && raw.endsWith("}"))) {
+        try {
+          const parsedJson = JSON.parse(raw);
+          if (Array.isArray(parsedJson)) {
+            parsedJson.forEach((item, idx) => pushParsedNewsObj(item, idx));
+            return out;
+          }
+          if (parsedJson && typeof parsedJson === "object") {
+            const listField =
+              parsedJson.articles ?? parsedJson.items ?? parsedJson.news ?? null;
+            if (Array.isArray(listField)) {
+              listField.forEach((item, idx) => pushParsedNewsObj(item, idx));
+              return out;
+            }
+            pushParsedNewsObj(parsedJson, 0);
+            return out;
+          }
+        } catch {
+          // Multi-line JSONL or non-JSON text; continue to line-by-line parser below
+        }
+      }
+
       // 1. RSS / Atom XML check
       if (/<(?:item|entry)\b/i.test(raw)) {
         const blockRe = /<(item|entry)\b[^>]*>([\s\S]*?)<\/\1>/gi;
@@ -2563,30 +2712,19 @@
       const lines = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
       for (let i = 0; i < lines.length; i += 1) {
         const ln = lines[i];
-        if (i === 0 && /^published_utc\s*,/i.test(ln)) continue;
+        if (ln.startsWith("#")) continue;
+        if (
+          i === 0 &&
+          /^"?(?:published_utc|receipt_utc|timestamp|day_utc|title|headline|url)\b.*,.*$/i.test(ln)
+        ) {
+          continue;
+        }
 
         // 2. JSONL row
         if (ln.startsWith("{") && ln.endsWith("}")) {
           try {
             const obj = JSON.parse(ln);
-            const title = String(obj.title ?? obj.headline ?? obj.text ?? `Custom News #${i + 1}`).trim();
-            const rawUrl = String(obj.url ?? obj.link ?? "https://www.coindesk.com/markets/").trim();
-            const url = /^https?:\/\//i.test(rawUrl) ? rawUrl : "https://www.coindesk.com/markets/";
-            const dayHint = obj.day_utc || inferDateUtcFromFilename(String(obj.receipt_utc || obj.published_utc || "")) || defaultDay;
-            const pubMs = parseIsoMs(obj.published_utc || obj.published_at || obj.receipt_utc, dayHint, 50400 + i * 300);
-            const recMs = obj.receipt_utc || obj.received_at
-              ? parseIsoMs(obj.receipt_utc || obj.received_at, dayHint, 50403 + i * 300)
-              : pubMs + 2000;
-            out.push({
-              day_utc: obj.day_utc || (sortedDays.some((d) => d.day_utc === toIsoUtc(recMs).slice(0, 10)) ? toIsoUtc(recMs).slice(0, 10) : dayHint),
-              published_utc: toIsoUtc(pubMs),
-              receipt_utc: toIsoUtc(recMs),
-              title,
-              url,
-              publisher: String(obj.publisher ?? obj.source ?? "Custom JSONL"),
-              category: String(obj.category ?? "newspapers_press"),
-              summary: String(obj.summary ?? title),
-            });
+            pushParsedNewsObj(obj, i);
             continue;
           } catch {
             // Fall through to delimiter parsing
@@ -2641,25 +2779,32 @@
         d24[dimIdx] += val;
       };
 
-      if (tokSet.has("fomc") || tokSet.has("fed") || tokSet.has("powell") || text.includes("federal reserve") || tokSet.has("boj") || tokSet.has("ecb")) bump(0, 0.92);
-      if (tokSet.has("cpi") || tokSet.has("pce") || tokSet.has("inflation") || tokSet.has("disinflation")) bump(1, 0.88);
-      if (tokSet.has("nfp") || tokSet.has("jobless") || tokSet.has("labor") || tokSet.has("jolts") || tokSet.has("retail")) bump(2, 0.80);
-      if (tokSet.has("edgar") || text.includes("8-k") || tokSet.has("filings") || tokSet.has("filing")) bump(3, 0.78);
-      if (tokSet.has("sec") || tokSet.has("policy") || tokSet.has("fiscal") || tokSet.has("treasury")) bump(4, 0.72);
-      if (tokSet.has("banking") || tokSet.has("credit") || tokSet.has("yields")) bump(5, 0.70);
-      if (tokSet.has("crisis") || tokSet.has("insolvency") || tokSet.has("depeg") || tokSet.has("contagion")) bump(6, 0.95);
-      if (tokSet.has("etf") || tokSet.has("etfs") || tokSet.has("etp") || tokSet.has("inflows") || tokSet.has("inflow")) bump(7, 0.90);
-      if (tokSet.has("bitmex") || tokSet.has("tick") || tokSet.has("microstructure") || tokSet.has("spread") || tokSet.has("spreads")) bump(8, 0.82);
-      if (tokSet.has("perpetual") || tokSet.has("perpetuals") || tokSet.has("funding") || text.includes("open interest")) bump(9, 0.76);
-      if (tokSet.has("stablecoin") || tokSet.has("mint")) bump(10, 0.65);
-      if (tokSet.has("blackrock") || tokSet.has("fidelity") || tokSet.has("institutional") || tokSet.has("custody")) bump(11, 0.84);
-      if (tokSet.has("miner") || tokSet.has("halving")) bump(12, 0.68);
-      if (tokSet.has("outage") || tokSet.has("protocol") || tokSet.has("maintenance")) bump(13, 0.62);
-      if (text.includes("balance-sheet") || tokSet.has("corporate")) bump(14, 0.66);
-      if (tokSet.has("sanctions") || tokSet.has("geopolitics")) bump(15, 0.75);
-      if (tokSet.has("energy") || tokSet.has("commodity")) bump(16, 0.55);
-      if (String(rawArt.publisher || "").toLowerCase().includes("reuters") || String(rawArt.publisher || "").toLowerCase().includes("coindesk")) bump(17, 0.60);
-      if (tokSet.has("ahead") || tokSet.has("awaiting") || tokSet.has("preview") || tokSet.has("brace")) bump(18, 0.74);
+      const pubLower = String(rawArt.publisher || "").toLowerCase();
+      const catLower = String(rawArt.category || "").toLowerCase();
+      // 0..9: Canonical 10 Olivie news domains (NEWS_DOMAINS)
+      if (pubLower.includes("reuters") || pubLower.includes("bloomberg") || pubLower.includes("wsj") || pubLower.includes("ft")) bump(0, 0.65);
+      if (tokSet.has("fomc") || tokSet.has("fed") || tokSet.has("powell") || text.includes("federal reserve") || tokSet.has("boj") || tokSet.has("ecb") || tokSet.has("cpi") || tokSet.has("pce") || tokSet.has("inflation") || tokSet.has("nfp")) bump(1, 0.92);
+      if (tokSet.has("banking") || tokSet.has("credit") || tokSet.has("yields") || tokSet.has("treasury")) bump(2, 0.72);
+      if (tokSet.has("sec") || tokSet.has("edgar") || tokSet.has("policy") || tokSet.has("fiscal") || tokSet.has("regulation") || tokSet.has("filing") || tokSet.has("filings")) bump(3, 0.80);
+      if (tokSet.has("sanctions") || tokSet.has("geopolitics") || tokSet.has("tariff") || tokSet.has("conflict")) bump(4, 0.75);
+      if (tokSet.has("crisis") || tokSet.has("insolvency") || tokSet.has("depeg") || tokSet.has("contagion") || tokSet.has("halt")) bump(5, 0.95);
+      if (tokSet.has("energy") || tokSet.has("commodity") || tokSet.has("oil")) bump(6, 0.55);
+      if (tokSet.has("outage") || tokSet.has("protocol") || tokSet.has("maintenance") || tokSet.has("upgrade")) bump(7, 0.62);
+      if (tokSet.has("blackrock") || tokSet.has("fidelity") || text.includes("balance-sheet") || tokSet.has("corporate") || tokSet.has("institutional")) bump(8, 0.82);
+      if (tokSet.has("btc") || tokSet.has("bitcoin") || tokSet.has("crypto") || tokSet.has("etf") || tokSet.has("etfs") || tokSet.has("bitmex") || tokSet.has("perpetual") || tokSet.has("stablecoin")) bump(9, 0.88);
+
+      // 10..14: 5 Studio macro/crypto catalyst categories
+      if (catLower.includes("sec") || catLower.includes("etf") || tokSet.has("etf") || tokSet.has("etfs") || tokSet.has("edgar")) bump(10, 0.90);
+      else if (catLower.includes("fed") || catLower.includes("macro") || tokSet.has("fomc") || tokSet.has("cpi") || tokSet.has("rates")) bump(11, 0.88);
+      else if (catLower.includes("chain") || catLower.includes("miner") || tokSet.has("miner") || tokSet.has("halving")) bump(13, 0.74);
+      else if (catLower.includes("geopolit") || tokSet.has("sanctions")) bump(14, 0.76);
+      else bump(12, 0.82);
+
+      // 15..18: 4 institutional credibility tiers
+      if (pubLower.includes("sec") || pubLower.includes("federal reserve") || pubLower.includes("bls") || pubLower.includes("treasury") || pubLower.includes("reuters")) bump(15, 0.85);
+      else if (pubLower.includes("bitmex") || pubLower.includes("coindesk") || pubLower.includes("deribit")) bump(16, 0.72);
+      else if (pubLower.includes("press") || pubLower.includes("digest")) bump(17, 0.58);
+      else bump(18, 0.45);
 
       let posCnt = 0.0;
       let negCnt = 0.0;
@@ -2683,11 +2828,12 @@
       const uncRatio = clamp(uncCnt / Math.max(tokens.length, 6), 0.0, 0.65);
       const shockSigma = clamp(0.45 + 0.52 * shockCnt + 0.65 * Math.abs(sentiment) + 0.85 * uncRatio, 0.25, 4.5);
 
-      bump(19, 0.45 * shockSigma);
-      bump(20, sentiment);
-      bump(21, uncRatio * 2.0);
-      if (tokSet.has("enforcement") || tokSet.has("scrutiny") || tokSet.has("lawsuit")) bump(22, 0.85);
-      bump(23, 0.5 * sentiment + 0.25 * (d24[7] - d24[6]));
+      // 19..23: 5 quantitative transmission & microstructure channels
+      bump(19, sentiment);
+      bump(20, d24[1] > 0 ? 0.45 * shockSigma * Math.sign(sentiment || 1) : 0.15 * sentiment);
+      bump(21, clamp(shockSigma / 3.0, 0.0, 1.5));
+      bump(22, sentiment * (d24[10] > 0 ? 1.0 : 0.35));
+      bump(23, Math.max(0.0, -sentiment) * (d24[3] > 0 || d24[5] > 0 || tokSet.has("enforcement") || tokSet.has("scrutiny") || tokSet.has("lawsuit") ? 1.0 : 0.4));
 
       let sq = 0.0;
       for (let k = 0; k < 24; k += 1) sq += d24[k] * d24[k];
@@ -2708,7 +2854,7 @@
         1.65
       );
       const filmBeta = clamp(
-        0.22 * moodDelta + 0.08 * (d24Normed[7] + d24Normed[0] * Math.sign(sentiment || 1)) - 0.12 * d24Normed[6],
+        0.22 * moodDelta + 0.08 * (d24Normed[10] + d24Normed[1] * Math.sign(sentiment || 1)) - 0.12 * d24Normed[5],
         -0.35,
         0.35
       );
@@ -2912,8 +3058,8 @@
           .slice(0, 4);
         const topDims =
           topDimsPairs.length > 0
-            ? topDimsPairs.map(([nm, v]) => `${nm}:${roundDec(v / Math.max(causalCount, 1), 3)}`)
-            : ["exchange_microstructure:0.0"];
+            ? topDimsPairs.map(([nm]) => nm)
+            : ["cat_exchange_microstructure"];
 
         const dominantNarrative =
           topDimsPairs.length > 0
@@ -3341,6 +3487,7 @@
         let lastTradeSec = -999.0;
         const len = s1 - s0;
         const equity = new Float64Array(len);
+        const posTrace = new Float64Array(len);
 
         let arrPtr = s0;
         for (let i = s0; i < s1; i += 1) {
@@ -3410,6 +3557,7 @@
           }
 
           equity[i - s0] = realizedFlowBtc - (posUsd !== 0 ? posUsd / mids[i] : 0.0) - cumFeesBtc;
+          posTrace[i - s0] = posUsd;
         }
 
         if (posUsd !== 0) {
@@ -3420,6 +3568,7 @@
           posUsd = 0;
           nFills += 1;
           equity[equity.length - 1] = realizedFlowBtc - cumFeesBtc;
+          posTrace[posTrace.length - 1] = 0.0;
         }
 
         return {
@@ -3428,6 +3577,7 @@
           flatEod: posUsd === 0,
           peakAbsUsd: maxAbsPosUsd,
           equity,
+          posTrace,
         };
       };
 
@@ -3457,6 +3607,7 @@
           higher_fees: hfAcc.equity,
           delay_50ms: latAcc.equity,
           combined: stressAcc.equity,
+          basePos: baseAcc.posTrace,
         },
       };
     }
@@ -3617,7 +3768,17 @@
 
       emit(72, "ridge_solve", "Solving Float64 Cholesky Tikhonov-regularized Ridge toward pretrained theta_0...");
       const theta0 = Float64Array.from(baseSpec.theta0);
-      const userLambda = Number(options.shrinkage_lambda ?? options.lambda);
+      const rawUserLam = options.shrinkage_lambda ?? options.lambda;
+      if (rawUserLam !== undefined && rawUserLam !== null && rawUserLam !== "") {
+        if (typeof rawUserLam === "boolean") {
+          throw new Error("shrinkage_lambda must be a finite positive number in (0, 10000]");
+        }
+        const parsedLam = Number(rawUserLam);
+        if (!Number.isFinite(parsedLam) || parsedLam <= 0.0 || parsedLam > 10000.0) {
+          throw new Error("shrinkage_lambda must be a finite positive number in (0, 10000]");
+        }
+      }
+      const userLambda = Number(rawUserLam);
       const lambda = clamp(
         Number.isFinite(userLambda) && userLambda > 0 ? userLambda : baseSpec.default_lambda,
         0.5,
@@ -3652,8 +3813,8 @@
         }
       }
 
-      // Scale lambda meaningfully relative to sample size so prior shrinkage adapts cleanly
-      const effLambdaDiag = lambda * Math.max(1.0, nTrainSamples / 240.0);
+      // Scale per-observation lambda (matching Python online_finetune.py default_lambda scale) to un-normalized X^T X
+      const effLambdaDiag = (lambda * 4.5) * Math.max(1.0, nTrainSamples / 240.0);
       const A = new Float64Array(activeDim * activeDim);
       A.set(XtX);
       for (let d = 0; d < activeDim; d += 1) {
@@ -4376,9 +4537,18 @@
       const mode =
         MODE_ALIASES[String(modelBundle?.mode || config?.mode || "3_single_day_news").toLowerCase()] ||
         "3_single_day_news";
-      const lambdaVal = Number(
-        modelBundle?.hyperparams?.shrinkage_lambda ?? config?.shrinkage_lambda ?? baseSpec.default_lambda
-      );
+      const rawCfgLambda =
+        modelBundle?.hyperparams?.shrinkage_lambda ?? config?.shrinkage_lambda ?? null;
+      if (rawCfgLambda !== undefined && rawCfgLambda !== null && rawCfgLambda !== "") {
+        if (typeof rawCfgLambda === "boolean") {
+          throw new Error("shrinkage_lambda must be a finite positive number in (0, 10000]");
+        }
+        const chk = Number(rawCfgLambda);
+        if (!Number.isFinite(chk) || chk <= 0.0 || chk > 10000.0) {
+          throw new Error("shrinkage_lambda must be a finite positive number in (0, 10000]");
+        }
+      }
+      const lambdaVal = Number(rawCfgLambda ?? baseSpec.default_lambda);
       const trainDays = Array.isArray(modelBundle?.train_days_utc) && modelBundle.train_days_utc.length > 0
         ? modelBundle.train_days_utc
         : mode.startsWith("2_") || mode.startsWith("4_")
@@ -4386,7 +4556,7 @@
           : ["2024-09-17"];
 
       const mdIntro = [
-        `# Olivie Quantitative Studio v2.4.0 — Google Colab GPU/CPU Fine-Tuning`,
+        `# Olivie Quantitative Studio v2.5.0 — Google Colab GPU/CPU Fine-Tuning`,
         ``,
         `- **Pretrained Base Model**: \`${baseSpec.model_id}\` (${baseSpec.title})`,
         `- **Pretrained Digest**: \`${baseSpec.pretrained_sha256.slice(0, 16)}...\``,
@@ -4717,6 +4887,12 @@
         delta_cum_btc: deltaCum,
         pretrained_base_cum_btc: indices.map((idx) => roundDec(preTraces.base[idx], 6)),
         finetuned_base_cum_btc: indices.map((idx) => roundDec(ftTraces.base[idx], 6)),
+        finetuned_higher_fees_cum_btc: indices.map((idx) => roundDec(ftTraces.higher_fees[idx], 6)),
+        finetuned_delay_50ms_cum_btc: indices.map((idx) => roundDec(ftTraces.delay_50ms[idx], 6)),
+        finetuned_combined_cum_btc: indices.map((idx) => roundDec(ftTraces.combined[idx], 6)),
+        finetuned_pos_usd: indices.map((idx) =>
+          ftTraces.basePos ? roundDec(ftTraces.basePos[idx], 2) : 0.0
+        ),
         mid_price: indices.map((idx) => roundDec(design.mids[idx], 2)),
       };
     }
@@ -4828,13 +5004,18 @@
         preSim.traces,
         ftSim.traces
       );
-      // Pin final curve values to exact rounded Sum4 totals
+      // Pin final curve values to exact rounded Sum4 & scenario totals
       if (equityCurve.pretrained_cum_btc.length > 0) {
-        equityCurve.pretrained_cum_btc[equityCurve.pretrained_cum_btc.length - 1] = preSc.sum4;
-        equityCurve.finetuned_cum_btc[equityCurve.finetuned_cum_btc.length - 1] = ftSc.sum4;
-        equityCurve.delta_cum_btc[equityCurve.delta_cum_btc.length - 1] = deltaScenarios.sum4;
-        equityCurve.pretrained_base_cum_btc[equityCurve.pretrained_base_cum_btc.length - 1] = preSc.base;
-        equityCurve.finetuned_base_cum_btc[equityCurve.finetuned_base_cum_btc.length - 1] = ftSc.base;
+        const lastIdx = equityCurve.pretrained_cum_btc.length - 1;
+        equityCurve.pretrained_cum_btc[lastIdx] = preSc.sum4;
+        equityCurve.finetuned_cum_btc[lastIdx] = ftSc.sum4;
+        equityCurve.delta_cum_btc[lastIdx] = deltaScenarios.sum4;
+        equityCurve.pretrained_base_cum_btc[lastIdx] = preSc.base;
+        equityCurve.finetuned_base_cum_btc[lastIdx] = ftSc.base;
+        equityCurve.finetuned_higher_fees_cum_btc[lastIdx] = ftSc.higher_fees;
+        equityCurve.finetuned_delay_50ms_cum_btc[lastIdx] = ftSc.delay_50ms;
+        equityCurve.finetuned_combined_cum_btc[lastIdx] = ftSc.combined;
+        equityCurve.finetuned_pos_usd[lastIdx] = 0.0;
       }
 
       const t1 = typeof performance === "object" && typeof performance.now === "function" ? performance.now() : Date.now();
@@ -4844,6 +5025,7 @@
         eval_day_utc: evalSession.day_utc,
         eval_filename: evalSession.filename,
         eval_rows: evalSession.day_summary.tick_count,
+        eval_day_summary: evalSession.day_summary,
         base_model_id: bundle.base_model_id,
         base_model_title: bundle.base_model_title,
         bundle_id: bundle.bundle_id,
@@ -4864,6 +5046,7 @@
       CANONICAL_HASH_ALG,
       FEATURE_SCHEMA,
       ENCODERS_USED,
+      DOMAIN24_DIMS,
       sha256Hex,
       canonicalJson,
       inflateRawSync,

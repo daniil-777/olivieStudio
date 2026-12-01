@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-labelledby="title-router-bank desc-router-bank">
+  <title id="title-router-bank">Card 24: Frozen Bank-Filtered N6 Study Reference (w_t = 1.0 Anchor)</title>
+  <desc id="desc-router-bank">Non-adapting study reference locking router weight w_t = 1.0 on the bank-filtered 9-topic N6 ensemble with identical RefillGuard and Bellman QVI execution.</desc>
+  <defs>
+    <style type="text/css"><![CDATA[
+      .f-sans { font-family: "Google Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      .f-mono { font-family: "Roboto Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    ]]></style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#5F6368"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1A73E8"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#9334E6"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1E8E3E"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#E37400"/>
+    </marker>
+  </defs>
+  <rect x="4" y="4" width="952" height="352" rx="14" fill="#F8FAFD" stroke="#D2E3FC" stroke-width="1.5"/>
+  <rect x="14" y="12" width="932" height="32" rx="8" fill="#FFFFFF" stroke="#E0E6ED" stroke-width="1"/>
+  <rect x="22" y="17" width="136" height="22" rx="6" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1"/>
+  <text x="90" y="32" text-anchor="middle" font-size="10.5" font-weight="700" fill="#174EA6" class="f-sans">CARD 24 · FAMILY 4</text>
+  <text x="170" y="32" text-anchor="start" font-size="13" font-weight="700" fill="#202124" class="f-sans">Frozen Bank-Filtered N6 Study Reference (w_t = 1.0 Anchor)</text>
+  <rect x="736" y="17" width="202" height="22" rx="6" fill="#F1F3F4" stroke="#DADCE0" stroke-width="1"/>
+  <text x="837" y="31.5" text-anchor="middle" font-size="10" font-weight="600" fill="#3C4043" class="f-mono">option = &#x27;identity&#x27;</text>
+  <rect x="22.0" y="66.0" width="210.0" height="114.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6"/>
+  <circle cx="35.5" cy="79.5" r="8.0" fill="#1A73E8"/>
+  <text x="35.5" y="82.8" text-anchor="middle" font-size="9.2" font-weight="700" fill="#FFFFFF" class="f-sans">1</text>
+  <rect x="158.0" y="70.5" width="68.0" height="15.5" rx="5" fill="#FFFFFF" stroke="#1A73E8" stroke-width="0.9"/>
+  <text x="192.0" y="81.5" text-anchor="middle" font-size="8.8" font-weight="600" fill="#1A73E8" class="f-mono">Active = 1</text>
+  <text x="127.0" y="120.8" text-anchor="middle" font-size="11.0" font-weight="700" fill="#174EA6" class="f-sans">9 Active News Topics</text>
+  <text x="127.0" y="136.0" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">Press · CB · Policy · Geopol</text>
+  <text x="127.0" y="151.2" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">Crisis · Energy · Tech · Corps · Crypto</text>
+  <rect x="22.0" y="200.0" width="210.0" height="98.0" rx="12.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <circle cx="35.5" cy="213.5" r="8.0" fill="#E37400"/>
+  <text x="35.5" y="216.8" text-anchor="middle" font-size="9.2" font-weight="700" fill="#FFFFFF" class="f-sans">2</text>
+  <text x="127.0" y="246.3" text-anchor="middle" font-size="11.0" font-weight="700" fill="#B06000" class="f-sans">Excluded Topic: banks_credit</text>
+  <text x="127.0" y="261.5" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-mono">Hard Pre-Norm Channel Mask = 0</text>
+  <text x="127.0" y="276.7" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">Zero Sensitivity Before LorentzNorm</text>
+  <rect x="268.0" y="86.0" width="204.0" height="118.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6"/>
+  <circle cx="281.5" cy="99.5" r="8.0" fill="#9334E6"/>
+  <text x="281.5" y="102.8" text-anchor="middle" font-size="9.2" font-weight="700" fill="#FFFFFF" class="f-sans">3</text>
+  <rect x="386.4" y="90.5" width="79.6" height="15.5" rx="5" fill="#FFFFFF" stroke="#9334E6" stroke-width="0.9"/>
+  <text x="426.2" y="101.5" text-anchor="middle" font-size="8.8" font-weight="600" fill="#9334E6" class="f-mono">[N, 2, 2, 6]</text>
+  <text x="370.0" y="142.8" text-anchor="middle" font-size="11.0" font-weight="700" fill="#681DA8" class="f-sans">Frozen N6 Bank-Parent</text>
+  <text x="370.0" y="158.0" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">Pre-Cutoff Long/Short Archives</text>
+  <text x="370.0" y="173.2" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">SHA-256 Pinned Bundles</text>
+  <rect x="268.0" y="222.0" width="204.0" height="78.0" rx="12.0" fill="#F1F3F4" stroke="#5F6368" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <text x="370.0" y="249.3" text-anchor="middle" font-size="11.0" font-weight="700" fill="#202124" class="f-sans">Pure-Market Stream Unused</text>
+  <text x="370.0" y="264.5" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-mono">Weight Multiplier = 0.0</text>
+  <text x="370.0" y="279.7" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">Eliminates Intraday Drift</text>
+  <circle cx="518.0" cy="145.0" r="13.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.7"/>
+  <text x="518.0" y="149.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B06000" class="f-sans">⊗</text>
+  <text x="518.0" y="127.0" text-anchor="middle" font-size="9.2" font-weight="600" fill="#B06000" class="f-sans">w_t = 1.00 Fixed</text>
+  <rect x="568.0" y="88.0" width="178.0" height="126.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.6"/>
+  <circle cx="581.5" cy="101.5" r="8.0" fill="#1E8E3E"/>
+  <text x="581.5" y="104.8" text-anchor="middle" font-size="9.2" font-weight="700" fill="#FFFFFF" class="f-sans">4</text>
+  <text x="657.0" y="140.7" text-anchor="middle" font-size="11.0" font-weight="700" fill="#0D652D" class="f-sans">RefillGuard + QVI DP</text>
+  <text x="657.0" y="155.9" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">Subtracts Acknowledged</text>
+  <text x="657.0" y="171.1" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">Own Fills on Static Queue</text>
+  <text x="657.0" y="186.3" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">Same Controller as 5m</text>
+  <rect x="776.0" y="100.0" width="164.0" height="108.0" rx="12.0" fill="#174EA6" stroke="#0D3B82" stroke-width="1.6"/>
+  <circle cx="789.5" cy="113.5" r="8.0" fill="#FFFFFF"/>
+  <text x="789.5" y="116.8" text-anchor="middle" font-size="9.2" font-weight="700" fill="#174EA6" class="f-sans">5</text>
+  <text x="858.0" y="143.7" text-anchor="middle" font-size="11.0" font-weight="700" fill="#FFFFFF" class="f-sans">Frozen Reference</text>
+  <text x="858.0" y="158.9" text-anchor="middle" font-size="9.8" font-weight="500" fill="#E8F0FE" class="f-sans">Dual-Queue Control</text>
+  <text x="858.0" y="174.1" text-anchor="middle" font-size="9.8" font-weight="500" fill="#E8F0FE" class="f-sans">Isolates Pure</text>
+  <text x="858.0" y="189.3" text-anchor="middle" font-size="9.8" font-weight="500" fill="#E8F0FE" class="f-sans">5m Router Delta</text>
+  <path d="M 232 124 L 266 136" fill="none" stroke="#1A73E8" stroke-width="1.7" marker-end="url(#arr-blue)"/>
+  <path d="M 232 248 L 252 248 L 252 164 L 266 164" fill="none" stroke="#E37400" stroke-width="1.7" marker-end="url(#arr-amber)" stroke-dasharray="5,3"/>
+  <path d="M 472 145 L 503 145" fill="none" stroke="#9334E6" stroke-width="1.7" marker-end="url(#arr-purple)"/>
+  <path d="M 533 145 L 566 145" fill="none" stroke="#E37400" stroke-width="1.7" marker-end="url(#arr-amber)"/>
+  <path d="M 746 148 L 774 148" fill="none" stroke="#1E8E3E" stroke-width="1.7" marker-end="url(#arr-green)"/>
+  <line x1="20" y1="328" x2="940" y2="328" stroke="#E0E6ED" stroke-width="1"/>
+  <rect x="24" y="335" width="10" height="10" rx="2" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2"/>
+  <text x="40" y="344" text-anchor="start" font-size="9.5" fill="#3C4043" class="f-sans">Inputs &amp; Queues</text>
+  <rect x="155" y="335" width="10" height="10" rx="2" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.2"/>
+  <text x="171" y="344" text-anchor="start" font-size="9.5" fill="#3C4043" class="f-sans">Neural / Attention / Trees / RL</text>
+  <rect x="355" y="335" width="10" height="10" rx="2" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.2"/>
+  <text x="371" y="344" text-anchor="start" font-size="9.5" fill="#3C4043" class="f-sans">Bellman DP / HJB / Kalman</text>
+  <rect x="545" y="335" width="10" height="10" rx="2" fill="#FEF7E0" stroke="#E37400" stroke-width="1.2"/>
+  <text x="561" y="344" text-anchor="start" font-size="9.5" fill="#3C4043" class="f-sans">Router / Gate / Safety</text>
+  <rect x="710" y="335" width="10" height="10" rx="2" fill="#174EA6" stroke="#0D3B82" stroke-width="1.2"/>
+  <text x="726" y="344" text-anchor="start" font-size="9.5" fill="#3C4043" class="f-sans">Output Control Action</text>
+</svg>

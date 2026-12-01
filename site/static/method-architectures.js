@@ -6,8 +6,9 @@
   "use strict";
 
   const RAW = {
-  "version": "2.3.2",
+  "version": "2.5.0",
   "iconBasePath": "./static/method_icons/",
+  "bookBaseUrl": "./book.html",
   "docsBaseUrl": "https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md",
   "icons": {
     "icon_lob_homog_de.svg": {
@@ -3387,13 +3388,212 @@
     "v22_v22_pillar": "v22-expectile-iql-distributional-rl-dv",
     "postfix_reconciled": "multi-day-mm96-homog-de-bellman-dp-manifest",
     "default": "autodrive-tier-xl"
+  },
+  "bookSlugs": [
+    "book-homog",
+    "rung1",
+    "rung1-dv",
+    "flow-rule",
+    "flow-pillar",
+    "ridge",
+    "kramers",
+    "telegraph",
+    "lob9-de4",
+    "lob-ts28",
+    "five-day",
+    "n6-sv",
+    "n6-dv",
+    "n6-nested",
+    "n6-forward",
+    "resattn-sv",
+    "intraday-mood",
+    "mm96-de-dv",
+    "mm96-de-sv",
+    "rung5",
+    "rung4",
+    "resattn-multi-dv",
+    "router",
+    "router-bank",
+    "mood-hjb",
+    "market-mood",
+    "iql",
+    "scpi",
+    "rl-pillar",
+    "runtime",
+    "ref9",
+    "tree",
+    "ref-tree",
+    "equal10",
+    "xl",
+    "l",
+    "m",
+    "s",
+    "lowcharge",
+    "stu1",
+    "stu4",
+    "selector-online",
+    "selector-static",
+    "v43a",
+    "v43p",
+    "fam03q",
+    "probnet",
+    "probgate",
+    "t2",
+    "fusion"
+  ],
+  "cardBookSlug": {
+    "1-day-lob-homog-de-sv": "book-homog",
+    "1-day-lob-de-rung-1-sv": "rung1",
+    "1-day-lob-de-dual-venue-track-a-dv": "rung1-dv",
+    "order-flow-v2-olivie-flow-v2": "flow-rule",
+    "multi-day-lob9-homog-de-4-sv": "lob9-de4",
+    "multi-day-lob-de-ts28-rung-3-sv": "lob-ts28",
+    "5-day-pure-lob-de-rung-2-sv": "five-day",
+    "1-day-n6-zero-gate-film-news-sv": "n6-sv",
+    "1-day-n6-zero-gate-film-news-manifest": "n6-sv",
+    "1-day-n6-strictly-nested-6x5-jan": "n6-nested",
+    "1-day-n6-forward-only-jan-0400-utc": "n6-forward",
+    "1-day-resattnhomog-multimodal-dp-sv": "resattn-sv",
+    "1-day-intraday-mm96-dp-mood-sv": "intraday-mood",
+    "multi-day-mm96-homog-de-bellman-dp-dv": "mm96-de-dv",
+    "multi-day-mm96-homog-de-bellman-dp-manifest": "mm96-de-dv",
+    "multi-day-10-dom-mm96-dp-mood-rung-5-dv": "rung5",
+    "multi-day-resattnhomog-multimodal-dp-dv": "resattn-multi-dv",
+    "rolling-n6-adaptive-5m-router": "router",
+    "rolling-n6-bank-parent-reference": "router-bank",
+    "v22-moodtrajectoryhjb-dv": "mood-hjb",
+    "v22-expectile-iql-distributional-rl-dv": "iql",
+    "v22-scpi-qr-v2-recourse-rl-dv": "scpi",
+    "published-1-day-champion": "ref9",
+    "autodrive-tier-xl": "xl",
+    "adaptivemethodselector-v2-online": "selector-online",
+    "adaptivemethodselector-v2-static": "selector-static",
+    "autodrive-tier-l": "l",
+    "autodrive-tier-m": "m",
+    "autodrive-tier-s": "s",
+    "shadow-lowcharge-v40": "lowcharge",
+    "tstus4-distilled-v41": "stu4",
+    "champion-plus-tree-lin-v38": "ref-tree",
+    "tree-lin-standalone-v38": "tree",
+    "equal10-v39": "equal10",
+    "v43-a-honest-exit": "v43a",
+    "v43-p-honest-exit": "v43p",
+    "live-readout-fam03q-v41": "fam03q",
+    "probnet-m-v41": "probnet",
+    "prob-gate-84-on-l-v41": "probgate",
+    "t2-plus-xl-v42": "t2",
+    "fusion-fork-f-v42": "fusion",
+    "auto-best-studio-router": "selector-online",
+    "scale-free-ridge-v37": "ridge",
+    "lb1d_domain_grouped_multimodal": "intraday-mood",
+    "lb1d_homog_swiglu_mlp": "rung1",
+    "lb1d_horizon_decoupled_ensemble": "rung1",
+    "lb1d_fokker_planck_km": "kramers",
+    "lb1d_rough_hawkes_wavenet": "n6-sv",
+    "lb1d_zerogate_film_multimodal": "n6-sv",
+    "lb1d_tft_varsel": "rung1",
+    "lb1d_chebyshev_rational_kan": "rung1",
+    "lb1d_uddo_physres": "kramers",
+    "lb1d_z2_antisym_gbdt": "tree",
+    "lb1d_ridge_langevin": "kramers",
+    "lb1d_adi_prony": "telegraph",
+    "lb1d_homog_liquid_ssm": "rung1",
+    "lb1d_griffin_fdt": "rung1",
+    "lb1d_bilinear_tucker_multimodal": "resattn-sv",
+    "lb1d_lorentz_liquid_ssm": "rung1",
+    "lb1d_cross_attn_multimodal": "resattn-sv",
+    "lb1d_gauge_regime_moe": "router",
+    "lb1d_zoh_cde_leadlag_ssm": "rung1",
+    "lb1d_mori_zwanzig": "rung1",
+    "lb1d_patch_tsmixer": "rung1",
+    "lb1d_port_hamiltonian": "telegraph",
+    "lb1d_google_tide": "rung1",
+    "lb1d_bellman_aim_distiller": "rl-pillar",
+    "lb1d_multihorizon_mood_forecaster": "mood-hjb",
+    "lb1d_unsupervised_mood_consensus": "market-mood"
+  },
+  "bookSlugMap": {
+    "OneDay_LOB_HomogDE_ResAttnNews_DV": "n6-dv",
+    "OneDay_LOB_HomogDE_ResAttnNews_DV__recorded_asof": "n6-dv",
+    "MultiDay_MM96_HomogDE_DP_SV": "mm96-de-sv",
+    "MultiDay_MM96_HomogDE_DP_SV__recorded_asof": "mm96-de-sv",
+    "multiday_mm96_homog_de_dv": "mm96-de-dv",
+    "Rung4_MultiDay_Multimodal_MM96_DP_Mood_SingleVenue": "rung4",
+    "Prior_v1_MultiDay_MM64_SV": "rung4",
+    "v22_nextgen_v4_dual_attn": "flow-pillar",
+    "v22_rl_matched_teacher_base": "rl-pillar",
+    "tstu_xl_distilled_v41": "stu1",
+    "remix0_retrained_l_v41": "l",
+    "onnx_cpu_fast": "runtime",
+    "published_1day_ref": "ref9",
+    "n6_film_news_de": "n6-sv",
+    "mm96_mood_dp_de": "mm96-de-dv",
+    "resattn_mm_dp_de": "resattn-sv",
+    "lob_homog_de_dv": "rung1-dv",
+    "multiday_lob_ts28": "lob-ts28"
   }
 };
   const byId = Object.create(null);
+  const bookBaseUrl = RAW.bookBaseUrl || "./book.html";
+  const validBookSlugs = Object.create(null);
+  (RAW.bookSlugs || []).forEach(function (slug) {
+    validBookSlugs[slug] = true;
+  });
+  Object.keys(RAW.cards).forEach(function (cardKey) {
+    const card = RAW.cards[cardKey];
+    const slug = (RAW.cardBookSlug && RAW.cardBookSlug[cardKey]) || "xl";
+    card.bookSlug = slug;
+    card.bookUrl = bookBaseUrl + "#" + slug;
+  });
   Object.keys(RAW.idMap).forEach(function (id) {
     const card = RAW.cards[RAW.idMap[id]];
     if (card) {
-      byId[id] = card.id === id ? card : Object.assign({}, card, { id: id });
+      const slug = (RAW.bookSlugMap && RAW.bookSlugMap[id]) || card.bookSlug || "xl";
+      const url = bookBaseUrl + "#" + slug;
+      if (card.id === id && card.bookSlug === slug) {
+        byId[id] = card;
+      } else {
+        byId[id] = Object.assign({}, card, { id: id, bookSlug: slug, bookUrl: url });
+      }
+    }
+  });
+  Object.keys(RAW.bookSlugMap || {}).forEach(function (id) {
+    if (!byId[id]) {
+      const slug = RAW.bookSlugMap[id];
+      let targetCard = RAW.cards["autodrive-tier-xl"];
+      Object.keys(RAW.cards).some(function (ck) {
+        if (RAW.cards[ck].bookSlug === slug) {
+          targetCard = RAW.cards[ck];
+          return true;
+        }
+        return false;
+      });
+      if (targetCard) {
+        byId[id] = Object.assign({}, targetCard, {
+          id: id,
+          bookSlug: slug,
+          bookUrl: bookBaseUrl + "#" + slug,
+        });
+      }
+    }
+  });
+  (RAW.bookSlugs || []).forEach(function (slug) {
+    if (!byId[slug]) {
+      let targetCard = RAW.cards["autodrive-tier-xl"];
+      Object.keys(RAW.cards).some(function (ck) {
+        if (RAW.cards[ck].bookSlug === slug) {
+          targetCard = RAW.cards[ck];
+          return true;
+        }
+        return false;
+      });
+      if (targetCard) {
+        byId[slug] = Object.assign({}, targetCard, {
+          id: slug,
+          bookSlug: slug,
+          bookUrl: bookBaseUrl + "#" + slug,
+        });
+      }
     }
   });
   const byFamily = Object.create(null);
@@ -3406,6 +3606,8 @@
   const DATA = {
     version: RAW.version,
     iconBasePath: RAW.iconBasePath,
+    bookBaseUrl: bookBaseUrl,
+    bookSlugs: RAW.bookSlugs,
     docsBaseUrl: RAW.docsBaseUrl,
     icons: RAW.icons,
     cards: RAW.cards,
@@ -3450,9 +3652,24 @@
       if (rawId && DATA.byId[rawId]) return DATA.byId[rawId];
       const baseId = rawId.split(":")[0];
       if (baseId && DATA.byId[baseId]) return DATA.byId[baseId];
+      if (rowOrId.base_model_id && DATA.byId[String(rowOrId.base_model_id)]) {
+        return DATA.byId[String(rowOrId.base_model_id)];
+      }
       return DATA.byFamily[inferFallbackKey(rowOrId)] || DATA.byFamily.default;
     }
     return DATA.byFamily.default;
+  }
+
+  function getBookSlug(rowOrId) {
+    const spec = resolve(rowOrId);
+    const slug = spec && spec.bookSlug ? String(spec.bookSlug) : "xl";
+    return validBookSlugs[slug] ? slug : "xl";
+  }
+
+  function getBookUrl(rowOrId, baseHref) {
+    const slug = getBookSlug(rowOrId);
+    const prefix = typeof baseHref === "string" && baseHref.length > 0 ? baseHref : DATA.bookBaseUrl;
+    return prefix.split("#")[0] + "#" + slug;
   }
 
   function getIconUrl(rowOrId, basePrefix) {
@@ -3466,6 +3683,8 @@
   const API = Object.assign({}, DATA, {
     resolve: resolve,
     getIconUrl: getIconUrl,
+    getBookSlug: getBookSlug,
+    getBookUrl: getBookUrl,
   });
 
   root.OLIVIE_METHOD_ARCHITECTURES = API;
