@@ -1,11 +1,16 @@
-# Olivie Quantitative Studio & Methods Model Card Book (`v2.5.1`)
+# Olivie Studio
 
-- **Live Browser Studio (`v2.5.1` · Desktop & Mobile):** [**https://daniil-777.github.io/olivieStudio/**](https://daniil-777.github.io/olivieStudio/)
-- **General Synthesis & Ranked Top-10 Chapters (`Ch. G1–G4`):** [**https://daniil-777.github.io/olivieStudio/book.html#chapter-g4-top-10-methods**](https://daniil-777.github.io/olivieStudio/book.html#chapter-g4-top-10-methods)
-- **Interactive 50-Method Google-Style Model Card Book:** [**https://daniil-777.github.io/olivieStudio/book.html**](https://daniil-777.github.io/olivieStudio/book.html)
+Olivie Studio is an interactive market lab. It generates repeatable fictional prices, runs three decision rules and compares four execution settings. The public method guide includes a searchable index of 50 research concepts.
 
-Zero-install Google Material Design 3 desktop & mobile browser studio and interactive pedagogical reference book for [`tradingOlivie v2.5.1`](https://github.com/daniil-777/tradingOlivie/releases/tag/v2.5.1):
+[Open the market lab](https://daniil-777.github.io/olivieStudio/) · [Browse the method guide](https://daniil-777.github.io/olivieStudio/book.html)
 
-- **15-Model Run Day Studio, Adaptive `70%–200%` UI Scale & Online Fine-Tuning (`index.html`)**: Causal 4-scenario limit-order-book replay (`Base`, `Higher Fees`, `50ms Delay`, `Combined Stress`) across **15** executable models (`auto_best` + 5 core + 9 flagship README families), universal persistent `Aa` adaptive text & UI scaling (`70%–200%`) across desktop and mobile in Light & Dark modes, synchronous 4-mode warm-started online fine-tuning & multimodal news encoding (`Domain-24`, `Macro-Mood-96`, `N6 FiLM`, `Hawkes` cross-day carry + Google Colab `.ipynb` / SHA-256 `.olivie.json` export), and calibrated multimodal next-day probabilistic forecasting (`q10..q90`). Runs offline in a dedicated WebWorker (`DecompressionStream('gzip')` + Float64 engine) or connects live to a local `trading-olivie serve` Python/ONNX/C++20 warm pool.
-- **100% README 8-Table & All-Days Exact Reproduction Explorer (`repro-inspector.js`)**: Interactive Material 3 explorer auditing all **8** `README.md` benchmark tables (`96` rows, `1,252/1,252` exact cells) and **98** methods × **38** distinct evaluation dates (`2022-03-01 .. 2025-03-01`, `121/121` verified panel sum identities, plus `9`-day `2025-04..12` blind summary) with per-method multi-day cumulative SVG trajectories and per-date leaderboards.
-- **General Synthesis Chapters (`G1–G4`), Ranked Top-10 & 50-Method Model Card Book (`book.html`)**: Complete quantitative engineering textbook featuring Part G General Synthesis Chapters (*Math That Worked*, *Algorithms & Neural Networks*, *What Did Not Work*, and *Top 10 Best Methods* with interactive showcase & selection matrix), `Ch. 0` Foundations & Rosetta Stone, `50` exhaustive method chapters across 9 architectural families, `Part 4` Capstone Synthesis, `270` Student Exam Q&As (`20` Part G + `250` Model Cards), and `56` bespoke SVG architecture & editorial diagrams with KaTeX math rendering, full-text search, sticky TOC + mobile drawer, click-to-zoom SVG lightbox, and bidirectional `./book.html#<slug>` Studio deep-links.
+## Run locally
+
+```sh
+node --test tests/public-demo.test.mjs
+python3 -m http.server --directory public-demo 8000
+```
+
+Open `http://localhost:8000/`. Change the seed to generate a new market. The CSV contains each simulated quote, position and marked account value.
+
+The Pages workflow publishes the six browser files listed in its build step. The earlier Studio implementation is retained in the repository under `site/`.
