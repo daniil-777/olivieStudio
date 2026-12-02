@@ -73,7 +73,12 @@ function filter() {
   document.getElementById("match-count").textContent = visible + " of " + methods.length + " methods";
 }
 function followLink() {
-  const item = document.getElementById(location.hash.slice(1));
+  // The original guide linked its three parts to these starting methods.
+  const groups = {"part-1": "book-homog", "part-2": "mm96-de-dv", "part-3": "equal10",
+    "part-g": "chapter-g1-what-worked-math", "chapter-0-foundations": "lab-rules",
+    "chapter-4-capstone": "read-run"};
+  const slug = location.hash.slice(1);
+  const item = document.getElementById(groups[slug] || slug);
   if (item) { query.value = ""; filter(); item.scrollIntoView(); }
 }
 query.addEventListener("input", filter);
