@@ -44,7 +44,7 @@ async function downloadFrom(page, selector) {
 
 test('original navigation, two-column dashboard, text size and theme', async ({ page }, info) => {
   await openStudio(page);
-  await expect(page.locator('#app-version-chip')).toHaveText('v2.5.3');
+  await expect(page.locator('#app-version-chip')).toHaveText('v2.5.4');
   expect(await page.locator('[id^="tab-btn-"]').evaluateAll(nodes => nodes.map(n => n.dataset.tab))).toEqual(tabs);
   expect(await page.locator('[data-mobile-tab]').evaluateAll(nodes => nodes.map(n => n.dataset.mobileTab))).toEqual(tabs);
   await expect(page.locator('#studio-stepper .stepper-node')).toHaveCount(5);
@@ -186,8 +186,14 @@ test('four fine-tuning modes, news, holdout checks and model exchange', async ({
     name: model.name, mimeType: 'application/json', buffer: model.bytes,
   });
   await expect(page.locator('#ft-exec-message')).toContainText(/import/i);
+  await expect.poll(() => page.evaluate(() => window.OlivieFinetuneUI.getState().lastPredictResult?.bundle_id)).toBe(JSON.parse(model.bytes).bundle_id);
+  const target = await page.evaluate(() => window.OlivieFinetuneUI.getState().lastPredictResult);
   await page.locator('#promote-finetuned-studio-btn').click();
   await expect(page.locator('#panel-studio')).toBeVisible();
+  await expect(page.locator('#ds-day-label')).toHaveText(target.eval_day_utc);
+  const baseBtc = target.finetuned_scenarios.base;
+  await expect(page.locator('#kpi-base')).toHaveText((baseBtc > 0 ? '+' : '') + baseBtc.toFixed(4) + ' BTC');
+  await expect(page.locator('#audit-router-stability')).toBeHidden();
 });
 
 test('forecast distribution and live engine latency', async ({ page }) => {
@@ -204,6 +210,119 @@ test('forecast distribution and live engine latency', async ({ page }) => {
   await expect(page.locator('#server-benchmarks-tbody tr').first()).toBeVisible();
   await page.locator('#ping-server-btn').click();
   await expect(page.locator('#arch-ping-readout')).toContainText(/WebWorker IPC RTT:\s*\d/);
+});
+
+test('opening the Lab before engine discovery finishes still produces a real fit', async ({ page }) => {
+  let releaseCatalog;
+  const heldCatalog = new Promise(resolve => { releaseCatalog = resolve; });
+  await page.route('**/static/data/models.json', async route => {
+    await heldCatalog;
+    await route.continue();
+  });
+  await page.goto('./', { waitUntil: 'domcontentloaded' });
+  await tab(page, 'finetune');
+  releaseCatalog();
+  await expect(page.locator('#ft-exec-badge')).toHaveText('Complete');
+  await expect(page.locator('#ft-fit-work')).toContainText('fit rows');
+  const checksum = await page.evaluate(() => window.OlivieFinetuneUI.getState().activeModelBundle.weights_sha256);
+  await tab(page, 'architecture');
+  await page.locator('#local-server-url-input').fill('http://127.0.0.1:39887');
+  await tab(page, 'finetune');
+  await expect(page.locator('#export-ready-model-btn')).toBeEnabled();
+  expect(await page.evaluate(() => window.OlivieFinetuneUI.getState().activeModelBundle.weights_sha256)).toBe(checksum);
+});
+
+test('an incomplete opening replay leaves the account values empty and can be retried', async ({ page }) => {
+  await page.addInitScript(() => {
+    const RealWorker = window.Worker;
+    window.Worker = class extends RealWorker {
+      postMessage(message, ...rest) {
+        if (message.type === 'run_day' && !this.sentIncompleteReplay) {
+          this.sentIncompleteReplay = true;
+          queueMicrotask(() => this.dispatchEvent(new MessageEvent('message', {
+            data: { type: 'complete', reqId: message.reqId, result: { scenarios: { base: 1 } } },
+          })));
+          return;
+        }
+        super.postMessage(message, ...rest);
+      }
+    };
+  });
+  await page.goto('./');
+  await expect(page.locator('#exec-status-message')).toContainText('incomplete four-scenario replay');
+  await expect(page.locator('#kpi-base')).toHaveText('—');
+  await page.locator('#run-studio-btn').click();
+  await expect(page.locator('#exec-state-badge')).toHaveText('Complete');
+  await expect(page.locator('#kpi-base')).toContainText('BTC');
+});
+
+test('the Lab reports actual work and invalidates an export when the engine fails', async ({ page }) => {
+  await openStudio(page);
+  await tab(page, 'finetune');
+  await expect(page.locator('#ft-exec-badge')).toHaveText('Complete');
+  await page.locator('[data-compute-target="colab"]').click();
+  await page.locator('#run-finetune-btn').click();
+  await expect(page.locator('#ft-fit-work')).toContainText(/Synthetic preset.*fit rows.*selection rows.*10 coefficients.*1 fit pass/);
+  await expect(page.locator('#ft-runtime-pill')).toHaveText('Browser worker · CPU');
+  const exported = JSON.parse((await downloadFrom(page, '#export-ready-model-btn')).bytes);
+  expect(exported.compute_target).toBe('browser_worker');
+  expect(exported.requested_compute_target).toBe('colab');
+  const rows = Array.from({ length: 240 }, (_, i) => ({
+    t: 300 + 5 * i, mid: 60_000 + 50 * Math.sin(i / 9), bid_sz: 28_000 + 7000 * Math.cos(i / 9),
+  }));
+  await page.locator('#finetune-train-files').setInputFiles({
+    name: 'bitmex_2025-01-08.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(rows)),
+  });
+  await expect(page.locator('#export-ready-model-btn')).toBeDisabled();
+  await page.locator('#run-finetune-btn').click();
+  await expect(page.locator('#ft-fit-work')).toContainText(/Uploaded tape.*240 primary snapshots.*168 fit rows, 30 selection rows/);
+  const uploaded = JSON.parse((await downloadFrom(page, '#export-ready-model-btn')).bytes);
+  expect(uploaded.train_days_utc).toEqual(['2025-01-08']);
+  // A legacy worker used to trigger a manufactured result on the page.
+  await page.evaluate(() => {
+    const bridge = window.OlivieFinetuneUI.getState().bridge;
+    const send = bridge.callBrowserWorker;
+    bridge.callBrowserWorker = (command, ...args) => command === 'finetune_sync'
+      ? Promise.reject(new Error('Unknown worker command: finetune_sync'))
+      : send(command, ...args);
+  });
+  await page.locator('#run-finetune-btn').click();
+  await expect(page.locator('#ft-exec-badge')).toHaveText('Error');
+  await expect(page.locator('#export-ready-model-btn')).toBeDisabled();
+  await expect(page.locator('#promote-finetuned-studio-btn')).toBeDisabled();
+  await expect(page.locator('#finetune-predict-tbody tr')).toHaveCount(0);
+  expect(await page.evaluate(() => window.OlivieFinetuneUI.getState().activeModelBundle)).toBeNull();
+});
+
+test('changing inputs while a fit is in flight cannot activate the stale result', async ({ page }) => {
+  await openStudio(page);
+  await tab(page, 'finetune');
+  await expect(page.locator('#run-finetune-btn')).toBeEnabled();
+  await page.evaluate(() => {
+    const bridge = window.OlivieFinetuneUI.getState().bridge;
+    const send = bridge.callBrowserWorker;
+    bridge.callBrowserWorker = async (command, ...args) => {
+      const result = await send(command, ...args);
+      if (command === 'finetune_sync') {
+        bridge.callBrowserWorker = send;
+        await new Promise(resolve => { window.releaseHeldFit = resolve; });
+      }
+      return result;
+    };
+  });
+  await page.locator('#run-finetune-btn').click();
+  await page.waitForFunction(() => typeof window.releaseHeldFit === 'function');
+  await page.locator('[data-ft-mode="2_multi_day"]').click();
+  await page.evaluate(() => window.releaseHeldFit());
+  await expect(page.locator('#ft-exec-badge')).toHaveText('Complete');
+  await expect(page.locator('#run-finetune-btn')).toBeEnabled();
+  const exported = JSON.parse((await downloadFrom(page, '#export-ready-model-btn')).bytes);
+  expect(exported.mode).toBe('2_multi_day');
+  expect(exported.fit_work.active_coefficients).toBe(6);
+  await page.locator('#finetune-lambda-input').fill('9');
+  await page.locator('#finetune-lambda-input').press('Tab');
+  await expect(page.locator('#export-ready-model-btn')).toBeDisabled();
+  await expect(page.locator('#ft-exec-badge')).toHaveText('Ready');
 });
 
 test('50 method cards, chapter deep links, search and diagrams', async ({ page }) => {

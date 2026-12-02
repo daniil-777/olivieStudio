@@ -1,5 +1,5 @@
 /**
- * Olivie Quantitative Studio v2.5.3 — Material 3 Adaptive Text Size & UI Scale Controller
+ * Olivie Quantitative Studio v2.5.4 — Material 3 Adaptive Text Size & UI Scale Controller
  *
  * Provides continuous 70%..200% (0.70..2.00) typography and layout scaling across
  * Desktop PC and Mobile viewports with zero external dependencies:
@@ -22,7 +22,7 @@
 })(typeof globalThis !== "undefined" ? globalThis : typeof window !== "undefined" ? window : this, function (root) {
   "use strict";
 
-  const VERSION = "2.5.3";
+  const VERSION = "2.5.4";
   const STORAGE_KEY = "olivie_studio_text_scale";
   const MIN_SCALE = 0.7;
   const MAX_SCALE = 2.0;

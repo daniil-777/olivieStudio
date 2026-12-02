@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
-  <title>Olivie Quantitative Studio v2.5.3 · Fast LOB Replay, Online Fine-Tune &amp; News Lab</title>
+  <title>Olivie Quantitative Studio v2.5.4 · Fast LOB Replay, Online Fine-Tune &amp; News Lab</title>
   <script>
     (function () {
       try {
@@ -225,7 +225,7 @@
             <span class="brand-suite">Quantitative Studio</span>
           </div>
         </a>
-        <span class="version-chip" id="app-version-chip" title="tradingOlivie v2.5.3 · safetensors + JSON · ONNX Opset-17 · C++20 · Browser WebWorker · Online Fine-Tune &amp; News Lab">v2.5.3</span>
+        <span class="version-chip" id="app-version-chip" title="tradingOlivie v2.5.4 · safetensors + JSON · ONNX Opset-17 · C++20 · Browser WebWorker · Online Fine-Tune &amp; News Lab">v2.5.4</span>
       </div>
 
       <!-- Global Omnibox / Instant Method & Command Filter -->
@@ -972,7 +972,7 @@
                 <span class="tonal-badge badge-pos" id="finetune-safety-pill">Zero-Pickle · Empirical-Bayes Shrinkage</span>
               </div>
               <p class="card-subtitle">
-                Adapt Olivie's 7 best pretrained models synchronously on 1 or multiple trading days with strict chronological validation, causal news receipt gating (<code>receipt &lt;= as_of</code>), and instant Linux / macOS / Google Colab / In-Browser portability
+                Fit a small signal adapter from one of seven family priors. Choose a synthetic preset or upload timestamped prices. The final window selects the coefficient blend and trading gates.
               </p>
             </div>
           </div>
@@ -1013,7 +1013,7 @@
               </div>
               <strong class="ft-mode-title">2 · Upload Multiple Days</strong>
               <span class="ft-mode-desc">
-                Multi-day chronological LOB adaptation (<code>Day 1 → Day K</code> expanding-window validation)
+                Multi-day chronological LOB adaptation (<code>Day 1 → Day K</code> final-day selection)
               </span>
             </button>
 
@@ -1172,8 +1172,8 @@
               <div class="step-title-group">
                 <span class="step-num-badge">2</span>
                 <div>
-                  <h3 class="card-title">Best Pretrained Champion Weights &amp; Compute Target</h3>
-                  <p class="card-subtitle">Tikhonov L2 prior shrinkage toward frozen safetensors / JSON priors</p>
+                  <h3 class="card-title">Adapter Prior &amp; Run Environment</h3>
+                  <p class="card-subtitle">Ridge regression starts from the selected family’s signal coefficients.</p>
                 </div>
               </div>
               <span class="tonal-badge badge-blue mono" id="ft-active-bundle-badge">Warm-Start Ready</span>
@@ -1181,7 +1181,7 @@
 
             <!-- Pretrained Base Model Selector + Digest / Params Readout -->
             <div class="ft-field-block">
-              <label class="field-inline-label" for="finetune-base-model-select">Pretrained Base Architecture (7 Olivie Champions):</label>
+              <label class="field-inline-label" for="finetune-base-model-select">Starting family prior</label>
               <select
                 id="finetune-base-model-select"
                 class="m3-select ft-full-select"
@@ -1197,7 +1197,7 @@
               </select>
 
               <div class="ft-base-meta-strip" id="finetune-base-meta-strip">
-                <span class="ft-meta-pill mono" id="ft-base-sha256" title="Pretrained checkpoint SHA-256">SHA-256: —</span>
+                <span class="ft-meta-pill mono" id="ft-base-sha256" title="Family catalog identifier">SHA-256: —</span>
                 <span class="ft-meta-pill mono" id="ft-base-params">Params: —</span>
                 <span class="ft-meta-pill" id="ft-base-family">Family: —</span>
                 <span class="ft-meta-pill is-accent" id="ft-base-modalities">LOB + News FiLM</span>
@@ -1208,7 +1208,7 @@
             <div class="ft-lambda-row">
               <div class="ft-lambda-top">
                 <label class="field-inline-label" for="finetune-lambda-slider">
-                  Empirical-Bayes L2 Prior Shrinkage <code>λ ‖θ − θ₀‖₂²</code>:
+                  L2 Prior Shrinkage <code>λ ‖θ − θ₀‖₂²</code>:
                 </label>
                 <div class="ft-lambda-readout-group">
                   <span class="mono ft-lambda-badge" id="finetune-lambda-display">λ = 5.0</span>
@@ -1243,12 +1243,12 @@
 
             <!-- Compute Target Selector Pills -->
             <div class="ft-compute-section">
-              <span class="section-overline">Compute Target &amp; Portable Training Environment</span>
+              <span class="section-overline">Run here or export to another environment</span>
               <div
                 class="ft-compute-pills"
                 id="finetune-compute-targets"
                 role="radiogroup"
-                aria-label="Select fine-tuning compute target"
+                aria-label="Select a portable training environment"
               >
                 <button
                   type="button"
@@ -1268,7 +1268,7 @@
                   aria-checked="false"
                 >
                   <span class="ft-compute-name">Linux</span>
-                  <span class="ft-compute-sub">x86_64 / aarch64 Python + C++20</span>
+                  <span class="ft-compute-sub">Export Python CLI command</span>
                 </button>
                 <button
                   type="button"
@@ -1278,7 +1278,7 @@
                   aria-checked="false"
                 >
                   <span class="ft-compute-name">macOS</span>
-                  <span class="ft-compute-sub">Apple Silicon Accelerate</span>
+                  <span class="ft-compute-sub">Export Python CLI command</span>
                 </button>
                 <button
                   type="button"
@@ -1288,7 +1288,7 @@
                   aria-checked="false"
                 >
                   <span class="ft-compute-name">Google Colab</span>
-                  <span class="ft-compute-sub">T4 / A100 GPU Notebook</span>
+                  <span class="ft-compute-sub">Download PyTorch example</span>
                 </button>
               </div>
             </div>
@@ -1307,7 +1307,7 @@
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16" stroke-linecap="round" stroke-linejoin="round" />
                   </svg>
-                  <span>Download Google Colab Notebook (.ipynb)</span>
+                  <span>Download Colab Example (.ipynb)</span>
                 </button>
 
                 <button type="button" class="m3-outlined-btn btn-sm" id="copy-cli-cmd-btn" title="Reveal and copy native Linux / macOS CLI fine-tuning command">
@@ -1375,7 +1375,7 @@
                 <span class="tonal-badge badge-blue" id="ft-news-mode-status-badge">Active in Modes 3 &amp; 4 · 1-Click Ready</span>
               </div>
               <p class="card-subtitle">
-                Gathers date-aligned financial, macro, regulatory &amp; venue headlines with clickable source links, enforces strict causal exchange receipt gating, and computes Olivie's 4 multimodal representations
+                News features use the receipt time in each record. Curated examples and untimed custom inputs use illustrative timestamps.
               </p>
             </div>
             <div class="ft-news-controls">
@@ -1482,7 +1482,7 @@
                   <tr>
                     <th scope="col">Headline &amp; Clickable Source Link</th>
                     <th scope="col">Trading Day</th>
-                    <th scope="col">Published → Exchange Receipt (UTC)</th>
+                    <th scope="col">Published → Receipt (UTC)</th>
                     <th scope="col">Causal Receipt Gate</th>
                     <th class="num-th" scope="col">Sentiment &amp; Shock σ</th>
                     <th class="num-th" scope="col">Norm &amp; N6 FiLM (γ, β)</th>
@@ -1502,19 +1502,19 @@
             <div>
               <div class="finetune-title-row">
                 <span class="step-num-badge">4</span>
-                <h3 class="card-title">Fine-Tuning Convergence &amp; Anti-Overfit Diagnostics</h3>
-                <span class="tonal-badge badge-pos" id="ft-overfit-guard-badge">✓ Overfit Guard Passed</span>
-                <span class="tonal-badge badge-pos" id="ft-causal-audit-badge">✓ Causal Audit Passed</span>
+                <h3 class="card-title">Fit &amp; Selection Diagnostics</h3>
+                <span class="tonal-badge badge-neutral" id="ft-overfit-guard-badge">Awaiting selection</span>
+                <span class="tonal-badge badge-neutral" id="ft-causal-audit-badge">Awaiting split</span>
               </div>
               <p class="card-subtitle">
-                Purged validation trajectory, Empirical-Bayes retention <code>θ_final = (1 − α)θ₀ + α θ_fit</code>, and adapted parameter shifts
+                Coefficient blend selected on the later window <code>θ_final = (1 − α)θ₀ + α θ_fit</code>, and adapted parameter shifts
               </p>
             </div>
             <div class="ft-diag-kpis" id="finetune-diag-kpis">
-              <span class="telemetry-pill mono" id="ft-diag-alpha">EB Retention α = —</span>
+              <span class="telemetry-pill mono" id="ft-diag-alpha">Retained blend α = —</span>
               <span class="telemetry-pill mono" id="ft-diag-lambda">λ = —</span>
               <span class="telemetry-pill mono" id="ft-diag-dof">Eff. DoF = —</span>
-              <span class="telemetry-pill is-warm mono" id="ft-diag-val-pnl">Val Δ = — BTC</span>
+              <span class="telemetry-pill is-warm mono" id="ft-diag-val-pnl">Selection Δ = — BTC</span>
               <span class="telemetry-pill mono" id="ft-bundle-sha-badge">Weights SHA: —</span>
             </div>
           </div>
@@ -1523,8 +1523,8 @@
             <div class="ft-loss-chart-pane">
               <div class="ft-subchart-header">
                 <div>
-                  <h4 class="chart-title">Train vs Purged-Validation Loss &amp; Validation BTC PnL</h4>
-                  <p class="chart-subtitle">Chronological out-of-fold validation selects shrinkage retention α</p>
+                  <h4 class="chart-title">Fit loss, selection loss &amp; simulated PnL</h4>
+                  <p class="chart-subtitle">The later window selects the blend and execution gates. Its PnL is a model-selection statistic.</p>
                 </div>
                 <div class="chart-legend-inline">
                   <span class="legend-item"><span class="series-swatch swatch-base"></span>Train Loss</span>
@@ -1541,6 +1541,7 @@
                   aria-label="Train versus purged validation loss and PnL convergence chart"
                 ></svg>
               </div>
+              <p class="chart-subtitle" id="ft-fit-work" aria-live="polite"></p>
               <div class="ft-audit-notes-list" id="finetune-audit-notes"></div>
             </div>
 
@@ -1677,7 +1678,7 @@
               </button>
 
               <div class="ft-eval-session-meta mono" id="finetune-eval-session-meta">
-                Target Session: 2024-09-19 · Disjoint from training set
+                Awaiting target evaluation
               </div>
             </div>
 
@@ -1692,7 +1693,7 @@
                       <th scope="col">Model Variant</th>
                       <th class="num-th" scope="col">Base (BTC)</th>
                       <th class="num-th" scope="col">Stress (BTC)</th>
-                      <th class="num-th" scope="col">2× Fee (BTC)</th>
+                      <th class="num-th" scope="col">Higher fees (BTC)</th>
                       <th class="num-th" scope="col">Latency (BTC)</th>
                       <th class="num-th" scope="col">Sum4 Total (BTC)</th>
                     </tr>
@@ -1707,7 +1708,7 @@
                 <div class="ft-subchart-header">
                   <div>
                     <h4 class="chart-title">Intraday Cumulative BTC Equity Curve (Target Evaluation Day)</h4>
-                    <p class="chart-subtitle">Pretrained Base (dashed) vs Best Fine-Tuned Model (solid) flat-to-flat [0, 0] replay</p>
+                    <p class="chart-subtitle">Family prior (dashed) and selected adapter (solid) in the Lab’s quote-based simulator</p>
                   </div>
                   <div class="chart-legend-inline">
                     <span class="legend-item"><span class="ft-line-swatch is-dashed"></span>Pretrained Base</span>

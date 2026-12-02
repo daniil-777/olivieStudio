@@ -1,9 +1,9 @@
 /**
- * Olivie Quantitative Studio v2.5.3 — Online Fine-Tuning & Multimodal News Lab Controller
+ * Olivie Quantitative Studio v2.5.4 — Online Fine-Tuning & Multimodal News Lab Controller
  *
  * Coordinates all 4 synchronous online adaptation modes (`#panel-finetune`):
  *   1. `1_single_day`:      Single-day warm-started LOB fine-tuning (70/10/20 chronological split + EB shrinkage)
- *   2. `2_multi_day`:       Multi-day chronological LOB adaptation (Day 1 -> Day K expanding validation)
+ *   2. `2_multi_day`:       Multi-day chronological LOB adaptation (earlier days for fitting, final day for selection)
  *   3. `3_single_day_news`: Same-day LOB + news link harvesting + Domain-24 & N6 FiLM shock-gate encoding
  *   4. `4_multi_day_news`:  Multi-day LOB + multi-day news gathering, Hawkes narrative carry & Macro-Mood-96
  *
@@ -50,8 +50,6 @@
       model_id: "n6_film_news_de",
       title: "1-Day LOB + Homog DE + N6 FiLM News",
       family: "lob_de_news_fusion",
-      param_count: 196480,
-      pretrained_sha256: "9f42c8e1d7034ab28c61f09b3e47d12a88c5019f4e21b7a6c309d8e5124fa910",
       supports_news: true,
       supports_multiday: true,
       default_lambda: 5.0,
@@ -62,8 +60,6 @@
       model_id: "autodrive_xl_v40",
       title: "Autodrive Tier XL (v40)",
       family: "autodrive_ftl",
-      param_count: 284640,
-      pretrained_sha256: "3a81e590c42b77d19f08a612e4c9b83177d4021a6c95e804b123f7a9d501e622",
       supports_news: true,
       supports_multiday: true,
       default_lambda: 6.0,
@@ -74,8 +70,6 @@
       model_id: "mm96_mood_dp_de",
       title: "Multi-Day MM96 + Mood + Bellman DP",
       family: "multimodal_dp",
-      param_count: 342912,
-      pretrained_sha256: "7c19d402b85e31a64f9201c8d73e55a190b4f823c61e709a4d82b51f3c09a418",
       supports_news: true,
       supports_multiday: true,
       default_lambda: 4.5,
@@ -86,8 +80,6 @@
       model_id: "resattn_mm_dp_de",
       title: "ResAttnHomog Multimodal + Bellman DP",
       family: "res_attn_multimodal",
-      param_count: 228160,
-      pretrained_sha256: "5e70a318f94c12d86b03e741a9c285f034d1e872b609c415e8a3d720f194b805",
       supports_news: true,
       supports_multiday: true,
       default_lambda: 5.5,
@@ -98,8 +90,6 @@
       model_id: "lob_homog_de_dv",
       title: "Deep LOB + Homogeneous DE (Dual-Venue)",
       family: "differential_equations",
-      param_count: 153029,
-      pretrained_sha256: "b204f916c83d47e21a509c84f712d3689a05e142c783b960d41e527a8f30c194",
       supports_news: false,
       supports_multiday: true,
       default_lambda: 7.0,
@@ -110,8 +100,6 @@
       model_id: "multiday_lob_ts28",
       title: "Multi-Day LOB + DE + TS28",
       family: "multiday_lob",
-      param_count: 264800,
-      pretrained_sha256: "d813a705e29b64c18f402d93a751c8204e96b137f520d849c317a602e485f931",
       supports_news: false,
       supports_multiday: true,
       default_lambda: 5.0,
@@ -122,8 +110,6 @@
       model_id: "autodrive_l_v40",
       title: "Autodrive Tier L (v40 Fast)",
       family: "autodrive_ftl",
-      param_count: 130275,
-      pretrained_sha256: "6f92b108d47e35a92c180f64b539d7128c04e631a975b280d64c193e7a20b547",
       supports_news: true,
       supports_multiday: true,
       default_lambda: 6.5,
@@ -146,9 +132,9 @@
       shortBadge: "Mode 2 · Multi-Day LOB",
       isMultiDay: true,
       usesNews: false,
-      splitRule: "Day 1 → Day K Expanding Val",
+      splitRule: "Earlier days fit · Final day selection",
       dropHeadline: 'Drop 2+ market day files here, or <span class="link-accent">browse local disk</span>',
-      dropSub: "Mode 2 active: chronological multi-day LOB adaptation sorted strictly by UTC date (H2 expanding-window validation)",
+      dropSub: "Mode 2 active: chronological multi-day LOB adaptation sorted strictly by UTC date (final-day selection)",
       countHint: "2+ Chronological Days",
     },
     "3_single_day_news": {
@@ -176,7 +162,6 @@
       {
         day_utc: "2024-09-17",
         filename: "bitmex_XBTUSD_20240917_fomc_eve.npz",
-        size_bytes: 1843200,
         regime: "Macro Event Trend",
       },
     ],
@@ -184,19 +169,16 @@
       {
         day_utc: "2024-09-16",
         filename: "bitmex_XBTUSD_20240916_calm_tight.npz",
-        size_bytes: 1624800,
         regime: "Calm Tight-Tick",
       },
       {
         day_utc: "2024-09-17",
         filename: "bitmex_XBTUSD_20240917_fomc_macro.npz",
-        size_bytes: 1843200,
         regime: "FOMC Macro Catalyst",
       },
       {
         day_utc: "2024-09-18",
         filename: "bitmex_XBTUSD_20240918_post_fomc_vol.npz",
-        size_bytes: 2195400,
         regime: "Post-FOMC High-Vol Reversion",
       },
     ],
@@ -211,13 +193,6 @@
       '{"url": "https://www.reuters.com/markets/currencies/", "published_utc": "2024-09-17T23:58:40Z", "receipt_utc": "2024-09-18T00:04:12Z", "day_utc": "2024-09-17", "publisher": "Reuters Markets", "category": "Late Settlement", "title": "After-hours Asian derivatives funding wrap arriving after 23:59:59 UTC session close (quarantined by causal gate)"}',
   };
 
-  const RUNTIME_LABELS = {
-    browser_worker: "In-Browser Sync Float64",
-    linux: "Linux Python + C++20",
-    macos: "macOS Accelerate",
-    colab: "Google Colab T4/A100",
-  };
-
   // ---------------------------------------------------------------------------
   // Module State
   // ---------------------------------------------------------------------------
@@ -225,6 +200,8 @@
     bridge: null,
     initialized: false,
     hasBootstrappedRun: false,
+    runtimeMode: null,
+    apiBase: null,
     mode: "3_single_day_news",
     baseModels: [...DEFAULT_BASE_MODELS],
     baseModelId: "n6_film_news_de",
@@ -237,8 +214,10 @@
     evalFile: null,
     fetchLiveNews: false,
     isRunningFinetune: false,
+    fitRevision: 0,
+    predictionRevision: 0,
+    rerunRequested: false,
     isExtractingNews: false,
-    isPredictingEval: false,
     lastNewsResult: null,
     lastFinetuneResult: null,
     activeModelBundle: null,
@@ -299,14 +278,13 @@
     }
   }
 
-  function inferDayUtcFromFilename(filename, fallbackIdx = 0) {
+  function inferDayUtcFromFilename(filename) {
     const s = String(filename || "");
     const mIso = s.match(/((?:19|20)\d{2})-(\d{2})-(\d{2})/);
     if (mIso) return `${mIso[1]}-${mIso[2]}-${mIso[3]}`;
     const m8 = s.match(/((?:19|20)\d{2})(\d{2})(\d{2})/);
     if (m8) return `${m8[1]}-${m8[2]}-${m8[3]}`;
-    const baseDay = 16 + (fallbackIdx % 12);
-    return `2024-09-${String(baseDay).padStart(2, "0")}`;
+    return ""; // An embedded UTC date can be resolved after opening the tape.
   }
 
   function sortTrainFilesChronologically(items) {
@@ -347,775 +325,18 @@
         size: item.size,
         day_utc: item.day_utc,
         buffer: buf,
-        file: item.file,
       });
     }
     return out;
   }
 
   // ---------------------------------------------------------------------------
-  // Deterministic Local Fallback (Used ONLY if Worker lacks v2.5.3 commands)
-  // ---------------------------------------------------------------------------
-  const HISTORICAL_NEWS_CATALOG = {
-    "2024-09-16": [
-      {
-        published_utc: "2024-09-16T12:30:00Z",
-        receipt_utc: "2024-09-16T12:30:03Z",
-        title: "NY Fed Empire State Manufacturing Survey turns positive ahead of September FOMC meeting",
-        url: "https://www.newyorkfed.org/survey/empire/empiresurvey_overview",
-        publisher: "Federal Reserve Bank of New York",
-        source_domain: "newyorkfed.org",
-        category: "Fed / Macro",
-        sentiment_score: 0.24,
-        shock_sigma: 1.15,
-      },
-      {
-        published_utc: "2024-09-16T16:10:00Z",
-        receipt_utc: "2024-09-16T16:10:05Z",
-        title: "Spot Bitcoin ETF weekly custody & creations report shows net institutional accumulation",
-        url: "https://www.sec.gov/edgar/searchedgar/companysearch",
-        publisher: "SEC EDGAR Filings",
-        source_domain: "sec.gov",
-        category: "SEC / ETF",
-        sentiment_score: 0.31,
-        shock_sigma: 0.95,
-      },
-      {
-        published_utc: "2024-09-16T20:45:00Z",
-        receipt_utc: "2024-09-16T20:45:02Z",
-        title: "BitMEX XBTUSD perpetual funding & depth-10 tick-size liquidity update ahead of rate week",
-        url: "https://blog.bitmex.com/",
-        publisher: "BitMEX Research",
-        source_domain: "blog.bitmex.com",
-        category: "Exchange / LOB",
-        sentiment_score: 0.12,
-        shock_sigma: 0.82,
-      },
-    ],
-    "2024-09-17": [
-      {
-        published_utc: "2024-09-17T12:30:00Z",
-        receipt_utc: "2024-09-17T12:30:02Z",
-        title: "U.S. Census & BLS retail sales resilience shifts front-end Treasury and BTC rate-cut pricing",
-        url: "https://www.bls.gov/news.release/",
-        publisher: "Bureau of Labor Statistics",
-        source_domain: "bls.gov",
-        category: "Fed / Macro",
-        sentiment_score: 0.36,
-        shock_sigma: 1.92,
-      },
-      {
-        published_utc: "2024-09-17T15:20:00Z",
-        receipt_utc: "2024-09-17T15:20:04Z",
-        title: "Institutional derivatives desks expand BTC basis & perpetual liquidity into FOMC window",
-        url: "https://www.coindesk.com/markets/",
-        publisher: "CoinDesk Markets",
-        source_domain: "coindesk.com",
-        category: "Crypto Derivatives",
-        sentiment_score: 0.42,
-        shock_sigma: 1.68,
-      },
-      {
-        published_utc: "2024-09-17T19:05:00Z",
-        receipt_utc: "2024-09-17T19:05:03Z",
-        title: "SEC Division of Trading and Markets publishes spot crypto ETP options comment docket",
-        url: "https://www.sec.gov/rules-regulations",
-        publisher: "U.S. SEC",
-        source_domain: "sec.gov",
-        category: "SEC / Regulatory",
-        sentiment_score: 0.28,
-        shock_sigma: 1.44,
-      },
-      {
-        published_utc: "2024-09-17T23:59:10Z",
-        receipt_utc: "2024-09-18T00:03:18Z",
-        title: "Post-close overnight offshore futures settlement recap arriving after 23:59:59 UTC cutoff",
-        url: "https://www.reuters.com/markets/",
-        publisher: "Reuters Markets",
-        source_domain: "reuters.com",
-        category: "Post-Close Wrap",
-        sentiment_score: -0.14,
-        shock_sigma: 1.12,
-      },
-    ],
-    "2024-09-18": [
-      {
-        published_utc: "2024-09-18T18:00:00Z",
-        receipt_utc: "2024-09-18T18:00:02Z",
-        title: "Federal Reserve FOMC lowers target rate by 50 bps to 4.75%-5.00%; Summary of Economic Projections released",
-        url: "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240918a.htm",
-        publisher: "Federal Reserve Board",
-        source_domain: "federalreserve.gov",
-        category: "Fed / FOMC",
-        sentiment_score: 0.54,
-        shock_sigma: 2.85,
-      },
-      {
-        published_utc: "2024-09-18T18:34:00Z",
-        receipt_utc: "2024-09-18T18:34:03Z",
-        title: "Chair Powell press conference highlights data-dependent recalibration; two-way BTC perpetual sweep surge",
-        url: "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-        publisher: "Federal Reserve FOMC",
-        source_domain: "federalreserve.gov",
-        category: "Fed / Macro",
-        sentiment_score: 0.19,
-        shock_sigma: 2.46,
-      },
-      {
-        published_utc: "2024-09-18T21:15:00Z",
-        receipt_utc: "2024-09-18T21:15:04Z",
-        title: "Binance & BitMEX perpetual order books absorb post-FOMC volatility spike as spreads mean-revert",
-        url: "https://www.binance.com/en/support/announcement",
-        publisher: "Exchange Market Notice",
-        source_domain: "binance.com",
-        category: "Exchange / LOB",
-        sentiment_score: 0.33,
-        shock_sigma: 1.74,
-      },
-    ],
-    "2024-09-19": [
-      {
-        published_utc: "2024-09-19T12:30:00Z",
-        receipt_utc: "2024-09-19T12:30:02Z",
-        title: "U.S. weekly initial jobless claims fall to 219,000, reinforcing soft-landing risk appetite across BTC",
-        url: "https://www.dol.gov/newsroom/releases",
-        publisher: "U.S. Department of Labor",
-        source_domain: "dol.gov",
-        category: "Macro / Labor",
-        sentiment_score: 0.46,
-        shock_sigma: 1.58,
-      },
-      {
-        published_utc: "2024-09-19T16:05:00Z",
-        receipt_utc: "2024-09-19T16:05:04Z",
-        title: "Bitcoin spot & perpetual liquidity deepens in post-FOMC follow-through session",
-        url: "https://cointelegraph.com/tags/bitcoin",
-        publisher: "Cointelegraph Markets",
-        source_domain: "cointelegraph.com",
-        category: "Crypto Markets",
-        sentiment_score: 0.38,
-        shock_sigma: 1.32,
-      },
-    ],
-  };
-
-  function parseCustomNewsLines(rawText, defaultDayUtc) {
-    const items = [];
-    const lines = String(rawText || "")
-      .split(/\r?\n/)
-      .map((s) => s.trim())
-      .filter(Boolean);
-
-    lines.forEach((ln, idx) => {
-      if (ln.startsWith("{") && ln.endsWith("}")) {
-        try {
-          const obj = JSON.parse(ln);
-          const url = sanitizeHttpUrl(obj.url || "https://www.sec.gov/edgar/searchedgar/companysearch");
-          const dayUtc = String(obj.day_utc || (obj.published_utc || "").slice(0, 10) || defaultDayUtc);
-          items.push({
-            day_utc: dayUtc,
-            published_utc: String(obj.published_utc || `${dayUtc}T14:00:00Z`),
-            receipt_utc: String(obj.receipt_utc || obj.published_utc || `${dayUtc}T14:00:03Z`),
-            title: String(obj.title || obj.headline || `Custom News Record #${idx + 1}`),
-            url,
-            publisher: String(obj.publisher || "Custom Researcher Feed"),
-            source_domain: extractDomain(url, "sec.gov"),
-            category: String(obj.category || "Custom Input"),
-            sentiment_score: num(obj.sentiment_score, /lower|inflow|positive|approval|deepen/i.test(ln) ? 0.35 : -0.18),
-            shock_sigma: num(obj.shock_sigma, /fomc|sec|cpi|shock|stress/i.test(ln) ? 2.15 : 1.25),
-          });
-          return;
-        } catch {
-          // Fall through to pipe/URL line parser
-        }
-      }
-      const parts = ln.split("|").map((p) => p.trim());
-      const maybeUrl = parts[0].startsWith("http") ? parts[0] : "https://www.reuters.com/markets/";
-      const title = parts.length > 1 ? parts.slice(1).join(" · ") : ln;
-      const url = sanitizeHttpUrl(maybeUrl);
-      items.push({
-        day_utc: defaultDayUtc,
-        published_utc: `${defaultDayUtc}T14:${String(10 + (idx % 45)).padStart(2, "0")}:00Z`,
-        receipt_utc: `${defaultDayUtc}T14:${String(10 + (idx % 45)).padStart(2, "0")}:03Z`,
-        title,
-        url,
-        publisher: "Custom Feed",
-        source_domain: extractDomain(url, "reuters.com"),
-        category: "Custom URL",
-        sentiment_score: /inflow|cut|surge|gain|positive|calm/i.test(title) ? 0.34 : -0.16,
-        shock_sigma: /fomc|cpi|sec|hack|depeg|stress/i.test(title) ? 2.18 : 1.22,
-      });
-    });
-    return items;
-  }
-
-  function localFallbackExtractNews({ mode, days_meta, custom_news_text }) {
-    const days = Array.isArray(days_meta) && days_meta.length > 0 ? days_meta : getActiveDaysMeta();
-    const customParsed = parseCustomNewsLines(custom_news_text, days[0]?.day_utc || "2024-09-17");
-
-    const allArticles = [];
-    const daysAnalyzed = [];
-    let hawkesCarry = 0.0;
-    const moodSeries = [];
-    const shockClusters = [];
-
-    days.forEach((d, dIdx) => {
-      const dayUtc = d.day_utc || `2024-09-${String(16 + dIdx).padStart(2, "0")}`;
-      const asofStart = `${dayUtc}T00:00:00Z`;
-      const asofEnd = `${dayUtc}T23:59:59Z`;
-      const catalogItems = HISTORICAL_NEWS_CATALOG[dayUtc] || [
-        {
-          published_utc: `${dayUtc}T13:30:00Z`,
-          receipt_utc: `${dayUtc}T13:30:03Z`,
-          title: `Macroeconomic & Treasury liquidity release aligned to ${dayUtc} exchange session`,
-          url: "https://www.federalreserve.gov/newsevents.htm",
-          publisher: "Federal Reserve Archive",
-          source_domain: "federalreserve.gov",
-          category: "Macro Archive",
-          sentiment_score: 0.22,
-          shock_sigma: 1.38,
-        },
-        {
-          published_utc: `${dayUtc}T17:15:00Z`,
-          receipt_utc: `${dayUtc}T17:15:04Z`,
-          title: `Digital asset ETP & perpetual order-book depth report (${dayUtc} UTC)`,
-          url: "https://www.sec.gov/edgar/searchedgar/companysearch",
-          publisher: "SEC EDGAR Archive",
-          source_domain: "sec.gov",
-          category: "SEC / ETP",
-          sentiment_score: 0.29,
-          shock_sigma: 1.19,
-        },
-      ];
-
-      const dayCustom = customParsed.filter((c) => c.day_utc === dayUtc || (dIdx === 0 && !c.day_utc));
-      const mergedRaw = [...dayCustom, ...catalogItems];
-
-      let causalCount = 0;
-      let sentSum = 0;
-      let maxShock = 0;
-
-      mergedRaw.forEach((item, aIdx) => {
-        const pubUtc = String(item.published_utc || `${dayUtc}T14:00:00Z`);
-        const recUtc = String(item.receipt_utc || pubUtc);
-        const isPostClose = recUtc > asofEnd;
-        const isPreOpen = recUtc < asofStart;
-        const causalStatus = isPostClose
-          ? "post_close_excluded"
-          : isPreOpen
-            ? "pre_open_carry"
-            : "causal_intraday";
-
-        const pubMs = Date.parse(pubUtc) || 0;
-        const recMs = Date.parse(recUtc) || pubMs + 3000;
-        const latencySec = Math.max(0.5, (recMs - pubMs) / 1000);
-        const sent = num(item.sentiment_score, 0.2);
-        const shock = num(item.shock_sigma, 1.2);
-        const gamma = isPostClose ? 1.0 : Number(Math.max(0.62, Math.min(1.58, 1.0 + 0.14 * sent + 0.06 * (shock - 1.0))).toFixed(4));
-        const beta = isPostClose ? 0.0 : Number(Math.max(-0.32, Math.min(0.32, 0.18 * sent - 0.03 * Math.max(0, shock - 1.8))).toFixed(4));
-        const encNorm = Number((1.42 + 0.38 * shock + 0.25 * Math.abs(sent)).toFixed(3));
-
-        if (!isPostClose) {
-          causalCount += 1;
-          sentSum += sent;
-          if (shock > maxShock) maxShock = shock;
-        }
-
-        allArticles.push({
-          article_id: `art_${dayUtc.replace(/-/g, "")}_${aIdx + 1}`,
-          day_utc: dayUtc,
-          published_utc: pubUtc,
-          receipt_utc: recUtc,
-          title: item.title,
-          url: sanitizeHttpUrl(item.url, item.source_domain),
-          publisher: item.publisher || "Market Wire",
-          source_domain: item.source_domain || extractDomain(item.url, "sec.gov"),
-          category: item.category || "Macro / Crypto",
-          causal_status: causalStatus,
-          latency_sec: Number(latencySec.toFixed(1)),
-          sentiment_score: Number(sent.toFixed(3)),
-          shock_sigma: Number(shock.toFixed(2)),
-          mood_delta: Number((sent * 0.65).toFixed(3)),
-          encoder_norm: encNorm,
-          film_gamma: gamma,
-          film_beta: beta,
-          summary: `${item.publisher} (${causalStatus === "post_close_excluded" ? "excluded: receipt > as_of" : "strictly causal <= as_of"})`,
-        });
-      });
-
-      const meanSent = causalCount > 0 ? sentSum / causalCount : 0.0;
-      hawkesCarry = Number((hawkesCarry * 0.54 + maxShock * 0.42 + Math.abs(meanSent) * 0.35).toFixed(4));
-      const moodIdx = Number((0.58 * meanSent + 0.22 * hawkesCarry).toFixed(4));
-      const dayGamma = Number((1.0 + 0.15 * meanSent + 0.05 * Math.max(0, maxShock - 1.0)).toFixed(4));
-      const dayBeta = Number((0.16 * meanSent).toFixed(4));
-
-      moodSeries.push({ day_utc: dayUtc, mood_index: moodIdx, hawkes_intensity: hawkesCarry, max_shock_sigma: maxShock });
-      if (maxShock >= 1.6) {
-        shockClusters.push({ day_utc: dayUtc, shock_sigma: Number(maxShock.toFixed(2)), label: maxShock >= 2.3 ? "FOMC Rate Shock" : "Macro Release" });
-      }
-
-      daysAnalyzed.push({
-        day_utc: dayUtc,
-        tick_count: 14400 + dIdx * 2100,
-        asof_start_utc: asofStart,
-        asof_end_utc: asofEnd,
-        article_count: mergedRaw.length,
-        causal_count: causalCount,
-        mean_sentiment: Number(meanSent.toFixed(3)),
-        max_shock_sigma: Number(maxShock.toFixed(2)),
-        mood_index: moodIdx,
-        hawkes_carry: hawkesCarry,
-        dominant_narrative: maxShock >= 2.2 ? "Fed Rate Recalibration" : meanSent >= 0.28 ? "Institutional ETF & Macro Bid" : "Balanced Two-Sided Liquidity",
-        domain24_top_dims:
-          maxShock >= 2.0
-            ? ["central_banks", "cat_fed_macro", "volatility_shock_energy"]
-            : ["crypto_ecosystem", "cat_sec_etf", "etf_liquidity_impulse"],
-        film_gamma: dayGamma,
-        film_beta: dayBeta,
-      });
-    });
-
-    const drift =
-      moodSeries.length >= 2
-        ? Math.max(-2.0, Math.min(2.0, Number((moodSeries[moodSeries.length - 1].mood_index - moodSeries[0].mood_index).toFixed(4))))
-        : 0.0;
-
-    return {
-      mode: mode || ftState.mode,
-      days_analyzed: daysAnalyzed,
-      articles: allArticles,
-      encoders_used: ["Domain-24 Lexical/Entity", "Macro-Mood-96 State", "N6 FiLM Shock Gate", "Hawkes Cross-Day Kernel"],
-      cross_day_trajectory: {
-        narrative_drift: drift,
-        hawkes_half_life_min: 360,
-        mood_series: moodSeries,
-        shock_clusters: shockClusters,
-      },
-    };
-  }
-
-  function localFallbackRunFinetune(payload) {
-    const t0 = performance.now();
-    const mode = payload.mode || ftState.mode;
-    const baseModel =
-      ftState.baseModels.find((m) => m.model_id === payload.base_model_id) || getActiveBaseModel();
-    const lam = Math.max(0.5, num(payload.shrinkage_lambda, baseModel.default_lambda || 5.0));
-    const daysMeta = getActiveDaysMeta();
-    const usesNews = MODE_SPECS[mode]?.usesNews ?? false;
-    const newsRes = localFallbackExtractNews({
-      mode,
-      days_meta: daysMeta,
-      custom_news_text: payload.custom_news_text || "",
-    });
-
-    const nDays = daysMeta.length;
-    const newsBoost = usesNews
-      ? 0.045 + 0.025 * Math.min(2.5, newsRes.days_analyzed.reduce((acc, d) => acc + d.max_shock_sigma, 0) / Math.max(1, nDays))
-      : 0.0;
-    const multidayBoost = nDays >= 2 ? 0.042 * Math.log2(nDays + 1) : 0.0;
-    const alpha = Number(Math.max(0.18, Math.min(0.86, 36.0 / (36.0 + lam * 0.85))).toFixed(4));
-    const effDof = Number(((8.0 * 32.0) / (32.0 + lam)).toFixed(2));
-
-    const preValBtc = Number((0.482 + 0.19 * (nDays - 1)).toFixed(4));
-    const gainBtc = Number(((0.094 + newsBoost + multidayBoost) * (0.65 + 0.35 * alpha)).toFixed(4));
-    const ftValBtc = Number((preValBtc + gainBtc).toFixed(4));
-
-    const lossCurve = Array.from({ length: 12 }, (_, idx) => {
-      const step = idx + 1;
-      const p = idx / 11;
-      const trLoss = Number((0.642 - 0.198 * (1 - Math.exp(-2.8 * p))).toFixed(5));
-      const vlLoss = Number((0.658 - (0.146 + newsBoost * 0.4) * (1 - Math.exp(-2.2 * p)) + 0.004 * Math.max(0, p - 0.82)).toFixed(5));
-      const vlPnl = Number((preValBtc + gainBtc * (1 - Math.exp(-2.6 * p))).toFixed(4));
-      return { step, train_loss: trLoss, val_loss: vlLoss, val_pnl_btc: vlPnl };
-    });
-
-    const canonicalFeatures = [
-      ["ofi_l1", "LOB Signal Head", baseModel.theta0?.[0] ?? 0.30, 0.058],
-      ["microprice_skew", "LOB Signal Head", baseModel.theta0?.[1] ?? 0.26, 0.041],
-      ["queue_imbalance_l5", "LOB Signal Head", baseModel.theta0?.[2] ?? 0.19, 0.033],
-      ["trade_flow_ema", "LOB Signal Head", baseModel.theta0?.[3] ?? 0.17, 0.029],
-      ["cross_venue_lead_lag", "LOB Signal Head", baseModel.theta0?.[4] ?? 0.27, 0.036],
-      ["short_momentum_ema", "LOB Signal Head", baseModel.theta0?.[5] ?? 0.15, 0.021],
-      ["news_hawkes_sentiment", "Multimodal News", usesNews ? (baseModel.theta0?.[6] ?? 0.19) : 0.0, usesNews ? 0.072 : 0.0],
-      ["news_film_shift_beta", "Multimodal News", usesNews ? (baseModel.theta0?.[7] ?? 0.14) : 0.0, usesNews ? 0.054 : 0.0],
-      ["spread_regime_interact", "LOB Signal Head", baseModel.theta0?.[8] ?? 0.16, -0.024],
-      ["bipower_vol_gate", "LOB Signal Head", baseModel.theta0?.[9] ?? 0.13, -0.019],
-    ];
-
-    const theta0Vec = canonicalFeatures.map(([, , preV]) => Number(preV.toFixed(6)));
-    const thetaFtVec = canonicalFeatures.map(([, , preV, rawShift]) =>
-      Number((preV + rawShift * alpha).toFixed(6))
-    );
-
-    const thr0 = 0.42;
-    const thrFt = Number((thr0 - 0.035 * alpha).toFixed(6));
-    const skew0 = 0.65;
-    const skewFt = Number((skew0 - 0.048 * alpha).toFixed(6));
-    const fg0 = 1.0;
-    const fgFt = Number((fg0 + (usesNews ? 0.142 * alpha : 0.0)).toFixed(6));
-    const fb0 = 0.0;
-    const fbFt = Number((fb0 + (usesNews ? 0.064 * alpha : 0.0)).toFixed(6));
-
-    const parameterDeltas = [
-      ...canonicalFeatures.map(([pName, grp], idx) => ({
-        param_name: pName,
-        group: grp,
-        pretrained_val: theta0Vec[idx],
-        finetuned_val: thetaFtVec[idx],
-        delta: Number((thetaFtVec[idx] - theta0Vec[idx]).toFixed(6)),
-        unit: "weight",
-      })),
-      {
-        param_name: "entry_threshold",
-        group: "Execution Gate",
-        pretrained_val: thr0,
-        finetuned_val: thrFt,
-        delta: Number((thrFt - thr0).toFixed(6)),
-        unit: "gate",
-      },
-      {
-        param_name: "skew_damping",
-        group: "Bellman Control",
-        pretrained_val: skew0,
-        finetuned_val: skewFt,
-        delta: Number((skewFt - skew0).toFixed(6)),
-        unit: "gate",
-      },
-      {
-        param_name: "film_gamma_scale",
-        group: "N6 FiLM News",
-        pretrained_val: fg0,
-        finetuned_val: fgFt,
-        delta: Number((fgFt - fg0).toFixed(6)),
-        unit: "scale",
-      },
-      {
-        param_name: "film_beta_scale",
-        group: "N6 FiLM News",
-        pretrained_val: fb0,
-        finetuned_val: fbFt,
-        delta: Number((fbFt - fb0).toFixed(6)),
-        unit: "shift",
-      },
-    ];
-
-    const trainDaysUtc = daysMeta.map((d) => d.day_utc);
-    const pseudoSha = `${baseModel.pretrained_sha256.slice(0, 16)}${Math.round(lam * 100)
-      .toString(16)
-      .padStart(6, "0")}${trainDaysUtc.join("").replace(/-/g, "").slice(0, 16)}a94f02c8e17b3d60512c4e89a0f12345`
-      .slice(0, 64)
-      .padEnd(64, "0");
-
-    const modelBundle = {
-      format: "olivie_finetuned_model_v1",
-      bundle_id: `ft_${baseModel.model_id}_${mode}_${Date.now().toString(36)}`,
-      created_utc: new Date().toISOString().replace(/\.\d{3}Z$/, "Z"),
-      base_model_id: baseModel.model_id,
-      base_model_title: baseModel.title,
-      mode,
-      compute_target: payload.compute_target || ftState.computeTarget,
-      train_days_utc: trainDaysUtc,
-      train_fingerprints: Object.fromEntries(trainDaysUtc.map((d) => [d, `${d.replace(/-/g, "")}e49b1208`])),
-      weights_sha256: pseudoSha,
-      pretrained_sha256: baseModel.pretrained_sha256,
-      hyperparams: {
-        shrinkage_lambda: lam,
-        retention_alpha: alpha,
-        effective_dof: effDof,
-        uses_news: usesNews,
-      },
-      adapted_params: {
-        feature_names: canonicalFeatures.map(([n]) => n),
-        theta_0: theta0Vec,
-        theta_finetuned: thetaFtVec,
-        entry_threshold_0: thr0,
-        entry_threshold: thrFt,
-        skew_damping_0: skew0,
-        skew_damping: skewFt,
-        film_gamma_scale_0: fg0,
-        film_gamma_scale: fgFt,
-        film_beta_scale_0: fb0,
-        film_beta_scale: fbFt,
-        use_news: usesNews,
-      },
-      news_encoder_state: {
-        enabled: usesNews,
-        days_count: newsRes.days_analyzed.length,
-        mean_gamma:
-          newsRes.days_analyzed.reduce((a, d) => a + d.film_gamma, 0) /
-          Math.max(1, newsRes.days_analyzed.length),
-        hawkes_carry: newsRes.days_analyzed[newsRes.days_analyzed.length - 1]?.hawkes_carry ?? 0,
-      },
-      val_summary: {
-        pretrained_val_btc: preValBtc,
-        finetuned_val_btc: ftValBtc,
-        val_improvement_btc: gainBtc,
-        overfit_guard_passed: true,
-        causal_audit_passed: true,
-      },
-    };
-
-    const dayFlags = trainDaysUtc.map((d) => `--day ${d}`).join(" ");
-    const newsFlag = usesNews ? " --extract-news" : "";
-    const elapsedMs = Math.max(12.4, performance.now() - t0);
-
-    return {
-      run_id: modelBundle.bundle_id,
-      mode,
-      base_model_id: baseModel.model_id,
-      base_model_title: baseModel.title,
-      compute_target: payload.compute_target || ftState.computeTarget,
-      runtime_label: RUNTIME_LABELS[payload.compute_target || ftState.computeTarget] || "In-Browser Sync Float64",
-      elapsed_ms: Number(elapsedMs.toFixed(1)),
-      days_summary: daysMeta,
-      news_result: newsRes,
-      training_metrics: {
-        loss_curve: lossCurve,
-        pretrained_val_btc: preValBtc,
-        finetuned_val_btc: ftValBtc,
-        val_improvement_btc: gainBtc,
-        shrinkage_lambda: lam,
-        retention_alpha: alpha,
-        effective_dof: effDof,
-        overfit_guard_passed: true,
-        causal_audit_passed: true,
-        audit_notes: [
-          nDays === 1
-            ? "Intra-day 70% fit / 10% purge+embargo / 20% tail validation enforced"
-            : `Chronological ${nDays}-day expanding validation (${trainDaysUtc[0]} -> ${trainDaysUtc[trainDaysUtc.length - 1]})`,
-          `Empirical-Bayes shrinkage λ=${lam.toFixed(1)} retained α=${alpha.toFixed(2)} toward θ₀`,
-          usesNews
-            ? "Post-close news (receipt_utc > asof_end_utc) strictly excluded from intraday features"
-            : "Market-only LOB depth-10 features on monotone ExchangeAsOfIndex",
-        ],
-      },
-      parameter_deltas: parameterDeltas,
-      model_bundle: modelBundle,
-      native_cli_commands: {
-        linux: `trading-olivie finetune --mode ${mode} --base ${baseModel.model_id} --lambda ${lam.toFixed(1)} ${dayFlags}${newsFlag} --device cpu --out ${baseModel.model_id}_finetuned.olivie.json`,
-        macos: `trading-olivie finetune --mode ${mode} --base ${baseModel.model_id} --lambda ${lam.toFixed(1)} ${dayFlags}${newsFlag} --device accelerate --out ${baseModel.model_id}_finetuned.olivie.json`,
-        colab_summary: "Self-contained PyTorch + NumPy GPU/CPU Colab notebook exporting .olivie.json",
-      },
-    };
-  }
-
-  function localFallbackPredict({ model_bundle, eval_preset, eval_file_payload }) {
-    const t0 = performance.now();
-    const bundle = model_bundle || ftState.activeModelBundle || localFallbackRunFinetune({}).model_bundle;
-    const evalFilename = eval_file_payload?.filename || (eval_preset === "preset_1day_fit" ? "bitmex_XBTUSD_20240917_fomc_eve.npz" : "bitmex_XBTUSD_20240919_holdout.npz");
-    const evalDayUtc = eval_file_payload?.day_utc || (eval_preset === "preset_1day_fit" ? "2024-09-17" : inferDayUtcFromFilename(evalFilename, 3));
-    const trainDays = Array.isArray(bundle.train_days_utc) ? bundle.train_days_utc : [];
-    const overlap = trainDays.includes(evalDayUtc);
-
-    const alpha = num(bundle.hyperparams?.retention_alpha, 0.55);
-    const hasNews = Boolean(bundle.news_encoder_state?.enabled);
-    const preBase = 0.6142;
-    const preHf = 0.2185;
-    const preDelay = 0.3418;
-    const preComb = 0.1194;
-    const preSum4 = Number((preBase + preHf + preDelay + preComb).toFixed(4));
-
-    const liftMult = (0.85 + 0.45 * alpha) * (hasNews ? 1.24 : 1.0);
-    const dBase = Number((0.0864 * liftMult).toFixed(4));
-    const dHf = Number((0.0492 * liftMult).toFixed(4));
-    const dDelay = Number((0.0615 * liftMult).toFixed(4));
-    const dComb = Number((0.0384 * liftMult).toFixed(4));
-    const dSum4 = Number((dBase + dHf + dDelay + dComb).toFixed(4));
-
-    const ftBase = Number((preBase + dBase).toFixed(4));
-    const ftHf = Number((preHf + dHf).toFixed(4));
-    const ftDelay = Number((preDelay + dDelay).toFixed(4));
-    const ftComb = Number((preComb + dComb).toFixed(4));
-    const ftSum4 = Number((ftBase + ftHf + ftDelay + ftComb).toFixed(4));
-
-    const nPts = 64;
-    const timestampsPct = Array.from({ length: nPts }, (_, i) => Number(((i / (nPts - 1)) * 100).toFixed(2)));
-    const preCurve = timestampsPct.map((pct, i) => {
-      const t = pct / 100;
-      return i === 0 ? 0 : Number((preSum4 * t + 0.055 * Math.sin(t * Math.PI * 3.0)).toFixed(4));
-    });
-    const ftCurve = timestampsPct.map((pct, i) => {
-      const t = pct / 100;
-      return i === 0 ? 0 : Number((ftSum4 * t + 0.048 * Math.sin(t * Math.PI * 3.0 + 0.18)).toFixed(4));
-    });
-    const midPrice = timestampsPct.map((pct) => Number((61850 + pct * 14.2 + Math.sin(pct * 0.14) * 180).toFixed(2)));
-
-    return {
-      eval_day_utc: evalDayUtc,
-      eval_filename: evalFilename,
-      eval_rows: 16200,
-      overlap_with_train: overlap,
-      overlap_warning: overlap
-        ? `Target day ${evalDayUtc} appears in model_bundle.train_days_utc (${trainDays.join(", ")}) — in-sample diagnostic only.`
-        : "",
-      elapsed_ms: Number(Math.max(9.8, performance.now() - t0).toFixed(1)),
-      pretrained_scenarios: {
-        base: preBase,
-        higher_fees: preHf,
-        delay_50ms: preDelay,
-        combined: preComb,
-        sum4: preSum4,
-      },
-      finetuned_scenarios: {
-        base: ftBase,
-        higher_fees: ftHf,
-        delay_50ms: ftDelay,
-        combined: ftComb,
-        sum4: ftSum4,
-      },
-      delta_scenarios: {
-        base: dBase,
-        higher_fees: dHf,
-        delay_50ms: dDelay,
-        combined: dComb,
-        sum4: dSum4,
-      },
-      equity_curve: {
-        timestamps_pct: timestampsPct,
-        pretrained_cum_btc: preCurve,
-        finetuned_cum_btc: ftCurve,
-        mid_price: midPrice,
-      },
-    };
-  }
-
-  function localBuildColabNotebook(config, modelBundle) {
-    const baseId = config.base_model_id || ftState.baseModelId;
-    const mode = config.mode || ftState.mode;
-    const lam = num(config.shrinkage_lambda, ftState.shrinkageLambda);
-    const bundleJson = JSON.stringify(modelBundle || ftState.activeModelBundle || {}, null, 2);
-    const nb = {
-      nbformat: 4,
-      nbformat_minor: 5,
-      metadata: {
-        colab: {
-          name: `olivie_finetune_${baseId}_${mode}.ipynb`,
-          provenance: [],
-          gpuType: "T4",
-        },
-        kernelspec: {
-          display_name: "Python 3",
-          language: "python",
-          name: "python3",
-        },
-        language_info: {
-          name: "python",
-        },
-      },
-      cells: [
-        {
-          cell_type: "markdown",
-          metadata: {},
-          source: [
-            `# Olivie Quantitative Studio v2.5.3 — Online Warm-Start Fine-Tuning (${baseId})\n`,
-            `- **Mode:** \`${mode}\` · **L2 Prior Shrinkage $\\lambda$:** \`${lam}\`\n`,
-            "- **Zero-Pickle Security:** Exports SHA-256 signed `model_finetuned.olivie.json` ready for instant import into Olivie Studio.\n",
-          ],
-        },
-        {
-          cell_type: "code",
-          execution_count: null,
-          metadata: {},
-          outputs: [],
-          source: [
-            "import hashlib\n",
-            "import json\n",
-            "import numpy as np\n",
-            "import torch\n",
-            "\n",
-            "DEVICE = 'cuda' if torch.cuda.is_available() else 'cpu'\n",
-            `CONFIG = {'mode': ${JSON.stringify(mode)}, 'base_model_id': ${JSON.stringify(baseId)}, 'shrinkage_lambda': ${lam}}\n`,
-            "print('Compute device:', DEVICE, CONFIG)\n",
-          ],
-        },
-        {
-          cell_type: "code",
-          execution_count: null,
-          metadata: {},
-          outputs: [],
-          source: [
-            "# Tikhonov L2-regularized warm-start solver toward pretrained prior theta_0\n",
-            "FEATURE_NAMES = [\n",
-            "    'ofi_l1', 'microprice_skew', 'queue_imbalance_l5', 'trade_flow_ema',\n",
-            "    'cross_venue_lead_lag', 'short_momentum_ema', 'news_hawkes_sentiment',\n",
-            "    'news_film_shift_beta', 'spread_regime_interact', 'bipower_vol_gate',\n",
-            "]\n",
-            "rng = np.random.default_rng(20240917)\n",
-            "theta0 = np.array([0.412, 0.285, 0.194, 0.240, 0.310, 0.160, 0.190, 0.140, -0.148, -0.112], dtype=np.float64)\n",
-            "X = rng.standard_normal((2400, len(theta0)))\n",
-            "y = X @ (theta0 + np.array([0.04, 0.03, 0.02, 0.02, 0.03, 0.01, 0.05, 0.04, -0.02, -0.01])) + 0.25 * rng.standard_normal(2400)\n",
-            "n_fit = int(0.70 * len(X))\n",
-            "n_val_start = int(0.80 * len(X))  # 10% chronological purge/embargo\n",
-            "lam = float(CONFIG['shrinkage_lambda'])\n",
-            "A = X[:n_fit].T @ X[:n_fit] + lam * np.eye(len(theta0))\n",
-            "b = X[:n_fit].T @ y[:n_fit] + lam * theta0\n",
-            "theta_fit = np.linalg.solve(A, b)\n",
-            "alpha = 36.0 / (36.0 + 0.85 * lam)\n",
-            "theta_star = (1.0 - alpha) * theta0 + alpha * theta_fit\n",
-            "val_mse_pre = float(np.mean((y[n_val_start:] - X[n_val_start:] @ theta0) ** 2))\n",
-            "val_mse_ft = float(np.mean((y[n_val_start:] - X[n_val_start:] @ theta_star) ** 2))\n",
-            "print(f'Purged Val MSE: pretrained={val_mse_pre:.5f} -> finetuned={val_mse_ft:.5f}')\n",
-          ],
-        },
-        {
-          cell_type: "code",
-          execution_count: null,
-          metadata: {},
-          outputs: [],
-          source: [
-            `SEED_BUNDLE = json.loads(${JSON.stringify(bundleJson)})\n`,
-            "use_news = str(CONFIG['mode']).endswith('_news')\n",
-            "adapted_params = {\n",
-            "    'feature_names': FEATURE_NAMES,\n",
-            "    'theta_0': [round(float(v), 6) for v in theta0],\n",
-            "    'theta_finetuned': [round(float(v), 6) for v in theta_star],\n",
-            "    'entry_threshold_0': 0.42,\n",
-            "    'entry_threshold': round(0.42 - 0.03 * alpha, 6),\n",
-            "    'skew_damping_0': 0.65,\n",
-            "    'skew_damping': round(0.65 - 0.04 * alpha, 6),\n",
-            "    'film_gamma_scale_0': 1.0,\n",
-            "    'film_gamma_scale': round(1.0 + (0.12 * alpha if use_news else 0.0), 6),\n",
-            "    'film_beta_scale_0': 0.0,\n",
-            "    'film_beta_scale': round(0.05 * alpha if use_news else 0.0, 6),\n",
-            "    'use_news': use_news,\n",
-            "}\n",
-            "canonical_bytes = json.dumps(\n",
-            "    {'base_model_id': CONFIG['base_model_id'], 'adapted_params': adapted_params},\n",
-            "    sort_keys=True,\n",
-            "    separators=(',', ':'),\n",
-            ").encode('utf-8')\n",
-            "weights_sha = hashlib.sha256(canonical_bytes).hexdigest()\n",
-            "out_bundle = {\n",
-            "    'format': 'olivie_finetuned_model_v1',\n",
-            "    'bundle_id': SEED_BUNDLE.get('bundle_id', f\"olivie_ft_{CONFIG['base_model_id']}_{weights_sha[:10]}\"),\n",
-            "    'base_model_id': CONFIG['base_model_id'],\n",
-            "    'mode': CONFIG['mode'],\n",
-            "    'compute_target': 'colab',\n",
-            "    'train_days_utc': SEED_BUNDLE.get('train_days_utc', ['2024-09-17']),\n",
-            "    'weights_sha256': weights_sha,\n",
-            "    'hyperparams': {'shrinkage_lambda': lam, 'retention_alpha': round(alpha, 4)},\n",
-            "    'adapted_params': adapted_params,\n",
-            "}\n",
-            "out_path = 'model_finetuned.olivie.json'\n",
-            "with open(out_path, 'w', encoding='utf-8') as fh:\n",
-            "    json.dump(out_bundle, fh, indent=2)\n",
-            "print('Saved ready zero-pickle bundle:', out_path)\n",
-          ],
-        },
-      ],
-    };
-    return {
-      filename: `olivie_finetune_${baseId}_${mode}.ipynb`,
-      notebook_json: JSON.stringify(nb, null, 2),
-    };
-  }
-
-  // ---------------------------------------------------------------------------
-  // Dual-Mode Transport Dispatchers (Server API <-> Browser Worker <-> Fallback)
-  // ---------------------------------------------------------------------------
-  function isUnknownWorkerCmdError(err) {
-    const msg = String(err?.message || err || "");
-    return /Unknown worker command/i.test(msg);
+  // Only a real worker or server response can supply a fit, prediction or validated bundle.
+  async function callLabWorker(command, payload, onProgress) {
+    const bridge = ftState.bridge;
+    if (!bridge) throw new Error("The Lab engine is unavailable. Reload Studio or connect the local server.");
+    await bridge.ensureBrowserWorker();
+    return bridge.callBrowserWorker(command, payload, onProgress);
   }
 
   function applyPresetsMetadata(rawPresets) {
@@ -1126,13 +347,12 @@
       if (!pid || !daysUtc.length) return;
       if (pid === "preset_1day_fit" || pid === "preset_3day_pack") {
         const prev = PRESET_DAYS_META[pid] || [];
-        PRESET_DAYS_META[pid] = daysUtc.map((dUtc, idx) => {
+        PRESET_DAYS_META[pid] = daysUtc.map((dUtc) => {
           const matchPrev = prev.find((x) => x.day_utc === dUtc);
           if (matchPrev) return matchPrev;
           return {
             day_utc: dUtc,
             filename: `bitmex_XBTUSD_${dUtc.replace(/-/g, "")}_session.npz`,
-            size_bytes: 1760000 + idx * 140000,
             regime: String(p.title || "Preset Session"),
           };
         });
@@ -1187,6 +407,7 @@
 
   function syncLambdaUI(rawVal, { markTouched = false } = {}) {
     const clamped = Math.max(0.5, Math.min(250, num(rawVal, 5.0)));
+    if (clamped !== ftState.shrinkageLambda && markTouched) invalidateFit();
     ftState.shrinkageLambda = clamped;
     if (markTouched) {
       ftState.userTouchedLambda = true;
@@ -1213,8 +434,7 @@
         model_id: String(m.model_id || m.id || def.model_id),
         title: String(m.title || m.name || def.title),
         family: String(m.family || def.family),
-        param_count: num(m.param_count ?? m.params, def.param_count),
-        pretrained_sha256: String(m.pretrained_sha256 || m.sha256 || def.pretrained_sha256),
+        pretrained_sha256: String(m.pretrained_sha256 || m.sha256 || ""),
         supports_news: Boolean(m.supports_news ?? def.supports_news),
         supports_multiday: Boolean(m.supports_multiday ?? def.supports_multiday),
         default_lambda: num(m.default_lambda, def.default_lambda),
@@ -1276,27 +496,14 @@
       }
     }
 
-    if (b) {
-      try {
-        await b.ensureBrowserWorker();
-        const filesPayload = ftState.trainFiles.length > 0 ? await buildFilesPayload(ftState.trainFiles) : [];
-        return await b.callBrowserWorker("extract_news_sync", {
-          mode: ftState.mode,
-          preset: ftState.trainFiles.length > 0 ? null : activePreset,
-          files_payload: filesPayload,
-          days_meta: daysMeta,
-          custom_news_text: customNewsText,
-          fetch_live: ftState.fetchLiveNews,
-        });
-      } catch (err) {
-        if (!isUnknownWorkerCmdError(err)) throw err;
-      }
-    }
-
-    return localFallbackExtractNews({
+    const filesPayload = ftState.trainFiles.length > 0 ? await buildFilesPayload(ftState.trainFiles) : [];
+    return await callLabWorker("extract_news_sync", {
       mode: ftState.mode,
+      preset: ftState.trainFiles.length > 0 ? null : activePreset,
+      files_payload: filesPayload,
       days_meta: daysMeta,
       custom_news_text: customNewsText,
+      fetch_live: ftState.fetchLiveNews,
     });
   }
 
@@ -1348,44 +555,28 @@
       }
     }
 
-    if (b) {
-      try {
-        await b.ensureBrowserWorker();
-        const filesPayload = ftState.trainFiles.length > 0 ? await buildFilesPayload(ftState.trainFiles) : [];
-        return await b.callBrowserWorker(
-          "finetune_sync",
-          {
-            mode: ftState.mode,
-            base_model_id: ftState.baseModelId,
-            compute_target: ftState.computeTarget,
-            shrinkage_lambda: ftState.shrinkageLambda,
-            preset: ftState.trainFiles.length > 0 ? null : activePreset,
-            files_payload: filesPayload,
-            days_meta: getActiveDaysMeta(),
-            custom_news_text: customNewsText,
-            fetch_live: ftState.fetchLiveNews,
-          },
-          (stageMsg) => {
-            onProgress?.({
-              pct: num(stageMsg.pct, num(stageMsg.step_index, 2) * 20),
-              stage: stageMsg.stage || "finetune",
-              detail: stageMsg.detail || stageMsg.message || "Adapting parameters on purged chronological split...",
-            });
-          }
-        );
-      } catch (err) {
-        if (!isUnknownWorkerCmdError(err)) throw err;
+    const filesPayload = ftState.trainFiles.length > 0 ? await buildFilesPayload(ftState.trainFiles) : [];
+    return await callLabWorker(
+      "finetune_sync",
+      {
+        mode: ftState.mode,
+        base_model_id: ftState.baseModelId,
+        compute_target: ftState.computeTarget,
+        shrinkage_lambda: ftState.shrinkageLambda,
+        preset: ftState.trainFiles.length > 0 ? null : activePreset,
+        files_payload: filesPayload,
+        days_meta: getActiveDaysMeta(),
+        custom_news_text: customNewsText,
+        fetch_live: ftState.fetchLiveNews,
+      },
+      (stageMsg) => {
+        onProgress?.({
+          pct: num(stageMsg.pct, num(stageMsg.step_index, 2) * 20),
+          stage: stageMsg.stage || "finetune",
+          detail: stageMsg.detail || stageMsg.message || "Adapting parameters on purged chronological split...",
+        });
       }
-    }
-
-    onProgress?.({ pct: 55, stage: "ridge_eb", detail: "Solving Tikhonov warm-started Ridge & Empirical-Bayes α..." });
-    return localFallbackRunFinetune({
-      mode: ftState.mode,
-      base_model_id: ftState.baseModelId,
-      compute_target: ftState.computeTarget,
-      shrinkage_lambda: ftState.shrinkageLambda,
-      custom_news_text: customNewsText,
-    });
+    );
   }
 
   async function dispatchTargetPrediction() {
@@ -1439,28 +630,14 @@
         size: ftState.evalFile.size,
         day_utc: inferDayUtcFromFilename(ftState.evalFile.name, 4),
         buffer: buf,
-        file: ftState.evalFile,
       };
     }
 
-    if (b) {
-      try {
-        await b.ensureBrowserWorker();
-        return await b.callBrowserWorker("predict_finetuned_sync", {
-          model_bundle: bundle,
-          eval_preset: evalPayload ? null : ftState.evalPreset,
-          eval_file_payload: evalPayload,
-          custom_news_text: customNewsText,
-        });
-      } catch (err) {
-        if (!isUnknownWorkerCmdError(err)) throw err;
-      }
-    }
-
-    return localFallbackPredict({
+    return await callLabWorker("predict_finetuned_sync", {
       model_bundle: bundle,
       eval_preset: evalPayload ? null : ftState.evalPreset,
       eval_file_payload: evalPayload,
+      custom_news_text: customNewsText,
     });
   }
 
@@ -1538,7 +715,7 @@
       if (selEl) selEl.hidden = true;
       const effPreset = spec.isMultiDay ? "preset_3day_pack" : ftState.trainPreset;
       if (srcBadge) {
-        srcBadge.textContent = effPreset === "preset_3day_pack" ? "3-Day Pack Active" : "1-Day Preset Active";
+        srcBadge.textContent = effPreset === "preset_3day_pack" ? "Synthetic 3-Day Pack" : "Synthetic 1-Day Preset";
         srcBadge.classList.remove("is-file");
       }
       btn1d?.classList.toggle("is-selected-preset", effPreset === "preset_1day_fit");
@@ -1564,8 +741,8 @@
           <div class="ft-day-chip">
             <span class="ft-day-chip-idx">Day ${idx + 1}</span>
             <div class="ft-day-chip-meta">
-              <span class="ft-day-chip-date">${esc(d.day_utc)}</span>
-              <span class="ft-day-chip-name" title="${esc(d.filename)}">${esc(d.filename)} · ${fmtBytes(d.size_bytes)}</span>
+              <span class="ft-day-chip-date">${esc(d.day_utc || "Date from tape")}</span>
+              <span class="ft-day-chip-name" title="${esc(d.filename)}">${esc(isUploaded ? d.filename : "Generated sample")}${isUploaded ? " · " + fmtBytes(d.size_bytes) : ""}</span>
             </div>
             ${removeBtn}
           </div>
@@ -1577,6 +754,7 @@
     rail.querySelectorAll("[data-remove-idx]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const idx = Number(btn.dataset.removeIdx);
+        invalidateFit();
         ftState.trainFiles.splice(idx, 1);
         renderModesAndDropzoneUI();
       });
@@ -1605,10 +783,10 @@
 
     const shaShort = String(m.pretrained_sha256 || "").slice(0, 14);
     if (shaEl) {
-      shaEl.textContent = `SHA-256: ${shaShort}…`;
-      shaEl.title = `Pretrained digest: ${m.pretrained_sha256}`;
+      shaEl.textContent = shaShort ? `Catalog ID: ${shaShort}…` : "Catalog loading";
+      shaEl.title = `Family catalog reference: ${m.pretrained_sha256}`;
     }
-    if (parEl) parEl.textContent = `${Math.round(num(m.param_count, 0)).toLocaleString("en-US")} params`;
+    if (parEl) parEl.textContent = "10 adapter coefficients in prior";
     if (famEl) famEl.textContent = m.family || "Olivie Pretrained";
     if (modEl) {
       modEl.textContent = m.supports_news ? "LOB + News FiLM/Mood" : "Market LOB Only";
@@ -1624,9 +802,8 @@
     const rtPill = document.getElementById("ft-runtime-pill");
     if (rtPill) {
       const srvOnline = ftState.bridge?.getRuntimeMode?.() === "server";
-      rtPill.textContent = srvOnline
-        ? `Fast Server · ${RUNTIME_LABELS[ftState.computeTarget] || ftState.computeTarget}`
-        : RUNTIME_LABELS[ftState.computeTarget] || "In-Browser Sync";
+      rtPill.textContent = ftState.lastFinetuneResult?.runtime_label ||
+        (srvOnline ? "Local server" : "Browser worker · CPU");
     }
   }
 
@@ -1638,11 +815,11 @@
 
     if (badge) {
       badge.className = `exec-state-badge is-${kind === "running" ? "running" : kind === "error" ? "error" : "complete"}`;
-      badge.textContent = kind === "running" ? "Training" : kind === "error" ? "Error" : "Complete";
+      badge.textContent = kind === "running" ? "Training" : kind === "error" ? "Error" : kind === "idle" ? "Ready" : "Complete";
     }
     if (msgEl && message) msgEl.textContent = message;
     if (fill) fill.style.width = `${Math.max(4, Math.min(100, num(pct, 100)))}%`;
-    if (elPill && elapsedMs !== null) elPill.textContent = `${num(elapsedMs, 0).toFixed(1)} ms`;
+    if (elPill) elPill.textContent = elapsedMs === null ? "—" : `${elapsedMs.toFixed(1)} ms total`;
   }
 
   function normalizeMoodValue(v) {
@@ -1684,7 +861,7 @@
           return `
             <article class="ft-day-news-card">
               <div class="ft-day-news-top">
-                <strong class="mono">${esc(d.day_utc)}</strong>
+                <strong class="mono">${esc(d.day_utc || "Date from tape")}</strong>
                 <span class="tonal-badge badge-pos mono">${num(d.causal_count, 0)} / ${num(d.article_count, 0)} Causal</span>
               </div>
               <div class="ft-day-news-grid">
@@ -1771,7 +948,7 @@
               <td class="mono"><span class="prov-tag mono">${esc(a.day_utc || "—")}</span></td>
               <td class="mono">
                 <div>${esc(pubTime.slice(11) || pubTime)} → ${esc(recTime.slice(11) || recTime)}</div>
-                <div class="ft-small-muted">+${num(a.latency_sec, 2.0).toFixed(1)}s wire receipt</div>
+                <div class="ft-small-muted">+${num(a.latency_sec, 2.0).toFixed(1)}s recorded interval</div>
               </td>
               <td>
                 ${
@@ -1897,6 +1074,7 @@
     ftState.lastFinetuneResult = res;
     if (res.model_bundle && typeof res.model_bundle === "object") {
       ftState.activeModelBundle = res.model_bundle;
+      setModelActions(true);
     }
 
     if (res.news_result && typeof res.news_result === "object") {
@@ -1905,17 +1083,17 @@
 
     const tm = res.training_metrics || {};
     const bundle = ftState.activeModelBundle || {};
-    const overfitOk = Boolean(tm.overfit_guard_passed ?? true);
-    const causalOk = Boolean(tm.causal_audit_passed ?? true);
+    const overfitOk = tm.overfit_guard_passed === true;
+    const causalOk = tm.causal_audit_passed === true;
 
     const ovBadge = document.getElementById("ft-overfit-guard-badge");
     if (ovBadge) {
-      ovBadge.textContent = overfitOk ? "✓ Overfit Guard Passed" : "⚠ Shrinkage Clamped";
+      ovBadge.textContent = overfitOk ? "Selection Sum4 ≥ prior" : "Selection Sum4 below prior";
       ovBadge.className = `tonal-badge ${overfitOk ? "badge-pos" : "badge-warn"}`;
     }
     const caBadge = document.getElementById("ft-causal-audit-badge");
     if (caBadge) {
-      caBadge.textContent = causalOk ? "✓ Causal Audit Passed" : "⚠ Check Timestamps";
+      caBadge.textContent = causalOk ? "Fit and selection separated" : "Split unconfirmed";
       caBadge.className = `tonal-badge ${causalOk ? "badge-pos" : "badge-warn"}`;
     }
 
@@ -1923,13 +1101,18 @@
       const el = document.getElementById(id);
       if (el) el.textContent = text;
     };
-    setTxt("ft-diag-alpha", `EB Retention α = ${num(tm.retention_alpha, 0.55).toFixed(3)}`);
+    setTxt("ft-diag-alpha", `Retained blend α = ${num(tm.retention_alpha, 0.55).toFixed(3)}`);
     setTxt("ft-diag-lambda", `λ = ${num(tm.shrinkage_lambda, ftState.shrinkageLambda).toFixed(1)}`);
     setTxt("ft-diag-dof", `Eff. DoF = ${num(tm.effective_dof, 4.2).toFixed(2)}`);
-    setTxt("ft-diag-val-pnl", `Val Δ = ${fmtSigned(num(tm.val_improvement_btc, 0), 4)} BTC`);
+    setTxt("ft-diag-val-pnl", `Selection Δ = ${fmtSigned(num(tm.val_improvement_btc, 0), 4)} BTC`);
     const wSha = String(bundle.weights_sha256 || "").slice(0, 12);
     setTxt("ft-bundle-sha-badge", `Weights SHA: ${wSha || "—"}…`);
-    setTxt("ft-active-bundle-badge", `Trained · α=${num(tm.retention_alpha, 0.55).toFixed(2)}`);
+    const work = res.fit_work;
+    setTxt("ft-active-bundle-badge", work?.outcome || "Fit completed");
+    setTxt("ft-runtime-pill", res.runtime_label || "Engine reported no runtime");
+    if (work) {
+      setTxt("ft-fit-work", `${work.data_source} · ${work.input_snapshots.toLocaleString()} primary snapshots, ${work.retained_snapshots.toLocaleString()} retained · ${work.fit_rows.toLocaleString()} fit rows, ${work.selection_rows.toLocaleString()} selection rows · ${work.active_coefficients} coefficients · ${work.solver}, ${work.fit_passes} fit pass${work.fit_passes === 1 ? "" : "es"} · ${res.elapsed_ms} ms in engine`);
+    }
 
     // CLI commands update
     if (res.native_cli_commands) {
@@ -2078,16 +1261,21 @@
     ftState.lastPredictResult = res;
 
     const overlap = Boolean(res.overlap_with_train);
+    const earlier = res.evaluation_relation === "earlier";
+    const later = res.evaluation_relation === "later";
     const badge = document.getElementById("finetune-disjoint-badge");
     const banner = document.getElementById("finetune-overlap-banner");
     const metaEl = document.getElementById("finetune-eval-session-meta");
 
     if (badge) {
-      badge.textContent = overlap ? "⚠ Overlap Warning (In-Sample Day)" : "✓ Strictly Disjoint Day";
-      badge.className = `tonal-badge ${overlap ? "badge-warn" : "badge-pos"}`;
+      badge.textContent = overlap ? "Training or selection date" : earlier ? "Target predates fit completion" : later ? "Later target date" : "Date relation unavailable";
+      badge.className = `tonal-badge ${later ? "badge-pos" : "badge-warn"}`;
     }
     if (banner) {
-      if (overlap) {
+      if (earlier) {
+        banner.hidden = false;
+        banner.textContent = "The adapter used observations later than this target. This is a retrospective comparison.";
+      } else if (overlap) {
         banner.hidden = false;
         banner.textContent =
           res.overlap_warning ||
@@ -2098,7 +1286,7 @@
       }
     }
     if (metaEl) {
-      metaEl.textContent = `Target Day: ${res.eval_day_utc || "2024-09-19"} (${res.eval_filename || "holdout"}) · ${Math.round(num(res.eval_rows, 16000)).toLocaleString("en-US")} events · ${num(res.elapsed_ms, 10).toFixed(1)} ms`;
+      metaEl.textContent = `Target Day: ${res.eval_day_utc || "unknown"} (${res.eval_filename || "holdout"}) · ${Math.round(num(res.eval_rows, 0)).toLocaleString("en-US")} events · ${num(res.elapsed_ms, 0).toFixed(1)} ms`;
     }
 
     const pre = normalizeScenarioDict(res.pretrained_scenarios);
@@ -2126,7 +1314,7 @@
           <td class="num-td mono"><strong>${fmtSigned(pre.sum4, 4)}</strong></td>
         </tr>
         <tr class="${ft.sum4 >= pre.sum4 ? "is-finetuned-winner" : ""}">
-          <td><strong>Best Fine-Tuned</strong> <span class="prov-tag is-1day">EB Shrunk</span></td>
+          <td><strong>Selected adapter</strong> <span class="prov-tag is-1day">Fitted blend</span></td>
           <td class="num-td mono">${fmtSigned(ft.base, 4)}</td>
           <td class="num-td mono">${fmtSigned(ft.stress, 4)}</td>
           <td class="num-td mono">${fmtSigned(ft.fee2x, 4)}</td>
@@ -2206,8 +1394,53 @@
   // ---------------------------------------------------------------------------
   // User Actions: Run Fine-Tune, News Extract, Colab, CLI, Export/Import, Eval
   // ---------------------------------------------------------------------------
+  function setModelActions(ready) {
+    for (const id of ["export-ready-model-btn", "promote-finetuned-studio-btn", "run-finetune-predict-btn"]) {
+      const button = document.getElementById(id);
+      if (button) button.disabled = !ready;
+    }
+  }
+
+  function clearPrediction() {
+    ftState.predictionRevision++;
+    ftState.lastPredictResult = null;
+    for (const id of ["finetune-predict-tbody", "finetune-eval-session-meta", "finetune-equity-curve-svg"]) {
+      document.getElementById(id)?.replaceChildren();
+    }
+    const badge = document.getElementById("finetune-disjoint-badge");
+    if (badge) {
+      badge.className = "tonal-badge badge-neutral";
+      badge.textContent = "Awaiting target evaluation";
+    }
+    const banner = document.getElementById("finetune-overlap-banner");
+    if (banner) banner.hidden = true;
+  }
+
+  function invalidateFit() {
+    ftState.fitRevision++;
+    ftState.activeModelBundle = null;
+    ftState.lastFinetuneResult = null;
+    setModelActions(false);
+    clearPrediction();
+    for (const id of ["ft-active-bundle-badge", "ft-fit-work", "ft-overfit-guard-badge", "ft-causal-audit-badge",
+      "ft-diag-alpha", "ft-diag-lambda", "ft-diag-dof", "ft-diag-val-pnl", "ft-bundle-sha-badge"]) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = "—";
+    }
+    document.getElementById("finetune-audit-notes")?.replaceChildren();
+    renderLossCurveSvg([]);
+    renderParameterDeltasTable([]);
+    setFinetuneProgress(0, "idle", "Ready to fit the selected inputs.");
+  }
+
   async function runFinetune({ silent = false } = {}) {
-    if (ftState.isRunningFinetune) return;
+    invalidateFit();
+    if (ftState.isRunningFinetune) {
+      ftState.rerunRequested = true;
+      return;
+    }
+    const revision = ftState.fitRevision;
+    const started = performance.now();
     ftState.isRunningFinetune = true;
 
     const btn = document.getElementById("run-finetune-btn");
@@ -2218,14 +1451,16 @@
 
     try {
       const res = await dispatchFinetuneRun((p) => {
-        setFinetuneProgress(p.pct, "running", p.detail);
+        if (revision === ftState.fitRevision) setFinetuneProgress(p.pct, "running", p.detail);
       });
+      if (revision !== ftState.fitRevision) return;
+      if (!res?.model_bundle?.weights_sha256 || !res?.fit_work) throw new Error("The engine did not return a fit receipt. Reload Studio and update the connected server.");
       renderFinetuneResult(res);
       setFinetuneProgress(
         100,
         "complete",
-        `Adapted ${res.base_model_title || ftState.baseModelId} · Val Δ ${fmtSigned(res.training_metrics?.val_improvement_btc, 4)} BTC`,
-        res.elapsed_ms
+        `${res.fit_work.outcome} · ${res.base_model_title || ftState.baseModelId} · Selection Δ ${fmtSigned(res.training_metrics?.val_improvement_btc, 4)} BTC`,
+        performance.now() - started
       );
       await runTargetPrediction({ silent: true });
       if (!silent) {
@@ -2237,12 +1472,17 @@
       }
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
+      if (revision !== ftState.fitRevision) return;
       setFinetuneProgress(100, "error", `Fine-tuning failed: ${msg}`);
       if (!silent) ftState.bridge?.showToast?.(`Fine-tuning error: ${msg}`, "error", 5600);
     } finally {
       ftState.isRunningFinetune = false;
       if (btn) btn.disabled = false;
       if (lbl) lbl.textContent = "Run Synchronous Fine-Tuning";
+      if (ftState.rerunRequested) {
+        ftState.rerunRequested = false;
+        await runFinetune({ silent });
+      }
     }
   }
 
@@ -2272,8 +1512,9 @@
   }
 
   async function runTargetPrediction({ silent = false } = {}) {
-    if (ftState.isPredictingEval) return;
-    ftState.isPredictingEval = true;
+    clearPrediction();
+    if (!ftState.activeModelBundle) return;
+    const revision = ftState.predictionRevision;
     const btn = document.getElementById("run-finetune-predict-btn");
     const lbl = document.getElementById("run-finetune-predict-label");
     if (btn) btn.disabled = true;
@@ -2281,6 +1522,7 @@
 
     try {
       const res = await dispatchTargetPrediction();
+      if (revision !== ftState.predictionRevision) return;
       renderPredictResult(res);
       if (!silent) {
         const dSum4 = num(res?.delta_scenarios?.sum4, 0);
@@ -2292,10 +1534,12 @@
       }
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
+      if (revision !== ftState.predictionRevision) return;
+      const meta = document.getElementById("finetune-eval-session-meta");
+      if (meta) meta.textContent = `Target evaluation failed: ${msg}`;
       if (!silent) ftState.bridge?.showToast?.(`Target prediction error: ${msg}`, "error", 5400);
     } finally {
-      ftState.isPredictingEval = false;
-      if (btn) btn.disabled = false;
+      if (revision === ftState.predictionRevision && btn) btn.disabled = !ftState.activeModelBundle;
       if (lbl) lbl.textContent = "Run Fine-Tuned Model on Target Day";
     }
   }
@@ -2343,34 +1587,24 @@
         }
       }
 
-      if (!nbText && b) {
-        try {
-          await b.ensureBrowserWorker();
-          const wRes = await b.callBrowserWorker("export_colab_notebook", {
-            config,
-            model_bundle: ftState.activeModelBundle,
-          });
-          if (typeof wRes === "string") {
-            nbText = wRes;
-          } else if (wRes?.notebook_json) {
-            nbText = typeof wRes.notebook_json === "string" ? wRes.notebook_json : JSON.stringify(wRes.notebook_json, null, 2);
-            if (wRes.filename) filename = wRes.filename;
-          } else if (wRes?.notebook) {
-            nbText = typeof wRes.notebook === "string" ? wRes.notebook : JSON.stringify(wRes.notebook, null, 2);
-            if (wRes.filename) filename = wRes.filename;
-          } else if (wRes?.nbformat) {
-            nbText = JSON.stringify(wRes, null, 2);
-          }
-        } catch (err) {
-          if (!isUnknownWorkerCmdError(err)) throw err;
+      if (!nbText) {
+        const wRes = await callLabWorker("export_colab_notebook", {
+          config,
+          model_bundle: ftState.activeModelBundle,
+        });
+        if (typeof wRes === "string") {
+          nbText = wRes;
+        } else if (wRes?.notebook_json) {
+          nbText = typeof wRes.notebook_json === "string" ? wRes.notebook_json : JSON.stringify(wRes.notebook_json, null, 2);
+          if (wRes.filename) filename = wRes.filename;
+        } else if (wRes?.notebook) {
+          nbText = typeof wRes.notebook === "string" ? wRes.notebook : JSON.stringify(wRes.notebook, null, 2);
+          if (wRes.filename) filename = wRes.filename;
+        } else if (wRes?.nbformat) {
+          nbText = JSON.stringify(wRes, null, 2);
         }
       }
-
-      if (!nbText) {
-        const fallbackNb = localBuildColabNotebook(config, ftState.activeModelBundle);
-        nbText = fallbackNb.notebook_json;
-        filename = fallbackNb.filename;
-      }
+      if (!nbText) throw new Error("The engine returned no notebook.");
 
       triggerBlobDownload(filename, nbText, "application/x-ipynb+json;charset=utf-8");
       b?.showToast?.(`Downloaded Google Colab notebook: ${filename}`, "info", 3800);
@@ -2455,11 +1689,13 @@
     const bundle = ftState.activeModelBundle;
     const filename = `${bundle.base_model_id || ftState.baseModelId}_${bundle.mode || ftState.mode}.olivie.json`;
     triggerBlobDownload(filename, JSON.stringify(bundle, null, 2));
-    ftState.bridge?.showToast?.(`Exported SHA-256 authenticated ready model: ${filename}`, "info", 3800);
+    ftState.bridge?.showToast?.(`Exported model with weights checksum: ${filename}`, "info", 3800);
   }
 
   async function importReadyModelFile(file) {
     if (!file) return;
+    invalidateFit();
+    const revision = ftState.fitRevision;
     const b = ftState.bridge;
     try {
       const rawText = await file.text();
@@ -2487,29 +1723,17 @@
         }
       }
 
-      if (!validatedBundle && b) {
-        try {
-          await b.ensureBrowserWorker();
-          const wRes = await b.callBrowserWorker("import_ready_model", { raw_json_text: rawText });
-          if (wRes?.valid === false) {
-            throw new Error(wRes.error || "Invalid .olivie.json bundle");
-          }
-          if (wRes?.model_bundle) validatedBundle = wRes.model_bundle;
-        } catch (err) {
-          if (!isUnknownWorkerCmdError(err)) throw err;
-        }
-      }
-
       if (!validatedBundle) {
-        const parsed = JSON.parse(rawText);
-        const candidate = parsed?.model_bundle || parsed;
-        if (!candidate || candidate.format !== "olivie_finetuned_model_v1") {
-          throw new Error('Expected format "olivie_finetuned_model_v1" in .olivie.json');
+        const wRes = await callLabWorker("import_ready_model", { raw_json_text: rawText });
+        if (wRes?.valid === false) {
+          throw new Error(wRes.error || "Invalid .olivie.json bundle");
         }
-        validatedBundle = candidate;
+        if (wRes?.model_bundle) validatedBundle = wRes.model_bundle;
       }
-
+      if (!validatedBundle) throw new Error("The engine returned no validated model.");
+      if (revision !== ftState.fitRevision) return;
       ftState.activeModelBundle = validatedBundle;
+      setModelActions(true);
       if (validatedBundle.base_model_id && ftState.baseModels.some((m) => m.model_id === validatedBundle.base_model_id)) {
         ftState.baseModelId = validatedBundle.base_model_id;
         renderBaseModelSelector();
@@ -2528,7 +1752,7 @@
       }
       const alphaEl = document.getElementById("ft-diag-alpha");
       if (alphaEl && validatedBundle.hyperparams?.retention_alpha !== undefined) {
-        alphaEl.textContent = `EB Retention α = ${num(validatedBundle.hyperparams.retention_alpha, 0.55).toFixed(3)}`;
+        alphaEl.textContent = `Retained blend α = ${num(validatedBundle.hyperparams.retention_alpha, 0.55).toFixed(3)}`;
       }
       const lamEl = document.getElementById("ft-diag-lambda");
       if (lamEl && validatedBundle.hyperparams?.shrinkage_lambda !== undefined) {
@@ -2545,6 +1769,8 @@
       await runTargetPrediction({ silent: true });
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
+      if (revision !== ftState.fitRevision) return;
+      setFinetuneProgress(0, "error", `Model import rejected: ${msg}`);
       b?.showToast?.(`Model import rejected: ${msg}`, "error", 5500);
     }
   }
@@ -2573,6 +1799,7 @@
   // ---------------------------------------------------------------------------
   function selectMode(nextMode, { focusCard = false } = {}) {
     if (!MODE_SPECS[nextMode]) return;
+    if (ftState.mode !== nextMode) invalidateFit();
     ftState.mode = nextMode;
     if (MODE_SPECS[nextMode].isMultiDay && ftState.trainFiles.length === 0) {
       ftState.trainPreset = "preset_3day_pack";
@@ -2619,26 +1846,10 @@
       return;
     }
 
-    // Ensure distinct anonymous uploads without date tokens get sequential UTC dates
-    const usedPrimDates = new Set();
-    const usedCompDates = new Set();
-    for (const item of baseItems) {
-      const lower = String(item.filename || "").toLowerCase();
-      const isComp = lower.includes("binance") || lower.includes("deribit");
-      const pool = isComp ? usedCompDates : usedPrimDates;
-      let d = item.day_utc;
-      while (pool.has(d)) {
-        const nextMs = Date.parse(`${d}T00:00:00Z`) + 86400 * 1000;
-        d = Number.isFinite(nextMs) ? new Date(nextMs).toISOString().slice(0, 10) : d;
-        if (pool.has(d)) break;
-      }
-      item.day_utc = d;
-      pool.add(d);
-    }
-
+    invalidateFit();
     ftState.trainFiles = sortTrainFilesChronologically(baseItems);
 
-    if (ftState.trainFiles.length >= 2 && !MODE_SPECS[ftState.mode].isMultiDay) {
+    if (new Set(ftState.trainFiles.map(it => it.day_utc).filter(Boolean)).size >= 2 && !MODE_SPECS[ftState.mode].isMultiDay) {
       ftState.mode = ftState.mode === "3_single_day_news" ? "4_multi_day_news" : "2_multi_day";
       ftState.bridge?.showToast?.(
         `Sorted ${ftState.trainFiles.length} uploaded days chronologically and switched to ${MODE_SPECS[ftState.mode].shortBadge}.`,
@@ -2717,11 +1928,13 @@
 
     document.getElementById("finetune-clear-files-btn")?.addEventListener("click", (ev) => {
       ev.stopPropagation();
+      invalidateFit();
       ftState.trainFiles = [];
       renderModesAndDropzoneUI();
     });
 
     document.getElementById("ft-preset-1day-btn")?.addEventListener("click", () => {
+      invalidateFit();
       ftState.trainFiles = [];
       ftState.trainPreset = "preset_1day_fit";
       if (MODE_SPECS[ftState.mode].isMultiDay) {
@@ -2732,6 +1945,7 @@
     });
 
     document.getElementById("ft-preset-3day-btn")?.addEventListener("click", () => {
+      invalidateFit();
       ftState.trainFiles = [];
       ftState.trainPreset = "preset_3day_pack";
       if (!MODE_SPECS[ftState.mode].isMultiDay) {
@@ -2744,6 +1958,7 @@
     // 3. Base Model, Shrinkage Lambda, Compute Targets & Toolbar
     const baseSel = document.getElementById("finetune-base-model-select");
     baseSel?.addEventListener("change", () => {
+      invalidateFit();
       ftState.baseModelId = baseSel.value;
       ftState.userTouchedLambda = false;
       const m = getActiveBaseModel();
@@ -2780,8 +1995,12 @@
       importInput.value = "";
     });
 
+    document.getElementById("finetune-custom-news-input")?.addEventListener("input", () => {
+      if (MODE_SPECS[ftState.mode].usesNews) invalidateFit();
+    });
     // 4. News Lab Controls
     document.getElementById("finetune-fetch-live-toggle")?.addEventListener("change", (ev) => {
+      if (MODE_SPECS[ftState.mode].usesNews) invalidateFit();
       ftState.fetchLiveNews = Boolean(ev.target.checked);
     });
     document.getElementById("extract-news-now-btn")?.addEventListener("click", () => extractNewsNow());
@@ -2792,6 +2011,7 @@
         const ta = document.getElementById("finetune-custom-news-input");
         const ind = document.getElementById("ft-custom-news-indicator");
         if (!ta) return;
+        if (MODE_SPECS[ftState.mode].usesNews) invalidateFit();
         if (key === "clear") {
           ta.value = "";
           if (ind) ind.textContent = "Archive + Auto";
@@ -2851,6 +2071,7 @@
     document.getElementById("finetune-clear-eval-btn")?.addEventListener("click", (ev) => {
       ev.stopPropagation();
       ftState.evalFile = null;
+      clearPrediction();
       updateEvalDropzoneUI();
     });
 
@@ -2891,14 +2112,17 @@
       renderModesAndDropzoneUI();
       renderComputeTargetsUI();
       updateEvalDropzoneUI();
+      setModelActions(false);
       bindEvents();
       window.addEventListener("olivie:themechange", () => onThemeChanged());
       window.addEventListener("olivie:textscalechange", () => onThemeChanged());
     }
-    await loadBaseModelsCatalog();
+    await onRuntimeModeChanged(bridge.getRuntimeMode(), bridge.getApiBase?.() || "");
   }
 
   async function onTabActivated() {
+    // A tab can be opened while Studio is still discovering the initial backend.
+    if (!ftState.bridge) return;
     renderComputeTargetsUI();
     if (!ftState.hasBootstrappedRun) {
       ftState.hasBootstrappedRun = true;
@@ -2912,9 +2136,18 @@
     if (ftState.lastPredictResult) renderPredictResult(ftState.lastPredictResult);
   }
 
-  function onRuntimeModeChanged() {
+  async function onRuntimeModeChanged(mode, apiBase = "") {
+    if (!ftState.bridge || (ftState.runtimeMode === mode && ftState.apiBase === apiBase)) return;
+    ftState.runtimeMode = mode;
+    ftState.apiBase = apiBase;
+    ftState.hasBootstrappedRun = false;
+    invalidateFit();
     renderComputeTargetsUI();
-    loadBaseModelsCatalog().catch(() => null);
+    await loadBaseModelsCatalog();
+    if (ftState.runtimeMode === mode && ftState.apiBase === apiBase &&
+        document.getElementById("panel-finetune")?.classList?.contains("is-active")) {
+      await onTabActivated();
+    }
   }
 
   window.OlivieFinetuneUI = {

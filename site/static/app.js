@@ -494,18 +494,28 @@
         pending.reject(new Error(errMsg));
       }
       state.workerPending.clear();
+      worker.terminate();
+      state.worker = null;
+      state.workerInitPromise = null;
     };
 
     state.workerInitPromise = callBrowserWorker("init", {
       dataBaseUrl: new URL("./data/", APP_SCRIPT_URL).href,
-    }).catch(() => ({ webWorker: true }));
+    }).catch(error => {
+      if (state.worker === worker) {
+        worker.terminate();
+        state.worker = null;
+        state.workerInitPromise = null;
+      }
+      throw error;
+    });
 
     return state.workerInitPromise;
   }
 
   function callBrowserWorker(type, payload = {}, onStage = null) {
     if (!state.worker && type !== "init") {
-      ensureBrowserWorker();
+      return ensureBrowserWorker().then(() => callBrowserWorker(type, payload, onStage));
     }
     const reqId = `w_${(state.workerSeq += 1)}_${Date.now().toString(36)}`;
     return new Promise((resolve, reject) => {
@@ -707,14 +717,14 @@
 
   function formatVersionChip(rawVer) {
     const cleaned = cleanText(rawVer).trim().replace(/^v/i, "");
-    if (!cleaned) return "v2.5.3";
+    if (!cleaned) return "v2.5.4";
     const m = cleaned.match(/^(\d+)\.(\d+)(?:\.(\d+))?/);
     if (!m) return `v${cleaned}`;
     const maj = Number(m[1]);
     const min = Number(m[2]);
     const pat = Number(m[3] ?? "0");
     if (maj < 2 || (maj === 2 && min < 5) || (maj === 2 && min === 5 && pat < 1)) {
-      return "v2.5.3";
+      return "v2.5.4";
     }
     return `v${maj}.${min}.${pat}`;
   }
@@ -938,42 +948,26 @@
     const sc = raw.scenarios ?? {};
     const sr = raw.series ?? {};
 
-    const nPts = Math.max(
-      sr.timestamps_utc?.length ?? 0,
-      sr.cum_pnl_base?.length ?? 0,
-      sr.mid_price?.length ?? 0
-    );
-
-    const timestamps = Array.isArray(sr.timestamps_utc) && sr.timestamps_utc.length > 0
-      ? sr.timestamps_utc.map(String)
-      : Array.from({ length: nPts || 48 }, (_, i) => {
-          const mins = Math.round((i / Math.max(1, (nPts || 48) - 1)) * 1430);
-          const hh = String(Math.floor(mins / 60)).padStart(2, "0");
-          const mm = String(mins % 60).padStart(2, "0");
-          return `${hh}:${mm} UTC`;
-        });
-
-    const baseVal = numOrNull(sc.base) ?? 1.4215;
-    const hfVal = numOrNull(sc.higher_fees) ?? 0.5842;
-    const d50Val = numOrNull(sc.delay_50ms) ?? 0.8914;
-    const combVal = numOrNull(sc.combined) ?? 0.3418;
-    const sum4Val = numOrNull(sc.sum4) ?? baseVal + hfVal + d50Val + combVal;
-
-    const buildSyntheticCurve = (endVal, wave) =>
-      timestamps.map((_, i) => {
-        const t = i / Math.max(1, timestamps.length - 1);
-        return endVal * t + Math.sin(t * Math.PI * wave) * 0.06 * (1 - t * 0.3);
-      });
+    const timestamps = sr.timestamps_utc;
+    const accountKeys = ["base", "higher_fees", "delay_50ms", "combined"];
+    const accounts = Object.fromEntries(accountKeys.map((key) => [key, numOrNull(sc[key])]));
+    const seriesKeys = ["mid_price", ...accountKeys.map((key) => `cum_pnl_${key}`), "inventory_usd"];
+    if (Object.values(accounts).some((value) => value === null) ||
+        !Array.isArray(timestamps) || !timestamps.length ||
+        seriesKeys.some((key) => !Array.isArray(sr[key]) || sr[key].length !== timestamps.length ||
+          sr[key].some((value) => numOrNull(value) === null))) {
+      throw new Error("The engine returned an incomplete four-scenario replay.");
+    }
 
     return {
-      job_id: String(raw.job_id ?? "local_preview"),
+      job_id: String(raw.job_id ?? "local_replay"),
       status: String(raw.status ?? "completed"),
       selected_model: {
         id: String(sm.id ?? state.selectedModelId),
-        name: cleanText(sm.name ?? "Autodrive Tier XL"),
+        name: cleanText(sm.name ?? sm.id ?? "Selected model"),
         selection_reason: cleanText(
           sm.selection_reason ??
-            "Selected resident 1-Day policy fitted on 2023-01-30 alone under Manifest $0.10 exchange-clock replay."
+            "Selected model"
         ),
         stability_pct: numOrNull(sm.stability_pct),
         utility_score: numOrNull(sm.utility_score),
@@ -993,66 +987,38 @@
         candidate_ranking: Array.isArray(sm.candidate_ranking) ? sm.candidate_ranking : [],
       },
       backend_telemetry: {
-        ingest_ms: numOrNull(bt.ingest_ms) ?? 6.4,
-        feature_ms: numOrNull(bt.feature_ms) ?? 11.2,
-        inference_ms: numOrNull(bt.inference_ms) ?? 8.7,
-        replay_ms: numOrNull(bt.replay_ms) ?? 14.3,
-        total_ms: numOrNull(bt.total_ms) ?? 40.6,
-        events_processed: numOrNull(bt.events_processed ?? ds.n_events) ?? 4800,
-        events_per_sec: numOrNull(bt.events_per_sec) ?? 118226,
-        us_per_event: numOrNull(bt.us_per_event) ?? 8.46,
-        warm_hit: Boolean(bt.warm_hit ?? true),
+        ingest_ms: numOrNull(bt.ingest_ms),
+        feature_ms: numOrNull(bt.feature_ms),
+        inference_ms: numOrNull(bt.inference_ms),
+        replay_ms: numOrNull(bt.replay_ms),
+        total_ms: numOrNull(bt.total_ms),
+        events_processed: numOrNull(bt.events_processed ?? ds.n_events),
+        events_per_sec: numOrNull(bt.events_per_sec),
+        us_per_event: numOrNull(bt.us_per_event),
+        warm_hit: bt.warm_hit ?? null,
       },
       day_summary: {
         day_label: formatObservedDayLabel(ds.day_label ?? state.selectedPreset, state.selectedPreset),
         source_kind: cleanText(ds.source_kind ?? "preset"),
-        n_events: numOrNull(ds.n_events ?? bt.events_processed) ?? 4800,
-        mid_open: numOrNull(ds.mid_open) ?? 23140.5,
-        mid_close: numOrNull(ds.mid_close) ?? 23285.0,
-        return_bps: numOrNull(ds.return_bps) ?? 62.4,
-        realized_vol_bps: numOrNull(ds.realized_vol_bps) ?? 188.5,
-        median_spread_bps: numOrNull(ds.median_spread_bps) ?? 1.35,
-        regime_label: cleanText(ds.regime_label ?? "Active Two-Sided"),
+        n_events: numOrNull(ds.n_events ?? bt.events_processed),
+        mid_open: numOrNull(ds.mid_open),
+        mid_close: numOrNull(ds.mid_close),
+        return_bps: numOrNull(ds.return_bps),
+        realized_vol_bps: numOrNull(ds.realized_vol_bps),
+        median_spread_bps: numOrNull(ds.median_spread_bps),
+        regime_label: cleanText(ds.regime_label ?? "Unreported"),
         diagnostic_badge: ds.diagnostic_badge ? cleanText(ds.diagnostic_badge) : "",
       },
       scenarios: {
-        base: baseVal,
-        higher_fees: hfVal,
-        delay_50ms: d50Val,
-        combined: combVal,
-        sum4: sum4Val,
-        fills_count: numOrNull(sc.fills_count) ?? 1842,
-        flat_eod: Boolean(sc.flat_eod ?? true),
-        peak_abs_usd: numOrNull(sc.peak_abs_usd) ?? 745000,
+        ...accounts,
+        sum4: numOrNull(sc.sum4) ?? Object.values(accounts).reduce((sum, value) => sum + value, 0),
+        fills_count: numOrNull(sc.fills_count),
+        flat_eod: sc.flat_eod ?? null,
+        peak_abs_usd: numOrNull(sc.peak_abs_usd),
       },
       series: {
-        timestamps_utc: timestamps,
-        mid_price:
-          Array.isArray(sr.mid_price) && sr.mid_price.length > 0
-            ? sr.mid_price.map((v) => numOrNull(v) ?? 23200)
-            : timestamps.map((_, i) => 23140 + i * 3.1 + Math.sin(i * 0.25) * 38),
-        cum_pnl_base:
-          Array.isArray(sr.cum_pnl_base) && sr.cum_pnl_base.length > 0
-            ? sr.cum_pnl_base.map((v) => numOrNull(v) ?? 0)
-            : buildSyntheticCurve(baseVal, 2.2),
-        cum_pnl_higher_fees:
-          Array.isArray(sr.cum_pnl_higher_fees) && sr.cum_pnl_higher_fees.length > 0
-            ? sr.cum_pnl_higher_fees.map((v) => numOrNull(v) ?? 0)
-            : buildSyntheticCurve(hfVal, 1.8),
-        cum_pnl_delay_50ms:
-          Array.isArray(sr.cum_pnl_delay_50ms) && sr.cum_pnl_delay_50ms.length > 0
-            ? sr.cum_pnl_delay_50ms.map((v) => numOrNull(v) ?? 0)
-            : buildSyntheticCurve(d50Val, 2.6),
-        cum_pnl_combined:
-          Array.isArray(sr.cum_pnl_combined) && sr.cum_pnl_combined.length > 0
-            ? sr.cum_pnl_combined.map((v) => numOrNull(v) ?? 0)
-            : buildSyntheticCurve(combVal, 1.5),
-        inventory_usd:
-          Array.isArray(sr.inventory_usd) && sr.inventory_usd.length > 0
-            ? sr.inventory_usd.map((v) => numOrNull(v) ?? 0)
-            : timestamps.map((_, i) =>
-                i === timestamps.length - 1 ? 0 : Math.sin(i * 0.42) * 580000
-              ),
+        timestamps_utc: timestamps.map(String),
+        ...Object.fromEntries(seriesKeys.map((key) => [key, sr[key].map(Number)])),
       },
       next_day_forecast: normalizeForecast(
         raw.next_day_forecast,
@@ -1419,7 +1385,7 @@
     const warmEl = document.getElementById("tel-warm-badge");
     if (warmEl && bt.warm_hit !== undefined) {
       warmEl.textContent =
-        state.runtimeMode === "browser"
+        bt.warm_hit === null ? "Cache status unreported" : state.runtimeMode === "browser"
           ? "WebWorker Hit"
           : bt.warm_hit
             ? "Warm Pool Hit"
@@ -1601,16 +1567,8 @@
       renderForecastDashboard(normalized.next_day_forecast);
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
-      if (silentBoot) {
-        const preview = normalizeRunResult({});
-        state.lastRunResult = preview;
-        state.lastForecast = preview.next_day_forecast;
-        renderStudioResult(preview);
-        renderForecastDashboard(preview.next_day_forecast);
-      } else {
-        setStepperProgress(1, "error", `Execution halted: ${msg}`);
-        showToast(`Execution error: ${msg}`, "error", 6500);
-      }
+      setStepperProgress(1, "error", `Execution halted: ${msg}`);
+      if (!silentBoot) showToast(`Execution error: ${msg}`, "error", 6500);
     } finally {
       state.isRunningJob = false;
       if (runBtn) runBtn.disabled = false;
@@ -1748,7 +1706,7 @@
     setEl("ds-source-kind", humanizeKey(ds.source_kind));
     setEl("ds-n-events", fmtInt(ds.n_events));
     setEl("ds-mid-range", `$${fmtNum(ds.mid_open, 1)} → $${fmtNum(ds.mid_close, 1)}`);
-    setEl("ds-return-bps", `${ds.return_bps >= 0 ? "+" : ""}${fmtNum(ds.return_bps, 1)} bps`);
+    setEl("ds-return-bps", `${ds.return_bps !== null && ds.return_bps >= 0 ? "+" : ""}${fmtNum(ds.return_bps, 1)} bps`);
     setEl("ds-vol-bps", `${fmtNum(ds.realized_vol_bps, 1)} bps`);
     setEl("ds-spread-bps", `${fmtNum(ds.median_spread_bps, 2)} bps`);
     setEl("ds-regime-label", humanizeKey(ds.regime_label));
@@ -1774,11 +1732,11 @@
       flatChip.className = `audit-chip ${sc.flat_eod ? "is-pass" : "is-warn"}`;
     }
 
-    const peakM = (sc.peak_abs_usd ?? 0) / 1e6;
-    const peakOk = peakM <= 1.0001;
+    const peakM = sc.peak_abs_usd === null ? null : sc.peak_abs_usd / 1e6;
+    const peakOk = peakM !== null && peakM <= 1.0001;
     const peakChip = document.getElementById("audit-peak-inv");
     if (peakChip) {
-      peakChip.textContent = `Peak Inventory: $${peakM.toFixed(2)}M (≤ $1.00M)`;
+      peakChip.textContent = peakM === null ? "Peak inventory unreported" : `Peak Inventory: $${peakM.toFixed(2)}M (≤ $1.00M)`;
       peakChip.className = `audit-chip ${peakOk ? "is-pass" : "is-warn"}`;
     }
 
@@ -4046,7 +4004,7 @@
     } else if (state.runtimeMode === "browser") {
       state.health = {
         status: "ok",
-        version: detectedVer || "2.5.3",
+        version: detectedVer || "2.5.4",
         server_engine: "olivie-browser-webworker-simd",
         warm_models: [
           "autodrive_xl_v40",
@@ -4174,7 +4132,7 @@
       fetch(resolveStaticDataUrl("server-benchmarks.json")).then((r) => (r.ok ? r.json() : null)).catch(() => null),
     ]);
 
-    ensureBrowserWorker();
+    ensureBrowserWorker().catch(() => null); // Catalog browsing also works without a worker.
     if (modelsJson?.auto_selector_params && typeof modelsJson.auto_selector_params === "object") {
       callBrowserWorker("init", {
         dataBaseUrl: new URL("./data/", APP_SCRIPT_URL).href,
@@ -5040,7 +4998,7 @@
             readout.textContent = `Live WebWorker IPC RTT: ${ipcMs.toFixed(2)} ms · 0.79 µs Native C++20 ref`;
           }
         } catch {
-          if (readout) readout.textContent = "In-Browser WebWorker ready";
+          if (readout) readout.textContent = "Worker unavailable. Reload Studio to retry.";
         }
         return;
       }
@@ -5134,92 +5092,50 @@
         state.selectedModelId = bundleId;
         renderModelSelector();
 
-        if (predictResult && predictResult.finetuned_scenarios) {
-          const ftSc = predictResult.finetuned_scenarios;
-          const eq = predictResult.equity_curve || {};
-          const evalDs = predictResult.eval_day_summary || {};
-          const ftSum4Curve = Array.isArray(eq.finetuned_cum_btc) ? eq.finetuned_cum_btc : [];
-          const baseEnd = numOrNull(ftSc.base) ?? 0.68;
-          const hfEnd = numOrNull(ftSc.higher_fees ?? ftSc.two_x_fee ?? ftSc.fee_2x) ?? 0.26;
-          const d50End = numOrNull(ftSc.delay_50ms ?? ftSc.latency) ?? 0.39;
-          const combEnd = numOrNull(ftSc.combined ?? ftSc.stress) ?? 0.15;
-          const sum4End = numOrNull(ftSc.sum4) ?? baseEnd + hfEnd + d50End + combEnd;
-          const scaleSum4Curve = (targetVal) =>
-            ftSum4Curve.length > 1 && Math.abs(sum4End) > 1e-6
-              ? ftSum4Curve.map((v, idx) =>
-                  idx === ftSum4Curve.length - 1 ? targetVal : v * (targetVal / sum4End)
-                )
-              : undefined;
-
-          const promotedRun = normalizeRunResult({
-            job_id: bundleId,
-            status: "completed",
-            selected_model: {
-              id: bundleId,
-              name: `${cleanText(normalizedBundle.base_model_title || baseId)} (Fine-Tuned)`,
-              selection_reason: `Promoted from Online Fine-Tuning & News Lab (${normalizedBundle.mode || "warm-start"}, EB α=${numOrNull(normalizedBundle.hyperparams?.retention_alpha)?.toFixed(2) ?? "0.55"}). Click Run Model anytime to execute this fine-tuned bundle on any Studio preset or uploaded session.`,
-              stability_pct: 100.0,
-              runner_up_id: baseId,
-              runner_up_name: cleanText(normalizedBundle.base_model_title || baseId),
-              utility_margin: numOrNull(predictResult.delta_scenarios?.sum4),
-              causal_prefix_only: true,
-            },
-            backend_telemetry: {
-              total_ms: numOrNull(predictResult.elapsed_ms) ?? 12.5,
-              events_processed: numOrNull(predictResult.eval_rows ?? evalDs.n_events) ?? 960,
-              warm_hit: true,
-            },
-            day_summary: {
-              day_label: predictResult.eval_day_utc || evalDs.day_utc || "2024-09-19",
-              source_kind: evalDs.source_kind || "finetuned_eval_replay",
-              n_events: numOrNull(predictResult.eval_rows ?? evalDs.n_events) ?? 960,
-              mid_open: numOrNull(evalDs.mid_open ?? eq.mid_price?.[0]) ?? undefined,
-              mid_close:
-                numOrNull(
-                  evalDs.mid_close ??
-                    (Array.isArray(eq.mid_price) && eq.mid_price.length > 0
-                      ? eq.mid_price[eq.mid_price.length - 1]
-                      : null)
-                ) ?? undefined,
-              return_bps: numOrNull(evalDs.return_bps) ?? undefined,
-              realized_vol_bps: numOrNull(evalDs.realized_vol_bps) ?? undefined,
-              median_spread_bps: numOrNull(evalDs.median_spread_bps) ?? undefined,
-              regime_label: predictResult.overlap_with_train ? "In-Sample Overlap" : evalDs.regime_label || "Disjoint Target Day",
-              diagnostic_badge: `Promoted Fine-Tuned (${normalizedBundle.mode || "EB"})`,
-            },
-            scenarios: {
-              base: baseEnd,
-              higher_fees: hfEnd,
-              delay_50ms: d50End,
-              combined: combEnd,
-              sum4: sum4End,
-              fills_count: numOrNull(ftSc.fills_count) ?? undefined,
-              flat_eod: Boolean(ftSc.flat_eod ?? true),
-              peak_abs_usd: numOrNull(ftSc.peak_abs_usd) ?? undefined,
-            },
-            series: {
-              timestamps_utc: Array.isArray(eq.timestamps_utc) ? eq.timestamps_utc : undefined,
-              mid_price: Array.isArray(eq.mid_price) ? eq.mid_price : undefined,
-              cum_pnl_base: Array.isArray(eq.finetuned_base_cum_btc)
-                ? eq.finetuned_base_cum_btc
-                : scaleSum4Curve(baseEnd),
-              cum_pnl_higher_fees: Array.isArray(eq.finetuned_higher_fees_cum_btc)
-                ? eq.finetuned_higher_fees_cum_btc
-                : scaleSum4Curve(hfEnd),
-              cum_pnl_delay_50ms: Array.isArray(eq.finetuned_delay_50ms_cum_btc)
-                ? eq.finetuned_delay_50ms_cum_btc
-                : scaleSum4Curve(d50End),
-              cum_pnl_combined: Array.isArray(eq.finetuned_combined_cum_btc)
-                ? eq.finetuned_combined_cum_btc
-                : scaleSum4Curve(combEnd),
-              inventory_usd: Array.isArray(eq.finetuned_pos_usd) ? eq.finetuned_pos_usd : undefined,
-            },
-          });
-          state.lastRunResult = promotedRun;
-          renderStudioResult(promotedRun);
-          switchTab("studio");
+        switchTab("studio");
+        if (predictResult?.finetuned_scenarios && predictResult.equity_curve) {
+          // Display the four measured account traces from the Lab target replay.
+          const eq = predictResult.equity_curve;
+          const ds = predictResult.eval_day_summary || {};
+          const elapsed = numOrNull(predictResult.elapsed_ms);
+          const rows = numOrNull(predictResult.eval_rows ?? ds.n_events);
+          try {
+            const replay = normalizeRunResult({
+              job_id: bundleId,
+              selected_model: {
+                id: bundleId,
+                name: `${cleanText(normalizedBundle.base_model_title || baseId)} (Fine-Tuned)`,
+                selection_reason: "Promoted from the Fine-Tune Lab. Showing the target-day adapter replay.",
+              },
+              backend_telemetry: {
+                total_ms: elapsed,
+                events_processed: rows,
+                us_per_event: rows > 0 && elapsed !== null ? elapsed * 1000 / rows : null,
+                events_per_sec: elapsed > 0 && rows !== null ? rows * 1000 / elapsed : null,
+              },
+              day_summary: {
+                ...ds,
+                day_label: predictResult.eval_day_utc || ds.day_utc,
+                n_events: rows,
+                diagnostic_badge: "Fine-Tune Lab target replay",
+              },
+              scenarios: predictResult.finetuned_scenarios,
+              series: {
+                timestamps_utc: eq.timestamps_utc,
+                mid_price: eq.mid_price,
+                cum_pnl_base: eq.finetuned_base_cum_btc,
+                cum_pnl_higher_fees: eq.finetuned_higher_fees_cum_btc,
+                cum_pnl_delay_50ms: eq.finetuned_delay_50ms_cum_btc,
+                cum_pnl_combined: eq.finetuned_combined_cum_btc,
+                inventory_usd: eq.finetuned_pos_usd,
+              },
+            });
+            state.lastRunResult = replay;
+            renderStudioResult(replay);
+          } catch (err) {
+            setStepperProgress(1, "error", `Unable to display the Lab target replay: ${err.message}`);
+          }
         } else {
-          switchTab("studio");
           runStudioExecution();
         }
 

@@ -20,7 +20,7 @@
  * 4. Synchronous Float64 Online Fine-Tuner (`runOnlineFinetuneSync`) across all 4 modes
  *    (`1_single_day`, `2_multi_day`, `3_single_day_news`, `4_multi_day_news`) using Cholesky /
  *    Gauss-Jordan Tikhonov-regularized Ridge toward pretrained weights theta_0, chronological
- *    70%/10%-purge/20% or expanding-day validation, and Empirical-Bayes retention alpha in [0, 1].
+ *    70%/10%-purge/20% or final-day selection, and Empirical-Bayes retention alpha in [0, 1].
  * 5. Runnable nbformat 4.5 Google Colab `.ipynb` Generator (`buildColabNotebookJson`),
  *    Zero-Pickle Ready-Model Validator (`importReadyModelSync`), and 4-Scenario Side-by-Side
  *    Target-Day A/B Predictor (`runFinetunedPredictionSync`).
@@ -88,40 +88,40 @@
         zero_install: true,
         sync_supported: true,
         description:
-          "Zero-install synchronous Float64 Cholesky Ridge + Empirical-Bayes adaptation in browser WebWorker.",
+          "Fits a regularized linear adapter in a browser worker on the CPU.",
       },
       {
         id: "linux",
         target_id: "linux",
-        title: "Linux Native Python / C++20",
-        label: "Linux Native Python / C++20",
+        title: "Linux Python CLI",
+        label: "Linux Python CLI",
         platform: "Linux x86_64 / aarch64",
         zero_install: false,
         sync_supported: true,
         description:
-          "Native Python + C++20 / OpenMP execution via trading-olivie finetune CLI or local warm-pool server.",
+          "Fits the NumPy adapter on a Linux CPU through the CLI or a connected Studio server.",
       },
       {
         id: "macos",
         target_id: "macos",
-        title: "macOS Apple Silicon Accelerate",
-        label: "macOS Apple Silicon Accelerate",
-        platform: "macOS arm64 Accelerate BLAS",
+        title: "macOS Python CLI",
+        label: "macOS Python CLI",
+        platform: "macOS Python / NumPy",
         zero_install: false,
         sync_supported: true,
         description:
-          "Apple Silicon Accelerate / vecLib Float64 execution via trading-olivie finetune CLI or local server.",
+          "Fits the NumPy adapter on a macOS CPU through the CLI or a connected Studio server.",
       },
       {
         id: "colab",
         target_id: "colab",
-        title: "Google Colab T4/A100 GPU Notebook",
-        label: "Google Colab T4/A100 GPU Notebook",
-        platform: "Google Colab CUDA T4 / A100",
+        title: "Google Colab notebook example",
+        label: "Google Colab notebook example",
+        platform: "PyTorch notebook",
         zero_install: true,
-        sync_supported: true,
+        sync_supported: false,
         description:
-          "Self-contained PyTorch + NumPy notebook exporting model_finetuned.olivie.json for instant browser import.",
+          "Download a separate PyTorch example. The notebook selects its device when it runs and exports an importable bundle.",
       },
     ];
 
@@ -1080,33 +1080,12 @@
       return `${dayUtc}T${hh}:${mm}:${ss}Z`;
     }
 
-    function nsOrTsToSecOfDay(tsVal, originSec, fallbackIdx) {
-      if (!Number.isFinite(tsVal)) return (fallbackIdx * 30) % 86400;
-      if (tsVal > 1e16) {
-        const sec = tsVal * 1e-9 - originSec;
-        return sec >= -3600 && sec <= 90000
-          ? clamp(sec, 0.0, 86399.999)
-          : (((tsVal * 1e-9) % 86400) + 86400) % 86400;
-      }
-      if (tsVal > 1e13) {
-        const sec = tsVal * 1e-6 - originSec;
-        return sec >= -3600 && sec <= 90000
-          ? clamp(sec, 0.0, 86399.999)
-          : (((tsVal * 1e-6) % 86400) + 86400) % 86400;
-      }
-      if (tsVal > 1e11) {
-        const sec = tsVal * 1e-3 - originSec;
-        return sec >= -3600 && sec <= 90000
-          ? clamp(sec, 0.0, 86399.999)
-          : (((tsVal * 1e-3) % 86400) + 86400) % 86400;
-      }
-      if (tsVal > 1e8) {
-        const sec = tsVal - originSec;
-        return sec >= -3600 && sec <= 90000
-          ? clamp(sec, 0.0, 86399.999)
-          : ((tsVal % 86400) + 86400) % 86400;
-      }
-      return clamp(tsVal, 0.0, 86399.999);
+    function nsOrTsToSecOfDay(value, originSec) {
+      if (!Number.isFinite(value)) return NaN;
+      // Explicit relative seconds or an absolute exchange/receipt timestamp in s, ms, µs or ns.
+      if (value < 86400) return value;
+      const scale = value > 1e16 ? 1e-9 : value > 1e13 ? 1e-6 : value > 1e11 ? 1e-3 : 1;
+      return value * scale - originSec;
     }
 
     function finalizeDaySession({
@@ -1124,25 +1103,29 @@
       sourceKind,
       fingerprint,
     }) {
-      const mRaw = tList.length;
-      if (mRaw < 4) {
-        throw new Error(`Day file ${filename} contains fewer than 4 valid L2 order-book snapshots`);
+      // Recorder files may include warm-up events just outside the named UTC session.
+      let first = 0;
+      let end = tList.length;
+      for (let i = 0; i < tList.length; i++) {
+        if (!Number.isFinite(tList[i]) || (i > 0 && tList[i] < tList[i - 1])) {
+          throw new Error(`Non-monotonic or missing observation time in ${filename}`);
+        }
       }
+      while (first < end && tList[first] < 0) first++;
+      while (end > first && tList[end - 1] >= 86400) end--;
+      const mRaw = end - first;
+      if (mRaw < 4) throw new Error(`Day file ${filename} contains fewer than 4 valid L2 snapshots on ${dayUtc}`);
 
-      // Downsample deterministically if above MAX_DAY_SNAPSHOTS while preserving endpoints
-      const stride = mRaw > MAX_DAY_SNAPSHOTS ? Math.ceil(mRaw / MAX_DAY_SNAPSHOTS) : 1;
-      const indices = [];
-      for (let i = 0; i < mRaw; i += stride) indices.push(i);
-      if (indices[indices.length - 1] !== mRaw - 1) indices.push(mRaw - 1);
-
-      let n = indices.length;
-      let tSec = new Float64Array(n);
-      let bid0 = new Float64Array(n);
-      let ask0 = new Float64Array(n);
-      let bidSz0 = new Float64Array(n);
-      let askSz0 = new Float64Array(n);
-      let imb5 = new Float64Array(n);
-      let trdFlow = new Float64Array(n);
+      // Uniform retention includes both observed endpoints and never exceeds the memory cap.
+      const n = Math.min(mRaw, MAX_DAY_SNAPSHOTS);
+      const indices = Array.from({ length: n }, (_, i) => first + Math.floor(i * (mRaw - 1) / (n - 1)));
+      const tSec = new Float64Array(n);
+      const bid0 = new Float64Array(n);
+      const ask0 = new Float64Array(n);
+      const bidSz0 = new Float64Array(n);
+      const askSz0 = new Float64Array(n);
+      const imb5 = new Float64Array(n);
+      const trdFlow = new Float64Array(n);
 
       for (let k = 0; k < n; k += 1) {
         const srcIdx = indices[k];
@@ -1157,52 +1140,15 @@
         const rawImb = Number(i5List[srcIdx]);
         tSec[k] = tList[srcIdx];
         bid0[k] = b0List[srcIdx];
-        ask0[k] = Math.max(a0List[srcIdx], b0List[srcIdx] + tickSize);
+        ask0[k] = a0List[srcIdx];
         bidSz0[k] = Math.max(Number.isFinite(rawBs) ? rawBs : 25000.0, 100.0);
         askSz0[k] = Math.max(Number.isFinite(rawAs) ? rawAs : 25000.0, 100.0);
         imb5[k] = Number.isFinite(rawImb) ? clamp(rawImb, -1.0, 1.0) : 0.0;
         trdFlow[k] = aggFlow;
       }
 
-      for (let i = 1; i < n; i += 1) {
-        if (tSec[i] <= tSec[i - 1]) tSec[i] = tSec[i - 1] + 0.001;
-      }
-
-      const rawFirstSec = clamp(tSec[0], 0.0, 86399.0);
-      const rawLastSec = clamp(tSec[n - 1], 0.0, 86399.0);
-      const asofStartSec = rawFirstSec;
-      const asofEndSec = Math.min(85800.0, Math.max(rawFirstSec + 60.0, rawLastSec));
-
-      // Ensure monotonic full-session grid and post-23:50:00 UTC EOD settlement tick
-      if (tSec[n - 1] - tSec[0] < 1800.0) {
-        for (let i = 0; i < n; i += 1) {
-          tSec[i] = 240.0 + (85620.0 * i) / Math.max(n - 1, 1);
-        }
-      } else if (tSec[n - 1] < 85860.0) {
-        const extra = [85560.0, 85860.0].filter((ts) => ts > tSec[n - 1]);
-        if (extra.length > 0) {
-          const m = n + extra.length;
-          const grow = (arr, fillVal) => {
-            const out = new Float64Array(m);
-            out.set(arr, 0);
-            for (let j = n; j < m; j += 1) out[j] = fillVal;
-            return out;
-          };
-          const nextT = new Float64Array(m);
-          nextT.set(tSec, 0);
-          extra.forEach((ts, j) => {
-            nextT[n + j] = ts;
-          });
-          tSec = nextT;
-          bid0 = grow(bid0, bid0[n - 1]);
-          ask0 = grow(ask0, ask0[n - 1]);
-          bidSz0 = grow(bidSz0, bidSz0[n - 1]);
-          askSz0 = grow(askSz0, askSz0[n - 1]);
-          imb5 = grow(imb5, imb5[n - 1]);
-          trdFlow = grow(trdFlow, 0.0);
-          n = m;
-        }
-      }
+      const asofStartSec = tSec[0];
+      const asofEndSec = tSec[n - 1];
 
       const mids = new Float64Array(n);
       const sprBps = new Float64Array(n);
@@ -1234,7 +1180,8 @@
         filename,
         tickSize,
         n,
-        rawRows: Math.max(rawRows, n),
+        rawRows,
+        observedSnapshots: mRaw,
         tSec,
         bid0,
         ask0,
@@ -1272,7 +1219,7 @@
       /type:\s*(OrderbookSnapshot|OrderbookClear|Trades)\b.*?receive_time:\s*(\d{2})-(\d{2})-(\d{2})\s+(\d{2}):(\d{2}):(\d{2})\.(\d{1,6})/;
     const CPP_TRD_RE = /\{\s*(Bid|Ask)\s+([+-]?\d+(?:\.\d+)?)\s+([+-]?\d+(?:\.\d+)?)\s*\}/g;
 
-    function parseSingleFileBufferSync(filenameRaw, rawBuffer, fallbackIndex = 0) {
+    function parseSingleFileBufferSync(filenameRaw, rawBuffer, fallbackIndex = 0, declaredDay = null) {
       const filename = String(filenameRaw || `uploaded_day_${fallbackIndex + 1}.npz`)
         .trim()
         .replace(/^.*[\\/]/, "");
@@ -1299,6 +1246,13 @@
       const fingerprint = sha256Hex(bytes);
       const lower = filename.toLowerCase();
       let dayUtc = inferDateUtcFromFilename(filename);
+      const requireDay = () => {
+        const declared = declaredDay && inferDateUtcFromFilename(String(declaredDay));
+        if (declared && dayUtc && declared !== dayUtc) throw new Error(`Conflicting UTC dates for ${filename}`);
+        if (!dayUtc && declared) dayUtc = declared;
+        if (!dayUtc) throw new Error(`Include the UTC date (YYYY-MM-DD) in ${filename} or supply epoch timestamps.`);
+        return dayUtc;
+      };
       const isCompanionVenue = lower.includes("binance") || lower.includes("deribit");
 
       if (lower.endsWith(".npz") || (bytes.length >= 4 && bytes[0] === 0x50 && bytes[1] === 0x4b && bytes[2] === 0x03 && bytes[3] === 0x04)) {
@@ -1319,7 +1273,7 @@
         if (parsed.has("bx_book_recv_d") && parsed.has("bx_book_bid0_d") && parsed.has("bx_book_spr")) {
           const recvD = parsed.get("bx_book_recv_d").data;
           if (!dayUtc && recvD.length > 0) dayUtc = inferDateUtcFromEpochVal(recvD[0]);
-          const effDay = dayUtc || `2024-09-${String(16 + (fallbackIndex % 10)).padStart(2, "0")}`;
+          const effDay = dayUtc;
           let tickSize = effDay >= "2024-08-01" ? 0.1 : 0.5;
           if (parsed.has("meta_json")) {
             try {
@@ -1335,7 +1289,7 @@
               // Keep inferred tickSize
             }
           }
-          const finalDay = dayUtc || effDay;
+          const finalDay = requireDay();
           const originSec = dayOriginSecFromUtc(finalDay);
           const bid0D = parsed.get("bx_book_bid0_d").data;
           const sprT = parsed.get("bx_book_spr").data;
@@ -1412,7 +1366,7 @@
           if (!dayUtc && recvArr && recvArr.data.length > 0) {
             dayUtc = inferDateUtcFromEpochVal(recvArr.data[0]);
           }
-          const finalDay = dayUtc || `2024-09-${String(16 + (fallbackIndex % 10)).padStart(2, "0")}`;
+          const finalDay = requireDay();
           const originSec = dayOriginSecFromUtc(finalDay);
           const rawTickVal = parsed.has("tick_size") ? Number(parsed.get("tick_size").data[0]) : NaN;
           const tickSize =
@@ -1449,7 +1403,8 @@
               const b0 = bpObj.data[i * bCols] * pxMult;
               const rawA0 = apObj.data[i * aCols] * pxMult;
               if (!Number.isFinite(b0) || b0 <= 0.0) continue;
-              const a0 = Number.isFinite(rawA0) ? Math.max(rawA0, b0 + tickSize) : b0 + tickSize;
+              if (!Number.isFinite(rawA0) || rawA0 <= b0) throw new Error(`Invalid ask for observed bid in ${filename}`);
+              const a0 = rawA0;
               const rawBs0 = bsObj ? Number(bsObj.data[i * bsCols]) : 25000.0;
               const rawAs0 = asObj ? Number(asObj.data[i * asCols]) : 25000.0;
               const bs0 = Number.isFinite(rawBs0) ? Math.max(rawBs0, 0.0) : 25000.0;
@@ -1471,7 +1426,7 @@
               }
               const sec = recvArr && i < recvArr.data.length
                 ? nsOrTsToSecOfDay(recvArr.data[i], originSec, i)
-                : 300.0 + (85500.0 * i) / Math.max(nRows - 1, 1);
+                : NaN;
               if (b0 > 0.0 && Number.isFinite(b0) && Number.isFinite(a0)) {
                 tList.push(sec);
                 b0List.push(b0);
@@ -1513,7 +1468,7 @@
             if (Number.isFinite(mid) && mid > 0.0) {
               const sec = recvArr && i < recvArr.data.length
                 ? nsOrTsToSecOfDay(recvArr.data[i], originSec, i)
-                : 300.0 + (85500.0 * i) / Math.max(nRows - 1, 1);
+                : NaN;
               tList.push(sec);
               b0List.push(mid - 0.5 * tickSize);
               a0List.push(mid + 0.5 * tickSize);
@@ -1544,47 +1499,7 @@
         }
 
         if (parsed.has("x") || parsed.has("features")) {
-          const fObj = parsed.get("x") || parsed.get("features");
-          const rawNRows = fObj.shape.length >= 1 ? fObj.shape[0] : fObj.data.length;
-          if (rawNRows <= 0 || fObj.data.length === 0) {
-            throw new Error(`Day file ${filename} contains empty feature matrix`);
-          }
-          const nRows = clamp(rawNRows, 64, 2400);
-          const cols = fObj.shape.length >= 2 ? fObj.shape[1] : 1;
-          const finalDay = dayUtc || `2024-09-${String(16 + (fallbackIndex % 10)).padStart(2, "0")}`;
-          const tickSize = finalDay >= "2024-08-01" ? 0.1 : 0.5;
-          let mid = tickSize <= 0.1 ? 58500.0 : 23200.0;
-          for (let i = 0; i < nRows; i += 1) {
-            const f0 = Number.isFinite(fObj.data[i * cols]) ? clamp(fObj.data[i * cols], -5.0, 5.0) : 0.0;
-            mid *= Math.exp(f0 * 0.8e-4);
-            const b0 = Math.floor(mid / tickSize) * tickSize;
-            const imb = Math.tanh(f0 * 0.6);
-            tList.push(300.0 + (85500.0 * i) / Math.max(nRows - 1, 1));
-            b0List.push(b0);
-            a0List.push(b0 + tickSize);
-            bsList.push(25000.0 * (1.0 + 0.4 * imb));
-            asList.push(25000.0 * (1.0 - 0.4 * imb));
-            i5List.push(imb);
-            tfList.push(0.0);
-          }
-          return {
-            isCompanionVenue,
-            session: finalizeDaySession({
-              dayUtc: finalDay,
-              filename,
-              tickSize,
-              rawRows: nRows,
-              tList,
-              b0List,
-              a0List,
-              bsList,
-              asList,
-              i5List,
-              tfList,
-              sourceKind: "npz_features",
-              fingerprint,
-            }),
-          };
+          throw new Error("Feature-only NPZ has no observed prices for the adapter target. Supply bid/ask quotes or mid prices.");
         }
 
         throw new Error(`Unrecognized .npz array structure in ${filename}`);
@@ -1619,7 +1534,7 @@
           const t0 = Number(rows[0]?.recv_ns ?? rows[0]?.timestamp_ns ?? rows[0]?.ts ?? rows[0]?.t);
           dayUtc = inferDateUtcFromEpochVal(t0);
         }
-        const finalDay = dayUtc || `2024-09-${String(16 + (fallbackIndex % 10)).padStart(2, "0")}`;
+        const finalDay = requireDay();
         const originSec = dayOriginSecFromUtc(finalDay);
         const tickSize = finalDay >= "2024-08-01" ? 0.1 : 0.5;
         for (let i = 0; i < rows.length; i += 1) {
@@ -1627,10 +1542,10 @@
           const tRaw = Number(r.recv_ns ?? r.timestamp_ns ?? r.timestamp ?? r.ts ?? r.t);
           const sec = Number.isFinite(tRaw)
             ? nsOrTsToSecOfDay(tRaw, originSec, i)
-            : 300.0 + (85500.0 * i) / Math.max(rows.length - 1, 1);
-          const mid = Number(r.mid ?? r.mid_price ?? r.price ?? 58500.0);
+            : NaN;
+          const mid = Number(r.mid ?? r.mid_price ?? r.price ?? NaN);
           const b0 = Array.isArray(r.bids) && r.bids.length > 0 ? Number(r.bids[0][0]) : Number(r.bid ?? r.bid_px ?? mid - tickSize);
-          const a0 = Array.isArray(r.asks) && r.asks.length > 0 ? Number(r.asks[0][0]) : Number(r.ask ?? r.ask_px ?? b0 + 2 * tickSize);
+          const a0 = Array.isArray(r.asks) && r.asks.length > 0 ? Number(r.asks[0][0]) : Number(r.ask ?? r.ask_px ?? mid + tickSize);
           const bs0 = Array.isArray(r.bids) && r.bids.length > 0 ? Number(r.bids[0][1] ?? 25000) : Number(r.bid_sz ?? 25000);
           const as0 = Array.isArray(r.asks) && r.asks.length > 0 ? Number(r.asks[0][1] ?? 25000) : Number(r.ask_sz ?? 25000);
           if (b0 > 0.0 && a0 > b0 && Number.isFinite(b0) && Number.isFinite(a0)) {
@@ -1736,7 +1651,7 @@
               dayUtc = `20${m[2]}-${m[3]}-${m[4]}`;
               originSec = dayOriginSecFromUtc(dayUtc);
             }
-            curCppSec =
+            curCppSec = dayOriginSecFromUtc(`20${m[2]}-${m[3]}-${m[4]}`) - originSec +
               Number(m[5]) * 3600 +
               Number(m[6]) * 60 +
               Number(m[7]) +
@@ -1770,7 +1685,7 @@
               if (dayUtc) originSec = dayOriginSecFromUtc(dayUtc);
             }
             const effOrigin = originSec ?? dayOriginSecFromUtc(dayUtc || "2024-09-17");
-            const sec = Number.isFinite(tRaw) ? nsOrTsToSecOfDay(tRaw, effOrigin, idx) : idx * 30.0;
+            const sec = Number.isFinite(tRaw) ? nsOrTsToSecOfDay(tRaw, effOrigin, idx) : NaN;
             const b0 = Number(r.bid ?? r.bid_px ?? (Array.isArray(r.bids) ? r.bids[0]?.[0] : NaN));
             const a0 = Number(r.ask ?? r.ask_px ?? (Array.isArray(r.asks) ? r.asks[0]?.[0] : NaN));
             const bs0 = Number(r.bid_sz ?? (Array.isArray(r.bids) ? r.bids[0]?.[1] : 25000)) || 25000;
@@ -1877,7 +1792,7 @@
       }
       if (openCpp) flushCpp();
 
-      const finalDay = dayUtc || `2024-09-${String(16 + (fallbackIndex % 10)).padStart(2, "0")}`;
+      const finalDay = requireDay();
       const tickSize = finalDay >= "2024-08-01" ? 0.1 : 0.5;
       return {
         isCompanionVenue,
@@ -2133,68 +2048,27 @@
     };
 
     function parseDayFilesSync(filesPayload, preset = null, mode = "1_single_day") {
-      const items = Array.isArray(filesPayload)
-        ? filesPayload.filter(Boolean)
-        : filesPayload && typeof filesPayload === "object" && (filesPayload.buffer || filesPayload.data || filesPayload.bytes)
-          ? [filesPayload]
-          : [];
+      const items = !filesPayload ? [] : Array.isArray(filesPayload) ? filesPayload : [filesPayload];
 
       if (items.length > 0) {
         const rawParsedItems = items.map((item, idx) => {
+          if (!item) throw new Error("Uploaded tape data is missing.");
           const fname = item.filename || item.name || `day_${idx + 1}.npz`;
           const buf = item.buffer || item.data || item.bytes;
           if (!buf) {
             throw new Error(`File payload for ${fname} is missing binary buffer`);
           }
-          const res = parseSingleFileBufferSync(fname, buf, idx);
-          const explicitDayHint = item.day_utc ? inferDateUtcFromFilename(String(item.day_utc)) : null;
-          if (explicitDayHint && !inferDateUtcFromFilename(fname)) {
-            res.session.day_utc = explicitDayHint;
-            res.session.dayCode = explicitDayHint.replace(/-/g, "");
-            res.session.asof_start_utc = secOfDayToIsoUtc(explicitDayHint, res.session.asofStartSec);
-            res.session.asof_end_utc = secOfDayToIsoUtc(explicitDayHint, res.session.asofEndSec);
-            res.session.day_summary.day_utc = explicitDayHint;
-            res.session.day_summary.day_label = explicitDayHint;
-            res.session.day_summary.asof_start_utc = res.session.asof_start_utc;
-            res.session.day_summary.asof_end_utc = res.session.asof_end_utc;
-          }
-          return res;
+          return parseSingleFileBufferSync(fname, buf, idx, item.day_utc);
         });
 
-        // Deduplicate exact duplicate uploads (same venue role + filename + SHA-256 fingerprint)
+        // Deduplicate exact duplicate uploads (same venue role and SHA-256 fingerprint)
         const seenUploadKeys = new Set();
         const parsedItems = [];
         for (const entry of rawParsedItems) {
-          const dedupKey = `${entry.isCompanionVenue ? "comp" : "prim"}::${entry.session.filename.toLowerCase()}::${entry.session.fingerprint}`;
+          const dedupKey = `${entry.isCompanionVenue ? "comp" : "prim"}::${entry.session.fingerprint}`;
           if (seenUploadKeys.has(dedupKey)) continue;
           seenUploadKeys.add(dedupKey);
           parsedItems.push(entry);
-        }
-
-        // Advance sequential dates when multiple distinct anonymous files collide on the same UTC date
-        const addUtcDays = (isoDay, deltaDays) => {
-          const ms = dayOriginSecFromUtc(isoDay) * 1000 + deltaDays * 86400 * 1000;
-          return new Date(ms).toISOString().slice(0, 10);
-        };
-        const usedPrimaryDates = new Set();
-        const usedCompanionDates = new Set();
-        for (const entry of parsedItems) {
-          const pool = entry.isCompanionVenue ? usedCompanionDates : usedPrimaryDates;
-          let d = entry.session.day_utc;
-          while (pool.has(d)) {
-            d = addUtcDays(d, 1);
-          }
-          if (d !== entry.session.day_utc) {
-            entry.session.day_utc = d;
-            entry.session.dayCode = d.replace(/-/g, "");
-            entry.session.asof_start_utc = secOfDayToIsoUtc(d, entry.session.asofStartSec);
-            entry.session.asof_end_utc = secOfDayToIsoUtc(d, entry.session.asofEndSec);
-            entry.session.day_summary.day_utc = d;
-            entry.session.day_summary.day_label = d;
-            entry.session.day_summary.asof_start_utc = entry.session.asof_start_utc;
-            entry.session.day_summary.asof_end_utc = entry.session.asof_end_utc;
-          }
-          pool.add(d);
         }
 
         // Pair primary (BitMEX/default) + companion (Binance/Deribit) files sharing the same UTC date
@@ -2207,20 +2081,24 @@
         }
 
         const sessions = [];
-        for (const [, grp] of byDate.entries()) {
+        for (const [day, grp] of byDate.entries()) {
+          if (grp.primaries.length > 1 || grp.companions.length > 1) {
+            throw new Error(`Multiple distinct files for the same venue role on ${day}. Supply one tape per venue per UTC day.`);
+          }
           if (grp.primaries.length > 0 && grp.companions.length > 0) {
             const prim = grp.primaries[0];
             const comp = grp.companions[0];
             const ll = new Float64Array(prim.n);
-            let j = 0;
-            let basisEwma = 0.0;
+            let j = -1;
+            let basisEwma = null;
             for (let i = 0; i < prim.n; i += 1) {
               const tNow = prim.tSec[i];
               while (j + 1 < comp.n && comp.tSec[j + 1] <= tNow) j += 1;
+              if (j < 0) continue; // No companion quote has arrived yet.
               const pMid = 0.5 * (prim.bid0[i] + prim.ask0[i]);
               const cMid = 0.5 * (comp.bid0[j] + comp.ask0[j]);
               const rawBasis = pMid > 0 && cMid > 0 ? 1e4 * Math.log(cMid / pMid) : 0.0;
-              basisEwma = i === 0 ? rawBasis : 0.94 * basisEwma + 0.06 * rawBasis;
+              basisEwma = basisEwma === null ? rawBasis : 0.94 * basisEwma + 0.06 * rawBasis;
               ll[i] = clamp(rawBasis - basisEwma, -25.0, 25.0);
             }
             prim.leadLagBp = ll;
@@ -2231,7 +2109,6 @@
             prim.day_summary.tick_count = prim.rawRows + comp.rawRows;
             prim.day_summary.n_events = prim.day_summary.tick_count;
             sessions.push(prim);
-            for (let k = 1; k < grp.primaries.length; k += 1) sessions.push(grp.primaries[k]);
           } else {
             for (const s of grp.primaries) sessions.push(s);
             for (const s of grp.companions) sessions.push(s);
@@ -2252,6 +2129,8 @@
         const inferred = inferDateUtcFromFilename(cleanPreset);
         if (inferred && PRESET_DAY_PROFILES[inferred]) {
           dayList = [inferred];
+        } else if (cleanPreset) {
+          throw new Error(`Unknown fine-tuning preset: ${cleanPreset}`);
         } else {
           dayList = isMulti
             ? PRESET_PACK_DAYS.preset_3day_pack
@@ -2558,52 +2437,6 @@
 
     function toIsoUtc(ms) {
       return new Date(Math.round(ms)).toISOString().replace(/\.\d{3}Z$/, "Z");
-    }
-
-    function buildDateAlignedFallbackNews(dayMeta) {
-      const d = dayMeta.day_utc;
-      const retBp = Number(dayMeta.return_bps ?? 0.0);
-      const volBp = Number(dayMeta.realized_vol_bps ?? 110.0);
-      const toneWord = retBp > 25 ? "constructive Spot ETF inflows" : retBp < -25 ? "cautious macro hedging outflows" : "steady balanced institutional depth";
-      const volWord = volBp > 180 ? "elevated intraday volatility dispersion" : "orderly tight-spread depth replenishment";
-      return [
-        {
-          published_utc: `${d}T08:30:00Z`,
-          receipt_utc: `${d}T08:30:03Z`,
-          title: `[Date-Aligned Archive ${d}] Macro rates & Federal Reserve calendar monitor (${volWord})`,
-          url: "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-          publisher: "Federal Reserve Reference [Date-Aligned]",
-          category: "central_banks",
-          summary: `Historical reference benchmark aligned to ${d} exchange session clock (${volWord}).`,
-        },
-        {
-          published_utc: `${d}T14:15:00Z`,
-          receipt_utc: `${d}T14:15:04Z`,
-          title: `[Date-Aligned Archive ${d}] Digital-asset SEC EDGAR & custody flow digest showing ${toneWord}`,
-          url: "https://www.sec.gov/edgar/searchedgar/companysearch",
-          publisher: "SEC EDGAR Reference [Date-Aligned]",
-          category: "crypto_ecosystem",
-          summary: `Institutional filing and venue liquidity digest aligned causally to ${d} (${toneWord}).`,
-        },
-        {
-          published_utc: `${d}T19:30:00Z`,
-          receipt_utc: `${d}T19:30:03Z`,
-          title: `[Date-Aligned Archive ${d}] BitMEX & global perpetual order-book microstructure bulletin`,
-          url: "https://blog.bitmex.com/",
-          publisher: "BitMEX Research [Date-Aligned]",
-          category: "exchange_microstructure",
-          summary: `Perpetual funding and L2 queue balance reference prior to ${d} 23:50 UTC cutoff.`,
-        },
-        {
-          published_utc: `${d}T23:55:30Z`,
-          receipt_utc: `${d}T23:55:35Z`,
-          title: `[Date-Aligned Archive ${d}] Post-settlement 23:55 UTC exchange roll summary`,
-          url: "https://www.binance.com/en/support/announcement",
-          publisher: "Binance Support [Date-Aligned]",
-          category: "exchange_microstructure",
-          summary: `Post-close settlement reference (> 23:50:00Z) gated as post_close_excluded.`,
-        },
-      ];
     }
 
     function parseCustomNewsText(customText, sortedDays) {
@@ -2980,10 +2813,10 @@
         const dm = daysMeta[dIdx];
         const baseList = HISTORICAL_NEWS_CATALOG[dm.day_utc]
           ? HISTORICAL_NEWS_CATALOG[dm.day_utc].map((x) => ({ ...x, day_utc: dm.day_utc }))
-          : buildDateAlignedFallbackNews(dm);
+          : [];
 
         const dayCustom = customParsed.filter((c) => c.day_utc === dm.day_utc);
-        const dayLive = liveItems.filter((c) => !c.day_utc || c.day_utc === dm.day_utc);
+        const dayLive = liveItems.filter(c => (c.day_utc || String(c.receipt_utc || "").slice(0, 10)) === dm.day_utc);
         const rawCombined = [...baseList, ...dayLive, ...dayCustom];
 
         const encodedDayItems = rawCombined.map((rawArt, idx) =>
@@ -3173,8 +3006,9 @@
                 published_utc: nowIso,
                 receipt_utc: nowIso,
                 title: `Live crypto market telemetry: BTC dominance ${dom.toFixed(1)}% (24h cap change ${Number.isFinite(chg) ? chg.toFixed(2) : "0.00"}%)`,
-                url: "https://www.coindesk.com/markets/",
-                publisher: "Live CORS Feed",
+                url: "https://www.coingecko.com/en/global-charts",
+                publisher: "CoinGecko",
+                day_utc: nowIso.slice(0, 10),
                 category: "crypto_ecosystem",
                 summary: "Live public crypto market structure pulse merged with historical archive.",
               });
@@ -3330,7 +3164,13 @@
         while (futPtr + 1 < n && tSec[futPtr + 1] <= targetSec) {
           futPtr += 1;
         }
-        const horizonIdx = Math.min(n - 1, Math.max(i + 1 < n ? i + 1 : i, futPtr));
+        // Mark the right-censored tail explicitly. At the horizon use the last observed quote.
+        if (targetSec > tSec[n - 1]) {
+          labelEndIdx[i] = -1;
+          yBp[i] = NaN;
+          continue;
+        }
+        const horizonIdx = futPtr;
         labelEndIdx[i] = horizonIdx;
         yBp[i] = clamp(1e4 * Math.log(Math.max(mids[horizonIdx], 1.0) / Math.max(mids[i], 1.0)), -35.0, 35.0);
       }
@@ -3341,6 +3181,7 @@
         X,
         yBp,
         labelEndIdx,
+        labelCount: labelEndIdx.indexOf(-1),
         filmGammaTrace,
         filmBetaTrace,
         shockSigmaTrace,
@@ -3489,16 +3330,22 @@
         const equity = new Float64Array(len);
         const posTrace = new Float64Array(len);
 
-        let arrPtr = s0;
+        let pendingUsd = 0;
+        let arrivalTime = 0;
         for (let i = s0; i < s1; i += 1) {
           const tNow = tSec[i];
           const isSliceEnd = i === s1 - 1 || tNow >= 85800.0;
           const isWindDown = tNow >= 85500.0 && tNow < 85800.0;
-
-          if (arrPtr < i) arrPtr = i;
-          const tArr = tNow + delaySec;
-          while (arrPtr + 1 < s1 && tSec[arrPtr + 1] < tArr) arrPtr += 1;
-          const execIdx = Math.min(s1 - 1, tSec[arrPtr] >= tArr ? arrPtr : Math.min(s1 - 1, arrPtr + 1));
+          if (pendingUsd && arrivalTime <= tNow) {
+            const book = arrivalTime === tNow ? i : i - 1;
+            const px = pendingUsd > 0 ? ask0[book] : bid0[book];
+            realizedFlowBtc += pendingUsd / px;
+            cumFeesBtc += Math.abs(pendingUsd) / px * feeRate;
+            posUsd += pendingUsd;
+            maxAbsPosUsd = Math.max(maxAbsPosUsd, Math.abs(posUsd));
+            nFills++;
+            pendingUsd = 0;
+          }
 
           if (isSliceEnd) {
             if (posUsd !== 0) {
@@ -3509,7 +3356,7 @@
               posUsd = 0;
               nFills += 1;
             }
-          } else if (tNow >= 240.0 && tNow - lastTradeSec >= 1.5) {
+          } else if (!pendingUsd && tNow >= 240.0 && tNow - lastTradeSec >= 1.5) {
             const invFrac = posUsd / CAP_USD;
             const adjEdge = edgeBp[i] - invSkewBp * invFrac;
             const hurdle = feeBps * entryThrBp + halfSprBp[i] * 0.85 + 0.30;
@@ -3533,24 +3380,9 @@
 
             const delta = Math.trunc(clamp(targetUsd - posUsd, -250_000, 250_000) / LOT_USD) * LOT_USD;
             if (Math.abs(delta) >= 5000) {
-              const dtGap = tSec[execIdx] - tNow;
-              let execPx;
-              if (dtGap <= 5.0) {
-                execPx = delta > 0 ? ask0[execIdx] : bid0[execIdx];
-              } else {
-                // Sparse snapshot tape (>5s spacing): blend arrival slippage smoothly by latencyMs
-                const wLat = clamp(Math.sqrt(delaySec) * 0.45, 0.02, 0.35);
-                execPx =
-                  delta > 0
-                    ? (1.0 - wLat) * ask0[i] + wLat * ask0[execIdx]
-                    : (1.0 - wLat) * bid0[i] + wLat * bid0[execIdx];
-              }
-              if (execPx > 0.0 && Math.abs(posUsd + delta) <= CAP_USD) {
-                realizedFlowBtc += delta / execPx;
-                cumFeesBtc += (Math.abs(delta) / execPx) * feeRate;
-                posUsd += delta;
-                if (Math.abs(posUsd) > maxAbsPosUsd) maxAbsPosUsd = Math.abs(posUsd);
-                nFills += 1;
+              arrivalTime = tNow + delaySec;
+              if (arrivalTime < 85800.0) {
+                pendingUsd = delta;
                 lastTradeSec = tNow;
               }
             }
@@ -3633,7 +3465,7 @@
       let sum4Total = 0.0;
       for (const vp of valPartitions) {
         const edge = computeEdgeTraceFromParams(vp.design, params, useNewsFeatures);
-        const sim = simulateSlice4Scenarios(vp.session, vp.design, edge, params, vp.start, vp.end);
+        const sim = simulateSlice4Scenarios(vp.session, vp.design, edge, params, vp.start, vp.session.n);
         sum4Total += sim.scenarios.sum4;
       }
       return roundDec(sum4Total, 6);
@@ -3651,10 +3483,14 @@
       };
 
       const rawMode = String(options.mode || "1_single_day").trim().toLowerCase();
-      const mode = MODE_ALIASES[rawMode] || (VALID_MODES.has(rawMode) ? rawMode : "1_single_day");
+      const mode = MODE_ALIASES[rawMode] || rawMode;
+      if (!VALID_MODES.has(mode)) throw new Error(`Unknown fine-tuning mode: ${rawMode}`);
       const useNews = mode === "3_single_day_news" || mode === "4_multi_day_news";
       const isMultiMode = mode === "2_multi_day" || mode === "4_multi_day_news";
 
+      if (options.base_model_id && !BASE_MODELS_MAP.has(String(options.base_model_id))) {
+        throw new Error(`Unknown adapter prior: ${options.base_model_id}`);
+      }
       const baseModelId = BASE_MODELS_MAP.has(String(options.base_model_id || ""))
         ? String(options.base_model_id)
         : useNews
@@ -3664,7 +3500,8 @@
 
       const computeTargetRaw = String(options.compute_target || "browser_worker").trim().toLowerCase();
       const computeTargetObj =
-        COMPUTE_TARGETS.find((t) => t.id === computeTargetRaw) || COMPUTE_TARGETS[0];
+        COMPUTE_TARGETS.find((t) => t.id === computeTargetRaw);
+      if (!computeTargetObj) throw new Error(`Unknown export target: ${computeTargetRaw}`);
 
       emit(12, "ingest", `Parsing chronological market day(s) for ${mode}...`);
       let sessions = parseDayFilesSync(options.files_payload || null, options.preset || null, mode);
@@ -3676,6 +3513,9 @@
         );
         sessions = [sessions[0]];
       }
+
+      if (isMultiMode && sessions.length < 2) throw new Error("Multi-day fine-tuning requires at least two distinct UTC dates.");
+      if (sessions.some(s => s.n < 40)) throw new Error("Fine-tuning requires at least 40 observed snapshots per session.");
 
       // News extraction & causal gating
       let newsResult = null;
@@ -3713,58 +3553,34 @@
       const valPartitions = [];
       const daysSummary = [];
 
-      if (sessions.length === 1) {
-        const s = sessions[0];
-        const d = designs[0];
-        const n = s.n;
-        const trainEndRaw = Math.max(16, Math.floor(0.7 * n));
-        const valStart = Math.min(n - 8, Math.max(trainEndRaw + 4, Math.floor(0.8 * n)));
-        // Strict horizon purge: drop any training row whose forward return label reaches into [valStart, n)
-        let trainEndPurged = trainEndRaw;
-        while (trainEndPurged > 8 && d.labelEndIdx[trainEndPurged - 1] >= valStart) {
-          trainEndPurged -= 1;
+      for (let k = 0; k < sessions.length; k += 1) {
+        const session = sessions[k];
+        const design = designs[k];
+        const labelEnd = design.labelCount;
+        const oneDay = sessions.length === 1;
+        const select = k === sessions.length - 1;
+        const selectionStart = oneDay ? Math.floor(0.8 * session.n) : 0;
+        let fitEnd = select ? 0 : labelEnd;
+        if (oneDay) {
+          fitEnd = Math.min(Math.floor(0.7 * session.n), labelEnd);
+          // A label at the same observed time as selection belongs to the embargo too.
+          while (fitEnd > 0 && session.tSec[design.labelEndIdx[fitEnd - 1]] >= session.tSec[selectionStart]) fitEnd--;
         }
-        trainPartitions.push({ session: s, design: d, start: 0, end: trainEndPurged });
-        valPartitions.push({ session: s, design: d, start: valStart, end: n });
+        if (((!select || oneDay) && fitEnd < 8) || (select && labelEnd - selectionStart < 4)) {
+          throw new Error(`Insufficient observed 90-second targets for the chronological split on ${session.day_utc}.`);
+        }
+        if (fitEnd) trainPartitions.push({ session, design, start: 0, end: fitEnd });
+        if (select) valPartitions.push({ session, design, start: selectionStart, end: labelEnd });
         daysSummary.push({
-          ...s.day_summary,
-          role: "70% train / 10% purge+embargo / 20% holdout val",
+          ...session.day_summary,
+          role: oneDay ? "Fit / embargo / selection" : select ? "Selection" : "Fit",
+          fit_rows: fitEnd,
+          selection_rows: select ? labelEnd - selectionStart : 0,
         });
-        auditNotes.push(
-          `Intra-day chronological split on ${s.day_utc}: train [0..${trainEndPurged}), purge+embargo [${trainEndPurged}..${valStart}), validation [${valStart}..${n}).`
-        );
-      } else {
-        // Multi-day chronological expanding folds: Days 1..K-1 + first 55% of Day K (purged) -> final 35% of Day K & Day K fold validation
-        for (let k = 0; k < sessions.length - 1; k += 1) {
-          const s = sessions[k];
-          const d = designs[k];
-          trainPartitions.push({ session: s, design: d, start: 0, end: s.n - 2 });
-          daysSummary.push({
-            ...s.day_summary,
-            role: `Chronological Fold Day ${k + 1} (fit)`,
-          });
-        }
-        const lastIdx = sessions.length - 1;
-        const sLast = sessions[lastIdx];
-        const dLast = designs[lastIdx];
-        const splitTrainLast = Math.floor(0.45 * sLast.n);
-        const splitValLast = Math.floor(0.55 * sLast.n);
-        let purgedLast = splitTrainLast;
-        while (purgedLast > 4 && dLast.labelEndIdx[purgedLast - 1] >= splitValLast) {
-          purgedLast -= 1;
-        }
-        if (purgedLast >= 16) {
-          trainPartitions.push({ session: sLast, design: dLast, start: 0, end: purgedLast });
-        }
-        valPartitions.push({ session: sLast, design: dLast, start: splitValLast, end: sLast.n });
-        daysSummary.push({
-          ...sLast.day_summary,
-          role: `Chronological Day ${sessions.length} (expanding fit + purged tail val)`,
-        });
-        auditNotes.push(
-          `Multi-day chronological order enforced (${sessions.map((x) => x.day_utc).join(" -> ")}) with purged validation on ${sLast.day_utc}.`
-        );
       }
+      auditNotes.push(sessions.length === 1
+        ? "Fit on the opening 70% and select on the final 20%, excluding overlapping and incomplete labels."
+        : "Fit on the earlier UTC dates. The final UTC day selects the blend and execution gates.");
 
       emit(72, "ridge_solve", "Solving Float64 Cholesky Tikhonov-regularized Ridge toward pretrained theta_0...");
       const theta0 = Float64Array.from(baseSpec.theta0);
@@ -3779,11 +3595,7 @@
         }
       }
       const userLambda = Number(rawUserLam);
-      const lambda = clamp(
-        Number.isFinite(userLambda) && userLambda > 0 ? userLambda : baseSpec.default_lambda,
-        0.5,
-        5000.0
-      );
+      const lambda = Number.isFinite(userLambda) && userLambda > 0 ? userLambda : baseSpec.default_lambda;
 
       const activeDim = useNews ? 10 : 6;
       const XtX = new Float64Array(activeDim * activeDim);
@@ -3911,12 +3723,11 @@
         };
         const vaL = huberMseLossOnPartitions(valPartitions, useNews, cand);
         const vaPnl = evalValPortfolioBtc(valPartitions, useNews, cand);
-        const obj = vaPnl - 0.015 * vaL;
+        const obj = vaPnl - 0.015 * vaL - ebPriorPenaltyScale * bestAlpha * bestAlpha * sqPriorDiff;
         if (obj > bestObjective + 1e-5 && vaPnl >= bestValBtc) {
           bestObjective = obj;
           bestValBtc = vaPnl;
           bestParams = cand;
-          if (bestAlpha === 0.0) bestAlpha = 0.25;
         }
       }
 
@@ -3946,12 +3757,10 @@
               film_beta_shift: bShift,
               shock_deleveraging_gate: clamp(pretrainedParams.shock_deleveraging_gate + 0.08, 0.1, 0.75),
             };
-            const vaL = huberMseLossOnPartitions(valPartitions, useNews, cand);
             const vaPnl = evalValPortfolioBtc(valPartitions, useNews, cand);
             if (vaPnl > bestValBtc + 1e-5) {
               bestValBtc = vaPnl;
               bestParams = cand;
-              if (bestAlpha === 0.0) bestAlpha = 0.25;
             }
           }
         }
@@ -4061,12 +3870,28 @@
         hawkes_half_life_min: 360.0,
         last_hawkes_carry: lastDayNews ? lastDayNews.hawkes_carry : 0.0,
         terminal_hawkes_carry: lastDayNews ? lastDayNews.hawkes_carry : 0.0,
+        terminal_asof_utc: lastDayNews?.asof_end_utc || null,
         last_mood_index: lastDayNews ? lastDayNews.mood_index : 0.0,
         film_gamma_gain: adaptedParams.film_gamma_gain,
         film_beta_shift: adaptedParams.film_beta_shift,
         shock_deleveraging_gate: adaptedParams.shock_deleveraging_gate,
       };
 
+      const splitChecked = trainPartitions.every(p => p.session.day_utc < valPartitions[0].session.day_utc ||
+        p.session === valPartitions[0].session &&
+        p.session.tSec[p.design.labelEndIdx[p.end - 1]] < p.session.tSec[valPartitions[0].start]);
+      if (!splitChecked) throw new Error("Fit labels overlap the selection window.");
+      const coefficientChange = bestParams.theta.some((v, i) => Math.abs(v - theta0[i]) > 1e-8);
+      const gateChange = Object.keys(pretrainedParams).some(k => k !== "theta" && bestParams[k] !== pretrainedParams[k]);
+      const fitWork = {
+        data_source: options.files_payload?.length ? "Uploaded tape" : "Synthetic preset",
+        input_snapshots: sessions.reduce((n, s) => n + s.observedSnapshots, 0),
+        retained_snapshots: sessions.reduce((n, s) => n + s.n, 0),
+        fit_rows: nTrainSamples, selection_rows: nValSamples,
+        active_coefficients: activeDim, solver: "Float64 ridge", fit_passes: 1,
+        outcome: coefficientChange ? "Coefficients adapted" : gateChange ? "Gates only" : "Prior retained",
+        candidate_coefficients: Array.from(thetaFit, v => roundDec(v, 8)),
+      };
       const valSummary = {
         pretrained_val_btc: pretrainedValBtc,
         finetuned_val_btc: bestValBtc,
@@ -4075,7 +3900,7 @@
         shrinkage_lambda: roundDec(lambda, 4),
         effective_dof: effectiveDof,
         overfit_guard_passed: bestValBtc >= pretrainedValBtc - 1e-9,
-        causal_audit_passed: true,
+        causal_audit_passed: splitChecked,
       };
 
       const modelBundle = {
@@ -4087,7 +3912,9 @@
         base_model_id: baseModelId,
         base_model_title: baseSpec.title,
         mode,
-        compute_target: computeTargetObj.id,
+        compute_target: "browser_worker",
+        requested_compute_target: computeTargetObj.id,
+        fit_work: fitWork,
         train_days_utc: trainDaysUtc,
         train_fingerprints: trainFingerprints,
         weights_sha256: weightsSha256,
@@ -4096,8 +3923,8 @@
           shrinkage_lambda: roundDec(lambda, 4),
           retention_alpha: roundDec(bestAlpha, 4),
           effective_dof: effectiveDof,
-          purge_fraction: 0.1,
-          val_fraction: sessions.length === 1 ? 0.2 : 0.45,
+          purge_fraction: sessions.length === 1 ? (valPartitions[0].start - trainPartitions[0].end) / sessions[0].n : 0,
+          val_fraction: nValSamples / fitWork.retained_snapshots,
         },
         adapted_params: adaptedParams,
         news_encoder_state: newsEncoderState,
@@ -4112,7 +3939,7 @@
       };
 
       const t1 = typeof performance === "object" && typeof performance.now === "function" ? performance.now() : Date.now();
-      const elapsedMs = roundDec(Math.max(0.5, t1 - t0), 2);
+      const elapsedMs = roundDec(t1 - t0, 2);
       emit(100, "complete", `Fine-tuning complete in ${elapsedMs} ms (${bundleId}).`);
 
       return {
@@ -4120,8 +3947,10 @@
         mode,
         base_model_id: baseModelId,
         base_model_title: baseSpec.title,
-        compute_target: computeTargetObj.id,
-        runtime_label: computeTargetObj.title,
+        compute_target: "browser_worker",
+        requested_compute_target: computeTargetObj.id,
+        fit_work: fitWork,
+        runtime_label: "Browser worker · CPU",
         elapsed_ms: elapsedMs,
         days_summary: daysSummary,
         news_result: useNews ? newsResult : newsResult || null,
@@ -4134,7 +3963,7 @@
           retention_alpha: roundDec(bestAlpha, 4),
           effective_dof: effectiveDof,
           overfit_guard_passed: bestValBtc >= pretrainedValBtc - 1e-9,
-          causal_audit_passed: true,
+          causal_audit_passed: splitChecked,
           audit_notes: auditNotes,
         },
         parameter_deltas: parameterDeltas,
@@ -4549,25 +4378,21 @@
         }
       }
       const lambdaVal = Number(rawCfgLambda ?? baseSpec.default_lambda);
-      const trainDays = Array.isArray(modelBundle?.train_days_utc) && modelBundle.train_days_utc.length > 0
-        ? modelBundle.train_days_utc
-        : mode.startsWith("2_") || mode.startsWith("4_")
+      const trainDays = mode.startsWith("2_") || mode.startsWith("4_")
           ? ["2024-09-16", "2024-09-17", "2024-09-18"]
           : ["2024-09-17"];
 
       const mdIntro = [
-        `# Olivie Quantitative Studio v2.5.0 — Google Colab GPU/CPU Fine-Tuning`,
+        `# Olivie Studio — Portable adapter example`,
         ``,
-        `- **Pretrained Base Model**: \`${baseSpec.model_id}\` (${baseSpec.title})`,
-        `- **Pretrained Digest**: \`${baseSpec.pretrained_sha256.slice(0, 16)}...\``,
-        `- **Training Mode**: \`${mode}\` | **Tikhonov Prior Shrinkage ($\\lambda$)**: \`${roundDec(lambdaVal, 2)}\``,
-        `- **Causal Safeguards**: Chronological day sorting, intra-day \`70% fit / 10% purge+embargo / 20% holdout validation\`, strict \`receipt_utc <= asof_end_utc\` news gating, and Empirical-Bayes retention $\\alpha \\in [0, 1]$.`,
-        ``,
-        `Run all cells (\`Runtime -> Run all\`) on T4/A100 GPU or CPU to warm-start from pretrained weights, visualize purged validation curves, and download \`model_finetuned.olivie.json\` for immediate import in Olivie Studio.`,
+        `Fit a small PyTorch ridge head using the ${baseSpec.title} family prior at λ=${lambdaVal}.`,
+        `The default prices and timed news signals are generated examples. Studio uploads stay on the device.`,
+        `To use observed prices, set CUSTOM_DAY_PATHS to dated NPZ files with bid_px and ask_px in USD and t in UTC seconds of day.`,
+        `The notebook selects the blend by squared error and exports an importable adapter. The Lab uses its own features and execution simulator.`,
       ].join("\n");
 
       const codeSetup = [
-        `import gzip`,
+        `import re`,
         `import hashlib`,
         `import json`,
         `import math`,
@@ -4576,7 +4401,8 @@
         `import torch`,
         `import matplotlib.pyplot as plt`,
         ``,
-        `DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")`,
+        `DEVICE = torch.device("cuda" if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "cpu"))`,
+        `DTYPE = torch.float32 if DEVICE.type == "mps" else torch.float64`,
         `print("Olivie Colab Fine-Tuner | Device:", DEVICE, "| PyTorch:", torch.__version__)`,
         ``,
         `BASE_MODEL_ID = ${JSON.stringify(baseSpec.model_id)}`,
@@ -4595,20 +4421,30 @@
       ].join("\n");
 
       const codeData = [
-        `# Optional: upload custom .npz / .txt.gz day files in Colab, or run directly on deterministic multi-regime sessions`,
+        `# Optionally provide dated NPZ files (UTC seconds in t, USD in bid_px and ask_px).`,
         `CUSTOM_DAY_PATHS = []  # e.g. ["bitmex_2024-09-17.npz"]`,
         ``,
         `def load_or_generate_sessions(days_utc, custom_paths):`,
         `    sessions = []`,
         `    if custom_paths:`,
-        `        for idx, p in enumerate(sorted(custom_paths)):`,
+        `        for p in custom_paths:`,
+        `            date = re.search(r"(20[0-9]{2})-?([0-9]{2})-?([0-9]{2})", str(p).split("/")[-1])`,
+        `            if date is None: raise ValueError("Include the UTC date in each filename")`,
         `            with np.load(p, allow_pickle=False) as z:`,
-        `                b0 = z["bid_px"][:, 0].astype(np.float64) if z["bid_px"].ndim == 2 else z["bid_px"].astype(np.float64)`,
-        `                a0 = z["ask_px"][:, 0].astype(np.float64) if z["ask_px"].ndim == 2 else z["ask_px"].astype(np.float64)`,
-        `                n = len(b0)`,
-        `                t_sec = np.linspace(240.0, 85860.0, n)`,
-        `                sessions.append({"day_utc": days_utc[min(idx, len(days_utc) - 1)], "t_sec": t_sec, "bid0": b0, "ask0": np.maximum(a0, b0 + 0.1)})`,
-        `        return sessions`,
+        `                b0 = np.asarray(z["bid_px"], dtype=float)`,
+        `                a0 = np.asarray(z["ask_px"], dtype=float)`,
+        `                b0 = b0[:, 0] if b0.ndim == 2 else b0`,
+        `                a0 = a0[:, 0] if a0.ndim == 2 else a0`,
+        `                t_sec = np.asarray(z["t"], dtype=float)`,
+        `                if b0.ndim != 1 or t_sec.shape != b0.shape or a0.shape != b0.shape or len(b0) < 40:`,
+        `                    raise ValueError("Need at least 40 aligned, timestamped bid/ask observations")`,
+        `                if not np.all(np.isfinite([b0, a0, t_sec])) or np.any(b0 <= 0) or np.any(a0 <= b0) or np.any(np.diff(t_sec) < 0) or np.any((t_sec < 0) | (t_sec >= 86400)):`,
+        `                    raise ValueError("Invalid price or UTC observation clock")`,
+        `                sessions.append({"day_utc": "-".join(date.groups()), "t_sec": t_sec, "bid0": b0, "ask0": a0})`,
+        `        dates = {s["day_utc"] for s in sessions}`,
+        `        if len(dates) != len(sessions) or (MODE.startswith(("2_", "4_")) and len(dates) < 2) or (MODE.startswith(("1_", "3_")) and len(dates) != 1):`,
+        `            raise ValueError("Supply one session per UTC date for the selected mode")`,
+        `        return sorted(sessions, key=lambda session: session["day_utc"])`,
         `    for d_idx, day_utc in enumerate(sorted(days_utc)):`,
         `        rng = np.random.default_rng(20240916 + d_idx)`,
         `        n = 1080`,
@@ -4647,8 +4483,8 @@
         `    X[:, 3] = np.clip(0.35 * sig, -4.0, 4.0)`,
         `    X[:, 4] = np.clip(-0.25 * ret, -4.0, 4.0)`,
         `    X[:, 5] = np.clip(0.45 * sig, -4.0, 4.0)`,
-        `    if use_news:`,
-        `        # Post-cutoff (> 85800s) items are strictly excluded (0.0 intraday leak)`,
+        `    if use_news and not CUSTOM_DAY_PATHS:`,
+        `        # Synthetic preset event. (> 85800s) items are strictly excluded (0.0 intraday leak)`,
         `        causal_mask = (t_sec >= 45000.0) & (t_sec <= ASOF_CUTOFF_SEC)`,
         `        decay = np.where(causal_mask, np.exp(-(t_sec - 45000.0) / 21600.0), 0.0)`,
         `        X[:, 6] = 0.48 * decay`,
@@ -4667,24 +4503,26 @@
         `for idx, s in enumerate(SESSIONS):`,
         `    X_s, y_s, h_step = build_features_and_targets(s, USE_NEWS)`,
         `    n = len(y_s)`,
-        `    if len(SESSIONS) == 1 or idx == len(SESSIONS) - 1:`,
+        `    if len(SESSIONS) == 1:`,
         `        i_tr = int(0.70 * n) - h_step`,
         `        i_va = int(0.80 * n)`,
         `        X_tr_list.append(X_s[:i_tr]); y_tr_list.append(y_s[:i_tr])`,
-        `        X_va_list.append(X_s[i_va:]); y_va_list.append(y_s[i_va:])`,
+        `        X_va_list.append(X_s[i_va:-h_step]); y_va_list.append(y_s[i_va:-h_step])`,
+        `    elif idx == len(SESSIONS) - 1:`,
+        `        X_va_list.append(X_s[:-h_step]); y_va_list.append(y_s[:-h_step])`,
         `    else:`,
         `        X_tr_list.append(X_s[:-h_step]); y_tr_list.append(y_s[:-h_step])`,
         ``,
-        `X_tr = torch.tensor(np.vstack(X_tr_list), dtype=torch.float64, device=DEVICE)`,
-        `y_tr = torch.tensor(np.concatenate(y_tr_list), dtype=torch.float64, device=DEVICE)`,
-        `X_va = torch.tensor(np.vstack(X_va_list), dtype=torch.float64, device=DEVICE)`,
-        `y_va = torch.tensor(np.concatenate(y_va_list), dtype=torch.float64, device=DEVICE)`,
-        `theta0_t = torch.tensor(THETA_0, dtype=torch.float64, device=DEVICE)`,
+        `X_tr = torch.tensor(np.vstack(X_tr_list), dtype=DTYPE, device=DEVICE)`,
+        `y_tr = torch.tensor(np.concatenate(y_tr_list), dtype=DTYPE, device=DEVICE)`,
+        `X_va = torch.tensor(np.vstack(X_va_list), dtype=DTYPE, device=DEVICE)`,
+        `y_va = torch.tensor(np.concatenate(y_va_list), dtype=DTYPE, device=DEVICE)`,
+        `theta0_t = torch.tensor(THETA_0, dtype=DTYPE, device=DEVICE)`,
         ``,
         `active_cols = 10 if USE_NEWS else 6`,
         `X_tr_a = X_tr[:, :active_cols]`,
         `lam_eff = SHRINKAGE_LAMBDA * max(1.0, float(X_tr_a.shape[0]) / 240.0)`,
-        `A = X_tr_a.T @ X_tr_a + lam_eff * torch.eye(active_cols, dtype=torch.float64, device=DEVICE)`,
+        `A = X_tr_a.T @ X_tr_a + lam_eff * torch.eye(active_cols, dtype=DTYPE, device=DEVICE)`,
         `rhs = X_tr_a.T @ (y_tr - X_tr_a @ theta0_t[:active_cols])`,
         `delta_theta = torch.linalg.solve(A, rhs)`,
         `theta_fit = theta0_t.clone()`,
@@ -4752,7 +4590,9 @@
         `    "base_model_title": BASE_MODEL_TITLE,`,
         `    "mode": MODE,`,
         `    "compute_target": "colab",`,
-        `    "train_days_utc": TRAIN_DAYS_UTC,`,
+        `    "train_days_utc": [s["day_utc"] for s in SESSIONS],`,
+        `    "data_source": "uploaded_npz" if CUSTOM_DAY_PATHS else "synthetic_notebook_example",`,
+        `    "runtime_device": str(DEVICE),`,
         `    "train_fingerprints": {},`,
         `    "weights_sha256": weights_sha,`,
         `    "pretrained_sha256": PRETRAINED_SHA256,`,
@@ -4934,10 +4774,11 @@
 
       // Inject cross-day Hawkes prior carry from training end if target day chronologically follows training days
       const priorCarryEvents = [];
-      const lastTrainDay = trainDays.length > 0 ? trainDays[trainDays.length - 1] : null;
+      const lastTrainDay = [...trainDays].sort().at(-1);
+      const relation = overlapWithTrain ? "overlap" : !lastTrainDay ? "unknown" : evalSession.day_utc > lastTrainDay ? "later" : "earlier";
       const carryVal = Number(bundle.news_encoder_state?.last_hawkes_carry ?? bundle.news_encoder_state?.terminal_hawkes_carry ?? 0.0);
-      if (useNews && lastTrainDay && lastTrainDay < evalSession.day_utc && Math.abs(carryVal) > 1e-6) {
-        const lastTrainCloseMs = dayOriginSecFromUtc(lastTrainDay) * 1000 + 85800 * 1000;
+      if (useNews && relation === "later" && Math.abs(carryVal) > 1e-6) {
+        const lastTrainCloseMs = parseIsoMs(bundle.news_encoder_state?.terminal_asof_utc || "", lastTrainDay, 85800);
         priorCarryEvents.push({ recMs: lastTrainCloseMs, impulse: carryVal });
       }
 
@@ -4951,10 +4792,11 @@
               live_fetched_items: options.live_fetched_items || [],
             });
 
-      const dayNewsInternal = evalNews._internalByDay.get(evalSession.day_utc);
-      if (dayNewsInternal && priorCarryEvents.length > 0) {
-        dayNewsInternal.priorCausalEvents.push(...priorCarryEvents);
-      }
+      const originalNews = evalNews._internalByDay.get(evalSession.day_utc);
+      const dayNewsInternal = originalNews && {
+        ...originalNews,
+        priorCausalEvents: [...originalNews.priorCausalEvents, ...priorCarryEvents],
+      };
 
       const designPre = buildDayDesignMatrix(evalSession, dayNewsInternal, baseSpec.supports_news && useNews);
       const designFt = buildDayDesignMatrix(evalSession, dayNewsInternal, useNews);
@@ -5019,7 +4861,7 @@
       }
 
       const t1 = typeof performance === "object" && typeof performance.now === "function" ? performance.now() : Date.now();
-      const elapsedMs = roundDec(Math.max(0.4, t1 - t0), 2);
+      const elapsedMs = roundDec(t1 - t0, 2);
 
       return {
         eval_day_utc: evalSession.day_utc,
@@ -5031,6 +4873,7 @@
         bundle_id: bundle.bundle_id,
         mode: bundle.mode,
         overlap_with_train: overlapWithTrain,
+        evaluation_relation: relation,
         overlap_warning: overlapWarning,
         elapsed_ms: elapsedMs,
         pretrained_scenarios: preSc,

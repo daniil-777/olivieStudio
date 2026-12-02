@@ -118,29 +118,34 @@
 
   async function normalizeFilesPayloadAsync(rawFiles) {
     if (!rawFiles) return null;
-    const list = Array.isArray(rawFiles) ? rawFiles.filter(Boolean) : [rawFiles];
+    const list = Array.isArray(rawFiles) ? rawFiles : [rawFiles];
     if (list.length === 0) return null;
     const out = [];
     for (let i = 0; i < list.length; i += 1) {
       const item = list[i];
-      if (!item) continue;
+      if (!item) throw new Error("Uploaded tape data is missing.");
       if (item.buffer || item.data || item.bytes) {
         out.push({
           filename: String(item.filename || item.name || item.file?.name || `day_${i + 1}.npz`),
+          day_utc: item.day_utc,
           buffer: item.buffer || item.data || item.bytes,
         });
       } else if (item.file && typeof item.file.arrayBuffer === "function") {
         const ab = await item.file.arrayBuffer();
         out.push({
           filename: String(item.filename || item.name || item.file.name || `day_${i + 1}.npz`),
+          day_utc: item.day_utc,
           buffer: ab,
         });
       } else if (typeof item.arrayBuffer === "function") {
         const ab = await item.arrayBuffer();
         out.push({
           filename: String(item.name || `day_${i + 1}.npz`),
+          day_utc: item.day_utc,
           buffer: ab,
         });
+      } else {
+        throw new Error("Uploaded tape data is missing. Select the file again.");
       }
     }
     return out.length > 0 ? out : null;

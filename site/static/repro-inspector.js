@@ -1,6 +1,6 @@
 /**
  * Olivie Quantitative Studio — Self-Mounting README 8-Table & All-Days Reproduction Inspector
- * plus Extended Flagship Model Selector Bridge (`repro-inspector.js`, v2.5.0 / v2.5.3).
+ * plus Extended Flagship Model Selector Bridge (`repro-inspector.js`, v2.5.0 / v2.5.4).
  *
  * Mounts non-invasively into:
  * 1. Tab 1 (`#model-selector-list` parent): "+9 Flagship README Architecture Families" live selector
@@ -13,7 +13,7 @@
 (() => {
   "use strict";
 
-  const INSPECTOR_VERSION = "2.5.3";
+  const INSPECTOR_VERSION = "2.5.4";
   const SCRIPT_URL =
     (typeof document !== "undefined" && document.currentScript && document.currentScript.src) ||
     (typeof window !== "undefined" && window.location ? window.location.href : "http://127.0.0.1/static/repro-inspector.js");
