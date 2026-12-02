@@ -1,5 +1,5 @@
 /**
- * Olivie Quantitative Studio v2.5.1 — Online Fine-Tuning & Multimodal News Lab Controller
+ * Olivie Quantitative Studio v2.5.3 — Online Fine-Tuning & Multimodal News Lab Controller
  *
  * Coordinates all 4 synchronous online adaptation modes (`#panel-finetune`):
  *   1. `1_single_day`:      Single-day warm-started LOB fine-tuning (70/10/20 chronological split + EB shrinkage)
@@ -354,7 +354,7 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Deterministic Local Fallback (Used ONLY if Worker lacks v2.5.1 commands)
+  // Deterministic Local Fallback (Used ONLY if Worker lacks v2.5.3 commands)
   // ---------------------------------------------------------------------------
   const HISTORICAL_NEWS_CATALOG = {
     "2024-09-16": [
@@ -1007,7 +1007,7 @@
           cell_type: "markdown",
           metadata: {},
           source: [
-            `# Olivie Quantitative Studio v2.5.1 — Online Warm-Start Fine-Tuning (${baseId})\n`,
+            `# Olivie Quantitative Studio v2.5.3 — Online Warm-Start Fine-Tuning (${baseId})\n`,
             `- **Mode:** \`${mode}\` · **L2 Prior Shrinkage $\\lambda$:** \`${lam}\`\n`,
             "- **Zero-Pickle Security:** Exports SHA-256 signed `model_finetuned.olivie.json` ready for instant import into Olivie Studio.\n",
           ],

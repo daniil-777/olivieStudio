@@ -1,6 +1,6 @@
 /**
  * Olivie Quantitative Studio — Self-Mounting README 8-Table & All-Days Reproduction Inspector
- * plus Extended Flagship Model Selector Bridge (`repro-inspector.js`, v2.5.0 / v2.5.1).
+ * plus Extended Flagship Model Selector Bridge (`repro-inspector.js`, v2.5.0 / v2.5.3).
  *
  * Mounts non-invasively into:
  * 1. Tab 1 (`#model-selector-list` parent): "+9 Flagship README Architecture Families" live selector
@@ -13,7 +13,7 @@
 (() => {
   "use strict";
 
-  const INSPECTOR_VERSION = "2.5.1";
+  const INSPECTOR_VERSION = "2.5.3";
   const SCRIPT_URL =
     (typeof document !== "undefined" && document.currentScript && document.currentScript.src) ||
     (typeof window !== "undefined" && window.location ? window.location.href : "http://127.0.0.1/static/repro-inspector.js");
@@ -295,6 +295,11 @@
         background: var(--pos-bg);
         color: var(--pos-ink);
         border: 1px solid var(--pos-border);
+      }
+      .repro-pass-pill.is-warning {
+        color: var(--warn-ink);
+        background: var(--warn-bg);
+        border-color: var(--warn-border);
       }
       .repro-info-pill {
         display: inline-flex;
@@ -717,27 +722,17 @@
 
   function renderTablesView(bodyEl) {
     const tables = state.ledger.readme_tables_audit || [];
-    const q = state.tableSearch.trim().toLowerCase();
     const activeTables =
       state.selectedTableId === "all" ? tables : tables.filter((t) => t.table_id === state.selectedTableId);
 
-    const flatRows = [];
-    for (const tbl of activeTables) {
-      for (const r of tbl.rows || []) {
-        if (q) {
-          const hay = `${tbl.title} ${r.method_label} ${r.catalog_id} ${r.scope_label} ${r.book_slug}`.toLowerCase();
-          if (!hay.includes(q)) continue;
-        }
-        flatRows.push({ tbl, r });
-      }
-    }
+    const flatRows = activeTables.flatMap(tbl => (tbl.rows || []).map(r => ({ tbl, r })));
 
     bodyEl.innerHTML = `
       <div class="repro-controls-bar">
         <div class="repro-controls-left">
           <label for="repro-table-select" style="font-size:0.78rem;font-weight:600;color:var(--ink-secondary);">README Table:</label>
           <select id="repro-table-select" class="repro-select" aria-label="Filter by README comparison table">
-            <option value="all" ${state.selectedTableId === "all" ? "selected" : ""}>All 8 README Comparison Tables (96 Rows)</option>
+            <option value="all" ${state.selectedTableId === "all" ? "selected" : ""}>All comparison tables</option>
             ${tables
               .map(
                 (t) =>
@@ -748,11 +743,11 @@
         </div>
         <div class="repro-controls-right">
           <input type="search" id="repro-table-search" class="repro-search" value="${esc(state.tableSearch)}" placeholder="Search method, slug, or line..." aria-label="Search README reproduction rows" />
-          <span class="repro-info-pill">Showing ${flatRows.length} rows</span>
+          <span id="repro-row-count" class="repro-info-pill" aria-live="polite">Showing ${flatRows.length} rows</span>
         </div>
       </div>
       <div class="repro-table-wrap">
-        <table class="repro-table" aria-label="README 8-table cell-by-cell exact reproduction audit">
+        <table class="repro-table" aria-label="README values compared with archived benchmark records">
           <thead>
             <tr>
               <th>Table</th>
@@ -774,8 +769,10 @@
                   ? `${c0.metric}: ${fmtBtc(c0.readme_value, 4)} vs ${fmtBtc(c0.ledger_value, 4)}`
                   : "—";
                 const is1d = !String(r.scope_label || "").toLowerCase().includes("multi") && !String(r.scope_label || "").toLowerCase().includes("30d") && !String(r.scope_label || "").toLowerCase().includes("5d");
+                const searchText = [tbl.title, r.method_label, r.catalog_id, r.scope_label, r.book_slug, `L${r.readme_line}`]
+                  .filter(Boolean).join(" ").toLowerCase();
                 return `
-                  <tr>
+                  <tr data-search="${esc(searchText)}">
                     <td><span class="repro-mini-chip">T${tbl.table_index}</span></td>
                     <td class="num">L${r.readme_line}</td>
                     <td>
@@ -784,9 +781,9 @@
                     </td>
                     <td><span class="repro-mini-chip ${is1d ? "is-1d" : "is-md"}">${esc(r.scope_label || "1-day")}</span></td>
                     <td class="num">${r.checks_count}</td>
-                    <td class="num">${Number(r.max_abs_diff || 0).toFixed(6)}</td>
+                    <td class="num">${r.checks_count > 0 ? Number(r.max_abs_diff).toFixed(6) : "—"}</td>
                     <td style="font-family:var(--font-mono);font-size:0.73rem;">${esc(sampleTxt)}</td>
-                    <td><span class="repro-pass-pill">✓ Exact Match</span></td>
+                    <td>${comparisonBadge(r)}</td>
                     <td>
                       <div style="display:flex;gap:0.3rem;flex-wrap:wrap;">
                         ${r.per_day_method_id ? `<button type="button" class="repro-action-link" data-jump-method="${esc(r.per_day_method_id)}">All Days</button>` : ""}
@@ -810,13 +807,22 @@
         renderExplorerBody();
       });
     }
-    const inp = bodyEl.querySelector("#repro-table-search");
-    if (inp) {
-      inp.addEventListener("input", () => {
-        state.tableSearch = inp.value;
-        renderExplorerBody();
-      });
+    const search = bodyEl.querySelector("#repro-table-search");
+    const count = bodyEl.querySelector("#repro-row-count");
+    const rows = bodyEl.querySelectorAll("tr[data-search]");
+    function filterRows() {
+      const query = search.value.trim().toLowerCase();
+      let visible = 0;
+      for (const row of rows) {
+        row.hidden = !row.dataset.search.includes(query);
+        if (!row.hidden) visible += 1;
+      }
+      state.tableSearch = search.value;
+      count.textContent = `Showing ${visible} rows`;
     }
+    // Keep the input mounted while typing so selection and mobile keyboards survive each filter.
+    search.addEventListener("input", filterRows);
+    filterRows();
   }
 
   function renderMethodView(bodyEl) {
@@ -854,7 +860,7 @@
           ${checks
             .map(
               ([k, chk]) =>
-                `<span class="repro-pass-pill" title="Per-day sum = ${chk.sum_per_day_btc} BTC vs Panel = ${chk.panel_total_btc} BTC">✓ ∑ ${esc(k)}: Δ=${Number(chk.abs_diff_btc).toFixed(4)} BTC</span>`
+                `<span class="repro-pass-pill${chk.exact_match === true ? "" : " is-warning"}">${esc(k)} · ${chk.exact_match === true ? "Within tolerance" : "Check total"} · Δ=${Number(chk.abs_diff_btc).toFixed(4)} BTC</span>`
             )
             .join("")}
           ${rec.studio_model_id ? `<button type="button" class="repro-action-link" data-run-studio="${esc(rec.studio_model_id)}">▶ Run ${esc(rec.studio_model_id)} in Studio</button>` : ""}
@@ -1069,6 +1075,21 @@
     }
   }
 
+  function comparisonBadge(row) {
+    if (!row.checks_count) return '<span class="repro-info-pill">No comparison</span>';
+    if (row.missing_reference_metrics?.length) return '<span class="repro-pass-pill is-warning">Reference missing</span>';
+    return row.verified_exact === true
+      ? '<span class="repro-pass-pill">Within tolerance</span>'
+      : '<span class="repro-pass-pill is-warning">Mismatch</span>';
+  }
+
+  function countBadge(label, matched, total) {
+    if (!Number.isInteger(total) || total <= 0 || !Number.isInteger(matched)) {
+      return `<span class="repro-info-pill">${label} · No comparison</span>`;
+    }
+    return `<span class="repro-pass-pill${matched === total ? "" : " is-warning"}">${label} · ${matched}/${total} within tolerance</span>`;
+  }
+
   function mountBenchmarksExplorer() {
     const panel = document.getElementById("panel-benchmarks");
     if (!panel || document.getElementById("repro-explorer-card") || !state.ledger) return;
@@ -1084,19 +1105,19 @@
       <div class="repro-header-row">
         <div class="repro-title-wrap">
           <div class="repro-title-badges">
-            <h3 class="card-title" style="margin:0;">README 8-Table &amp; All-Days Exact Reproduction Explorer</h3>
-            <span class="repro-pass-pill">✓ ${sum.cell_checks_passed || 1252}/${sum.cell_checks_total || 1252} README Cells Matched</span>
-            <span class="repro-pass-pill">✓ ${sum.panel_sum_checks_passed || 121}/${sum.panel_sum_checks_total || 121} Per-Day Sums Matched</span>
-            <span class="repro-info-pill">${sum.distinct_date_count || 38} Dates (${(sum.date_range && sum.date_range[0]) || "2022-03-01"} → ${(sum.date_range && sum.date_range[1]) || "2025-03-01"})</span>
+            <h3 class="card-title" style="margin:0;">Benchmark records</h3>
+            ${countBadge("README values", sum.cell_checks_passed, sum.cell_checks_total)}
+            ${countBadge("Daily sums", sum.panel_sum_checks_passed, sum.panel_sum_checks_total)}
+            ${sum.missing_reference_count > 0 ? `<span class="repro-pass-pill is-warning">${Number(sum.missing_reference_count)} missing references</span>` : ""}
           </div>
           <p class="card-subtitle" style="margin:0;">
-            Cell-by-cell audit across all 8 README comparison tables (${sum.readme_row_count || 96} rows), day-by-day 4-scenario BTC series (${sum.per_day_method_count || 98} methods), and cross-method single-day arenas.
+            Compares published figures with stored records at their reporting precision. A fresh strategy replay requires the matching model, recordings, and execution settings.
           </p>
         </div>
         <div class="repro-mode-tabs" role="tablist" aria-label="Reproduction explorer views">
-          <button type="button" role="tab" class="repro-mode-btn is-active" data-repro-mode="tables" aria-selected="true">8 README Tables (${sum.readme_row_count || 96})</button>
+          <button type="button" role="tab" class="repro-mode-btn is-active" data-repro-mode="tables" aria-selected="true">README tables (${sum.readme_row_count ?? 0} rows)</button>
           <button type="button" role="tab" class="repro-mode-btn" data-repro-mode="method" aria-selected="false">Method Day-by-Day Curve</button>
-          <button type="button" role="tab" class="repro-mode-btn" data-repro-mode="date" aria-selected="false">Compare All on Date (${sum.distinct_date_count || 38}d)</button>
+          <button type="button" role="tab" class="repro-mode-btn" data-repro-mode="date" aria-selected="false">Compare by date (${sum.distinct_date_count ?? 0})</button>
           <button type="button" class="repro-action-link" id="repro-collapse-btn" aria-expanded="true">Collapse</button>
         </div>
       </div>

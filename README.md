@@ -1,16 +1,30 @@
-# Olivie Studio
+# Olivie Quantitative Studio
 
-Olivie Studio is an interactive market lab. It generates repeatable fictional prices, runs three decision rules and compares four execution settings. The public method guide includes a searchable index of 50 research concepts.
+The Google Material dashboard runs a market day in a browser worker, compares four execution scenarios and links each research method to its model card. It also connects to a locally running Olivie server. [Open the Studio](https://daniil-777.github.io/olivieStudio/) · [Read the methods book](https://daniil-777.github.io/olivieStudio/book.html)
 
-[Open the market lab](https://daniil-777.github.io/olivieStudio/) · [Browse the method guide](https://daniil-777.github.io/olivieStudio/book.html)
+| Tab | What you can do |
+| --- | --- |
+| Run Day Studio | Choose one of three sample days or upload a tape. Select a model, run the replay and inspect the four account outcomes, inventory and PnL curves. |
+| Online Fine-Tune & News Lab | Adapt a model on one or several days, with optional news. Compare it on a separate day, exchange a model bundle or download a Colab notebook. |
+| All-Methods Benchmark | Search, sort, compare and export the catalog. Open any of the eight README tables, inspect one method across dates or compare methods on one date. |
+| Next-Day Probabilistic Forecast | Choose a session, optionally add market text and examine the forecast quantiles and regime probabilities. |
+| Fast Server Architecture | Inspect the serving pipeline and stored backend timings. Measure the live round-trip time of the active engine. |
 
-## Run locally
+The three sample tapes are synthetic. The benchmark explorer displays stored results from the published Studio catalog. Running a sample generates a separate result. [Browse the 50 method cards](https://daniil-777.github.io/olivieStudio/book.html) · [Open the Top 10 chapter](https://daniil-777.github.io/olivieStudio/book.html#chapter-g4-top-10-methods)
+
+The smaller seeded market lab remains available at its own address. [Open the market lab](https://daniil-777.github.io/olivieStudio/lab/)
+
+## Run and test locally
+
+Use Node.js 22 or later and Python 3 for the local HTTP server.
 
 ```sh
-node --test tests/public-demo.test.mjs
-python3 -m http.server --directory public-demo 8000
+npm ci
+npm run build
+npm test
+npx playwright install chromium firefox webkit
+npm run test:browser
+python3 -m http.server 8000 --bind 127.0.0.1 --directory build
 ```
 
-Open `http://localhost:8000/`. Change the seed to generate a new market. The CSV contains each simulated quote, position and marked account value.
-
-The Pages workflow publishes the six browser files listed in its build step. The earlier Studio implementation is retained in the repository under `site/`.
+Open `http://127.0.0.1:8000/olivieStudio/`. The Pages workflow tests and publishes the same directory. [Studio source](site/) · [Browser tests](tests/browser/)

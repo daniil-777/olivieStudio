@@ -2977,7 +2977,7 @@
         const sec = 300.0 + (85560.0 * i) / Math.max(nRows - 1, 1);
         collector.addBook(sec, b0, a0, bSz, aSz, imb);
       }
-      return collector.finalize("npz_feature_bundle", `Binary NumPy feature bundle (${cleanName})`);
+      return collector.finalize("npz_feature_bundle", "Synthetic quotes generated from uploaded features. PnL is illustrative.");
     }
 
     throw new Error(`Unrecognized .npz structure in ${cleanName}`);

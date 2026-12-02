@@ -14,26 +14,22 @@ concurrency:
 
 jobs:
   build:
-    name: Validate JS & Upload Pages Artifact
+    name: Build and test the Studio
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Test market math and check browser modules
-        run: |
-          node --test tests/public-demo.test.mjs
-          node --check public-demo/studio.mjs
-          node --check public-demo/guide.mjs
-      - name: Assemble the public site from standalone browser assets
-        run: |
-          mkdir -p build
-          cp public-demo/index.html public-demo/book.html public-demo/studio.css build/
-          cp public-demo/market.mjs public-demo/studio.mjs public-demo/guide.mjs build/
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - name: Exercise the Pages artifact on desktop and mobile
+        run: npm run test:browser
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: build
+          path: build/olivieStudio
 
   deploy:
     name: Deploy to GitHub Pages

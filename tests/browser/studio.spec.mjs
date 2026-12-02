@@ -1,0 +1,246 @@
+import { readFile } from 'node:fs/promises';
+import { gzipSync } from 'node:zlib';
+import { expect, test as base } from '@playwright/test';
+
+const catalog = async name => JSON.parse(await readFile(new URL('../../site/static/data/' + name, import.meta.url)));
+const models = await catalog('models.json');
+const benchmark = await catalog('benchmarks.json');
+const ledger = await catalog('per-day-reproduction.json');
+const samples = await catalog('presets-precomputed.json');
+const tabs = ['studio', 'finetune', 'benchmarks', 'forecast', 'architecture'];
+const accounts = ['base', 'higher_fees', 'delay_50ms', 'combined', 'sum4'];
+
+const test = base.extend({
+  page: async ({ page, baseURL }, use) => {
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    page.on('response', response => {
+      if (response.url().startsWith(baseURL) && response.status() >= 400) {
+        errors.push(response.status() + ' ' + response.url());
+      }
+    });
+    await use(page);
+    expect(errors, 'browser exceptions and missing Studio assets').toEqual([]);
+  },
+});
+
+async function openStudio(page) {
+  await page.goto('./');
+  await expect(page.locator('#engine-status-text')).toContainText('WebWorker');
+  await expect(page.locator('#exec-state-badge')).toHaveText('Complete');
+}
+
+async function tab(page, id) {
+  const desktop = page.locator('#tab-btn-' + id);
+  const button = await desktop.isVisible() ? desktop : page.locator('[data-mobile-tab="' + id + '"]');
+  await button.click();
+  await expect(page.locator('#panel-' + id)).toBeVisible();
+}
+
+async function downloadFrom(page, selector) {
+  const [download] = await Promise.all([page.waitForEvent('download'), page.locator(selector).click()]);
+  return { name: download.suggestedFilename(), bytes: await readFile(await download.path()) };
+}
+
+test('original navigation, two-column dashboard, text size and theme', async ({ page }, info) => {
+  await openStudio(page);
+  await expect(page.locator('#app-version-chip')).toHaveText('v2.5.3');
+  expect(await page.locator('[id^="tab-btn-"]').evaluateAll(nodes => nodes.map(n => n.dataset.tab))).toEqual(tabs);
+  expect(await page.locator('[data-mobile-tab]').evaluateAll(nodes => nodes.map(n => n.dataset.mobileTab))).toEqual(tabs);
+  await expect(page.locator('#studio-stepper .stepper-node')).toHaveCount(5);
+  await expect(page.locator('#scenario-kpi-grid .kpi-value')).toHaveCount(5);
+  const inputs = await page.locator('#preset-cards-container').boundingBox();
+  const results = await page.locator('#scenario-kpi-grid').boundingBox();
+  if (page.viewportSize().width >= 1000) expect(inputs.x + inputs.width).toBeLessThanOrEqual(results.x);
+  else expect(results.y).toBeGreaterThan(inputs.y);
+  await info.attach('Run Day Studio', { body: await page.screenshot(), contentType: 'image/png' });
+  for (const id of tabs.slice(1)) await tab(page, id);
+  await tab(page, 'studio');
+  const theme = await page.locator('html').getAttribute('data-theme');
+  await page.locator('#theme-toggle-btn').click();
+  await expect(page.locator('html')).not.toHaveAttribute('data-theme', theme);
+  await page.locator('#text-size-btn').click();
+  await page.locator('#text-scale-inc-btn').click();
+  const scale = await page.locator('#text-size-btn-label').textContent();
+  expect(scale).not.toEqual('100%');
+  await page.reload();
+  await expect(page.locator('#text-size-btn-label')).toHaveText(scale);
+});
+
+test('all presets reproduce their recorded accounts and every model can run', async ({ page }) => {
+  await openStudio(page);
+  for (const preset of samples.presets) {
+    await page.locator('[data-preset="' + preset + '"]').click();
+    await page.locator('#run-studio-btn').click();
+    await expect(page.locator('#exec-state-badge')).toHaveText('Complete');
+    const reference = samples.runs[preset]['auto_best:balanced'];
+    await expect(page.locator('#ds-day-label')).toHaveText(reference.day_summary.day_label);
+    for (const key of accounts) {
+      const text = await page.locator('#kpi-' + key.replaceAll('_', '-')).textContent();
+      expect(parseFloat(text), preset + '/' + key).toBeCloseTo(reference.scenarios[key], 4);
+    }
+  }
+  await page.locator('#repro-extended-models-details summary').click();
+  for (const model of models.all_executable_models.filter(m => m.id !== 'auto_best')) {
+    const card = page.locator('[data-model-id="' + model.id + '"], [data-ext-model-id="' + model.id + '"]').first();
+    await card.click();
+    await page.locator('#run-studio-btn').click();
+    await expect(page.locator('#exec-status-message')).toContainText(model.name);
+    await expect(page.locator('#exec-state-badge')).toHaveText('Complete');
+  }
+  const toggle = page.locator('#pnl-series-toggles [data-series=base]');
+  await toggle.click();
+  await expect(toggle).not.toHaveClass(/is-on/);
+});
+
+test('a compressed local upload reaches the replay worker', async ({ page }) => {
+  await openStudio(page);
+  const quotes = Array.from({ length: 256 }, (_, i) => {
+    const mid = 20000 + 4 * Math.sin(i / 16);
+    return { t: 300 + i * 330, bids: [[mid - 0.5, 12000 + i]], asks: [[mid + 0.5, 13000 - i]] };
+  });
+  await page.locator('#day-file-input').setInputFiles({
+    name: 'generated-2031-01-02.json.gz', mimeType: 'application/gzip', buffer: gzipSync(JSON.stringify(quotes)),
+  });
+  await page.locator('#run-studio-btn').click();
+  await expect(page.locator('#ds-n-events')).toHaveText('256');
+  await expect(page.locator('#exec-state-badge')).toHaveText('Complete');
+  for (const key of accounts) await expect(page.locator('#kpi-' + key.replaceAll('_', '-'))).toContainText(/\d/);
+  await page.locator('#clear-primary-file-btn').click();
+  await expect(page.locator('#day-file-input')).toHaveValue('');
+});
+
+test('benchmark filters, exports, eight original tables and daily views', async ({ page }) => {
+  await openStudio(page);
+  await tab(page, 'benchmarks');
+  for (const view of benchmark.available_views) {
+    await page.locator('[data-view="' + view + '"]').click();
+    await expect(page.locator('#benchmarks-tbody tr[data-row-id]')).toHaveCount(benchmark[view].rows.length);
+  }
+  await page.locator('[data-view=all]').click();
+  await page.locator('#benchmark-search-input').fill('Autodrive');
+  await expect.poll(() => page.locator('#benchmarks-tbody tr[data-row-id]').count()).toBeLessThan(benchmark.rows.length);
+  await page.locator('#benchmark-search-input').fill('');
+  await page.locator('#benchmark-sort-select').selectOption('base');
+  await page.locator('#benchmark-order-btn').click();
+  const exported = await downloadFrom(page, '#export-json-btn');
+  const json = JSON.parse(exported.bytes);
+  const rows = Array.isArray(json) ? json : json.rows;
+  expect(rows).toHaveLength(benchmark.rows.length);
+  const numeric = rows.map(row => row.base).filter(Number.isFinite);
+  expect(numeric.length).toBeGreaterThan(1);
+  const order = await page.locator('#benchmarks-thead-row [data-sort=base]').getAttribute('aria-sort');
+  expect(numeric).toEqual([...numeric].sort((a, b) => order === 'ascending' ? a - b : b - a));
+  const csv = await downloadFrom(page, '#export-csv-btn');
+  expect(csv.bytes.toString()).toContain('base');
+  await page.locator('#compare-preset-btn').click();
+  await expect(page.locator('#compare-drawer')).toBeVisible();
+  await page.locator('#clear-compare-btn').click();
+  const search = page.locator('#repro-table-search');
+  await search.pressSequentially('autodrive');
+  await expect(search).toBeFocused();
+  await expect(search).toHaveValue('autodrive');
+  const matches = page.locator('#repro-explorer-body tbody tr:visible');
+  expect(await matches.count()).toBeGreaterThan(0);
+  expect(await matches.count()).toBeLessThan(96);
+  await search.fill('');
+  for (const table of ledger.readme_tables_audit) {
+    await page.locator('#repro-table-select').selectOption(table.table_id);
+    await expect(page.locator('#repro-explorer-body tbody tr')).toHaveCount(table.row_count);
+  }
+  await page.locator('[data-repro-mode=method]').click();
+  await expect(page.locator('#repro-method-select option')).toHaveCount(Object.keys(ledger.per_day_series_by_method).length);
+  await page.locator('#repro-method-select').selectOption({ index: 1 });
+  await expect(page.locator('#repro-explorer-body svg')).toBeVisible();
+  await page.locator('[data-repro-mode=date]').click();
+  await page.locator('#repro-date-select').selectOption(ledger.distinct_dates[1]);
+  await expect(page.locator('#repro-explorer-body tbody tr').first()).toBeVisible();
+});
+
+test('four fine-tuning modes, news, holdout checks and model exchange', async ({ page }) => {
+  await openStudio(page);
+  await tab(page, 'finetune');
+  const modes = await page.locator('[data-ft-mode]').evaluateAll(nodes => nodes.map(n => n.dataset.ftMode));
+  expect(modes).toHaveLength(4);
+  let model;
+  for (const mode of modes) {
+    await page.locator('[data-ft-mode="' + mode + '"]').click();
+    await page.locator('#run-finetune-btn').click();
+    await expect(page.locator('#ft-exec-badge')).toHaveText('Complete');
+    await expect(page.locator('#run-finetune-btn')).toBeEnabled();
+    model = await downloadFrom(page, '#export-ready-model-btn');
+    const bundle = JSON.parse(model.bytes);
+    expect(bundle.mode).toBe(mode);
+    expect(bundle.weights_sha256).toMatch(/^[a-f0-9]{64}$/i);
+  }
+  await page.locator('#extract-news-now-btn').click();
+  await expect(page.locator('#finetune-news-links-tbody a').first()).toBeVisible();
+  await page.locator('#ft-test-overlap-btn').click();
+  await expect(page.locator('#finetune-overlap-banner')).toBeVisible();
+  await page.locator('#ft-load-holdout-btn').click();
+  await expect(page.locator('#finetune-overlap-banner')).toBeHidden();
+  await expect(page.locator('#finetune-predict-tbody tr').first()).toBeVisible();
+  const notebook = await downloadFrom(page, '#download-colab-ipynb-btn');
+  expect(JSON.parse(notebook.bytes).nbformat).toBe(4);
+  await page.locator('#import-ready-model-input').setInputFiles({
+    name: model.name, mimeType: 'application/json', buffer: model.bytes,
+  });
+  await expect(page.locator('#ft-exec-message')).toContainText(/import/i);
+  await page.locator('#promote-finetuned-studio-btn').click();
+  await expect(page.locator('#panel-studio')).toBeVisible();
+});
+
+test('forecast distribution and live engine latency', async ({ page }) => {
+  await openStudio(page);
+  await tab(page, 'forecast');
+  await page.locator('#forecast-preset-select').selectOption('synthetic_stressed_day');
+  await page.locator('#forecast-text-input').fill('FOMC tomorrow and rising volatility.');
+  await page.locator('#run-forecast-btn').click();
+  await expect(page.locator('#forecast-matched-keywords')).toContainText(/FOMC/i);
+  await expect(page.locator('#quantile-table-tbody tr')).toHaveCount(5);
+  const percent = await page.locator('.regime-prob-big').allTextContents();
+  expect(Math.abs(percent.reduce((sum, s) => sum + parseFloat(s), 0) - 100)).toBeLessThan(1);
+  await tab(page, 'architecture');
+  await expect(page.locator('#server-benchmarks-tbody tr').first()).toBeVisible();
+  await page.locator('#ping-server-btn').click();
+  await expect(page.locator('#arch-ping-readout')).toContainText(/WebWorker IPC RTT:\s*\d/);
+});
+
+test('50 method cards, chapter deep links, search and diagrams', async ({ page }) => {
+  await page.goto('book.html#xl');
+  await expect(page.locator('article.model-card')).toHaveCount(50);
+  await expect(page.locator('article#xl')).toBeInViewport();
+  await page.locator('#xl .js-zoom-trigger').first().click();
+  await expect(page.locator('#svg-lightbox-modal')).toBeVisible();
+  await expect.poll(() => page.locator('#lightbox-svg-img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+  await page.locator('#lightbox-close-btn').click();
+  await page.locator('#book-search-input').fill('unmatchablezz');
+  await expect(page.locator('article.model-card')).toHaveCount(0);
+  await page.locator('#book-search-clear').click();
+  await expect(page.locator('article.model-card')).toHaveCount(50);
+  await page.goto('book.html#chapter-g4-top-10-methods');
+  await expect(page.locator('#chapter-g4-top-10-methods')).toBeInViewport();
+  await expect(page.locator('#interactive-top10-showcase')).toBeAttached();
+});
+
+test('the explorer labels missing and failed comparisons', async ({ page }) => {
+  const incomplete = structuredClone(ledger);
+  Object.assign(incomplete.summary, { cell_checks_passed: 0, cell_checks_total: 0, missing_reference_count: 1 });
+  const [missing, mismatch] = incomplete.readme_tables_audit[0].rows;
+  Object.assign(missing, { checks_count: 1, missing_reference_metrics: ['base'], verified_exact: false });
+  Object.assign(mismatch, { checks_count: 1, missing_reference_metrics: [], verified_exact: false });
+  await page.route('**/per-day-reproduction.json', route => route.fulfill({ json: incomplete }));
+  await openStudio(page);
+  await tab(page, 'benchmarks');
+  const explorer = page.locator('#repro-explorer-card');
+  await expect(explorer.getByText(/README values.*No comparison/)).toBeVisible();
+  await expect(explorer.getByText('Reference missing', { exact: true }).first()).toBeVisible();
+  await expect(explorer.getByText('Mismatch', { exact: true }).first()).toBeVisible();
+});
+
+test('the secondary market lab remains accessible at its own address', async ({ page }) => {
+  await page.goto('lab/');
+  await expect(page.locator('#accounts tr')).toHaveCount(4);
+  await page.getByRole('navigation').getByText('Method guide').click();
+  await expect(page.locator('#method-list article')).toHaveCount(50);
+});

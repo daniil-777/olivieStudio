@@ -707,14 +707,14 @@
 
   function formatVersionChip(rawVer) {
     const cleaned = cleanText(rawVer).trim().replace(/^v/i, "");
-    if (!cleaned) return "v2.5.1";
+    if (!cleaned) return "v2.5.3";
     const m = cleaned.match(/^(\d+)\.(\d+)(?:\.(\d+))?/);
     if (!m) return `v${cleaned}`;
     const maj = Number(m[1]);
     const min = Number(m[2]);
     const pat = Number(m[3] ?? "0");
     if (maj < 2 || (maj === 2 && min < 5) || (maj === 2 && min === 5 && pat < 1)) {
-      return "v2.5.1";
+      return "v2.5.3";
     }
     return `v${maj}.${min}.${pat}`;
   }
@@ -4031,10 +4031,12 @@
   // ---------------------------------------------------------------------------
   function applyCatalogPayloads(healthJson, modelsJson, benchJson, srvBenchJson) {
     const verChip = document.getElementById("app-version-chip");
-    const detectedVer =
-      healthJson?.version ?? srvBenchJson?.version ?? srvBenchJson?.health?.version ?? null;
-    if (verChip && detectedVer) {
-      const shortVer = formatVersionChip(detectedVer);
+    // A static benchmark records the server that produced it. The browser UI
+    // carries its own release in the HTML, even when serving an older snapshot.
+    const detectedVer = state.runtimeMode === "server" ? healthJson?.version : null;
+    if (verChip) {
+      verChip.dataset.studioVersion ??= verChip.textContent;
+      const shortVer = formatVersionChip(detectedVer ?? verChip.dataset.studioVersion);
       verChip.textContent = shortVer;
       verChip.title = `tradingOlivie ${shortVer} · safetensors + JSON · ONNX Opset-17 · C++20 · Browser WebWorker · Online Fine-Tune & News Lab`;
     }
@@ -4044,7 +4046,7 @@
     } else if (state.runtimeMode === "browser") {
       state.health = {
         status: "ok",
-        version: detectedVer || "2.5.1",
+        version: detectedVer || "2.5.3",
         server_engine: "olivie-browser-webworker-simd",
         warm_models: [
           "autodrive_xl_v40",
