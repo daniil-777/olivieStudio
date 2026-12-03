@@ -1866,6 +1866,9 @@
       return "";
     }
     const chId = String(chapterObj.id || "");
+    if (chId === "chapter-g0-methods-at-a-glance") {
+      return renderMarkdownChapter(chapterObj.markdown || "");
+    }
     const chCode = String(chapterObj.chapter_code || "G");
     const pillMod =
       chId === "chapter-g4-top-10-methods"
@@ -2631,7 +2634,7 @@
 
         groupsHtml.push(`
           <div class="toc-group is-part-g">
-            <div class="toc-group-label">General Synthesis · Ch. G1–G4</div>
+            <div class="toc-group-label">General Synthesis</div>
             <ul class="toc-list">${gItemsHtml}</ul>
           </div>`);
       }

@@ -1560,6 +1560,36 @@ code {
   border-bottom: none;
 }
 
+#chapter-g0-methods-at-a-glance h2 {
+  scroll-margin-top: calc(var(--book-topbar-height, 60px) + 18px);
+}
+
+#chapter-g0-methods-at-a-glance .book-table {
+  table-layout: fixed;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+#chapter-g0-methods-at-a-glance .book-table th {
+  background: var(--bg-blue-tonal);
+  color: var(--accent-blue-ink);
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+#chapter-g0-methods-at-a-glance .book-table th:first-child {
+  width: clamp(30%, 8rem, 38%);
+}
+
+#chapter-g0-methods-at-a-glance .book-table :is(th, td) {
+  padding: 0.65rem clamp(0.5rem, 1.2vw, 0.9rem);
+}
+
+#chapter-g0-methods-at-a-glance .book-table tbody tr:nth-child(even) {
+  background: var(--bg-tonal);
+}
+
 /* ==========================================================================
    Google-Style Model Card (Cards 1..50)
    ========================================================================== */
