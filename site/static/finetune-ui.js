@@ -205,6 +205,9 @@
     mode: "3_single_day_news",
     baseModels: [...DEFAULT_BASE_MODELS],
     baseModelId: "n6_film_news_de",
+    initialization: "prior",
+    trainingBudgetMs: 120_000,
+    scratchRun: null,
     shrinkageLambda: 5.0,
     userTouchedLambda: false,
     computeTarget: "browser_worker",
@@ -507,12 +510,12 @@
     });
   }
 
-  async function dispatchFinetuneRun(onProgress) {
+  async function dispatchFinetuneRun(onProgress, scratchRun) {
     const b = ftState.bridge;
     const customNewsText = document.getElementById("finetune-custom-news-input")?.value?.trim() || "";
     const activePreset = MODE_SPECS[ftState.mode]?.isMultiDay ? "preset_3day_pack" : ftState.trainPreset;
 
-    if (b && b.getRuntimeMode() === "server") {
+    if (!scratchRun && b && b.getRuntimeMode() === "server") {
       try {
         onProgress?.({ pct: 24, stage: "server_dispatch", detail: "Running warm-started fine-tuning on local Python server..." });
         let reqInit;
@@ -556,27 +559,34 @@
     }
 
     const filesPayload = ftState.trainFiles.length > 0 ? await buildFilesPayload(ftState.trainFiles) : [];
-    return await callLabWorker(
-      "finetune_sync",
-      {
-        mode: ftState.mode,
-        base_model_id: ftState.baseModelId,
-        compute_target: ftState.computeTarget,
-        shrinkage_lambda: ftState.shrinkageLambda,
-        preset: ftState.trainFiles.length > 0 ? null : activePreset,
-        files_payload: filesPayload,
-        days_meta: getActiveDaysMeta(),
-        custom_news_text: customNewsText,
-        fetch_live: ftState.fetchLiveNews,
-      },
-      (stageMsg) => {
-        onProgress?.({
-          pct: num(stageMsg.pct, num(stageMsg.step_index, 2) * 20),
-          stage: stageMsg.stage || "finetune",
-          detail: stageMsg.detail || stageMsg.message || "Adapting parameters on purged chronological split...",
-        });
-      }
-    );
+    const payload = {
+      mode: ftState.mode,
+      base_model_id: ftState.baseModelId,
+      compute_target: ftState.computeTarget,
+      shrinkage_lambda: ftState.shrinkageLambda,
+      preset: ftState.trainFiles.length > 0 ? null : activePreset,
+      files_payload: filesPayload,
+      days_meta: getActiveDaysMeta(),
+      custom_news_text: customNewsText,
+      fetch_live: ftState.fetchLiveNews,
+    };
+    const progress = (stageMsg) => onProgress?.({
+      pct: num(stageMsg.pct, num(stageMsg.step_index, 2) * 20),
+      stage: stageMsg.stage || "finetune",
+      detail: stageMsg.detail || stageMsg.message || "Adapting parameters on purged chronological split...",
+      elapsedMs: stageMsg.training_elapsed_ms ?? null,
+    });
+    if (!scratchRun) return await callLabWorker("finetune_sync", payload, progress);
+
+    await b.ensureBrowserWorker();
+    if (scratchRun.stopped) return null;
+    scratchRun.dispatched = true;
+    return await b.callBrowserWorker("finetune_scratch", {
+      ...payload,
+      compute_target: "browser_worker",
+      scratch_run_id: scratchRun.id,
+      training_budget_ms: scratchRun.budgetMs,
+    }, progress);
   }
 
   async function dispatchTargetPrediction() {
@@ -587,7 +597,7 @@
     }
     const customNewsText = document.getElementById("finetune-custom-news-input")?.value?.trim() || "";
 
-    if (b && b.getRuntimeMode() === "server") {
+    if (b && b.getRuntimeMode() === "server" && bundle.fit_work?.initialization !== "zero") {
       try {
         let reqInit;
         if (ftState.evalFile) {
@@ -646,9 +656,11 @@
   // ---------------------------------------------------------------------------
   function renderModesAndDropzoneUI() {
     const spec = MODE_SPECS[ftState.mode] || MODE_SPECS["3_single_day_news"];
+    const scratch = ftState.initialization === "zero";
 
     document.querySelectorAll("#finetune-mode-grid .ft-mode-card").forEach((card) => {
       const active = card.dataset.ftMode === ftState.mode;
+      card.disabled = scratch && MODE_SPECS[card.dataset.ftMode].usesNews;
       card.classList.toggle("is-selected", active);
       card.setAttribute("aria-checked", active ? "true" : "false");
     });
@@ -663,7 +675,7 @@
     if (dropHeadline) dropHeadline.innerHTML = spec.dropHeadline;
 
     const dropSub = document.getElementById("finetune-dropzone-subtitle");
-    if (dropSub) dropSub.textContent = spec.dropSub;
+    if (dropSub) dropSub.textContent = scratch ? "Train on market features. A later window selects the checkpoint." : spec.dropSub;
 
     const countHint = document.getElementById("finetune-dropzone-count-hint");
     if (countHint) countHint.textContent = spec.countHint;
@@ -801,10 +813,52 @@
     });
     const rtPill = document.getElementById("ft-runtime-pill");
     if (rtPill) {
-      const srvOnline = ftState.bridge?.getRuntimeMode?.() === "server";
+      const srvOnline = ftState.initialization === "prior" && ftState.bridge?.getRuntimeMode?.() === "server";
       rtPill.textContent = ftState.lastFinetuneResult?.runtime_label ||
         (srvOnline ? "Local server" : "Browser worker · CPU");
     }
+  }
+
+  function renderTrainingSetupUI() {
+    const scratch = ftState.initialization === "zero";
+    const fields = {
+      "ft-family-label": scratch ? "Comparison family" : "Starting family prior",
+      "ft-model-setup-description": scratch
+        ? "The browser learns order-book signal weights from zero. The selected family provides a comparison replay."
+        : "Ridge regression starts from the selected family’s signal coefficients.",
+      "ft-selection-description": scratch
+        ? "A later window selects the checkpoint with the lowest prediction loss."
+        : "The later window selects the coefficient blend and execution gates.",
+      "finetune-safety-pill": scratch ? "Zero Initialization · Chronological Split" : "Zero-Pickle · Empirical-Bayes Shrinkage",
+      "run-finetune-btn-label": scratch
+        ? ftState.isRunningFinetune ? "Training from scratch…" : "Train from scratch"
+        : ftState.isRunningFinetune ? "Fine-Tuning Synchronously..." : "Run Synchronous Fine-Tuning",
+    };
+    for (const [id, value] of Object.entries(fields)) {
+      const element = document.getElementById(id);
+      if (element) element.textContent = value;
+    }
+    const scratchOptions = document.getElementById("ft-scratch-options");
+    if (scratchOptions) scratchOptions.hidden = !scratch;
+    document.querySelectorAll("[data-ft-initialization]").forEach((button) => {
+      const active = button.dataset.ftInitialization === ftState.initialization;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    document.querySelectorAll("[data-ft-prior-only]").forEach((element) => { element.hidden = scratch; });
+    if (scratch) document.getElementById("finetune-cli-panel").hidden = true;
+    const runButton = document.getElementById("run-finetune-btn");
+    if (runButton) runButton.disabled = ftState.isRunningFinetune;
+    const run = ftState.scratchRun;
+    const stopButton = document.getElementById("stop-finetune-btn");
+    if (stopButton) stopButton.hidden = !run || run.stopped || run.finished;
+    renderComputeTargetsUI();
+  }
+
+  function elapsedLabel(ms) {
+    if (ms < 1000) return `${ms.toFixed(1)} ms`;
+    const seconds = Math.floor(ms / 1000);
+    return seconds < 60 ? `${seconds} s` : `${Math.floor(seconds / 60)} min ${seconds % 60} s`;
   }
 
   function setFinetuneProgress(pct, kind, message, elapsedMs = null) {
@@ -815,11 +869,12 @@
 
     if (badge) {
       badge.className = `exec-state-badge is-${kind === "running" ? "running" : kind === "error" ? "error" : "complete"}`;
-      badge.textContent = kind === "running" ? "Training" : kind === "error" ? "Error" : kind === "idle" ? "Ready" : "Complete";
+      badge.textContent = kind === "running" ? "Training" : kind === "error" ? "Error" :
+        kind === "idle" ? "Ready" : kind === "stopped" ? "Stopped" : "Complete";
     }
     if (msgEl && message) msgEl.textContent = message;
     if (fill) fill.style.width = `${Math.max(4, Math.min(100, num(pct, 100)))}%`;
-    if (elPill) elPill.textContent = elapsedMs === null ? "—" : `${elapsedMs.toFixed(1)} ms total`;
+    if (elPill) elPill.textContent = elapsedMs === null ? "—" : elapsedLabel(elapsedMs);
   }
 
   function normalizeMoodValue(v) {
@@ -1083,13 +1138,15 @@
 
     const tm = res.training_metrics || {};
     const bundle = ftState.activeModelBundle || {};
+    const work = res.fit_work;
+    const scratch = work?.initialization === "zero";
     const overfitOk = tm.overfit_guard_passed === true;
     const causalOk = tm.causal_audit_passed === true;
 
     const ovBadge = document.getElementById("ft-overfit-guard-badge");
     if (ovBadge) {
-      ovBadge.textContent = overfitOk ? "Selection Sum4 ≥ prior" : "Selection Sum4 below prior";
-      ovBadge.className = `tonal-badge ${overfitOk ? "badge-pos" : "badge-warn"}`;
+      ovBadge.textContent = scratch ? "Checkpoint selected by loss" : overfitOk ? "Selection Sum4 ≥ prior" : "Selection Sum4 below prior";
+      ovBadge.className = `tonal-badge ${scratch ? "badge-neutral" : overfitOk ? "badge-pos" : "badge-warn"}`;
     }
     const caBadge = document.getElementById("ft-causal-audit-badge");
     if (caBadge) {
@@ -1101,13 +1158,15 @@
       const el = document.getElementById(id);
       if (el) el.textContent = text;
     };
-    setTxt("ft-diag-alpha", `Retained blend α = ${num(tm.retention_alpha, 0.55).toFixed(3)}`);
-    setTxt("ft-diag-lambda", `λ = ${num(tm.shrinkage_lambda, ftState.shrinkageLambda).toFixed(1)}`);
-    setTxt("ft-diag-dof", `Eff. DoF = ${num(tm.effective_dof, 4.2).toFixed(2)}`);
+    setTxt("ft-diag-alpha", scratch ? "Initialized at zero" : `Retained blend α = ${num(tm.retention_alpha, 0.55).toFixed(3)}`);
+    setTxt("ft-diag-lambda", scratch ? `L2 = ${num(tm.shrinkage_lambda, 0).toFixed(3)}` :
+      `λ = ${num(tm.shrinkage_lambda, ftState.shrinkageLambda).toFixed(1)}`);
+    setTxt("ft-diag-dof", scratch ? `${work.optimizer_steps.toLocaleString()} optimizer updates` :
+      `Eff. DoF = ${num(tm.effective_dof, 4.2).toFixed(2)}`);
+    setTxt("ft-deltas-count-label", scratch ? "Baseline compared with scratch model" : "Warm-Started Heads");
     setTxt("ft-diag-val-pnl", `Selection Δ = ${fmtSigned(num(tm.val_improvement_btc, 0), 4)} BTC`);
     const wSha = String(bundle.weights_sha256 || "").slice(0, 12);
     setTxt("ft-bundle-sha-badge", `Weights SHA: ${wSha || "—"}…`);
-    const work = res.fit_work;
     setTxt("ft-active-bundle-badge", work?.outcome || "Fit completed");
     setTxt("ft-runtime-pill", res.runtime_label || "Engine reported no runtime");
     if (work) {
@@ -1417,6 +1476,15 @@
   }
 
   function invalidateFit() {
+    const run = ftState.scratchRun;
+    if (run && !run.stopped && !run.finished) {
+      run.stopped = true;
+      if (run.dispatched) {
+        ftState.bridge.callBrowserWorker("cancel_finetune_scratch", { scratch_run_id: run.id }).catch(() => {});
+      }
+      const stop = document.getElementById("stop-finetune-btn");
+      if (stop) stop.hidden = true;
+    }
     ftState.fitRevision++;
     ftState.activeModelBundle = null;
     ftState.lastFinetuneResult = null;
@@ -1433,29 +1501,36 @@
     setFinetuneProgress(0, "idle", "Ready to fit the selected inputs.");
   }
 
-  async function runFinetune({ silent = false } = {}) {
+  async function runFinetune({ silent = false, explicit = false } = {}) {
     invalidateFit();
+    const scratch = ftState.initialization === "zero";
+    if (scratch && !explicit) return;
     if (ftState.isRunningFinetune) {
       ftState.rerunRequested = true;
       return;
     }
     const revision = ftState.fitRevision;
     const started = performance.now();
+    const scratchRun = scratch ? { id: `scratch_${revision}`, budgetMs: ftState.trainingBudgetMs } : null;
+    ftState.scratchRun = scratchRun;
     ftState.isRunningFinetune = true;
 
-    const btn = document.getElementById("run-finetune-btn");
-    const lbl = document.getElementById("run-finetune-btn-label");
-    if (btn) btn.disabled = true;
-    if (lbl) lbl.textContent = "Fine-Tuning Synchronously...";
-    setFinetuneProgress(16, "running", `Starting ${MODE_SPECS[ftState.mode]?.shortBadge || ftState.mode} warm-start optimization...`);
+    const operation = scratch ? "Scratch training" : "Fine-tuning";
+    renderTrainingSetupUI();
+    setFinetuneProgress(3, "running", scratch ? "Preparing chronological windows for scratch training…" :
+      `Starting ${MODE_SPECS[ftState.mode]?.shortBadge || ftState.mode} warm-start optimization...`);
 
     try {
       const res = await dispatchFinetuneRun((p) => {
-        if (revision === ftState.fitRevision) setFinetuneProgress(p.pct, "running", p.detail);
-      });
+        if (revision === ftState.fitRevision) setFinetuneProgress(p.pct, "running", p.detail, p.elapsedMs);
+      }, scratchRun);
       if (revision !== ftState.fitRevision) return;
       if (!res?.model_bundle?.weights_sha256 || !res?.fit_work) throw new Error("The engine did not return a fit receipt. Reload Studio and update the connected server.");
       renderFinetuneResult(res);
+      if (scratchRun) {
+        scratchRun.finished = true;
+        renderTrainingSetupUI();
+      }
       setFinetuneProgress(
         100,
         "complete",
@@ -1465,7 +1540,7 @@
       await runTargetPrediction({ silent: true });
       if (!silent) {
         ftState.bridge?.showToast?.(
-          `Fine-tuning complete (${MODE_SPECS[ftState.mode]?.shortBadge}): Val Δ ${fmtSigned(res.training_metrics?.val_improvement_btc, 4)} BTC.`,
+          `${operation} complete · Selection Δ ${fmtSigned(res.training_metrics?.val_improvement_btc, 4)} BTC.`,
           "info",
           4200
         );
@@ -1473,12 +1548,12 @@
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
       if (revision !== ftState.fitRevision) return;
-      setFinetuneProgress(100, "error", `Fine-tuning failed: ${msg}`);
-      if (!silent) ftState.bridge?.showToast?.(`Fine-tuning error: ${msg}`, "error", 5600);
+      setFinetuneProgress(100, "error", `${operation} failed · ${msg}`);
+      if (!silent) ftState.bridge?.showToast?.(`${operation} error · ${msg}`, "error", 5600);
     } finally {
       ftState.isRunningFinetune = false;
-      if (btn) btn.disabled = false;
-      if (lbl) lbl.textContent = "Run Synchronous Fine-Tuning";
+      ftState.scratchRun = null;
+      renderTrainingSetupUI();
       if (ftState.rerunRequested) {
         ftState.rerunRequested = false;
         await runFinetune({ silent });
@@ -1700,8 +1775,15 @@
     try {
       const rawText = await file.text();
       let validatedBundle = null;
+      let scratch = false;
+      try {
+        const parsed = JSON.parse(rawText);
+        scratch = (parsed?.model_bundle ?? parsed)?.fit_work?.initialization === "zero";
+      } catch {
+        // The model importer reports malformed payloads.
+      }
 
-      if (b && b.getRuntimeMode() === "server") {
+      if (!scratch && b && b.getRuntimeMode() === "server") {
         try {
           const resp = await fetch(b.resolveApiEndpoint("/api/finetune/import-model"), {
             method: "POST",
@@ -1733,6 +1815,7 @@
       if (!validatedBundle) throw new Error("The engine returned no validated model.");
       if (revision !== ftState.fitRevision) return;
       ftState.activeModelBundle = validatedBundle;
+      ftState.initialization = validatedBundle.fit_work?.initialization === "zero" ? "zero" : "prior";
       setModelActions(true);
       if (validatedBundle.base_model_id && ftState.baseModels.some((m) => m.model_id === validatedBundle.base_model_id)) {
         ftState.baseModelId = validatedBundle.base_model_id;
@@ -1740,8 +1823,9 @@
       }
       if (validatedBundle.mode && MODE_SPECS[validatedBundle.mode]) {
         ftState.mode = validatedBundle.mode;
-        renderModesAndDropzoneUI();
       }
+      renderModesAndDropzoneUI();
+      renderTrainingSetupUI();
 
       const badge = document.getElementById("ft-active-bundle-badge");
       if (badge) badge.textContent = `Imported (${validatedBundle.compute_target || "external"})`;
@@ -1798,7 +1882,7 @@
   // Event Binding & Lifecycle
   // ---------------------------------------------------------------------------
   function selectMode(nextMode, { focusCard = false } = {}) {
-    if (!MODE_SPECS[nextMode]) return;
+    if (!MODE_SPECS[nextMode] || (ftState.initialization === "zero" && MODE_SPECS[nextMode].usesNews)) return;
     if (ftState.mode !== nextMode) invalidateFit();
     ftState.mode = nextMode;
     if (MODE_SPECS[nextMode].isMultiDay && ftState.trainFiles.length === 0) {
@@ -1867,9 +1951,34 @@
   }
 
   function bindEvents() {
+    document.querySelectorAll("[data-ft-initialization]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const initialization = button.dataset.ftInitialization;
+        if (ftState.initialization === initialization) return;
+        ftState.initialization = initialization;
+        if (initialization === "zero" && MODE_SPECS[ftState.mode].usesNews) {
+          selectMode(MODE_SPECS[ftState.mode].isMultiDay ? "2_multi_day" : "1_single_day");
+        } else {
+          invalidateFit();
+          renderModesAndDropzoneUI();
+        }
+        renderTrainingSetupUI();
+      });
+    });
+    const budget = document.getElementById("finetune-training-budget");
+    budget?.addEventListener("change", () => {
+      ftState.trainingBudgetMs = Number(budget.value);
+      invalidateFit();
+    });
+    document.getElementById("stop-finetune-btn")?.addEventListener("click", () => {
+      if (!ftState.scratchRun || ftState.scratchRun.finished || ftState.scratchRun.stopped) return;
+      invalidateFit();
+      setFinetuneProgress(0, "stopped", "Scratch training stopped.");
+    });
+
     // 1. 4 Mode Radio Cards + Arrow Key Navigation
     const modeCards = Array.from(document.querySelectorAll("#finetune-mode-grid .ft-mode-card"));
-    modeCards.forEach((card, idx) => {
+    modeCards.forEach((card) => {
       card.addEventListener("click", () => {
         selectMode(card.dataset.ftMode);
         if (ftState.hasBootstrappedRun) {
@@ -1880,7 +1989,9 @@
         if (!["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"].includes(ev.key)) return;
         ev.preventDefault();
         const delta = ev.key === "ArrowRight" || ev.key === "ArrowDown" ? 1 : -1;
-        const nextCard = modeCards[(idx + delta + modeCards.length) % modeCards.length];
+        const available = modeCards.filter((option) => !option.disabled);
+        const index = available.indexOf(card);
+        const nextCard = available[(index + delta + available.length) % available.length];
         if (nextCard?.dataset?.ftMode) selectMode(nextCard.dataset.ftMode, { focusCard: true });
       });
     });
@@ -1978,7 +2089,7 @@
       });
     });
 
-    document.getElementById("run-finetune-btn")?.addEventListener("click", () => runFinetune());
+    document.getElementById("run-finetune-btn")?.addEventListener("click", () => runFinetune({ explicit: true }));
     document.getElementById("download-colab-ipynb-btn")?.addEventListener("click", () => downloadColabNotebook());
     document.getElementById("copy-cli-cmd-btn")?.addEventListener("click", () => copyCliCommand());
     document.getElementById("close-cli-panel-btn")?.addEventListener("click", () => {
@@ -2110,7 +2221,7 @@
       }
       renderBaseModelSelector();
       renderModesAndDropzoneUI();
-      renderComputeTargetsUI();
+      renderTrainingSetupUI();
       updateEvalDropzoneUI();
       setModelActions(false);
       bindEvents();

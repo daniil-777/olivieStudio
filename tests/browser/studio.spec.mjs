@@ -196,6 +196,38 @@ test('four fine-tuning modes, news, holdout checks and model exchange', async ({
   await expect(page.locator('#audit-router-stability')).toBeHidden();
 });
 
+test('scratch training is explicit, stoppable and produces a reusable model', async ({ page }) => {
+  await openStudio(page);
+  await tab(page, 'finetune');
+  await expect(page.locator('#run-finetune-btn')).toBeEnabled();
+  await page.locator('[data-ft-initialization="zero"]').click();
+  await expect(page.locator('#finetune-training-budget')).toHaveValue('120000');
+  await expect(page.locator('#run-finetune-btn')).toHaveText('Train from scratch');
+  await expect(page.locator('#ft-exec-badge')).toHaveText('Ready');
+  await expect(page.locator('[data-ft-mode="3_single_day_news"]')).toBeDisabled();
+  await page.locator('#run-finetune-btn').click();
+  await expect(page.locator('#ft-exec-message')).toContainText('updates');
+  await page.locator('#stop-finetune-btn').click();
+  await expect(page.locator('#ft-exec-badge')).toHaveText('Stopped');
+  await expect(page.locator('#run-finetune-btn')).toBeEnabled();
+  await expect(page.locator('#export-ready-model-btn')).toBeDisabled();
+
+  await page.locator('#finetune-training-budget').selectOption('5000');
+  await page.locator('#run-finetune-btn').click();
+  await expect(page.locator('#ft-exec-badge')).toHaveText('Complete');
+  await expect(page.locator('#ft-fit-work')).toContainText('Float64 momentum SGD');
+  const bundle = JSON.parse((await downloadFrom(page, '#export-ready-model-btn')).bytes);
+  expect(bundle.fit_work.initialization).toBe('zero');
+  expect(bundle.fit_work.initial_coefficients).toEqual(Array(10).fill(0));
+  expect(bundle.fit_work.training_elapsed_ms).toBeGreaterThanOrEqual(5000);
+  expect(bundle.fit_work.optimizer_steps).toBeGreaterThan(0);
+  expect(bundle.adapted_params.theta.some(weight => weight !== 0)).toBe(true);
+  await expect(page.locator('#finetune-predict-tbody tr').first()).toBeVisible();
+  await page.locator('#promote-finetuned-studio-btn').click();
+  await expect(page.locator('#panel-studio')).toBeVisible();
+  await expect(page.locator('[data-promoted-card]')).toContainText('Scratch-trained market signal');
+});
+
 test('forecast distribution and live engine latency', async ({ page }) => {
   await openStudio(page);
   await tab(page, 'forecast');

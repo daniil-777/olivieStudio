@@ -3472,13 +3472,28 @@
     }
 
     // -------------------------------------------------------------------------
-    // 5. Synchronous Online Fine-Tuner (`runOnlineFinetuneSync`)
+    // 5. Fit preparation, warm-start adapter and zero-initialized signal training
     // -------------------------------------------------------------------------
-    function runOnlineFinetuneSync(options = {}, onProgress = null) {
-      const t0 = typeof performance === "object" && typeof performance.now === "function" ? performance.now() : Date.now();
-      const emit = (pct, stage, detail) => {
+    function fitClockMs() {
+      return typeof performance === "object" && typeof performance.now === "function" ? performance.now() : Date.now();
+    }
+
+    function getPriorParams(baseSpec, useNews) {
+      return {
+        theta: Float64Array.from(baseSpec.theta0),
+        entry_threshold_bp: baseSpec.controller_prior.entry_threshold_bp,
+        inv_skew_damping: baseSpec.controller_prior.inv_skew_damping,
+        film_gamma_gain: useNews ? baseSpec.film_prior.gamma0 : 1.0,
+        film_beta_shift: useNews ? baseSpec.film_prior.beta0 : 0.0,
+        shock_deleveraging_gate: baseSpec.film_prior.shock_deleveraging0,
+      };
+    }
+
+    function prepareOnlineFit(options, onProgress, initialization) {
+      const t0 = fitClockMs();
+      const emit = (pct, stage, detail, telemetry = {}) => {
         if (typeof onProgress === "function") {
-          onProgress({ pct, stage, detail });
+          onProgress({ pct, stage, detail, ...telemetry });
         }
       };
 
@@ -3487,6 +3502,7 @@
       if (!VALID_MODES.has(mode)) throw new Error(`Unknown fine-tuning mode: ${rawMode}`);
       const useNews = mode === "3_single_day_news" || mode === "4_multi_day_news";
       const isMultiMode = mode === "2_multi_day" || mode === "4_multi_day_news";
+      if (initialization === "zero" && useNews) throw new Error("Choose a market-only training day mode for a scratch run.");
 
       if (options.base_model_id && !BASE_MODELS_MAP.has(String(options.base_model_id))) {
         throw new Error(`Unknown adapter prior: ${options.base_model_id}`);
@@ -3580,7 +3596,23 @@
       }
       auditNotes.push(sessions.length === 1
         ? "Fit on the opening 70% and select on the final 20%, excluding overlapping and incomplete labels."
-        : "Fit on the earlier UTC dates. The final UTC day selects the blend and execution gates.");
+        : initialization === "zero"
+          ? "Fit on the earlier UTC dates. The final UTC day selects the training checkpoint."
+          : "Fit on the earlier UTC dates. The final UTC day selects the blend and execution gates.");
+
+      const splitChecked = trainPartitions.every(p => p.session.day_utc < valPartitions[0].session.day_utc ||
+        p.session === valPartitions[0].session &&
+        p.session.tSec[p.design.labelEndIdx[p.end - 1]] < p.session.tSec[valPartitions[0].start]);
+      if (!splitChecked) throw new Error("Fit labels overlap the selection window.");
+      return {
+        options, t0, emit, mode, useNews, baseModelId, baseSpec, computeTargetObj,
+        sessions, newsResult, auditNotes, trainPartitions, valPartitions, daysSummary, splitChecked,
+      };
+    }
+
+    function runOnlineFinetuneSync(options = {}, onProgress = null) {
+      const prepared = prepareOnlineFit(options, onProgress, "prior");
+      const { emit, baseSpec, useNews, sessions, trainPartitions, valPartitions, auditNotes } = prepared;
 
       emit(72, "ridge_solve", "Solving Float64 Cholesky Tikhonov-regularized Ridge toward pretrained theta_0...");
       const theta0 = Float64Array.from(baseSpec.theta0);
@@ -3641,14 +3673,7 @@
       const effectiveDof = roundDec(computeEffectiveDof(XtX, effLambdaDiag, activeDim), 4);
 
       emit(86, "eb_calibration", "Calibrating thresholds, FiLM gates & Empirical-Bayes retention alpha on purged validation...");
-      const pretrainedParams = {
-        theta: Float64Array.from(theta0),
-        entry_threshold_bp: baseSpec.controller_prior.entry_threshold_bp,
-        inv_skew_damping: baseSpec.controller_prior.inv_skew_damping,
-        film_gamma_gain: useNews ? baseSpec.film_prior.gamma0 : 1.0,
-        film_beta_shift: useNews ? baseSpec.film_prior.beta0 : 0.0,
-        shock_deleveraging_gate: baseSpec.film_prior.shock_deleveraging0,
-      };
+      const pretrainedParams = getPriorParams(baseSpec, useNews);
 
       const pretrainedTrainLoss = huberMseLossOnPartitions(trainPartitions, useNews, pretrainedParams);
       const pretrainedValLoss = huberMseLossOnPartitions(valPartitions, useNews, pretrainedParams);
@@ -3792,6 +3817,171 @@
         val_pnl_btc: bestValBtc,
       });
 
+      return finishOnlineFit(prepared, {
+        pretrainedParams, bestParams, thetaFit, activeDim, nTrainSamples, nValSamples, lambda,
+        effectiveDof, bestAlpha, pretrainedValBtc, bestValBtc, lossCurve,
+      });
+    }
+
+    async function runScratchTraining(options = {}, onProgress = null, isCancelled = () => false) {
+      const budget = options.training_budget_ms ?? 120_000;
+      if (!Number.isInteger(budget) || budget < 250 || budget > 240_000) {
+        throw new Error("Scratch training budget must be an integer from 250 to 240000 ms.");
+      }
+      if (isCancelled()) throw new Error("Scratch training stopped.");
+      const prepared = prepareOnlineFit({ ...options, compute_target: "browser_worker" }, onProgress, "zero");
+      const { emit, trainPartitions, valPartitions, baseSpec, auditNotes } = prepared;
+      const activeDim = 6;
+      const lambda = 0.003;
+      const nTrainSamples = trainPartitions.reduce((total, part) => total + part.end - part.start, 0);
+      const nValSamples = valPartitions.reduce((total, part) => total + part.end - part.start, 0);
+      const features = new Float64Array(nTrainSamples * activeDim);
+      const targets = new Float64Array(nTrainSamples);
+      const inverseRms = new Float64Array(activeDim);
+      let row = 0;
+      for (const part of trainPartitions) {
+        const { X, yBp } = part.design;
+        for (let i = part.start; i < part.end; i++, row++) {
+          targets[row] = yBp[i];
+          for (let col = 0; col < activeDim; col++) {
+            const value = X[i * 10 + col];
+            features[row * activeDim + col] = value;
+            inverseRms[col] += value * value;
+          }
+        }
+      }
+      for (let col = 0; col < activeDim; col++) {
+        inverseRms[col] = 1 / Math.max(1e-4, Math.sqrt(inverseRms[col] / nTrainSamples));
+        for (let i = 0; i < nTrainSamples; i++) features[i * activeDim + col] *= inverseRms[col];
+      }
+
+      const weights = new Float64Array(activeDim);
+      const velocity = new Float64Array(activeDim);
+      const gradient = new Float64Array(activeDim);
+      const order = Uint32Array.from(targets, (_, i) => i);
+      // The fixed seed keeps the sequence of mini-batches independent of the comparison family.
+      let seed = 777;
+      let cursor = nTrainSamples;
+      let passes = 0;
+      let steps = 0;
+      const controller = {
+        entry_threshold_bp: 1.38,
+        inv_skew_damping: 1.38,
+        film_gamma_gain: 1.0,
+        film_beta_shift: 0.0,
+        shock_deleveraging_gate: 0.25,
+      };
+      const initial = { ...controller, theta: new Float64Array(10) };
+      const initialTrainLoss = huberMseLossOnPartitions(trainPartitions, false, initial);
+      const initialValLoss = huberMseLossOnPartitions(valPartitions, false, initial);
+      const lossCurve = [{
+        step: 0,
+        train_loss: roundDec(initialTrainLoss, 5),
+        val_loss: roundDec(initialValLoss, 5),
+        val_pnl_btc: evalValPortfolioBtc(valPartitions, false, initial),
+      }];
+      let bestParams = null;
+      let bestLoss = Infinity;
+      let selectedStep = 0;
+      let bestValBtc = 0;
+
+      const checkpointInterval = Math.max(250, budget / 60);
+      const started = fitClockMs();
+      const deadline = started + budget;
+      let elapsed = 0;
+      let lastCheckpoint = 0;
+      emit(54, "scratch_train", "Starting from zero signal weights.", { training_elapsed_ms: 0 });
+      do {
+        if (isCancelled()) throw new Error("Scratch training stopped.");
+        const chunkEnd = Math.min(deadline, fitClockMs() + 32);
+        const rate = 0.035 * (1 - 0.95 * Math.min(elapsed / budget, 1));
+        do {
+          if (cursor === nTrainSamples) {
+            for (let i = order.length - 1; i > 0; i--) {
+              seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+              const j = Math.floor(seed / 4294967296 * (i + 1));
+              const value = order[i];
+              order[i] = order[j];
+              order[j] = value;
+            }
+            cursor = 0;
+          }
+          const count = Math.min(64, nTrainSamples - cursor);
+          gradient.fill(0);
+          for (let j = 0; j < count; j++) {
+            const i = order[cursor + j];
+            const offset = i * activeDim;
+            let prediction = 0;
+            for (let col = 0; col < activeDim; col++) prediction += weights[col] * features[offset + col];
+            const error = clamp(prediction - targets[i], -6, 6);
+            for (let col = 0; col < activeDim; col++) gradient[col] += error * features[offset + col];
+          }
+          for (let col = 0; col < activeDim; col++) {
+            velocity[col] = 0.9 * velocity[col] + 0.1 * (gradient[col] / count + lambda * weights[col]);
+            const bound = 4.5 / inverseRms[col];
+            weights[col] = clamp(weights[col] - rate * velocity[col], -bound, bound);
+          }
+          cursor += count;
+          steps++;
+          if (cursor === nTrainSamples) passes++;
+        } while (fitClockMs() < chunkEnd);
+
+        elapsed = fitClockMs() - started;
+        if (elapsed - lastCheckpoint >= checkpointInterval || elapsed >= budget) {
+          lastCheckpoint = elapsed;
+          const theta = new Float64Array(10);
+          for (let col = 0; col < activeDim; col++) theta[col] = roundDec(weights[col] * inverseRms[col], 6);
+          const params = { ...controller, theta };
+          const trainLoss = huberMseLossOnPartitions(trainPartitions, false, params);
+          const valLoss = huberMseLossOnPartitions(valPartitions, false, params);
+          const valBtc = evalValPortfolioBtc(valPartitions, false, params);
+          lossCurve.push({ step: steps, train_loss: roundDec(trainLoss, 5), val_loss: roundDec(valLoss, 5), val_pnl_btc: valBtc });
+          if (valLoss < bestLoss) {
+            bestLoss = valLoss;
+            bestParams = params;
+            selectedStep = steps;
+            bestValBtc = valBtc;
+          }
+          emit(54 + 43 * Math.min(elapsed / budget, 1), "scratch_train",
+            `${passes.toLocaleString()} passes · ${steps.toLocaleString()} updates · fit loss ${trainLoss.toFixed(4)} · selection loss ${valLoss.toFixed(4)}`,
+            { training_elapsed_ms: elapsed });
+        }
+        if (elapsed < budget) await new Promise(resolve => setTimeout(resolve, 0));
+      } while (elapsed < budget);
+      if (isCancelled()) throw new Error("Scratch training stopped.");
+      if (!bestParams) throw new Error("Scratch training produced no finite checkpoint.");
+
+      const pretrainedParams = getPriorParams(baseSpec, false);
+      const pretrainedValBtc = evalValPortfolioBtc(valPartitions, false, pretrainedParams);
+      auditNotes.push("Signal weights started at zero. The comparison family supplied only the baseline replay.");
+      auditNotes.push("The later selection window chose a checkpoint by prediction loss. A separate target session measures replay performance.");
+      return finishOnlineFit(prepared, {
+        pretrainedParams, bestParams, thetaFit: bestParams.theta,
+        activeDim, nTrainSamples, nValSamples, lambda, effectiveDof: null, pretrainedValBtc, bestValBtc, lossCurve,
+        scratchWork: {
+          initialization: "zero",
+          initial_coefficients: Array.from(initial.theta),
+          solver: "Float64 momentum SGD",
+          fit_passes: passes,
+          optimizer_steps: steps,
+          selected_step: selectedStep,
+          training_budget_ms: budget,
+          training_elapsed_ms: roundDec(elapsed, 2),
+          initial_fit_loss: roundDec(initialTrainLoss, 5),
+          initial_selection_loss: roundDec(initialValLoss, 5),
+          selected_selection_loss: roundDec(bestLoss, 5),
+          outcome: bestParams.theta.some(value => value !== 0) ? "Trained from scratch" : "Signal stayed at zero",
+        },
+      });
+    }
+
+    function finishOnlineFit(prepared, fit) {
+      const { options, t0, emit, mode, useNews, baseModelId, baseSpec, computeTargetObj, sessions,
+        newsResult, auditNotes, trainPartitions, valPartitions, daysSummary, splitChecked } = prepared;
+      const { pretrainedParams, bestParams, thetaFit, activeDim, nTrainSamples, nValSamples, lambda,
+        effectiveDof, bestAlpha, pretrainedValBtc, bestValBtc, lossCurve, scratchWork } = fit;
+      const theta0 = pretrainedParams.theta;
+
       // Parameter deltas table
       const parameterDeltas = [];
       for (let k = 0; k < FEATURE_SCHEMA.length; k += 1) {
@@ -3877,10 +4067,6 @@
         shock_deleveraging_gate: adaptedParams.shock_deleveraging_gate,
       };
 
-      const splitChecked = trainPartitions.every(p => p.session.day_utc < valPartitions[0].session.day_utc ||
-        p.session === valPartitions[0].session &&
-        p.session.tSec[p.design.labelEndIdx[p.end - 1]] < p.session.tSec[valPartitions[0].start]);
-      if (!splitChecked) throw new Error("Fit labels overlap the selection window.");
       const coefficientChange = bestParams.theta.some((v, i) => Math.abs(v - theta0[i]) > 1e-8);
       const gateChange = Object.keys(pretrainedParams).some(k => k !== "theta" && bestParams[k] !== pretrainedParams[k]);
       const fitWork = {
@@ -3891,12 +4077,14 @@
         active_coefficients: activeDim, solver: "Float64 ridge", fit_passes: 1,
         outcome: coefficientChange ? "Coefficients adapted" : gateChange ? "Gates only" : "Prior retained",
         candidate_coefficients: Array.from(thetaFit, v => roundDec(v, 8)),
+        ...scratchWork,
       };
+      const retainedAlpha = scratchWork ? null : roundDec(bestAlpha, 4);
       const valSummary = {
         pretrained_val_btc: pretrainedValBtc,
         finetuned_val_btc: bestValBtc,
         val_improvement_btc: roundDec(bestValBtc - pretrainedValBtc, 6),
-        retention_alpha: roundDec(bestAlpha, 4),
+        retention_alpha: retainedAlpha,
         shrinkage_lambda: roundDec(lambda, 4),
         effective_dof: effectiveDof,
         overfit_guard_passed: bestValBtc >= pretrainedValBtc - 1e-9,
@@ -3921,7 +4109,7 @@
         pretrained_sha256: baseSpec.pretrained_sha256,
         hyperparams: {
           shrinkage_lambda: roundDec(lambda, 4),
-          retention_alpha: roundDec(bestAlpha, 4),
+          retention_alpha: retainedAlpha,
           effective_dof: effectiveDof,
           purge_fraction: sessions.length === 1 ? (valPartitions[0].start - trainPartitions[0].end) / sessions[0].n : 0,
           val_fraction: nValSamples / fitWork.retained_snapshots,
@@ -3932,15 +4120,15 @@
       };
 
       const filesArg = sessions.map((s) => `"${s.filename}"`).join(" ");
-      const nativeCliCommands = {
+      const nativeCliCommands = scratchWork ? null : {
         linux: `OMP_NUM_THREADS=1 trading-olivie finetune --files ${filesArg} --mode ${mode} --base-model ${baseModelId} --shrinkage-lambda ${lambda.toFixed(2)} --output model_finetuned.olivie.json --compute-target linux`,
         macos: `VECLIB_MAXIMUM_THREADS=1 trading-olivie finetune --files ${filesArg} --mode ${mode} --base-model ${baseModelId} --shrinkage-lambda ${lambda.toFixed(2)} --output model_finetuned.olivie.json --compute-target macos`,
         colab_summary: `Download olivie_finetune_${baseModelId}.ipynb, open in Google Colab (Runtime -> T4/A100 GPU), run all cells, and import model_finetuned.olivie.json in Olivie Studio.`,
       };
 
-      const t1 = typeof performance === "object" && typeof performance.now === "function" ? performance.now() : Date.now();
-      const elapsedMs = roundDec(t1 - t0, 2);
-      emit(100, "complete", `Fine-tuning complete in ${elapsedMs} ms (${bundleId}).`);
+      const elapsedMs = roundDec(fitClockMs() - t0, 2);
+      const operation = scratchWork ? "Scratch training" : "Fine-tuning";
+      emit(100, "complete", `${operation} complete in ${elapsedMs} ms (${bundleId}).`);
 
       return {
         run_id: `run_${bundleId}`,
@@ -3960,7 +4148,7 @@
           finetuned_val_btc: bestValBtc,
           val_improvement_btc: roundDec(bestValBtc - pretrainedValBtc, 6),
           shrinkage_lambda: roundDec(lambda, 4),
-          retention_alpha: roundDec(bestAlpha, 4),
+          retention_alpha: retainedAlpha,
           effective_dof: effectiveDof,
           overfit_guard_passed: bestValBtc >= pretrainedValBtc - 1e-9,
           causal_audit_passed: splitChecked,
@@ -4899,6 +5087,7 @@
       extractAndEncodeNewsSync,
       extractAndEncodeNewsAsync,
       runOnlineFinetuneSync,
+      runScratchTraining,
       buildColabNotebookObject,
       buildColabNotebookJson,
       importReadyModelSync,

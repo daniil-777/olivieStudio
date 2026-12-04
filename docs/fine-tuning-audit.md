@@ -1,5 +1,11 @@
 # What the Fine-Tune Lab fits
 
+## Train from scratch
+
+Choose **From scratch** under Training start and select a market-only one-day or multi-day input. The browser worker starts the six order-book signal weights at zero and runs mini-batch momentum SGD. The comparison family supplies the replay baseline. The standard run has a two-minute training budget. A five-second check and a four-minute run are also available.
+
+The live status reports optimizer updates and losses. Only the opening fit rows supply gradients and feature scales. A later selection window chooses the checkpoint by prediction loss. The exported model can replay a separate target session and be promoted to Run Day Studio. Stopping a run discards its unfinished model.
+
 A fit that finishes in a few milliseconds is plausible on the sample tapes. Selecting a family supplies a starting coefficient vector. The Lab fits a linear signal head and then selects how much of that fit to keep. The research strategies with names such as Autodrive XL and N6 have their own weights, training code and evaluation records. Their network weights stay frozen during a Lab fit. [Browser solver](../site/static/finetune-news-engine.js)
 
 ## Measured workload

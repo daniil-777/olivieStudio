@@ -1150,6 +1150,12 @@
     return null;
   }
 
+  function promotedModelTitle(bundle) {
+    return bundle.fit_work?.initialization === "zero"
+      ? "Scratch-trained market signal"
+      : `${cleanText(bundle.base_model_title || bundle.base_model_id || "Custom Policy")} (Fine-Tuned)`;
+  }
+
   function renderModelSelector() {
     const container = document.getElementById("model-selector-list");
     if (!container) return;
@@ -1158,9 +1164,10 @@
     if (state.promotedModelBundle && state.promotedModelBundle.bundle_id) {
       const pb = state.promotedModelBundle;
       const selected = pb.bundle_id === state.selectedModelId;
+      const scratch = pb.fit_work?.initialization === "zero";
       const alphaVal = numOrNull(pb.hyperparams?.retention_alpha ?? pb.val_summary?.retention_alpha);
-      const alphaTxt = alphaVal !== null ? `α=${alphaVal.toFixed(2)}` : "EB Shrunk";
-      const pbTitle = `${cleanText(pb.base_model_title || pb.base_model_id || "Custom Policy")} (Fine-Tuned)`;
+      const alphaTxt = scratch ? "Zero start" : alphaVal !== null ? `α=${alphaVal.toFixed(2)}` : "EB Shrunk";
+      const pbTitle = promotedModelTitle(pb);
       const pbStub = {
         id: pb.base_model_id || "autodrive_xl_v40",
         base_model_id: pb.base_model_id || "autodrive_xl_v40",
@@ -1183,7 +1190,7 @@
                 <span>${escapeHtml(pbTitle)}</span>
               </span>
               <span class="model-option-badges">
-                <span class="mini-pill is-finetuned">Fine-Tuned</span>
+                <span class="mini-pill is-finetuned">${scratch ? "Scratch-trained" : "Fine-Tuned"}</span>
                 <span class="mini-pill">${escapeHtml(alphaTxt)}</span>
                 <button
                   type="button"
@@ -1457,7 +1464,7 @@
       state.activeEventSource = null;
     }
 
-    const isBrowser = state.runtimeMode === "browser";
+    const isBrowser = state.runtimeMode === "browser" || getActivePromotedBundle()?.fit_work?.initialization === "zero";
     const runBtn = document.getElementById("run-studio-btn");
     const runBtnLabel = document.getElementById("run-studio-btn-label");
     if (runBtn) runBtn.disabled = true;
@@ -5104,8 +5111,8 @@
               job_id: bundleId,
               selected_model: {
                 id: bundleId,
-                name: `${cleanText(normalizedBundle.base_model_title || baseId)} (Fine-Tuned)`,
-                selection_reason: "Promoted from the Fine-Tune Lab. Showing the target-day adapter replay.",
+                name: promotedModelTitle(normalizedBundle),
+                selection_reason: "Promoted from the Fine-Tune Lab. Showing the target-day model replay.",
               },
               backend_telemetry: {
                 total_ms: elapsed,

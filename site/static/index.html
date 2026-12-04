@@ -972,8 +972,26 @@
                 <span class="tonal-badge badge-pos" id="finetune-safety-pill">Zero-Pickle · Empirical-Bayes Shrinkage</span>
               </div>
               <p class="card-subtitle">
-                Fit a small signal adapter from one of seven family priors. Choose a synthetic preset or upload timestamped prices. The final window selects the coefficient blend and trading gates.
+                Fine-tune a family prior or train a market signal from scratch. Use a synthetic preset or upload timestamped prices.
               </p>
+            </div>
+          </div>
+
+          <div class="ft-training-options">
+            <div class="ft-field-block">
+              <span class="field-inline-label" id="ft-training-start-label">Training start</span>
+              <div class="ft-compute-pills" role="group" aria-labelledby="ft-training-start-label">
+                <button class="ft-compute-pill is-active" type="button" data-ft-initialization="prior" aria-pressed="true">Fine-tune a prior</button>
+                <button class="ft-compute-pill" type="button" data-ft-initialization="zero" aria-pressed="false">From scratch</button>
+              </div>
+            </div>
+            <div class="ft-field-block" id="ft-scratch-options" hidden>
+              <label class="field-inline-label" for="finetune-training-budget">Training time budget</label>
+              <select class="m3-select ft-full-select" id="finetune-training-budget">
+                <option value="5000">Quick check · 5 seconds</option>
+                <option value="120000" selected>Standard run · 2 minutes</option>
+                <option value="240000">Long run · 4 minutes</option>
+              </select>
             </div>
           </div>
 
@@ -996,7 +1014,7 @@
               </div>
               <strong class="ft-mode-title">1 · Upload One Day</strong>
               <span class="ft-mode-desc">
-                Single-day warm-started LOB fine-tuning (<code>70/10/20</code> chronological purge-val + Empirical-Bayes shrinkage)
+                Fit on the opening window. Leave a gap before the final selection window.
               </span>
             </button>
 
@@ -1013,7 +1031,7 @@
               </div>
               <strong class="ft-mode-title">2 · Upload Multiple Days</strong>
               <span class="ft-mode-desc">
-                Multi-day chronological LOB adaptation (<code>Day 1 → Day K</code> final-day selection)
+                Fit on the earlier days. Use the final day for selection.
               </span>
             </button>
 
@@ -1172,8 +1190,8 @@
               <div class="step-title-group">
                 <span class="step-num-badge">2</span>
                 <div>
-                  <h3 class="card-title">Adapter Prior &amp; Run Environment</h3>
-                  <p class="card-subtitle">Ridge regression starts from the selected family’s signal coefficients.</p>
+                  <h3 class="card-title">Model Setup &amp; Run</h3>
+                  <p class="card-subtitle" id="ft-model-setup-description">Ridge regression starts from the selected family’s signal coefficients.</p>
                 </div>
               </div>
               <span class="tonal-badge badge-blue mono" id="ft-active-bundle-badge">Warm-Start Ready</span>
@@ -1181,7 +1199,7 @@
 
             <!-- Pretrained Base Model Selector + Digest / Params Readout -->
             <div class="ft-field-block">
-              <label class="field-inline-label" for="finetune-base-model-select">Starting family prior</label>
+              <label class="field-inline-label" id="ft-family-label" for="finetune-base-model-select">Starting family prior</label>
               <select
                 id="finetune-base-model-select"
                 class="m3-select ft-full-select"
@@ -1205,7 +1223,7 @@
             </div>
 
             <!-- L2 Prior Shrinkage Lambda Control -->
-            <div class="ft-lambda-row">
+            <div class="ft-lambda-row" data-ft-prior-only>
               <div class="ft-lambda-top">
                 <label class="field-inline-label" for="finetune-lambda-slider">
                   L2 Prior Shrinkage <code>λ ‖θ − θ₀‖₂²</code>:
@@ -1242,7 +1260,7 @@
             </div>
 
             <!-- Compute Target Selector Pills -->
-            <div class="ft-compute-section">
+            <div class="ft-compute-section" data-ft-prior-only>
               <span class="section-overline">Run here or export to another environment</span>
               <div
                 class="ft-compute-pills"
@@ -1301,16 +1319,17 @@
                 </svg>
                 <span id="run-finetune-btn-label">Run Synchronous Fine-Tuning</span>
               </button>
+              <button type="button" class="m3-outlined-btn btn-sm" id="stop-finetune-btn" hidden>Stop training</button>
 
               <div class="ft-secondary-actions">
-                <button type="button" class="m3-tonal-btn btn-sm" id="download-colab-ipynb-btn" title="Generate and download self-contained Google Colab .ipynb notebook">
+                <button type="button" class="m3-tonal-btn btn-sm" id="download-colab-ipynb-btn" data-ft-prior-only title="Generate and download self-contained Google Colab .ipynb notebook">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16" stroke-linecap="round" stroke-linejoin="round" />
                   </svg>
                   <span>Download Colab Example (.ipynb)</span>
                 </button>
 
-                <button type="button" class="m3-outlined-btn btn-sm" id="copy-cli-cmd-btn" title="Reveal and copy native Linux / macOS CLI fine-tuning command">
+                <button type="button" class="m3-outlined-btn btn-sm" id="copy-cli-cmd-btn" data-ft-prior-only title="Reveal and copy native Linux / macOS CLI fine-tuning command">
                   <span>Copy Linux / macOS CLI Command</span>
                 </button>
 
@@ -1506,7 +1525,7 @@
                 <span class="tonal-badge badge-neutral" id="ft-overfit-guard-badge">Awaiting selection</span>
                 <span class="tonal-badge badge-neutral" id="ft-causal-audit-badge">Awaiting split</span>
               </div>
-              <p class="card-subtitle">
+              <p class="card-subtitle" id="ft-selection-description">
                 Coefficient blend selected on the later window <code>θ_final = (1 − α)θ₀ + α θ_fit</code>, and adapted parameter shifts
               </p>
             </div>

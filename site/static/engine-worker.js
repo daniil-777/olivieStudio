@@ -4566,6 +4566,8 @@
 
     if (promotedBundle) {
       const ftEng = ensureFinetuneEngine();
+      const scratch = promotedBundle.fit_work?.initialization === "zero";
+      const promotedTitle = scratch ? "Scratch-trained market signal" : `${promotedBundle.base_model_title} (Fine-Tuned)`;
       if (promotedBundle.bundle_id) {
         promotedFinetunedBundles.set(promotedBundle.bundle_id, promotedBundle);
       }
@@ -4638,7 +4640,7 @@
         status: "completed",
         selected_model: {
           id: promotedBundle.bundle_id,
-          name: `${promotedBundle.base_model_title} (Fine-Tuned)`,
+          name: promotedTitle,
           selection_reason: `Promoted fine-tuned bundle ${promotedBundle.bundle_id} (${promotedBundle.mode}, trained on ${(promotedBundle.train_days_utc || []).join(", ") || "session"}).`,
           preference: normalizeLatencyPreference(latencyPref),
           stability_pct: 100.0,
@@ -4662,7 +4664,7 @@
           },
           candidate_ranking: DEFAULT_AUTO_SELECTOR_MODEL.model_ids.map((mid, idx) => ({
             id: idx === 0 ? promotedBundle.bundle_id : mid,
-            name: idx === 0 ? `${promotedBundle.base_model_title} (Fine-Tuned)` : MODEL_NAMES[mid] || mid,
+            name: idx === 0 ? promotedTitle : MODEL_NAMES[mid] || mid,
             utility: roundDec(1.0 - idx * 0.08, 4),
             win_share_pct: idx === 0 ? 100.0 : 0.0,
           })),
@@ -5010,7 +5012,9 @@
     },
   };
 
-  function emitFinetuneProgress(reqId, pct, stage, detail) {
+  let activeScratchRun = null;
+
+  function emitFinetuneProgress(reqId, pct, stage, detail, trainingElapsedMs) {
     self.postMessage({
       type: "progress",
       reqId,
@@ -5020,6 +5024,7 @@
       stage,
       detail,
       message: detail,
+      training_elapsed_ms: trainingElapsedMs,
     });
   }
 
@@ -5115,42 +5120,59 @@
         return;
       }
 
-      if (type === "finetune_sync") {
-        const ftEng = ensureFinetuneEngine();
-        const filesPayload = await normalizeFilesPayloadAsync(
-          payloadObj.files_payload || payloadObj.files || null
-        );
-        let precomputedNews = null;
-        const modeStr = String(payloadObj.mode || "1_single_day").toLowerCase();
-        const needsNews = modeStr.includes("news") || modeStr === "3" || modeStr === "4";
-        if (needsNews && payloadObj.fetch_live) {
-          emitFinetuneProgress(reqId, 18, "news_live", "Polling live CORS crypto/macro feed (2000ms cap)...");
-          precomputedNews = await ftEng.extractAndEncodeNewsAsync({
-            mode: payloadObj.mode,
-            files_payload: filesPayload,
-            preset: payloadObj.preset || null,
-            custom_news_text: payloadObj.custom_news_text || "",
-            fetch_live: true,
-          });
-        }
-        const result = ftEng.runOnlineFinetuneSync(
-          {
+      if (type === "cancel_finetune_scratch") {
+        const stopping = Boolean(activeScratchRun && activeScratchRun.id === payloadObj.scratch_run_id);
+        if (stopping) activeScratchRun.stopped = true;
+        self.postMessage({ type: "cancel_finetune_scratch_complete", reqId, id: reqId, result: { stopping } });
+        return;
+      }
+
+      if (type === "finetune_sync" || type === "finetune_scratch") {
+        const scratch = type === "finetune_scratch";
+        if (scratch && activeScratchRun) throw new Error("A scratch training run is already active.");
+        const job = scratch ? { id: payloadObj.scratch_run_id ?? reqId, stopped: false } : null;
+        if (job) activeScratchRun = job;
+        try {
+          const ftEng = ensureFinetuneEngine();
+          const filesPayload = await normalizeFilesPayloadAsync(
+            payloadObj.files_payload || payloadObj.files || null
+          );
+          let precomputedNews = null;
+          const modeStr = String(payloadObj.mode || "1_single_day").toLowerCase();
+          const needsNews = modeStr.includes("news") || modeStr === "3" || modeStr === "4";
+          if (!scratch && needsNews && payloadObj.fetch_live) {
+            emitFinetuneProgress(reqId, 18, "news_live", "Polling live CORS crypto/macro feed (2000ms cap)...");
+            precomputedNews = await ftEng.extractAndEncodeNewsAsync({
+              mode: payloadObj.mode,
+              files_payload: filesPayload,
+              preset: payloadObj.preset || null,
+              custom_news_text: payloadObj.custom_news_text || "",
+              fetch_live: true,
+            });
+          }
+          const options = {
             ...payloadObj,
             files_payload: filesPayload,
             precomputed_news_result: precomputedNews,
-          },
-          ({ pct, stage, detail }) => emitFinetuneProgress(reqId, pct, stage, detail)
-        );
-        if (result?.model_bundle?.bundle_id) {
-          promotedFinetunedBundles.set(result.model_bundle.bundle_id, result.model_bundle);
-          lastFinetunedBundle = result.model_bundle;
+          };
+          const progress = ({ pct, stage, detail, training_elapsed_ms }) =>
+            emitFinetuneProgress(reqId, pct, stage, detail, training_elapsed_ms);
+          const result = scratch
+            ? await ftEng.runScratchTraining(options, progress, () => job.stopped)
+            : ftEng.runOnlineFinetuneSync(options, progress);
+          if (result?.model_bundle?.bundle_id) {
+            promotedFinetunedBundles.set(result.model_bundle.bundle_id, result.model_bundle);
+            lastFinetunedBundle = result.model_bundle;
+          }
+          self.postMessage({
+            type: scratch ? "finetune_scratch_complete" : "finetune_sync_complete",
+            reqId,
+            id: reqId,
+            result,
+          });
+        } finally {
+          if (job) activeScratchRun = null;
         }
-        self.postMessage({
-          type: "finetune_sync_complete",
-          reqId,
-          id: reqId,
-          result,
-        });
         return;
       }
 
