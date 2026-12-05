@@ -414,7 +414,14 @@ test('the General playbook filters both tables and links to the method cards', a
   await firstRow.getByRole('link', { name: '#ridge', exact: true }).click();
   await expect(page.locator('article#ridge')).toBeInViewport();
   await page.goto('book.html#chapter-g5-simplified-math-and-trust');
-  await expect(page.locator('#chapter-g5-simplified-math-and-trust')).toBeInViewport();
+  const stages = page.locator('#chapter-g5-simplified-math-and-trust');
+  await expect(stages).toBeInViewport();
+  const methods = stages.getByRole('table').filter({ hasText: 'G4 method' });
+  await expect(methods.getByRole('row')).toHaveCount(11);
+  await expect(methods.getByRole('link', { name: 'Reference and symmetric trees' })).toHaveAttribute('href', '#ref-tree');
+  await expect(stages.getByRole('link', { name: 'Projection implementation' })).toHaveAttribute(
+    'href', /^https:\/\/github\.com\/daniil-777\/tradingOlivie\/blob\/[0-9a-f]{40}\/src\/trading_olivie\/processors\/kernels\.py$/
+  );
 });
 
 test('the explorer labels missing and failed comparisons', async ({ page }) => {
