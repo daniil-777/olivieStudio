@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img">
+  <title>Master Engineering Playbook: Winning Tricks Pipeline vs Common Failure Traps</title>
+  <desc>Google-Research-style overview contrasting the six-domain winning tricks pipeline (Math and Symmetry, Physics and Differential Equations, Deep Learning and Multimodal News, ML Trees and Calibration, Online Learning and Ensembles, Optimal Control and Execution) against six recurring failure traps documented across tradingOlivie benchmarks.</desc>
+  <defs>
+    <style>
+      text { font-family: 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#475569"/></marker><marker id="arr-blue" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1A73E8"/></marker><marker id="arr-purple" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#9334E6"/></marker><marker id="arr-green" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1E8E3E"/></marker><marker id="arr-amber" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#E37400"/></marker><marker id="arr-red" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#C5221F"/></marker><marker id="arr-navy" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#174EA6"/></marker>
+  </defs>
+  <rect x="2" y="2" width="956" height="356" rx="16" fill="#F8FAFD" stroke="#DCE3EE" stroke-width="1.5"/>
+  <line x1="18" y1="44" x2="942" y2="44" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="20" y="27.5" font-size="12.6" font-weight="700" fill="#0F172A" text-anchor="start">Chapter G0 · Master Engineering Playbook: What Worked vs What Didn&#x27;t Help</text>
+  <rect x="800.0" y="11" width="142.0" height="24" rx="12" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2"/>
+  <text x="871.0" y="26.5" font-size="10.0" font-weight="700" fill="#174EA6" text-anchor="middle">Playbook · Ch. G0</text>
+  <rect x="18.0" y="52.0" width="924.0" height="142.0" rx="12" fill="#E6F4EA" fill-opacity="0.42" stroke="#1E8E3E" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <text x="30.0" y="68.5" font-size="10.4" font-weight="700" fill="#0D652D" text-anchor="start">Table 1 · Tricks &amp; Methods That Worked (6 Connected Engineering Domains)</text>
+  <rect x="30.0" y="76.0" width="142.0" height="106.0" rx="11.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6"/>
+  <circle cx="43.0" cy="89.0" r="9.0" fill="#1A73E8"/>
+  <text x="43.0" y="92.4" font-size="10.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="101.0" y="118.3" font-size="10.2" font-weight="700" fill="#174EA6" text-anchor="middle">Math &amp; Symmetry</text>
+  <text x="101.0" y="132.8" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">Scale x/s · ℤ₂ Odd</text>
+  <text x="101.0" y="147.3" font-size="8.9" font-weight="500" fill="#334155" text-anchor="middle">0 Mean Shift</text>
+  <path d="M 173.0 129 L 180.2 129" fill="none" stroke="#1E8E3E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+  <rect x="181.2" y="76.0" width="142.0" height="106.0" rx="11.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6"/>
+  <circle cx="194.2" cy="89.0" r="9.0" fill="#9334E6"/>
+  <text x="194.2" y="92.4" font-size="10.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="252.2" y="118.3" font-size="10.2" font-weight="700" fill="#681DA8" text-anchor="middle">Physics &amp; DEs</text>
+  <text x="252.2" y="132.8" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">e^(−ΓΔt) · Kramers</text>
+  <text x="252.2" y="147.3" font-size="8.9" font-weight="500" fill="#334155" text-anchor="middle">Event-Time dt</text>
+  <path d="M 324.2 129 L 331.4 129" fill="none" stroke="#1E8E3E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+  <rect x="332.4" y="76.0" width="142.0" height="106.0" rx="11.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6"/>
+  <circle cx="345.4" cy="89.0" r="9.0" fill="#1A73E8"/>
+  <text x="345.4" y="92.4" font-size="10.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="403.4" y="118.3" font-size="10.2" font-weight="700" fill="#174EA6" text-anchor="middle">DL &amp; News</text>
+  <text x="403.4" y="132.8" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">Zero-Gate FiLM</text>
+  <text x="403.4" y="147.3" font-size="8.9" font-weight="500" fill="#334155" text-anchor="middle">receipt ≤ asof</text>
+  <path d="M 475.4 129 L 482.6 129" fill="none" stroke="#1E8E3E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+  <rect x="483.6" y="76.0" width="142.0" height="106.0" rx="11.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.6"/>
+  <circle cx="496.6" cy="89.0" r="9.0" fill="#E37400"/>
+  <text x="496.6" y="92.4" font-size="10.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="554.6" y="118.3" font-size="10.2" font-weight="700" fill="#B06000" text-anchor="middle">ML &amp; Calibration</text>
+  <text x="554.6" y="132.8" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">ℤ₂ Linear Trees</text>
+  <text x="554.6" y="147.3" font-size="8.9" font-weight="500" fill="#334155" text-anchor="middle">≥31s USD PAVA</text>
+  <path d="M 626.6 129 L 633.8 129" fill="none" stroke="#1E8E3E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+  <rect x="634.8" y="76.0" width="142.0" height="106.0" rx="11.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6"/>
+  <circle cx="647.8" cy="89.0" r="9.0" fill="#9334E6"/>
+  <text x="647.8" y="92.4" font-size="10.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+  <text x="705.8" y="118.3" font-size="10.2" font-weight="700" fill="#681DA8" text-anchor="middle">Online Ensembles</text>
+  <text x="705.8" y="132.8" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">MCS + UPGMA</text>
+  <text x="705.8" y="147.3" font-size="8.9" font-weight="500" fill="#334155" text-anchor="middle">BOAhedge + EB</text>
+  <path d="M 777.8 129 L 785.0 129" fill="none" stroke="#1E8E3E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+  <rect x="786.0" y="76.0" width="142.0" height="106.0" rx="11.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.6"/>
+  <circle cx="799.0" cy="89.0" r="9.0" fill="#1E8E3E"/>
+  <text x="799.0" y="92.4" font-size="10.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+  <text x="857.0" y="118.3" font-size="10.2" font-weight="700" fill="#0D652D" text-anchor="middle">Optimal Control</text>
+  <text x="857.0" y="132.8" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">HJB / Bellman QVI</text>
+  <text x="857.0" y="147.3" font-size="8.9" font-weight="500" fill="#334155" text-anchor="middle">±$1M · 0 EOD</text>
+  <rect x="18.0" y="204.0" width="924.0" height="118.0" rx="12" fill="#FCE8E6" fill-opacity="0.42" stroke="#C5221F" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <text x="30.0" y="220.5" font-size="10.4" font-weight="700" fill="#A50E0E" text-anchor="start">Table 2 · Tempting Ideas That Didn&#x27;t Help (Empirical Negative Controls &amp; Ablations)</text>
+  <rect x="30.0" y="228.0" width="142.0" height="82.0" rx="10.0" fill="#FCE8E6" stroke="#C5221F" stroke-width="1.6"/>
+  <text x="101.0" y="258.3" font-size="10.0" font-weight="700" fill="#A50E0E" text-anchor="middle">Mean Subtraction</text>
+  <text x="101.0" y="272.8" font-size="8.8" font-weight="500" fill="#7F1D1D" text-anchor="middle">Z-Score Erases</text>
+  <text x="101.0" y="287.3" font-size="8.8" font-weight="500" fill="#7F1D1D" text-anchor="middle">−½s Spread Cost</text>
+  <rect x="181.2" y="228.0" width="142.0" height="82.0" rx="10.0" fill="#FCE8E6" stroke="#C5221F" stroke-width="1.6"/>
+  <text x="252.2" y="258.3" font-size="10.0" font-weight="700" fill="#A50E0E" text-anchor="middle">Uniform Grid Bars</text>
+  <text x="252.2" y="272.8" font-size="8.8" font-weight="500" fill="#7F1D1D" text-anchor="middle">Fixed 100ms/1s</text>
+  <text x="252.2" y="287.3" font-size="8.8" font-weight="500" fill="#7F1D1D" text-anchor="middle">Blurs Burst Timing</text>
+  <rect x="332.4" y="228.0" width="142.0" height="82.0" rx="10.0" fill="#FCE8E6" stroke="#C5221F" stroke-width="1.6"/>
+  <text x="403.4" y="258.3" font-size="10.0" font-weight="700" fill="#A50E0E" text-anchor="middle">Raw 768-D Text</text>
+  <text x="403.4" y="272.8" font-size="8.8" font-weight="500" fill="#7F1D1D" text-anchor="middle">No Zero-Gate Init</text>
+  <text x="403.4" y="287.3" font-size="8.8" font-weight="500" fill="#7F1D1D" text-anchor="middle">Drowns Queue Flow</text>
+  <rect x="483.6" y="228.0" width="142.0" height="82.0" rx="10.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.6"/>
+  <text x="554.6" y="258.3" font-size="10.0" font-weight="700" fill="#B06000" text-anchor="middle">Fast / Clipped Cal</text>
+  <text x="554.6" y="272.8" font-size="8.8" font-weight="500" fill="#334155" text-anchor="middle">&lt;31s or Clipped</text>
+  <text x="554.6" y="287.3" font-size="8.8" font-weight="500" fill="#334155" text-anchor="middle">Kills Top Tail</text>
+  <rect x="634.8" y="228.0" width="142.0" height="82.0" rx="10.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.6"/>
+  <text x="705.8" y="258.3" font-size="10.0" font-weight="700" fill="#B06000" text-anchor="middle">1-Day Meta-Gates</text>
+  <text x="705.8" y="272.8" font-size="8.8" font-weight="500" fill="#334155" text-anchor="middle">ProbNet / 84% Gate</text>
+  <text x="705.8" y="287.3" font-size="8.8" font-weight="500" fill="#334155" text-anchor="middle">Overfits / Starves</text>
+  <rect x="786.0" y="228.0" width="142.0" height="82.0" rx="10.0" fill="#FCE8E6" stroke="#C5221F" stroke-width="1.6"/>
+  <text x="857.0" y="258.3" font-size="10.0" font-weight="700" fill="#A50E0E" text-anchor="middle">No Comfort Band</text>
+  <text x="857.0" y="272.8" font-size="8.8" font-weight="500" fill="#7F1D1D" text-anchor="middle">Tick Sign-Flip</text>
+  <text x="857.0" y="287.3" font-size="8.8" font-weight="500" fill="#7F1D1D" text-anchor="middle">Bleeds Taker Fees</text>
+  <rect x="22.0" y="334" width="12" height="12" rx="3" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.2"/>
+  <text x="40.0" y="344.0" font-size="9.8" font-weight="600" fill="#334155" text-anchor="start">Table 1: 6-Domain Winning Playbook</text>
+  <rect x="252.0" y="334" width="12" height="12" rx="3" fill="#FCE8E6" stroke="#C5221F" stroke-width="1.2"/>
+  <text x="270.0" y="344.0" font-size="9.8" font-weight="600" fill="#334155" text-anchor="start">Table 2: Audited Failure Traps</text>
+  <rect x="482.0" y="334" width="12" height="12" rx="3" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2"/>
+  <text x="500.0" y="344.0" font-size="9.8" font-weight="600" fill="#334155" text-anchor="start">Filterable by Domain &amp; Keyword</text>
+  <rect x="712.0" y="334" width="12" height="12" rx="3" fill="#FEF7E0" stroke="#E37400" stroke-width="1.2"/>
+  <text x="730.0" y="344.0" font-size="9.8" font-weight="600" fill="#334155" text-anchor="start">Linked to All 50 Model Cards</text>
+</svg>

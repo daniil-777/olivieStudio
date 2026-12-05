@@ -1,15 +1,17 @@
 /**
  * Deterministically compiled by scripts/compile_methods_book.py.
- * Contains Chapter 0, Part G (quick reference, General Chapters & Top-10 Showcase),
+ * Contains Chapter 0, Part G (General Chapters G0-G5, Master Playbook Tables & Top-10 Showcase),
  * all 50 Google-Style Method Model Cards, and the Capstone Chapter.
  */
 globalThis.OLIVIE_METHODS_BOOK_DATA = {
-  "schema_version": "2.5.1",
-  "version": "2.5.1",
+  "schema_version": "2.6.0",
+  "version": "2.6.0",
   "book_title": "The tradingOlivie Methods Model Card Book",
   "book_subtitle": "What Worked, What Failed, the Top 10 Best Methods & All 50 Google-Style Quantitative Model Cards — Queue Physics, Differential Equations, Multimodal News, Distributional RL, Symmetric Trees & Autonomous-Driving Stacks",
   "total_cards": 50,
-  "general_chapters_count": 5,
+  "general_chapters_count": 7,
+  "playbook_worked_count": 28,
+  "playbook_failed_count": 20,
   "top10_count": 10,
   "champions_count": 18,
   "negative_controls_count": 7,
@@ -68,7 +70,7 @@ globalThis.OLIVIE_METHODS_BOOK_DATA = {
   "general_chapters": [
     {
       "id": "chapter-g0-methods-at-a-glance",
-      "chapter_code": "G0",
+      "chapter_code": "Overview",
       "short_toc_label": "Methods at a glance",
       "title": "Methods at a glance",
       "aliases": [],
@@ -76,6 +78,23 @@ globalThis.OLIVIE_METHODS_BOOK_DATA = {
       "diagram_title": "",
       "diagram_desc": "",
       "markdown": "# Methods at a glance\n\n**Sum4** adds net BTC from four accounts run with different fees and delays. **Base** is the standard account. **L26** is the 26-date historical replay. The one-day methods were fitted on 30 January 2023. Multi-day studies used data up to that date. L26 figures use one-second liquidity memory.\n\n[Jump to what didn’t help](#what-didnt-help)\n\n## What helped\n\n| Method | Explanation |\n| --- | --- |\n| **Scale-aware forecasts** | The model reads the shape of order-book pressure separately from its size, so doubling the pressure doubles the predicted response. At 10× input scale, relative error was **under one part per million**, compared with **51–80%** for the legacy reference models. [Scale audit](https://github.com/daniil-777/tradingOlivie/blob/v2.5.4/docs/OLIVIE_AI_FROM_ZERO_TEXTBOOK.md#L359-L371) |\n| **Blend neural models with trees** | Trees with linear leaves capture sharp changes in the book that smooth neural forecasts can miss. Adding a 25% tree component raised L26 Sum4 from **17.47 to 18.65 BTC**. With trading capped at 25% of market volume, Base rose from **1.71 to 3.42 BTC**. [Tree replay](https://github.com/daniil-777/tradingOlivie/blob/v2.5.4/experiments/tree_bagging/RESULTS.md) |\n| **Distill the ensemble into a linear model** | The small model learns from the ensemble's averaged forecasts, which are less noisy than individual price moves. The 30 KB student earned **7.34 BTC** on L26 Sum4 versus **3.58 BTC** for direct training on price outcomes. [Tier S comparison](part3_autodrive_and_selectors.md#s) |\n| **Recalibrate as outcomes arrive** | Tier L used completed forecasts to keep its profit estimates aligned with recent trading conditions. The monotone calibration and a half-basis-point higher entry threshold together raised L26 Sum4 from **18.11 to 20.41 BTC**. [Layer comparison](https://github.com/daniil-777/tradingOlivie/blob/v2.5.4/docs/AUTODRIVE_METHODS_AND_METRICS_ANALYSIS.md#3-layer-attribution-tier-ladder--paired-uncertainty) |\n| **Choose a threshold with paper accounts** | XL ran five simulated accounts with different entry thresholds. It periodically chose the one with the best fee-adjusted equity, so the threshold could respond to changing conditions. L26 Sum4 rose **1.26 BTC** over Tier L. Most of the gain came from one date and the uncertainty interval included zero. [Paired comparison](https://github.com/daniil-777/tradingOlivie/blob/v2.5.4/docs/AUTODRIVE_METHODS_AND_METRICS_ANALYSIS.md#3-layer-attribution-tier-ladder--paired-uncertainty) |\n| **Let liquidity refill on routine exits** | When a position times out, trading in small slices gives the order book time to refill. With multi-day training, Sum4 rose from **45.65 to 45.86 BTC** on the 12-date pre-cutoff selection panel. [Controller ablation](https://github.com/daniil-777/tradingOlivie/blob/v2.5.4/docs/methods/multiday_news_mm96_bellman_dp.md#L199-L207) |\n| **Plan for wire delay and switching costs** | The Bellman controller weighs the cost of trading now against waiting and accounts for quotes moving during the wire delay. Adding those two changes raised Sum4 from **22.69 to 23.45 BTC** on the 26-date multi-day-fit replay with a fixed $0.50 grid. [Controller ablation](https://github.com/daniil-777/tradingOlivie/blob/v2.5.4/docs/methods/multiday_news_mm96_bellman_dp.md#L199-L207) |\n| **Fallback for unfamiliar books** | The reinforcement-learning adjustment fades when the book looks unlike the training examples. With multi-day, book-only training, the fallback added **0.69 BTC** to Sum4 versus the same controller with the fallback disabled across 15 historical dates in 2024–25. [Fallback ablation](https://github.com/daniil-777/tradingOlivie/blob/v2.5.4/docs/RL_METHODS_RESEARCH_AND_INTEGRATION.md#53-control-3--physical-prefix-truncation--conformal-ood-fallback-verification) |\n| **Best-quote decoding** | The model-agreement calculation uses just the best bid and offer. Decoding those quotes alone avoids work on deeper prices. Median decoder time fell from **12.98 to 2.30 ms** on 16,000 synthetic rows, and the release replay produced identical fills. [Decoder benchmark](https://github.com/daniil-777/tradingOlivie/blob/v2.5.4/docs/REVIEWER_GUIDE.md#why-the-compact-decoder-is-sufficient) |\n\n## What didn’t help\n\n| Method | Explanation |\n| --- | --- |\n| **Train a large probability model on one day** | ProbNet got better at estimating probabilities on average, but it ranked the rare trades that could cover fees worse. L26 Sum4 fell from **20.41 BTC** with Tier L to **9.45 BTC**. [ProbNet comparison](part3_autodrive_and_selectors.md#probnet) |\n| **Demand 84% confidence before every entry** | A fixed cutoff skipped too many small trades with positive expected profit after fees. L26 Sum4 fell from **20.41 to 13.89 BTC** against Tier L. [Confidence gate](part3_autodrive_and_selectors.md#probgate) |\n| **Refit feature weights throughout the day** | Many forecasts in a burst share the same price move, so a quick refit can count one shock as many observations. Even after adjusting for overlap, the L26 gain over Tier L was **0.35 BTC** and the paired test did not distinguish it from noise. [Live readout](part3_autodrive_and_selectors.md#fam03q) |\n| **Give quiet and busy periods equal weight at high fees** | The T2 calibration diluted the busiest bursts, where the moves large enough to pay higher fees tended to occur. Across the two high-fee accounts, L26 profit fell from **5.89 to 1.35 BTC** versus XL. [High-fee calibration](part3_autodrive_and_selectors.md#t2) |\n| **Apply the same patient exit to a reversal** | A reversal signal means the market may be moving against the open position. Waiting for quotes to refill lost **5.70 BTC** versus the urgent exit across the 12-date pre-cutoff Bellman selection study. [Exit comparison](https://github.com/daniil-777/tradingOlivie/blob/v2.5.4/docs/DYNAMIC_PROGRAMMING_AND_MOOD_RESEARCH.md#L126-L135) |\n| **Leave the news input on by default** | Late headlines can miss the first market move. The N6 gate gained on 1 February 2023, when its first Fed headlines arrived 31 minutes after the statement. Across the 26-date historical audit, keeping text on cost **0.50 BTC** in Base versus muting it in the same January-fitted model. [News controls](https://github.com/daniil-777/tradingOlivie/blob/v2.5.4/docs/NEWS_VALUE_DECISION_MEMO.md#2-claim-by-claim-audit-ledger) |\n| **Add a deeper neural correction to XL** | The extra head reduced forecast error on the January fit examples. The same fitted head cost **0.05 BTC** in the 50 ms account on 1 March 2023 and **0.22 BTC** in the combined-stress account on 1 April. Small average forecast gains can still change costly orders at the entry threshold. [Matched replay](https://github.com/daniil-777/tradingOlivie/blob/v2.5.4/docs/REVIEWER_GUIDE.md#does-another-neural-layer-improve-trading) |\n| **Raise the entry threshold when trading volume heats up** | The V43-P pace controller raised the hurdle during bursts and missed follow-on trades. In L26 Base with a 25% participation cap, it lost **1.22 BTC** versus XL. [Pacer comparison](part3_autodrive_and_selectors.md#v43p) |"
+    },
+    {
+      "id": "chapter-g0-master-playbook-tables",
+      "chapter_code": "G0",
+      "short_toc_label": "Master Playbook Tables",
+      "title": "Chapter G0 — What helped and what didn’t",
+      "aliases": [
+        "playbook",
+        "master-playbook",
+        "playbook-tables",
+        "chapter-g0",
+        "g0"
+      ],
+      "diagram_svg": "./static/book_cards/general-playbook-overview.svg",
+      "diagram_title": "Master Engineering Playbook: Winning Tricks Pipeline vs Common Failure Traps",
+      "diagram_desc": "Google-Research-style overview contrasting the six-domain winning tricks pipeline (Math and Symmetry, Physics and Differential Equations, Deep Learning and Multimodal News, ML Trees and Calibration, Online Learning and Ensembles, Optimal Control and Execution) against six recurring failure traps documented across tradingOlivie benchmarks.",
+      "markdown": "# Chapter G0 — What helped and what didn’t\n\nOn 26 monthly dates, adding a tree to nine forecasts and weighting them equally raised four-account profit from **17.47 to 18.11 BTC**. Recalibrating after prices arrived and raising the entry threshold took it to **20.41 BTC**. Requiring 84% confidence before entry cut it to **13.89 BTC**.\n\n**How to read the numbers.** Base is net BTC after standard fees and delay. Sum4 adds four independent accounts at standard settings, higher fees, 50 ms delay, and both stresses together. The 26-date comparison uses monthly recordings from February 2023 through March 2025. January fit-day results and synthetic demonstrations are labeled separately. Each row links to its study.\n\n![General playbook overview](./static/book_cards/general-playbook-overview.svg)\n\n## G0.2 What helped\n\n| Method | Explanation |\n| --- | --- |\n| **Scale-aware ridge regression** | Scaling by recent volatility lets the same forecast respond to quiet and busy books. On 26 monthly dates, volatility scaling with an online gain raised Sum4 from 5.09 to 8.71 BTC. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/AUTODRIVE_METHODS_AND_METRICS_ANALYSIS.md) |\n| **Mirror the buy and sell inputs** | A symmetric book gives the same result whichever side the model sees first. All 12 saved model bundles had zero buy/sell swap error in the encoder audit. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/ENCODER_AND_DE_SIMPLIFICATION_AUDIT.md) |\n| **Charge the spread in the forecast** | Buying at the ask and selling at the bid costs money even when the price stands still. Across 12 saved bundles, the audit found zero excess predicted return from an immediate round trip. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/ENCODER_AND_DE_SIMPLIFICATION_AUDIT.md) |\n| **Fit a rational curve to book pressure** | The curve can bend as an order consumes more of the available liquidity. On 30 January 2023, replacing the rational curve with a polynomial cut held-block Sum4 from 7.16 to 6.56 BTC. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/ENCODER_AND_DE_SIMPLIFICATION_AUDIT.md) |\n| **Track both fading pressure and sudden jumps** | A change between two updates can reveal a burst of orders that a smooth decay misses. On the January held blocks, keeping the jump term raised Sum4 from 5.92 to 6.86 BTC with one-second memory. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/ENCODER_AND_DE_SIMPLIFICATION_AUDIT.md) |\n| **Use both venues in the differential-equation strategy** | A second book supplies another price signal and another place to execute. On 26 monthly dates, the January-fitted N6 strategy earned 17.17 BTC Sum4 on one venue and 21.21 on two. The comparison changes forecasts and execution together. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/EXECUTIVE_TOP_RESULTS_TABLE.md) |\n| **Keep velocity in the Kramers model** | Velocity helps the model distinguish continuing order pressure from pressure that is already subsiding. On the January held blocks at 50 ms delay, keeping velocity raised net BTC from 2.32 to 3.01. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/ENCODER_AND_DE_SIMPLIFICATION_AUDIT.md) |\n| **Keep three wave-solver steps for the task** | A smaller solver ran faster, but changed the trades placed under fees and delay. On the January held blocks, two steps cut model time by 25.7% and raised Sum4 by 0.06 BTC. Combined stress fell from 1.04 to 0.74 BTC, so three steps remain the default. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/ENCODER_AND_DE_SIMPLIFICATION_AUDIT.md) |\n| **Keep the Kalman update numerically stable** | After a long gap between quotes, the filter still needs an uncertainty estimate to weight the next observation. In the five-hour stale-quote test, the factored update kept the expected variance of 0.025. The expanded calculation rounded it to zero. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/tests/test_rl_methods.py#L185-L199) |\n| **Start the news input at zero weight** | A new text model can learn a correction while preserving the original book forecast at initialization. N6 earned 2.37 BTC Sum4 on 1 February 2023 versus 1.86 for the book model. Across the 26-date news audit the text-enabled strategy earned 0.50 BTC less in Base. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/NEWS_VALUE_DECISION_MEMO.md) · [Task accounts](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/EXECUTIVE_TOP_RESULTS_TABLE.md) |\n| **Give different news topics separate inputs** | Separate groups let the model respond differently to a central-bank headline and an exchange-specific event. In the January encoder study, collapsing the grouped news encoder lowered 30-second forecast correlation from 0.252 to 0.226. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/ENCODER_AND_DE_SIMPLIFICATION_AUDIT.md) |\n| **Use the order book to weight news topics** | The same headline can matter differently when the two order books disagree. The full multi-day attention strategy earned 5.22 BTC across the two high-fee accounts on the fixed-tick 26-date replay. This is a strategy-level result. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/METHOD_MINI_ARCHITECTURES.md#L699-L716) |\n| **Keep forecast quantiles in order** | A predicted lower price bound should stay below the corresponding upper bound. The 24 fitted RL folds had zero quantile crossings in the model audit. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/RL_METHODS_RESEARCH_AND_INTEGRATION.md) |\n| **Fit small linear models inside tree leaves** | Trees split at sharp thresholds. A linear leaf can still respond smoothly on either side. With January-only training, the bagged linear-leaf trees earned 14.04 BTC Sum4 across 26 dates. The library’s earlier trees earned 4.69. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/experiments/tree_bagging/RESULTS.md) |\n| **Leave time gaps around validation blocks** | Nearby examples can share the same future price move. A time gap keeps that move out of the fit. The January calibration study measured a slope of 2.221 with a single-part fit and 1.901 with the held-block procedure. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/experiments/deep_research_v43/research/01_methods_and_dead_ends.md) |\n| **Recalibrate after prices arrive** | Using completed outcomes keeps the forecast’s scale aligned with what recent trades actually earned. Across 26 dates, online monotone calibration plus a 0.5-basis-point higher entry threshold raised Sum4 from 18.11 to 20.41 BTC. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/AUTODRIVE_METHODS_AND_METRICS_ANALYSIS.md) |\n| **Teach a small model with ensemble forecasts** | Averaging several teachers gives the small model a steadier target than the next price movement. The 30 KB linear student earned 7.34 BTC Sum4 across 26 dates. Training on price outcomes earned 3.58. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/experiments/autonomy_shadow/outputs/TIERS.md) |\n| **Average forecasts from different model families** | Adding a tree gives the ensemble a way to capture thresholds that smooth models can miss. Adding the tree and weighting all ten families equally raised 26-date Sum4 from 17.47 to 18.11 BTC. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/AUTODRIVE_METHODS_AND_METRICS_ANALYSIS.md) |\n| **Limit how fast expert weights change** | A noisy burst carries less influence when online weights move in small, loss-sensitive steps. The online selector earned 21.34 BTC Sum4 across 26 dates versus 17.47 for the reference. The paired 90% interval for the gain included zero. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/AUTODRIVE_METHODS_AND_METRICS_ANALYSIS.md) |\n| **Group near-duplicate models before selection** | Twenty slightly different versions of one forecast should not receive twenty independent votes. Across seven development pairs with 20 candidates, the clustered and regularized selector earned 10.85 BTC Sum4. Selecting the best training result earned 3.55. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/experiments/adaptive_method_selection/RESULTS.md) |\n| **Shrink estimated differences between models** | Estimating how much each model beats its peers reduces the influence of a lucky training block. On 1 February 2023, the updated static selector earned 1.91 BTC Sum4 versus 1.19 for the earlier clustered selector. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/experiments/adaptive_method_selection/RESULTS.md) |\n| **Choose a Studio model from the opening minutes** | An opening sample captures spread and trading activity before the routing decision. On Studio’s synthetic active day, the low-latency router moved Base from −0.325 to +0.426 BTC. This is a simulated demonstration. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/AUTO_MODEL_SELECTION_ALGORITHM.md) |\n| **Require extra evidence before reversing** | Reversing a position pays another spread and another fee. A margin filters small sign changes. Removing the reversal margin lowered all four January accounts and cost 0.0084 BTC Sum4 in the controller study. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/CONTROLLERS_AND_DP_SIMPLIFICATION_STUDY.md) |\n| **Choose an entry threshold with paper accounts** | Tracking five thresholds shows which one has recently earned the most after fees. Tier XL gained 1.26 BTC Sum4 over Tier L across 26 dates. One date supplied 1.19 BTC, and the paired interval included zero. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/AUTODRIVE_METHODS_AND_METRICS_ANALYSIS.md) |\n| **Let liquidity refill on routine exits** | Spacing exit orders can give the book time to replenish before the next piece trades. On 1 February 2023, the 1.05-second refill policy gained 0.0096 BTC Sum4 against a fixed three-second close. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/CONTROLLERS_AND_DP_SIMPLIFICATION_STUDY.md) |\n| **Limit reinforcement learning on unfamiliar books** | The controller falls back to its existing policy when the current book has little training support. On 15 dates in 2024–25, the fallback gained 0.693 BTC Sum4 for the book-only model. The news-input model lost 0.173 BTC on the same comparison. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/RL_METHODS_RESEARCH_AND_INTEGRATION.md) |\n| **Flatten both venues before the cutoff** | Closing every position makes the final account balance reproducible directly from fills and fees. The historical RL audit finished flat in all 2,704 sessions. Its largest difference from 50-digit decimal settlement was 1.66e−12 BTC. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/RL_METHODS_RESEARCH_AND_INTEGRATION.md) |\n| **Batch the order-book scan** | Processing a block of queue events together reduces interpreter overhead in a frequently called calculation. For 4,096 events, the original kernel benchmark measured 24.70 ms on the baseline and 1.92 ms on the proposal. The timing applies to that kernel and those revisions. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/RESEARCHER_TEST_TRUST_AND_SIMPLIFICATION_AUDIT.md) |\n\n## G0.3 What didn’t help\n\n| Method | Explanation |\n| --- | --- |\n| **Subtract a training-day mean from every input** | Centering on one day’s imbalance can turn a balanced book into a directional signal on another day. At ten times the input scale, the earlier reference models had 51–80% relative scaling error. The homogeneous models stayed below one part per million. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/OLIVIE_AI_FROM_ZERO_TEXTBOOK.md#L359-L371) |\n| **Cancel the spread when building price targets** | Subtracting mirrored buy and sell targets removes the crossing cost paid in both directions. The encoder audit requires zero excess predicted edge on an instant round trip. All 12 retained bundles met that condition. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/ENCODER_AND_DE_SIMPLIFICATION_AUDIT.md) |\n| **Replace jumps with smooth decay alone** | Smoothing through an abrupt order-book change discards the size and direction of that event. Removing the jump term cut January held-block Sum4 by 0.94 BTC at one-second memory and by 1.12 BTC at three seconds. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/ENCODER_AND_DE_SIMPLIFICATION_AUDIT.md) |\n| **Fit a much larger outcome network on one day** | More weights can learn the peculiarities of that recording without improving the trades they select elsewhere. On the 18-date design comparison, the 13,500-weight network earned 21.24 BTC and the 357,000-weight network earned 15.27. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/experiments/deep_research_v43/research/01_methods_and_dead_ends.md) |\n| **Flatten all headline features into one layer** | A single dense input loses some of the topic and timing structure that helps relate news to the book. On the January held blocks, the flat model lost 0.125 BTC Sum4 at one-second memory. At three-second memory it gained 0.384 BTC. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/ENCODER_AND_DE_SIMPLIFICATION_AUDIT.md) |\n| **Use a headline before it arrives** | A publication timestamp can precede the recording system’s first opportunity to act on the headline. The feed tests reject a receipt placed before its allowed publication delay. They also check the effect of placing an event exactly at the cutoff. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/tests/test_news_sync_and_task_honesty.py) |\n| **Pick the model with the best training profit** | Selecting one winner rewards the model that happened to fit the largest training moves. With 20 candidates and seven development pairs, the training winner earned 3.55 BTC Sum4 and the regularized static selector earned 10.85. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/experiments/adaptive_method_selection/RESULTS.md) |\n| **Let an online actor change every execution decision** | A learned policy saved fees by trading less and surrendered enough gross profit to outweigh the savings. Across 26 monthly dates, the selected actor earned 14.96 BTC in Base versus 15.15 for its frozen control. It trailed in all four scenarios. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/experiments/online_execution_rl/RESULTS.md) |\n| **Reverse as soon as the forecast changes sign** | Weak signals can trigger repeated reversals whose expected gains are smaller than their trading costs. Removing reversal hysteresis cost 0.0046 BTC in the January 50 ms account and 0.0048 BTC in February under the same delay. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/CONTROLLERS_AND_DP_SIMPLIFICATION_STUDY.md) |\n| **Update a forecast before its outcome is visible** | A late quote can make a 30-second outcome unknowable even after 30 seconds have passed. In the delayed-feed test, the 120-second observation arrives about 60 seconds late. The update waits for its receipt. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/tests/test_autonomy_causality.py#L42-L53) |\n| **Give quiet and busy periods equal weight at high fees** | Normalizing each period reduced the influence of trading bursts with moves large enough to cover the higher fees. Across 26 dates, the T2 variant’s high-fee subtotal fell from XL’s 5.89 to 1.35 BTC. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/AUTODRIVE_METHODS_AND_METRICS_ANALYSIS.md) |\n| **Add another robust blend to XL** | The extra fitted blend changed which opportunities the strategy took, with little overall gain. V43-A earned 21.63 BTC Sum4 versus XL’s 21.67 over 26 dates. Their paired 90% interval ranged from −2.80 to +2.50 BTC. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/AUTODRIVE_METHODS_AND_METRICS_ANALYSIS.md) |\n| **Gate every trade on high confidence** | A fixed confidence threshold can reject small opportunities that still pay their trading costs. Across 26 dates, the 84% confidence gate earned 13.89 BTC Sum4 and the fitted probability model earned 9.45. Tier L earned 20.41. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/AUTODRIVE_METHODS_AND_METRICS_ANALYSIS.md) |\n| **Clip large forecasts or rapidly refit their weights** | Clipping hides the difference between a strong and a very strong signal. Nearby returns can repeat one shock during refitting. On January held blocks the flat-tail calibration earned 4.16 BTC Sum4 and the tail-preserving selector earned 5.73. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/experiments/adaptive_method_selection/RESULTS.md) |\n| **Randomly split neighboring training examples** | Training and validation can then share a feature window or the future move that defines the target. The standard time splitter enforces a 450-second gap, covering up to 300 seconds of outcome and 150 seconds of feature history. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/src/trading_olivie/selection/splits.py#L10-L26) |\n| **Close on a rigid timer** | A fixed exit can sweep several price levels before depleted liquidity has returned. A fixed three-second close lost 0.000585 BTC in January at 50 ms delay and 0.009582 BTC Sum4 in February. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/CONTROLLERS_AND_DP_SIMPLIFICATION_STUDY.md) |\n| **Lower the entry threshold after quiet trading** | Time spent flat supplies no evidence that the next opportunity will cover its fees. The −0.60-basis-point threshold experiment lost 2.25 BTC across the 26-date comparison while reaching about 97% of venue volume. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/experiments/deep_research_v43/research/01_methods_and_dead_ends.md) |\n| **Expand the covariance update algebraically** | After a long pause, subtracting nearly equal large terms can erase the filter’s remaining uncertainty. In the five-hour stale-quote case, the expanded update returned zero variance. The factored calculation returned 0.025. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/tests/test_rl_methods.py#L185-L199) |\n| **Use a student’s training predictions to calibrate it** | The calibrator can indirectly reuse information from the examples it is supposed to evaluate. On 30 January 2023, this two-stage reuse inflated the apparent student result to 8.24 BTC against the 4.91 BTC reference. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/experiments/deep_research_v43/research/01_methods_and_dead_ends.md) |\n| **Reuse a fixed-depth model after the price grid changes** | Ten price levels cover a much narrower part of the book after tick sizes shrink and the asset price rises. On nine later 2025 fine-grid recordings, frozen XL lost 1.14 BTC Sum4 and six dates finished negative. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/AUTODRIVE_METHODS_AND_METRICS_ANALYSIS.md) |\n\n### Check Your Understanding\n\n**Q1: Why can a higher Sum4 hide a worse trading result?**\n\n**A1:** It adds four independent accounts. Two solver steps improved the January total by 0.06 BTC while costing 0.30 BTC under combined stress. Checking each account caught that loss.\n\n**Q2: Why does the calibration comparison also mention the entry threshold?**\n\n**A2:** Tier L changed both settings in the same experiment. The measured 2.30 BTC increase across 26 dates belongs to that pair of changes.\n\n**Q3: How much evidence supports choosing the entry threshold with paper accounts?**\n\n**A3:** XL earned 1.26 BTC more than Tier L over 26 dates. February 1 supplied 1.19 BTC of the difference. The paired interval included zero, so the other dates leave the size of the benefit uncertain.\n\n> **Next in the Narrative Arc** — [The mathematics behind the forecasts](general_ch1_math_that_worked.md#chapter-g1-what-worked-math)."
     },
     {
       "id": "chapter-g1-what-worked-math",
@@ -144,8 +163,1735 @@ globalThis.OLIVIE_METHODS_BOOK_DATA = {
       "diagram_title": "Top 10 Best Methods Overview and Scenario Decision Map",
       "diagram_desc": "Google-style ranking and decision diagram separating the Top 10 tradingOlivie methods into 1-Day-Fitted Task-Eligible systems and Multi-Day Pre-Cutoff systems alongside scenario routing.",
       "markdown": "# Chapter G4 — The Top 10 Best Methods in `tradingOlivie`: Ranked Guide & Decision Matrix\n\n> **Your Practical Field Guide to the `50`-Card Catalog.** After seeing which mathematics survived ([Chapter G1](general_ch1_math_that_worked.md#chapter-g1-what-worked-math)), which neural and online algorithms earned real gains ([Chapter G2](general_ch2_algorithms_and_neural_nets.md#chapter-g2-algorithms-and-nns)), and which tempting ideas failed ([Chapter G3](general_ch3_what_did_not_work.md#chapter-g3-what-did-not-work)), one practical question remains: ***out of all 50 Model Cards, which 10 methods are the best — and which one should I choose for my exact compute, data, and fee constraints?***\n\n![Top 10 Best Methods Overview and Decision Map](./static/book_cards/general-top10-podium.svg)\n\n---\n\n## G4.1 Fair Comparison Rules: Scope Separation & Reading Uncertainty Honestly\n\nBefore ranking a single method, we enforce two ironclad scientific rules:\n\n1. **Never Mix 1-Day Fits with Multi-Day Fits Without Scope Badges:**\n   - **Track A — 1-Day-Fitted Task-Eligible (`Fitted on 2023-01-30 Alone`):** Offline weights read market and text events from **one single 24-hour UTC recording (`2023-01-30`)** — roughly `2,880` non-overlapping 30-second intervals — plus optional strictly causal, `BookClock`-gated (`>= 31 s` wire-plus-horizon maturity) intraday calibration. Six of our Top 10 (`#1 xl`, `#2 selector-online`, `#4 l`, `#5 n6-dv`, `#7 ref-tree`, and `#10 m`) belong to this strict 1-day track.\n   - **Track B — Multi-Day Pre-Cutoff (`Data <= 2023-01-30, Not 1-Day Task-Eligible`):** Fitted across `5` to `30` historical pre-cutoff recordings on or before `2023-01-30` (`Vault-1`), giving multi-topic Transformers, 30–180 s regime filters, and two-stage recourse RL enough multi-session diversity to learn cross-day patterns. Four of our Top 10 (`#3 mm96-de-dv`, `#6 resattn-multi-dv`, `#8 mood-hjb`, and `#9 scpi`) represent the pinnacle of this multi-day pre-cutoff track.\n2. **Read 26-Day Point Totals Alongside Bootstrap Intervals (`Level` vs. `Consistency`):** Twenty-six daily sessions contain huge day-to-day volatility swings. A discrete supervisor like `#1 Tier XL` (`+21.6724 BTC`) captures large windfalls on shock sessions (widening its 26-day Politis–Romano stationary-bootstrap interval vs the 9-family reference to `+4.21 [-1.29 .. +9.49] BTC`, labeled `level`), whereas a smooth online simplex blend like `#2 Selector v2 Online` (`+21.3376 BTC`) earns smaller, steadier daily increments (`17/26` wins, paired `t = 2.83`, **White Reality Check** `p = 0.0812` — a bootstrap multiple-testing p-value accounting for candidate search). Treat small `0.3 BTC` gaps across 26 days as **statistically indistinguishable peers**, and choose by your physical constraint (fees, venues, volume cap, or latency)!\n\n### Quick Refresher on Our Plain-Words Scoreboard Columns\n\n- **`Base` vs `Sum4`:** **`Base`** is single-account Net BTC under standard service fees (`0.50 bp` on Queue A `BitMEX`, `1.00 bp` on Queue B `Deribit`, where $1\\text{ bp} = 0.01\\%$) and `5 ms` network wire delay. **`Sum4`** is the sum across **4 separate flat-to-flat stress accounts**: `Base` + `Higher Fees` (`1.75 / 5.00 bp`) + `50 ms Delay` + `Combined Stress` (`1.75 / 5.00 bp` at `50 ms`). **`HF2`** is the high-fee subtotal (`Higher Fees + Combined Stress`).\n- **`1 s` vs `3 s` Depletion & `Cap25 Base`:** `1 s` and `3 s` measure how long units consumed by our own Immediate-or-Cancel (`IOC`) orders stay removed from that price rung. **`Cap25 Base`** caps our rolling 60-second order flow at `<= 25%` of observed market volume.\n- **Grid & Clock Conventions:** `Fixed $0.50 · Recv` uses historical `$0.50` price rungs and receipt-order book lookup across the 26-session monthly panel (`2023-02-01 .. 2025-03-01`); `Manifest $0.10 · Exch-AsOf` uses recorded `$0.10` rungs (`2024-08..2025-03`) and monotone exchange-clock matching (`L26` denotes the single-shot 26-day evaluation panel in `v37`–`v43`).\n\n---\n\n## G4.2 The Top 10 Flagship Methods in `tradingOlivie`\n\n### `#1` · `Autodrive Tier XL` — [Card 35 (`#xl`)](part3_autodrive_and_selectors.md#xl)\n- **Award & Track:** *Overall 1-Day Shipped Incumbent* · **Track A: Fitted on `2023-01-30` Alone** (`Family 6 · 42 MB · 2.17 ms CPU`)\n- **Recorded Headline Metrics:** Read once on `L26` (`Manifest $0.10 · Exch-AsOf`): **`+21.6724 BTC` `1 s Sum4`** (`Base +10.2863`, `Higher Fees +3.5947`, `50 ms +5.5005`, `Combined +2.2909`; `HF2 = +5.8857 BTC`) · **`+20.2434 BTC` `3 s Sum4`** · `2-Day Pair Sum4 = +7.3356 BTC` (`2023-02-01`: `+2.3631 BTC`) · `Cap25 Base = +2.7112 BTC`.\n- **Why It Earned `#1` in Plain Words:** `Tier XL` unites every surviving lesson of Chapters G1–G2 into one autonomous-driving stack: `Equal10` (`9` smooth homogeneous neural/PDE/SSM families + `1` branch-free $\\mathbb{Z}_2$ tree family averaged by `1/10`), a `BookClock`-gated (`>= 31 s`) 25-bin `PAVA` monotone calibrator (`MOC`) refreshed every `10 s`, and a **5-copy paper-account `FollowTheLeader` (`FTL`) supervisor** that tests five entry-hurdle caution shifts (`0.00` to `+1.00 bp`) in parallel and hands live control every `30 minutes` to the highest-equity virtual copy.\n- **Honest Limitation:** Uncapped `XL` consumes `56.3%` of pooled Queue A volume (trailing sparser `Tier M` under a `25%` volume cap: `+2.7112` vs `+3.9148 BTC`), its `+4.21 BTC` 26-day gain over the 9-family reference carries a wide 90% bootstrap interval `[-1.29 .. +9.49] BTC` (`level`), and on 9 blind 2025 fine-grid (`$0.10`) sessions it read `-1.140 BTC`.\n\n---\n\n### `#2` · `AdaptiveMethodSelector v2 (Online)` — [Card 42 (`#selector-online`)](part3_autodrive_and_selectors.md#selector-online)\n- **Award & Track:** *Best Automated Online Model Router & All-Scenario Consistency* · **Track A: Fitted on `2023-01-30` Alone** (`Family 6 · ~34 MB · 2.19 ms CPU`)\n- **Recorded Headline Metrics:** Read once on `L26`: **`+21.3376 BTC` `1 s Sum4`** (`Base +10.6650`, `Higher Fees +3.6733`, `50 ms +5.0549`, `Combined +1.9444`; `HF2 = +5.6177 BTC`) · `+18.8993 BTC` `3 s Sum4` · `2-Day Pair Sum4 = +7.9987 BTC` · **`17/26` daily wins vs 9-family reference (`t = 2.83`, White Reality Check `p = 0.0812`, ahead in all 4 scenarios!)**.\n- **Why It Earned `#2` in Plain Words:** Rather than hard-coding a fixed `1/10` family list, `Selector v2 Online` runs an offline 3-rung tournament on `2023-01-30` (Successive Halving $\\to$ 6-block purged `OOF` $\\to$ Hansen–Lunde–Nason **Model Confidence Set**, clone-clustered via `UPGMA` at $\\rho = 0.95$ with **Paired-Demeaned Empirical-Bayes** priors), then adapts expert weights every `10 s` intraday via predictable **Bernstein Online Aggregation (`BOAhedge`)** and tail-slope `MOC`. (Its stateless twin, [Card 43 (`#selector-static`)](part3_autodrive_and_selectors.md#selector-static), earns `+1.9140 BTC` across all 4 scenarios on `2023-02-01` with zero online mutation.)\n- **Honest Limitation:** Drops slightly more than `Tier XL` when self-depletion memory triples from `1 s` to `3 s` (`+18.8993` vs `+20.2434 BTC`) because simplex expert reweighting does not directly widen controller entry hurdles during choppy sessions.\n\n---\n\n### `#3` · `Multi-Day 10-Topic MM96 + Homog DE + Dual-Queue Bellman DP` — [Card 18 (`#mm96-de-dv`)](part2_families_4_to_5_and_trees.md#mm96-de-dv)\n- **Award & Track:** *Flagship Multi-Day Multimodal Dual-Venue System* · **Track B: Multi-Day Pre-Cutoff (`<= 2023-01-30`, Not 1-Day Eligible)** (`Family 4 · ~1.4 ms Py / < 0.7 ms C++20 ONNX`)\n- **Recorded Headline Metrics:** `Manifest $0.10 · Exch-AsOf` 26-session **`+30.1176 BTC` `1 s Sum4`** (`Base +18.2766` — `#1` multi-day Base! — `Higher Fees +3.1248`, `50 ms +6.0674`, `Combined +2.6488`; **`+27.9174 BTC` `3 s Sum4`**) · `Fixed $0.50` 26-session **`+27.3010 BTC` `1 s Sum4`** (`+16.0066 Base`, `+25.3462 3s`, `20/26` positive sessions) · `Vault-1 D12 1 s Sum4 = +45.4369 BTC`.\n- **Why It Earned `#3` in Plain Words (Plus Exact 3-Factor Attribution):** Combines multi-day 10-domain global news representations (`MM96`) with degree-1 homogeneous two-queue differential equations (capturing millisecond lead-lag between Queue A and Queue B) and a **patient 5-stage Dual-Queue Bellman `QVI` controller** (*Quasi-Variational Inequality — discrete step-by-step switching-cost dynamic programming*) with `1.05 s` refill-epoch timeout slicing. Decomposing its `+30.1176 BTC` (`Manifest $0.10` `1 s Sum4`) from 1-day single-venue pure queue ([`#book-homog`](part1_families_1_to_3.md#book-homog) `+17.4664 BTC`) reveals where the gain actually comes from: **(a) multi-day training depth** lifts single-venue pure queue to `+25.0604 BTC` ([`#lob9-de4`](part1_families_1_to_3.md#lob9-de4) SV, **`+7.5940 BTC`**); **(b) adding the second venue (`SV -> DV`)** lifts multi-day pure queue to `+29.9088 BTC` (`M0+D`, **`+4.8484 BTC`** — matching 1-day [`#n6-sv`](part1_families_1_to_3.md#n6-sv) `+17.1667 ->` [`#n6-dv`](part1_families_1_to_3.md#n6-dv) `+21.2133 BTC`, `+4.0466 BTC`); and **(c) 10-domain `MM96` news** adds a clean refinement (`+25.0604 -> +25.3608 BTC` in [`#mm96-de-sv`](part2_families_4_to_5_and_trees.md#mm96-de-sv), `+29.9088 -> +30.1176 BTC` in `#mm96-de-dv`, **`+0.2088 BTC`**)!\n- **Honest Limitation:** Requires multi-day pre-cutoff sessions (`<= 2023-01-30`, ineligible for the 1-day track), requires synchronized dual-venue quotes plus point-in-time `MM96` text streams, and trailed `Rung 5` ([Card 20 (`#rung5`)](part2_families_4_to_5_and_trees.md#rung5), `+45.8602 BTC`) by `-0.42 BTC` on pre-cutoff `Vault-1 D12` promotion folds.\n\n---\n\n### `#4` · `Autodrive Tier L` — [Card 36 (`#l`)](part3_autodrive_and_selectors.md#l)\n- **Award & Track:** *Cleanest Unsupervised 1-Day Autonomy & Studio Low-Fee Speedster* · **Track A: Fitted on `2023-01-30` Alone** (`Family 6 · 42 MB · 2.07 ms CPU`)\n- **Recorded Headline Metrics:** Read once on `L26`: **`+20.4112 BTC` `1 s Sum4`** (**`Base +10.5373 BTC`** — `+0.25 BTC` higher `Base` than `Tier XL`! — `Higher Fees +3.0944`, `50 ms +5.2730`, `Combined +1.5065`; `HF2 = +4.6010 BTC`) · `+17.8730 BTC` `3 s Sum4` · `388 ms` warm 4-scenario Studio replay.\n- **Why It Earned `#4` in Plain Words:** Strips away the 5-copy virtual paper fleet and runs a single clean controller atop `Equal10` + `BookClock`-gated 25-bin `PAVA` `MOC` (`+0.50 bp` fixed caution shift). It cleanly isolates the **`+2.3035 BTC` causal `MOC` lift** over frozen-line `Equal10` (`+18.1077 BTC`) and serves as `auto_best`'s fast low-fee anchor.\n- **Honest Limitation:** Without `FTL`'s dynamic `+0.75 / +1.00 bp` caution gears, `Tier L` earns `-1.2847 BTC` less than `Tier XL` under high-fee stress (`HF2 +4.6010` vs `+5.8857 BTC`).\n\n---\n\n### `#5` · `1-Day Two-Queue Homogeneous DE + Zero-Gate FiLM Text (N6 DV)` — [Card 13 (`#n6-dv`)](part1_families_1_to_3.md#n6-dv)\n- **Award & Track:** *Best 1-Day Multimodal Dual-Venue Architecture* · **Track A: Fitted on `2023-01-30` Alone** (`Family 3 · ~1.9 ms CPU`)\n- **Recorded Headline Metrics:** `Manifest $0.10 · Exch-AsOf` 26-session **`+21.2133 BTC` `1 s Sum4`** (**`Base +13.4110 BTC`**, `Higher Fees +3.8709`, `50 ms +3.1676`, `Combined +0.7637`; `+19.5693 BTC` `3 s Sum4`) · `Fixed $0.50` 26-session `+19.3883 BTC` `1 s Sum4` · `2-Day Pair Sum4 = +8.6191 BTC` (single-venue sibling [Card 12 (`#n6-sv`)](part1_families_1_to_3.md#n6-sv) hits **`+10.0785 BTC` 2-day `Sum4`** and `+2.3658 BTC` on `2023-02-01`).\n- **Why It Earned `#5` in Plain Words:** Proves that **1-day multimodal learning works when text is gated at exact zero**: a coupled two-venue homogeneous DE trunk extracts cross-queue lead-lag cleanly from step 0, while parity-safe Zero-Gate `FiLM` ($\\alpha_s = \\alpha_r = 0$) amplifies queue convictions only when receipt-gated headlines (`receipt_utc <= exchange_asof_utc`) confirm a shock.\n- **Honest Limitation:** Single-day **cross-venue basis** calibration (*estimating the normal relative price gap $10^4(m^B/m^A - 1)$ between Queue B and Queue A from `2023-01-30` alone*) experienced mild friction on `2023-02-01` Base (`+0.6223 BTC` DV vs `+1.4462 BTC` SV), and on single-venue primary Base across 26 sessions `N6` trailed pure-queue `N0` slightly (`-0.5024 BTC`) while beating `N0` under Higher Fees (`+0.8465 BTC`) and Combined Stress (`+1.2410 BTC`).\n\n---\n\n### `#6` · `ResAttnHomog Multimodal Transformer + Dual-Queue DP` — [Card 22 (`#resattn-multi-dv`)](part2_families_4_to_5_and_trees.md#resattn-multi-dv)\n- **Award & Track:** *`#1` Fixed-Grid Multi-Day High-Fee Stress Specialist* · **Track B: Multi-Day Pre-Cutoff (`<= 2023-01-30`, Not 1-Day Eligible)** (`Family 4 · ~1.9 ms CPU`)\n- **Recorded Headline Metrics:** **`#1` Fixed-`$0.50` 26-session Higher-Fees subtotal (`HF2 = +5.2211 BTC`: `+3.4054` Higher Fees + `+1.8157` Combined)** · `Fixed $0.50` 26-session `+24.6555 BTC` `1 s Sum4` (`Base +13.6335`, `50 ms +5.8009`, `+22.5829 BTC` `3 s Sum4`) · `Vault-1 D12 1 s Sum4 = +45.5610 BTC`.\n- **Why It Earned `#6` in Plain Words:** Reconciles two-tower Transformer Cross-Attention with exact degree-1 scale covariance and $\\mathbb{Z}_2$ buy/sell odd symmetry! By making the normalized live queue state the **Query ($Q$)** and 6 credibility-gated topic tokens the **Keys/Values ($K, V$)**, it suppresses false-alarm chatter that would otherwise burn `1.75–5.00 bp` service fees.\n- **Honest Limitation:** Multi-day training scope (`<= 2023-01-30`, not 1-day eligible), and its conservative high-fee passivity trades less aggressively in low-fee `Base` than `mm96-de-dv` (`+13.6335` vs `+16.0066 BTC` Fixed-`$0.50` Base).\n\n---\n\n### `#7` · `Reference + Sign-Symmetric Trees (3 : 1 Cross-Family Blend)` — [Card 33 (`#ref-tree`)](part2_families_4_to_5_and_trees.md#ref-tree)\n- **Award & Track:** *Best Stateless 1-Day Cross-Architecture Ensemble* · **Track A: Fitted on `2023-01-30` Alone** (`Family 5B/6 · ~2.16 ms CPU · Zero Online State`)\n- **Recorded Headline Metrics:** `L26 1 s Sum4 = +18.6489 BTC` (`Base +10.8761`, `Higher Fees +2.8778`, `50 ms +3.3168`, `Combined +1.5782` vs `+0.0168` for `ref9`; `+17.2973 BTC` `3 s Sum4`) · `2023-02-01 Sum4 = +2.4872 BTC` (`2-Day Pair +8.8185 BTC`, all 4 scenarios positive!) · **`Cap25 Base = +3.4223 BTC` (2x `ref9`'s `+1.7149 BTC`!)**.\n- **Why It Earned `#7` in Plain Words:** Demonstrates pure **orthogonal architectural diversity** with zero online mutation: blending `75%` smooth 9-family neural/PDE forecasts ([Card 31 (`#ref9`)](part2_families_4_to_5_and_trees.md#ref9)) with `25%` branch-free $\\mathbb{Z}_2$ linear-leaf bagged trees ([Card 32 (`#tree`)](part2_families_4_to_5_and_trees.md#tree), which ranks **`#1` on 1-day `Cap25 Base` at `+4.3560 BTC`**) rescues `Combined Stress` by `+1.56 BTC` and doubles volume-capped efficiency.\n- **Honest Limitation:** Uses a frozen fit-day linear calibrator rather than causal in-day `MOC`, leaving `-1.76 BTC` behind `Tier L` and `-3.02 BTC` behind `Tier XL` on uncapped `L26`.\n\n---\n\n### `#8` · `MoodTrajectoryHJB: Multi-Horizon Regime Fan & Free-Boundary Control` — [Card 25 (`#mood-hjb`)](part2_families_4_to_5_and_trees.md#mood-hjb)\n- **Award & Track:** *Best Regime-Aware Continuous-Time Free-Boundary Controller* · **Track B: Multi-Day Pre-Cutoff (`<= 2023-01-30`, Not 1-Day Eligible)** (`Family 5A · ~12 µs Hamilton–Jacobi–Bellman HJB Step`)\n- **Recorded Headline Metrics:** `26`-session (`v1+T-2` lineage, `Manifest $0.10 · Exch-AsOf`) **`+30.5912 BTC` `1 s Sum4`** (`Base +18.0638`, `Higher Fees +3.5632`, `50 ms +6.2944`, `Combined +2.6698`; `+28.3168 BTC` `3 s Sum4`) · Decontaminated nested `Vault-1 D12 Sum4 = +46.1080 BTC` (`Base +22.3673`).\n- **Why It Earned `#8` in Plain Words:** Rather than holding the comfort band $[L, U]$ static until after volatility spikes, `MoodTrajectoryHJB` solves a continuous-time **Hamilton–Jacobi–Bellman (`HJB`)** switching-cost boundary driven by multi-horizon (`30 s, 60 s, 180 s`) regime persistence, an exponentially weighted multi-horizon lookahead aim (`Garleanu–Pedersen` trajectory target), and **Mondrian conformal** uncertainty fans (*per-regime distribution-free prediction intervals calibrated separately within each volatility state*) from [Card 26 (`#market-mood`)](part2_families_4_to_5_and_trees.md#market-mood) to widen entry shields *ahead* of choppy fee traps while relaxing hurdles during skill-confirmed breakouts.\n- **Honest Limitation:** Multi-day pre-cutoff scope (`<= 2023-01-30`, not 1-day eligible), and requires calibrated upstream `Market Mood v2` quantiles (on un-retuned cross-lineage point-in-time `v2/N6` bundles, default `patient_timeout_close=True` Bellman `DV` remains more robust).\n\n---\n\n### `#9` · `SCPI-QR-V2: Two-Stage Stochastic Recourse & Supported RL` — [Card 28 (`#scpi`)](part2_families_4_to_5_and_trees.md#scpi)\n- **Award & Track:** *`#1` Multi-Day `Vault-1 D12` Base & `Combined Stress` Recourse Controller* · **Track B: Multi-Day Pre-Cutoff (`<= 2023-01-30`, Not 1-Day Eligible)** (`Family 5A · ~18 µs Hook / < 1 µs C++20`)\n- **Recorded Headline Metrics:** **`#1` Group-4 `Vault-1 D12 Base = +23.4447 BTC`** (`+46.3444 BTC` `Sum4`) · **`#1` Group-4 26-session `Combined Stress = +2.7345 BTC`** (`50 ms` + high fees) · `26`-session `1 s Sum4 = +29.7224 BTC` (`Base +17.3969`, `Higher Fees +3.4598`, `50 ms +6.1312`; sibling `Expectile-IQL` [Card 27 (`#iql`)](part2_families_4_to_5_and_trees.md#iql) reaches `+47.1247 BTC` `D12 Sum4` and `+6.9656 BTC` at `50 ms`).\n- **Why It Earned `#9` in Plain Words:** Replaces all-or-nothing execution with **two-stage stochastic recourse**: enters a cautious `75%–85%` Stage-0 probe, observes how the physical waiting line refills over the next `1.05 s` via a 24-DoF Joseph Kalman filter + non-crossing 64-quantile critic, and adds/aborts at Stage 1 strictly inside the Mahalanobis ellipsoid of historical state-action support.\n- **Honest Limitation:** Multi-day scope (`<= 2023-01-30`, not 1-day eligible), and its conservative `75%–85%` Stage-0 probe gives up `-0.3952 BTC` of low-fee 26-session `Sum4` relative to matched all-in `Teacher_Base` (`+29.7224` vs `+30.1176 BTC`).\n\n---\n\n### `#10` · `Autodrive Tier M` — [Card 37 (`#m`)](part3_autodrive_and_selectors.md#m) *(with Sub-ms Companions `Tier S` [`#s`](part3_autodrive_and_selectors.md#s) & `C++20/ONNX` [`#runtime`](part2_families_4_to_5_and_trees.md#runtime))*\n- **Award & Track:** *Best Zero-Neural Sub-Millisecond & Volume-Capped (`Cap25`) Stack* · **Track A: Fitted on `2023-01-30` Alone** (`Family 6 · 2.2 MB · 0.67 ms CPU · Zero Neural Nets`)\n- **Recorded Headline Metrics:** **`#2` overall 1-day `Cap25 Base = +3.9148 BTC` (`+1.2036 BTC` ahead of `Tier XL` under a `25%` market-volume cap!)** · `L26 1 s Sum4 = +17.9903 BTC` (`Base +9.7397`, `Higher Fees +2.3506`, `50 ms +4.9324`, `Combined +0.9675`; `3 s Sum4 = +15.9667 BTC`) · **`2-Day Pair Sum4 = +9.5979 BTC` (`+3.8576 Base`)** · `3.2x` faster & `19x` smaller than `XL`.\n- **Why It Earned `#10` in Plain Words:** Distills `Equal10`'s 6-block purged `OOF` knowledge into pure linear Ridge + 6-bag branch-free $\\mathbb{Z}_2$ trees + causal `MOC` — **zero PyTorch or neural layers at runtime!** Because its sparser distilled signal fires selectively on crisp dislocations (`43.6%` uncapped share vs `56.3%` for `XL`), it naturally preserves 60-second participation quota without integral pacer lag.\n- **Sub-Millisecond & Microsecond Companions:** When latency budgets tighten even further, pair `Tier M` (`0.67 ms`) with **`Autodrive Tier S` ([Card 38 (`#s`)](part3_autodrive_and_selectors.md#s): `30 KB`, `20 µs` decision / `0.4 µs` dot product, `+7.3430 BTC` `L26 Sum4`)** or compile any of 34 neural/DE cards via **[Card 30 (`#runtime`)](part2_families_4_to_5_and_trees.md#runtime) (`3.719 µs` batched ONNX Opset-17 / `0.792 µs` native C++20 kernels)**.\n- **Honest Limitation:** Without the 8 smooth neural/PDE families and 5-copy `FTL` supervisor, uncapped `L26` `Sum4` trails `Tier XL` by `-3.6821 BTC` (`+17.9903` vs `+21.6724 BTC`).\n\n---\n\n## G4.3 Scenario Selection Cheat-Sheet Matrix: Which Card Should You Deploy?\n\n| Deployment Scenario & Binding Constraint | Primary Choice (`#<slug>`) | Runner-Up (`#<slug>`) | Why This Pair Fits Best |\n| :--- | :--- | :--- | :--- |\n| **1. Strict 1-Day Training (`2023-01-30` Only), Uncapped All-Scenario Production** | **`Autodrive Tier XL`** ([`#xl`](part3_autodrive_and_selectors.md#xl), Card 35) | **`Selector v2 Online`** ([`#selector-online`](part3_autodrive_and_selectors.md#selector-online), Card 42) | Highest 1-day `L26` `1s` (`+21.67 BTC`), `3s` (`+20.24 BTC`), and `HF2` (`+5.89 BTC`); `#selector-online` (`+21.34 BTC`, `t = 2.83`) automates expert selection across all 4 scenarios. |\n| **2. Strict 1-Day Training, Low-Fee `Base` Priority & Simpler 1-Controller Runtime** | **`Autodrive Tier L`** ([`#l`](part3_autodrive_and_selectors.md#l), Card 36) | **`Ref + Z2 Trees`** ([`#ref-tree`](part2_families_4_to_5_and_trees.md#ref-tree), Card 33) | `Tier L` earns higher `L26` `Base` (`+10.54` vs `+10.29 BTC` `XL`) with zero shadow-fleet state; `#ref-tree` (`+10.88 BTC` `Base`) is completely stateless post-fit (`0` online buffers). |\n| **3. Strict 1-Day Training with Live Point-in-Time Headlines & Two Queues** | **`1-Day N6 Dual-Venue`** ([`#n6-dv`](part1_families_1_to_3.md#n6-dv), Card 13) | **`1-Day N6 Single-Venue`** ([`#n6-sv`](part1_families_1_to_3.md#n6-sv), Card 12) | Zero-Gate `FiLM` starts as pure two-queue physics (`+21.21 BTC` `Manifest` `Sum4`, `+13.41 Base`), while `#n6-sv` leads the 2-day macro shock pair (`+10.08 BTC` `Sum4`). |\n| **4. Strict `<= 25%` Market-Volume Cap (`Cap25`) OR Zero-PyTorch CPU Environment** | **`Autodrive Tier M`** ([`#m`](part3_autodrive_and_selectors.md#m), Card 37) | **`Z2BaggedTreeModel`** ([`#tree`](part2_families_4_to_5_and_trees.md#tree), Card 32) | `#tree` (`+4.36 BTC`) and `#m` (`+3.91 BTC`, `0.67 ms`, `2.2 MB`) beat uncapped leader `#xl` (`+2.71 BTC`) under a `25%` cap by naturally conserving 60 s quota for sharp bursts. |\n| **5. Multi-Day Pre-Cutoff Archive (`<= 2023-01-30`) + Dual-Venue + 10-Domain News** | **`MM96 + Homog DE + DP`** ([`#mm96-de-dv`](part2_families_4_to_5_and_trees.md#mm96-de-dv), Card 18) | **`MoodTrajectoryHJB`** ([`#mood-hjb`](part2_families_4_to_5_and_trees.md#mood-hjb), Card 25) | `#mm96-de-dv` delivers `+30.12 BTC` `Manifest` `1s Sum4` (`+18.28 Base`, `+27.92 3s`); `#mood-hjb` (`+30.59 BTC` on `v1+T-2`, `+46.11 D12`) adds 30–180 s conformal regime shields. |\n| **6. Extreme Service Fees (`1.75–5.00 bp`) & `50 ms` Wire Delay Under Multi-Day Fit** | **`ResAttn Multi-DV`** ([`#resattn-multi-dv`](part2_families_4_to_5_and_trees.md#resattn-multi-dv), Card 22) | **`SCPI-QR-V2 Recourse RL`** ([`#scpi`](part2_families_4_to_5_and_trees.md#scpi), Card 28) | `#resattn-multi-dv` leads Fixed-`$0.50` `HF2` (`+5.22 BTC`) via queue-queried cross-attention; `#scpi` leads `Manifest` `Combined Stress` (`+2.73 BTC`) via `1.05 s` two-stage recourse. |\n| **7. Hard `< 50 µs` Embedded / Co-Located C++20 Latency Budget** | **`ONNX & C++20 Runtime`** ([`#runtime`](part2_families_4_to_5_and_trees.md#runtime), Card 30) | **`Autodrive Tier S`** ([`#s`](part3_autodrive_and_selectors.md#s), Card 38) | Compiles 34 models to `3.7 µs` batched ONNX / `0.79 µs` native C++20 (`+2.88 BTC` recovered vs Python GC lag), while `30 KB` `#s` (`20 µs` full step) gives a pure dot-product floor. |\n\n---\n\n### Check Your Understanding — Student Q&A\n\n**Q1: Why is `Multi-Day MM96 + Homog DE + Bellman DP` (`#3`, `+30.12 BTC` on `Manifest $0.10`) ranked separately from `Autodrive Tier XL` (`#1`, `+21.67 BTC`) instead of declaring `#mm96-de-dv` the single universal winner?**\n\n**A1:** Because they operate under **two fundamentally different data and venue rules**! `Autodrive Tier XL` (`#xl`) is fitted on **one single 24-hour recording (`2023-01-30` alone)** and executes on a **single venue** (`Queue A`, `±$1,000,000` cap), whereas `#mm96-de-dv` trains on **multi-day pre-cutoff archives (`<= 2023-01-30`)** and executes simultaneously across **two parallel venues** (`Queue A` + `Queue B`, `±$2,000,000` combined cap) with 10-domain news streams. Comparing `+30.12 BTC` directly against `+21.67 BTC` without separating Track A (1-day single-venue) from Track B (multi-day dual-venue) would mix training sample size and inventory capacity with model quality!\n\n**Q2: How can zero-neural `Autodrive Tier M` (`#10`, `+17.99 BTC` uncapped) beat `Autodrive Tier XL` (`#1`, `+21.67 BTC` uncapped) by `+1.20 BTC` when a `25%` market-volume participation cap (`Cap25 Base`) is turned on (`+3.9148` vs `+2.7112 BTC`)?**\n\n**A2:** When volume is uncapped, `Tier XL` aggressively harvests even moderate `+0.6` to `+1.0 bp` edges, consuming `56.3%` of pooled market volume. Under a strict rolling `60-second <= 25%` participation cap, spending your `25%` quota early on moderate signals leaves the quota tank empty five seconds later when a huge `+4.0 bp` dislocation erupts! Because `Tier M`'s compact Ridge + $\\mathbb{Z}_2$ tree distillation produces sparser, sharper peaks (`43.6%` uncapped share), it naturally saves rolling 60-second quota for the highest-conviction bursts without suffering the integral lag of a dual-price pacer (`#v43p`).\n\n**Q3: Suppose you need zero runtime state mutation (so replaying 10:00–11:00 UTC depends strictly on frozen weights with no morning `BookClock` history), and you only have `2023-01-30` for training. Which Top-10 method should you pick, and what do you trade off?**\n\n**A3:** Pick **`Reference + Sign-Symmetric Trees` (`#7`, [`#ref-tree`](part2_families_4_to_5_and_trees.md#ref-tree), Card 33)** — or its automated tournament cousin **`Selector v2 Static` ([`#selector-static`](part3_autodrive_and_selectors.md#selector-static), Card 43)**. Both are completely stateless after offline `2023-01-30` fitting (`0` ring buffers, `0` online `PAVA` tables), so any arbitrary 5-minute slice evaluates identically in isolation or in parallel batches (`#ref-tree` scores `+18.65 BTC` `L26 Sum4`, `+2.49 BTC` on `2023-02-01`, and `+3.42 BTC` `Cap25 Base`). What you trade off is `~3.0 BTC` of multi-year stress adaptability (`+18.65` vs `+21.67 BTC` `Tier XL`) that comes from bending the `MOC` S-curve and `FTL` caution hurdle to each new session's volatility regime.\n\n**Q4: Why does `#1 Autodrive Tier XL`'s `+4.21 BTC` gain over the 9-family reference carry a wide 26-day 90% stationary-bootstrap interval `[-1.29 .. +9.49] BTC` (`level`), while `#2 Selector v2 Online` (`+21.34 BTC`) hits `17/26` daily wins and `t = 2.83` (`White RC p = 0.0812`) — and how should an engineer interpret overlapping multi-day intervals?**\n\n**A4:** A paired $t$-statistic equals $\\bar{d} / (\\hat{\\sigma}_d / \\sqrt{26})$ — the ratio of mean daily improvement $\\bar{d}$ to **day-to-day improvement volatility** $\\hat{\\sigma}_d$! `Tier XL`'s discrete 5-copy `FTL` supervisor switches entry hurdles by up to `+1.00 bp`, harvesting large windfalls on extreme shock days while occasionally trailing on quiet days (larger $\\bar{d}$, larger $\\hat{\\sigma}_d \\implies$ wider confidence interval), whereas `Selector v2 Online`'s continuous `BOAhedge` simplex reweighting produces smaller, lower-variance daily lifts across `17/26` days (tighter $\\hat{\\sigma}_d \\implies t = 2.83$). When two systems sit at `+21.67` vs `+21.34 BTC` with overlapping 26-day bootstrap intervals, treat their raw point totals as **statistically indistinguishable (`level`)** and select between them based on architectural needs (`3 s` depletion resilience for `#xl` vs automated catalog screening for `#selector-online`).\n\n**Q5: Using exact recorded `Manifest $0.10 · Exch-AsOf` 26-session `1 s Sum4` numbers from our catalog (`#book-homog` `+17.47`, `#lob9-de4` `+25.06 SV / +29.91 DV`, `#mm96-de-sv` `+25.36`, `#mm96-de-dv` `+30.12`, `#n6-sv` `+17.17 -> #n6-dv +21.21`), how does `#3 MM96 + Homog DE + DP`'s `+30.12 BTC` decompose across (a) multi-day sample size, (b) adding the second venue (`SV -> DV`), and (c) 10-domain news?**\n\n**A5:** Starting from 1-day single-venue pure queue (`#book-homog` / `#ref9` = **`+17.4664 BTC`**), the `+12.6512 BTC` climb to `#mm96-de-dv` (**`+30.1176 BTC`**) splits cleanly into three additive physical steps:\n1. **(a) Multi-Day Pre-Cutoff Sample Depth (`1 day -> Vault-1`, `#lob9-de4` SV `M0`):** `+17.4664 -> +25.0604 BTC` (**`+7.5940 BTC`**, `60.0%` of total lift) from multi-session diversity + patient Bellman `QVI` holding.\n2. **(b) Coupled Second Venue (`SV -> DV`, `#lob9-de4` DV `M0+D`):** `+25.0604 -> +29.9088 BTC` (**`+4.8484 BTC`**, `38.3%` of total lift) from cross-server lead-lag and doubled `±$2M` dual-venue capacity — closely echoed on the 1-day track where `#n6-sv` (`+17.1667 BTC`) jumps **`+4.0466 BTC`** to `#n6-dv` (`+21.2133 BTC`)!\n3. **(c) 10-Domain Point-in-Time News (`MM96`):** `+29.9088 -> +30.1176 BTC` (**`+0.2088 BTC`**, `1.7%` of total lift in DV; `+25.0604 -> +25.3608 BTC` = `+0.3004 BTC` in SV `#mm96-de-sv`), showing honestly that **multi-day queue physics and dual-venue control drive over `98%` of the gain** while structured news provides a disciplined incremental edge!\n\n> **Next in the Narrative Arc → [Parts I–III: All 50 Model Cards (Starting at Card 01 `#book-homog`)](part1_families_1_to_3.md#book-homog) & [Part IV Capstone (`#chapter-4-capstone`)](part4_capstone_and_reimplementation.md):** Dive straight into any of the **50 full Reimplementation Model Cards (`#01`–`#50`)** below for complete symbol dictionaries, step-by-step equations, and runnable NumPy blueprints — or jump to the **[Part IV Capstone](part4_capstone_and_reimplementation.md)** to explore the `0.34 ms` Halton QMC `auto_best` router and the self-contained `MinimalAutodriveXL` reference engine."
+    },
+    {
+      "id": "chapter-g5-simplified-math-and-trust",
+      "chapter_code": "G5",
+      "short_toc_label": "Simplified Math & Trust",
+      "title": "Chapter G5 — The Minimal Simplified Core: All Best Methods Reduced to 4 Clean Equations & Exact Task Trust Proofs",
+      "aliases": [
+        "simplified-core",
+        "simplified-math",
+        "task-trust",
+        "chapter-g5",
+        "g5"
+      ],
+      "diagram_svg": "./static/book_cards/general-simplified-core.svg",
+      "diagram_title": "The Minimal Simplified Core: All Best Methods Reduced to Four Equations and Six Exact Trust Proofs",
+      "diagram_desc": "Four connected Google-style pipeline stages reducing every flagship tradingOlivie method to scale-free Z2 state projection, damped physics plus identity-gated text modulation, 31-second matured isotonic PAVA and online simplex blending, and comfort-band switching with exact inverse BTC trade-sum settlement, paired with six exact Researcher-Test trust proofs.",
+      "markdown": "# Chapter G5 — The Minimal Simplified Core: All Best Methods Reduced to 4 Clean Equations & Exact Task Trust Proofs\n\n> **The Whole Library Distilled onto One Clean Whiteboard.** Across fifty Model Cards, six architectural families, and multi-year research campaigns, a first-time reader can easily wonder: *underneath the historical experiment names, how complex is the actual winning math — and how can a reviewer independently check every rule of the Trading Strategy Researcher Test?* Strip away every piece of historical research scaffolding and a remarkable fact emerges: **every flagship architecture in `tradingOlivie` reduces to the exact same 4-equation pipeline**, and every run obeys **six machine-checked mathematical trust invariants**.\n\n![Unified 4-Stage Core Equations and Six Exact Task Trust Proofs](./static/book_cards/general-simplified-core.svg)\n\n---\n\n## G5.1 Four Clean Equations: The Unified Pipeline Behind Every Flagship Method\n\nWhether you inspect `#1 Autodrive Tier XL` ([Card 35 (`#xl`)](part3_autodrive_and_selectors.md#xl)), `#2 Selector v2 Online` ([Card 42 (`#selector-online`)](part3_autodrive_and_selectors.md#selector-online)), `#3 Multi-Day MM96 + Homog DE + Bellman DP` ([Card 18 (`#mm96-de-dv`)](part2_families_4_to_5_and_trees.md#mm96-de-dv)), `#5 1-Day Zero-Gate FiLM N6` ([Card 13 (`#n6-dv`)](part1_families_1_to_3.md#n6-dv)), or `#10 Zero-Neural Tier M` ([Card 37 (`#m`)](part3_autodrive_and_selectors.md#m)), live execution at timestamp $t$ performs **four sequential operations** — no more and no less:\n\n### Stage 1 — Scale-Free Mirror-Symmetric State ($z_t = \\Pi_{\\mathbb{Z}_2}(x_t / s_t)$)\n\nDivide raw waiting-line offsets and order-flow arrivals $x_t$ by the live scale $s_t > 0$ (instantaneous bid-ask spread $a_{t,1} - b_{t,1}$ or pooled root-mean-square scale $\\|x_t\\|_{\\text{rms}}$, with **zero mean subtraction** so rest $x_t = 0$ maps to exact zero), and pair every Buyer view with its Buy-to-Sell mirror reflection:\n\n$$z_t = \\Pi_{\\mathbb{Z}_2}\\!\\left(\\frac{x_t}{s_t}\\right) = \\big(u_t^{\\text{odd}},\\; u_t^{\\text{even}}\\big), \\qquad \\Pi_{\\mathbb{Z}_2}\\text{ swaps Buy}\\leftrightarrow\\text{Sell queues with }0.0\\text{ drift bias}.$$\n\n- **Why Stage 1 exists in plain words:** Dividing by $s_t$ makes a `$23,000` asset and a `$95,000` asset speak the same dimensionless units (Euler degree-1 covariance $f(\\alpha x) = \\alpha f(x)$ for $\\alpha > 0$), while $\\Pi_{\\mathbb{Z}_2}$ (`project_z2_v3_pair`) cancels single-day directional drift to exact zero **without** subtracting away the real $-\\frac{1}{2}s_t$ arrival spread crossing cost!\n\n### Stage 2 — Damped Physics + Identity-Initialized Text Gate ($h_t = e^{-\\Gamma \\Delta t} h_{t-1} + (\\mathbf{1} + \\gamma_t) \\odot \\phi(z_t) + \\beta_t$)\n\nIntegrate irregular inter-event gaps $\\Delta t = t - t_{n-1} > 0$ through exponentially damped relaxation rates $\\Gamma = \\operatorname{diag}(\\kappa_1, \\dots, \\kappa_D) > 0$, and modulate the scale-free queue impulse $\\phi(z_t)$ with receipt-gated text ($\\text{receipt\\_utc} \\le \\text{exchange\\_asof\\_utc}$):\n\n$$h_t = e^{-\\Gamma \\Delta t}\\,h_{t-1} + (\\mathbf{1} + \\gamma_t) \\odot \\phi(z_t) + \\beta_t, \\qquad \\gamma_0 = \\mathbf{0},\\;\\; \\beta_0 = \\mathbf{0}.$$\n\n- **Why Stage 2 exists in plain words:** $e^{-\\Gamma \\Delta t}$ gives the state physical **memory and velocity** (separating a fresh `50 ms` sweep from a stale `4 s` overshoot without clock-grid artifacts). Starting the $\\mathbb{Z}_2$-even gain $\\gamma_t$ and $\\mathbb{Z}_2$-odd residual $\\beta_t$ at exact zero (`Zero-Gate FiLM` $\\alpha_s = \\alpha_r = 0$, or exact `0` when no text stream is present) ensures the network begins as pure queue physics on step 0 and opens text gates only where cross-block evidence justifies it.\n\n### Stage 3 — Matured-Outcome Monotone S-Curve & Online Expert Simplex ($\\hat{e}_t = \\mathrm{PAVA}_{\\ge 31\\mathrm{s}}(\\sum_m w_{t,m} f_m(h_t))$)\n\nCombine $M$ orthogonal model readouts $f_m(h_t)$ over simplex weights $w_t \\in \\Delta^{M-1}$ ($\\sum_m w_{t,m} = 1$, $w_{t,m} \\ge 0$) and map the raw score into physical net basis points (`bp`, where $1\\text{ bp} = 10^{-4}$) through a non-decreasing Pool-Adjacent-Violators (`PAVA`) S-curve updated **strictly on matured outcomes** ($\\ge 31\\text{ s}$ elapsed on `BookClock`):\n\n$$\\hat{e}_t = \\mathrm{PAVA}_{\\ge 31\\mathrm{s}}\\!\\left(\\sum_{m=1}^{M} w_{t,m}\\,f_m(h_t)\\right), \\qquad t_{\\text{unlock}}(i) = \\max\\!\\big(t_i + 31\\text{ s},\\; t_i + \\tau_{\\text{lat}} + 30\\text{ s}\\big) \\le t.$$\n\n- **Why Stage 3 exists in plain words:** Averaging smooth differential-equation trunks with branch-free $\\mathbb{Z}_2$ linear-leaf trees cuts tail error correlation, predictable `BOAhedge` (`selection/online.py`) tilts $w_{t,m}$ toward low-regret experts, and unnormalized-USD `PAVA` (`selection/monotone.py`) bends dimensionless scores into realistic basis points without ever peeking a millisecond into unmatured future windows.\n\n### Stage 4 — Switching-Cost Comfort Band & Exact Inverse Settlement ($\\Delta q_t$, $R$)\n\nHold current USD position $q_{t^-} \\in [-10^6, +10^6]$ unchanged while predicted net edge $\\hat{e}_t$ sits inside the fee-and-latency no-trade comfort band $[L_t, U_t]$, step cleanly to bounded lot-rounded target exposure when $\\hat{e}_t$ clears the hurdle (funneling to exact `$0` before `23:50 UTC`), and settle net BTC directly from raw inverse fills:\n\n$$\\Delta q_t = \\operatorname{clip}_{[-1\\mathrm{M},\\,+1\\mathrm{M}]}\\!\\big(\\operatorname{band}(\\hat{e}_t,\\, c_{\\text{fee}},\\, \\tau_{\\text{lat}})\\big) - q_{t^-}, \\qquad R = \\sum_{i=1}^{N_{\\text{fills}}} \\frac{A_i}{P_i}\\,\\big(\\mathrm{Side}_i - f_{\\text{venue}}\\big).$$\n\n- **Why Stage 4 exists in plain words:** Every Immediate-or-Cancel (`IOC`) trade pays service fee $f_{\\text{venue}}$ (`0.50 / 1.00 bp` in Base; `1.75 / 5.00 bp` in Higher Fees) and crosses wire delay $\\tau_{\\text{lat}} \\in \\{5\\text{ ms}, 50\\text{ ms}\\}$. Waiting inside $[L_t, U_t]$ prevents fee churn on sub-hurdle noise, while starting at $q_0 = 0$ and flattening to $q_T = 0$ reduces full-day BTC profit to the exact closed-form trade sum $R$ with **zero mark-to-market ambiguity**!\n\n---\n\n## G5.2 How All 10 Flagship Architectures Specialize the Same 4 Equations\n\nOnce you hold Equations 1–4 in mind, all 50 cards stop looking like separate inventions — each flagship method simply chooses a clean, constraint-matched specialization of the four stages:\n\n| Flagship Method (`#<slug>`) | Stage 1 ($z_t$) | Stage 2 ($h_t$ Dynamics & Text) | Stage 3 ($w_{t,m}$ & `PAVA`) | Stage 4 (`band` Controller) |\n| :--- | :--- | :--- | :--- | :--- |\n| **`#1` Autodrive Tier XL** ([`#xl`](part3_autodrive_and_selectors.md#xl)) | 139-ch $\\mathbb{Z}_2$ queue + RMS scale | 9 smooth DE/SSM/KAN families + 1 $\\mathbb{Z}_2$ tree ($\\gamma_t=\\beta_t=0$) | Fixed $w_m = 1/10$ + `>= 31 s` 25-knot USD `PAVA` | Rational `HJB` + 5-copy paper `FTL` caution gear |\n| **`#2` Selector v2 Online** ([`#selector-online`](part3_autodrive_and_selectors.md#selector-online)) | 139-ch $\\mathbb{Z}_2$ queue + RMS scale | `MCS`-screened diverse 1-day experts ($\\gamma_t=\\beta_t=0$) | Predictable `BOAhedge` $w_{t,m}$ + tail-slope `PAVA` | Fee-aware Rational `HJB` comfort band |\n| **`#3` MM96 + Homog DE + DP** ([`#mm96-de-dv`](part2_families_4_to_5_and_trees.md#mm96-de-dv)) | Coupled 2-venue $\\mathbb{Z}_2$ queue | Two-queue Homog DE + 10-domain `MM96` ($\\gamma_t, \\beta_t$) | Multi-day cross-fold prior shrinkage | Dual-Venue 5-stage Bellman `QVI` (`1.05 s` timeout) |\n| **`#4` Autodrive Tier L** ([`#l`](part3_autodrive_and_selectors.md#l)) | 139-ch $\\mathbb{Z}_2$ queue + RMS scale | `Equal10` (`9` smooth + `1` $\\mathbb{Z}_2$ tree, $\\gamma_t=\\beta_t=0$) | Fixed $w_m = 1/10$ + `>= 31 s` 25-knot USD `PAVA` | Single Rational `HJB` (`+0.50 bp` fixed caution) |\n| **`#5` 1-Day Zero-Gate N6** ([`#n6-dv`](part1_families_1_to_3.md#n6-dv)) | Coupled 2-venue $\\mathbb{Z}_2$ queue | Homog DE + `Zero-Gate FiLM` ($\\alpha_0 = 0$, horizon masks) | 6-block purged 1-day calibration | Dual-Venue Bellman `QVI` comfort band |\n| **`#6` ResAttn Multi-DV** ([`#resattn-multi-dv`](part2_families_4_to_5_and_trees.md#resattn-multi-dv)) | 2-venue normalized queue Query $Q_t$ | Homog DE + 6-token Topic Cross-Attention ($\\gamma_t, \\beta_t$) | Multi-day shrunk leverage map | High-fee patient Dual-Venue Bellman `QVI` |\n| **`#8` MoodTrajectoryHJB** ([`#mood-hjb`](part2_families_4_to_5_and_trees.md#mood-hjb)) | 2-venue $\\mathbb{Z}_2$ queue + 12-state Mood | Homog DE + `30/60/180 s` conformal regime fan | Multi-horizon trajectory blend | Free-boundary `HJB` with regime-widened $[L_t, U_t]$ |\n| **`#9` SCPI-QR-V2 Recourse** ([`#scpi`](part2_families_4_to_5_and_trees.md#scpi)) | 2-venue queue + 24-DoF Joseph KF | Non-crossing 64-quantile `softplus` critic | Conservative lower-tail risk readout | 2-stage (`75%–85%` probe + `1.05 s` supported recourse) |\n| **`#10` Autodrive Tier M / S** ([`#m`](part3_autodrive_and_selectors.md#m), [`#s`](part3_autodrive_and_selectors.md#s)) | 139-ch $\\mathbb{Z}_2$ queue + volatility scale | OOF-distilled Ridge + $\\mathbb{Z}_2$ `GEMM` trees (`0` NNs) | `>= 31 s` `PAVA` (`#m`) or frozen line (`#s`) | Fast single-pass Rational `HJB` (`0.67 ms` / `20 µs`) |\n\n---\n\n## G5.3 \"The Whole Stack on One Page\": Runnable ~45-Line NumPy Reference Pipeline\n\nTo show there is zero hidden magic behind Stages 1–4, the self-contained ~45-line NumPy snippet below implements **every single equation** — scale-free $\\mathbb{Z}_2$-odd projection, multi-rate Langevin + Zero-Gate text modulation, `31 s` matured monotone `PAVA` calibration, `$1,000,000`-capped comfort-band control with `23:50 UTC` flattening, and exact inverse BTC trade-sum accounting:\n\n```python\nimport numpy as np\n\ndef pava_nondecreasing(y: np.ndarray, w: np.ndarray) -> np.ndarray:\n    \"\"\"Exact O(K) Pool-Adjacent-Violators monotone regression.\"\"\"\n    vals, wts, cnts = [], [], []\n    for yi, wi in zip(y, w):\n        vals.append(float(yi)); wts.append(float(wi)); cnts.append(1)\n        while len(vals) >= 2 and vals[-2] > vals[-1]:\n            w_sum = wts[-2] + wts[-1]\n            vals[-2] = (wts[-2] * vals[-2] + wts[-1] * vals[-1]) / max(w_sum, 1e-12)\n            wts[-2] = w_sum; cnts[-2] += cnts[-1]\n            vals.pop(); wts.pop(); cnts.pop()\n    return np.repeat(vals, cnts)\n\ndef run_unified_4stage_day(t_s, bid_px, ask_px, x_raw, x_mirror, gamma_even, beta_odd,\n                           w_ens, knots_x, prior_y, prior_w, fee_rate=5e-5, cap_usd=1_000_000):\n    mid = 0.5 * (bid_px + ask_px)\n    spread_bp = 1e4 * (ask_px - bid_px) / mid\n    # Stage 1: Scale-free Z2-odd state z_t = Pi_Z2(x_t / s_t)\n    rms_s = np.sqrt(np.mean(x_raw ** 2, axis=1, keepdims=True) + 1e-8)\n    z_odd = 0.5 * (x_raw - x_mirror) / rms_s\n    # Stage 2: Damped Langevin physics + Identity-initialized Zero-Gate text\n    h, dt = np.zeros_like(z_odd[0]), np.diff(t_s, prepend=t_s[0] - 0.25)\n    decay_rates = np.geomspace(0.01, 2.0, z_odd.shape[1])\n    raw_score = np.empty(len(t_s))\n    for i in range(len(t_s)):\n        h = np.exp(-decay_rates * max(dt[i], 0.0)) * h + (1.0 + gamma_even[i]) * z_odd[i] + beta_odd[i]\n        raw_score[i] = float(h @ w_ens)  # linear combination of expert channels\n    # Stage 3 + Stage 4: >= 31 s matured PAVA S-curve + Comfort-Band + Exact Inverse BTC Sum\n    cal_y, seen_y, seen_w = prior_y.copy(), np.zeros_like(prior_y), np.zeros_like(prior_w)\n    matured_ptr, pos_usd, fills = 0, 0, []  # fills: (amount_usd, exec_px, side, fee_rate)\n    for i, now_s in enumerate(t_s):\n        while matured_ptr < i and t_s[matured_ptr] + 31.0 <= now_s:\n            j = np.clip(np.searchsorted(knots_x, raw_score[matured_ptr]), 0, len(knots_x) - 1)\n            r30_bp = 1e4 * (mid[i] - mid[matured_ptr]) / mid[matured_ptr]\n            seen_y[j] += 1e4 * r30_bp; seen_w[j] += 1e4; matured_ptr += 1\n        if i % 40 == 0 and matured_ptr > 0:\n            tot_w = prior_w + seen_w\n            cal_y = pava_nondecreasing((prior_w * prior_y + seen_y) / np.maximum(tot_w, 1e-9), tot_w)\n        e_hat_bp = float(np.interp(raw_score[i], knots_x, cal_y)) - 0.5 * spread_bp[i]\n        hurdle_bp = 1e4 * fee_rate * 1.25 + 0.35 + 1.20 * (pos_usd / cap_usd) * np.sign(e_hat_bp or 1.0)\n        target_usd = 0 if now_s >= 85_800.0 else (\n            int(np.clip(np.sign(e_hat_bp) * cap_usd, -cap_usd, cap_usd)) if abs(e_hat_bp) > hurdle_bp else pos_usd\n        )\n        delta_usd = target_usd - pos_usd\n        if delta_usd != 0:\n            side = 1 if delta_usd > 0 else -1\n            px = float(ask_px[i] if side > 0 else bid_px[i])\n            fills.append((abs(delta_usd), px, side, fee_rate))\n            pos_usd = target_usd\n    pnl_btc = sum((amt / px) * (side - f) for amt, px, side, f in fills)\n    return {\"pnl_btc\": pnl_btc, \"final_pos_usd\": pos_usd, \"n_fills\": len(fills), \"fills\": fills}\n```\n\nCount the moving parts in `run_unified_4stage_day`:\n1. **`z_odd` (`3` lines):** Zero-mean-shift `RMS` scaling plus exact $\\mathbb{Z}_2$ Buy/Sell antisymmetrization (`z_odd = 0.0` at market rest, exact sign flip when queues swap).\n2. **`h` (`5` lines):** Continuous-time $e^{-\\Gamma \\Delta t}$ state decay plus identity-centered `(1 + gamma_even)` text modulation (`gamma_even = beta_odd = 0` recovers pure market-only physics).\n3. **`cal_y` (`8` lines):** `t_s[matured_ptr] + 31.0 <= now_s` causal FIFO lock feeding unnormalized prior-plus-intraday `PAVA`.\n4. **`fills` & `pnl_btc` (`10` lines):** Bounded `[-1_000_000, +1_000_000]` hysteresis comfort band, hard `85_800.0 s` (`23:50 UTC`) flatten to `0`, and direct settlement via $\\sum_i (A_i / P_i)(\\mathrm{Side}_i - f)$.\n\n---\n\n## G5.4 `v2.6.0` Algebraic Simplification, Hot-Loop Vectorization & Strict Pareto Audit\n\nThe library shares the monotone calibration and liquidity calculations across the strategies that use them. Each account starts with its own policy state. The model tests also check that loading the same checkpoint yields the same buy and sell predictions.\n\nFor a trading comparison, run both revisions on the same recorded order books. Compare the base account, the higher-fee account, the longer-latency account and the account with both stresses. Check the forecast arrays, ordered fills, fees, venue exposure and ending BTC for each. A daily total can hide a loss in one account.\n\nThe [researcher-test audit](../RESEARCHER_TEST_TRUST_AND_SIMPLIFICATION_AUDIT.md) identifies which version produced each historical timing estimate. The [reference runner](../../src/trading_olivie/researcher_test_solution.py) recomputes settlement from fills and supports a separate prefix-truncation check.\n\n---\n\n## G5.5 The Six Exact Researcher-Test Trust Proofs\n\nA strong quantitative result is trustworthy only when **every physical and chronological constraint of the benchmark task can be audited independently from raw trade records**. Across both `src/trading_olivie/researcher_test_solution.py` and live `olivieStudio` telemetry (`task_compliance`), every run enforces six exact proofs:\n\n| # | Researcher-Test Trust Rule | Mathematical Invariant Checked | How `tradingOlivie` Enforces & Audits It |\n| :---: | :--- | :--- | :--- |\n| **1** | **1-Day `2023-01-30`-Only Fit** | $\\mathcal{D}_{\\text{fit}} = \\{\\text{2023-01-30}\\}$ (`0` later-day hyperparameters or weights) | `assert_strict_oneday([\"2023-01-30\"])`; Track B multi-day models carry explicit `Data <= 2023-01-30, Not 1-Day Eligible` scope badges. |\n| **2** | **`0`-Diff Truncation Causality** | $\\text{Fills}_{[0, \\tau]}(T_{\\text{cut}}) \\equiv \\text{Fills}_{[0, \\tau]}(T_{\\text{full}})$ for cuts at `25%`, `50%`, `75%` | `verify_truncation_causality()` cuts raw input tapes mid-day and confirms exact `0` difference in pre-cut scores and fills (`BookClock >= 31 s`, `recv_ns <= now_ns`). |\n| **3** | **`<= $1,000,000` Per-Venue Cap** | $\\max_t |q_{\\text{BitMEX}}(t)| \\le 10^6$ and $\\max_t |q_{\\text{Deribit}}(t)| \\le 10^6$ | Enforced independently on `bitmex/XBTUSD` and `deribit/BTC-PERPETUAL` (including unacknowledged in-flight orders) inside `VenueAccount` & `controllers/base.py`. |\n| **4** | **Exact `$0` Initial & EOD Position** | $q(0) = (0, 0)$ and $q(t_{\\text{cutoff}}) = (0, 0)$ (`flat_at_cutoff == True`) | Progressive EOD wind-down (`23:39` entry lock $\\to$ `23:45` reduce-only $\\to$ `23:48` sweep $\\to$ `23:50 UTC` hard flat deadline) leaving zero overnight inventory. |\n| **5** | **`< 1e-12 BTC` Exact Formula Match** | $\\left|\\big(R_{\\text{BitMEX}} + R_{\\text{Deribit}}\\big) - \\text{PnL}_{\\text{session}}\\right| < 10^{-12}\\text{ BTC}$ | `verify_exact_inverse_pnl_formula()` recomputes $\\sum_i \\frac{A_i}{P_i}(\\mathrm{Side}_i - f_{\\text{venue}})$ directly from raw `(Amount, Price, Side, Fee)` fills plus 50-digit `Decimal` arithmetic. |\n| **6** | **All-4-Scenario Non-Degradation** | $\\text{PnL}_{\\text{new}}^{(s)} \\ge \\text{PnL}_{\\text{base}}^{(s)}$ for all $s \\in \\{\\text{Base, HF, 50ms, Comb}\\}$ | Every `v2.6.0` simplification is benchmarked across Base (`0.5/1.0 bp`, `5 ms`), Higher Fees (`1.75/5.0 bp`, `5 ms`), `50 ms` Delay, and Combined Stress; any single-scenario drop is rejected. |\n\n### Why Exact Inverse BTC Settlement Needs Zero Mark-to-Market Pricing at Close\n\nLet's double-check Proof 4 and Proof 5 together, because they form a clean algebraic pair. On an inverse perpetual contract (`XBTUSD` on BitMEX and `BTC-PERPETUAL` on Deribit), each `$1` USD of notional at execution price $P_i$ (`USD/BTC`) exchanges $1 / P_i$ BTC. With $\\mathrm{Side}_i = +1$ for a **BUY** and $\\mathrm{Side}_i = -1$ for a **SELL**, the task specifies:\n\n$$R_{\\text{BitMEX}} = \\sum_{i=1}^{n} \\frac{\\mathrm{Amount}_i}{\\mathrm{Price}_i}\\,\\big(\\mathrm{Side}_i - \\mathrm{Fee}_{\\text{BitMEX}}\\big), \\qquad R_{\\text{Deribit}} = \\sum_{j=1}^{m} \\frac{\\mathrm{Amount}_j}{\\mathrm{Price}_j}\\,\\big(\\mathrm{Side}_j - \\mathrm{Fee}_{\\text{Deribit}}\\big).$$\n\nWhy does a `+1` (`BUY`) carry a **positive** sign in $(\\mathrm{Side}_i - \\mathrm{Fee})$? Walk through a concrete two-trade round trip with zero fee ($\\mathrm{Fee} = 0$):\n1. At `10:00 UTC`, you **BUY** `$100,000` at $\\mathrm{Price}_1 = 20{,}000$ ($\\mathrm{Side}_1 = +1$): you acquire long contract value $+\\frac{100{,}000}{20{,}000} = +5.0\\text{ BTC}$.\n2. At `14:00 UTC`, the price rises to $\\mathrm{Price}_2 = 25{,}000$ and you **SELL** `$100,000` to flatten back to `$0` ($\\mathrm{Side}_2 = -1$): closing `$100,000` at `25,000` delivers $-\\frac{100{,}000}{25{,}000} = -4.0\\text{ BTC}$.\n3. Summing both trades gives $+5.0 - 4.0 = \\mathbf{+1.0\\text{ BTC}}$ (`$25,000` worth of gain on a `$20,000 -> $25,000` `+25%` move of `$100,000`!), and subtracting $\\frac{\\mathrm{Amount}_i}{\\mathrm{Price}_i}\\mathrm{Fee}$ deducts the positive BTC taker fee on **both** the buy leg and the sell leg! Because Proof 4 enforces $\\sum_{i} \\mathrm{Amount}_i \\cdot \\mathrm{Side}_i = 0$ on every venue by `23:50 UTC`, zero unclosed USD notional remains and $R_{\\text{BitMEX}} + R_{\\text{Deribit}}$ matches settled BTC down to IEEE-754 machine precision (`< 1e-12 BTC`).\n\n---\n\n### Check Your Understanding — Student Q&A\n\n**Q1: Look at Stage 2 ($h_t = e^{-\\Gamma \\Delta t} h_{t-1} + (\\mathbf{1} + \\gamma_t) \\odot \\phi(z_t) + \\beta_t$). How can pure market-only models like `#book-homog` or `#xl` and multimodal news models like `#n6-dv` or `#mm96-de-dv` obey the exact same equation?**\n\n**A1:** Because the text modulation is **identity-centered** around $(\\mathbf{1} + \\gamma_t)$ with additive residual $\\beta_t$! Setting $\\gamma_t \\equiv \\mathbf{0}$ and $\\beta_t \\equiv \\mathbf{0}$ reduces Stage 2 algebraically to $h_t = e^{-\\Gamma \\Delta t} h_{t-1} + \\phi(z_t)$ — the exact damped differential-equation trunk used by `#book-homog`, `#ridge`, `#kramers`, and `#xl`. Better still, multimodal `Zero-Gate FiLM` (`#n6-dv`) initializes its learnable scalar gates at $\\alpha_s = \\alpha_r = 0$ ($\\implies \\gamma_t = \\mathbf{0}, \\beta_t = \\mathbf{0}$ at epoch 0), so multimodal models literally *begin training* at the pure market-only point of the exact same equation!\n\n**Q2: In the Researcher Test BTC formula $R = \\sum_i \\frac{\\mathrm{Amount}_i}{\\mathrm{Price}_i}(\\mathrm{Side}_i - \\mathrm{Fee})$, what happens if a buggy implementation forgets to flatten its open position to `$0` USD before day end (`q_T != 0`) and still evaluates $R$?**\n\n**A2:** Evaluating $R = \\sum_i \\frac{\\mathrm{Amount}_i}{\\mathrm{Price}_i}(\\mathrm{Side}_i - \\mathrm{Fee})$ on an **unclosed** position produces a meaningless, wildly distorted number! For example, if you bought `$1,000,000` at `$20,000` (`Side = +1`) and never sold it back before midnight, the raw sum $R$ would report $+\\frac{1{,}000{,}000}{20{,}000} \\approx +50\\text{ BTC}$ of phantom gain simply because the closing `-50 BTC` leg is missing! That is why **Proof 4 (`initial_pos == 0` and `final_pos == 0` on both venues by `23:50 UTC`)** and **Proof 5 (`< 1e-12 BTC` formula match)** are inseparable: $R$ equals true realized BTC profit **if and only if** cumulative signed USD notional $\\sum_i \\mathrm{Amount}_i \\cdot \\mathrm{Side}_i = 0$ on each venue.\n\n**Q3: Why does our `v2.6.0` simplification audit enforce `new >= baseline` on ALL FOUR scenarios (`Base`, `Higher Fees`, `50 ms Delay`, and `Combined Stress`) individually, instead of accepting a change that improves `Sum4` by `+0.30 BTC` while losing `-0.05 BTC` in `Combined Stress`?**\n\n**A3:** An extra order can earn money at the base fee and lose money at the higher fee. Adding those results can hide the loss. Compare each method on the same date and require its net BTC to match or improve in each of the four scenarios. Comparing the ordered fills also reveals changes in trading decisions when the cash totals happen to agree.\n\n**Q4: How does the truncation causality test (`verify_truncation_causality` at `25%`, `50%`, and `75%` session cuts) catch subtle lookahead bugs that code review alone often misses?**\n\n**A4:** Subtle lookahead bugs rarely look like `prices[i + 10]` — they hide inside innocent-looking calls like `np.std(day_features, axis=0)` (full-day standardization), `calibrator.transform_online(..., delay_ns=5e9)` (updating a `30 s` label after only `5 s`), or sorting headlines by publication timestamp instead of `receipt_utc`! Truncating the raw input files at `06:00 UTC` (`25%`), `12:00 UTC` (`50%`), and `18:00 UTC` (`75%`) and asserting **exact `0.0` difference** on every pre-cut model score and trade fill acts as an airtight black-box detector: if *any* line of code anywhere in ingestion, normalization, online `PAVA`/`BOAhedge`, or book matching touches a single byte after $T_{\\text{cut}}$, the pre-cut trajectory changes and the test fails immediately.\n\n**Q5: Suppose a reviewer opens `tradingOlivie` for the first time with 15 minutes to understand the math, run a live check, and inspect Position Size & PnL charts across all 4 scenarios. Which three entrypoints give the fastest end-to-end tour?**\n\n**A5:** Follow this 3-step path:\n1. **Read Equations 1–4 & the 45-line NumPy core above (`Chapter G5`)** to see the entire mathematical pipeline on one page, then check [Chapter G4 (`#top-10`)](general_ch4_top_10_best_methods.md#chapter-g4-top-10-methods) to see how `#xl`, `#selector-online`, `#mm96-de-dv`, `#n6-dv`, and `#m` specialize it.\n2. **Run [`src/trading_olivie/researcher_test_solution.py`](../../src/trading_olivie/researcher_test_solution.py)** (`run_researcher_test_day`, `verify_exact_inverse_pnl_formula`, and `verify_truncation_causality`) to execute the 1-day-fitted (`2023-01-30`) strategy across all 4 scenarios, check `< 1e-12 BTC` exact trade-sum identity, `<= $1M` per-venue caps, and `[0, 0]` EOD flatness, and export the **USD Position Size + Cumulative BTC PnL** charts.\n3. **Open interactive `olivieStudio` (`index.html`)** to replay any preset or uploaded `.txt.gz`/`.npz` day across 15 executable models with live **`task_compliance`** badges and inspect all `96` `README.md` rows (`1,252/1,252` cells) across `38` dates in the Reproduction Explorer.\n\n> **Next in the Narrative Arc → [Parts I–III: All 50 Model Cards (Starting at Card 01 `#book-homog`)](part1_families_1_to_3.md#book-homog) & [Part IV Capstone (`#chapter-4-capstone`)](part4_capstone_and_reimplementation.md):** With the 4-equation minimal core, the 6 Researcher-Test trust proofs, and the Top-10 map ([Chapter G4](general_ch4_top_10_best_methods.md#chapter-g4-top-10-methods)) in hand, dive into any of the **50 full Reimplementation Model Cards (`#01`–`#50`)** below for architecture-specific derivations — or jump straight to the **[Part IV Capstone](part4_capstone_and_reimplementation.md)** for the `0.34 ms` Halton QMC `auto_best` Studio router and `MinimalAutodriveXL`."
     }
   ],
+  "playbook_tables": {
+    "section_id": "chapter-g0-master-playbook-tables",
+    "categories": [
+      {
+        "id": "math_symmetry",
+        "label": "Math & Symmetry"
+      },
+      {
+        "id": "physics_de",
+        "label": "Physics & Differential Equations"
+      },
+      {
+        "id": "dl_multimodal",
+        "label": "Deep Learning & Multimodal News"
+      },
+      {
+        "id": "ml_trees_cal",
+        "label": "ML, Trees & Calibration"
+      },
+      {
+        "id": "online_ensembles",
+        "label": "Online Learning & Ensembles"
+      },
+      {
+        "id": "control_execution",
+        "label": "Optimal Control & Execution"
+      }
+    ],
+    "worked_methods": [
+      {
+        "id": "w01-scale-free-division",
+        "rank_order": 1,
+        "method": "Scale-aware ridge regression",
+        "category_id": "math_symmetry",
+        "category_label": "Math & Symmetry",
+        "formula_badge": "z_t = x_t / s_t,  f(αx) = αf(x)",
+        "card_refs": [
+          "ridge",
+          "book-homog",
+          "xl"
+        ],
+        "code_ref": "processors/kernels.py · models/layers.py · models/scale_free_ridge.py",
+        "what_it_is": "The fitted line uses dimensionless inputs and one gain that can adapt as outcomes arrive.",
+        "measured_impact": "On 26 monthly dates, volatility scaling with an online gain raised Sum4 from 5.09 to 8.71 BTC. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/AUTODRIVE_METHODS_AND_METRICS_ANALYSIS.md)",
+        "why_it_helped": "Scaling by recent volatility lets the same forecast respond to quiet and busy books."
+      },
+      {
+        "id": "w02-z2-mirror-parity",
+        "rank_order": 2,
+        "method": "Mirror the buy and sell inputs",
+        "category_id": "math_symmetry",
+        "category_label": "Math & Symmetry",
+        "formula_badge": "u_odd = ½(x_buy − x_sell)/s_t,  f(−x) = −f(x)",
+        "card_refs": [
+          "book-homog",
+          "ridge",
+          "equal10",
+          "xl"
+        ],
+        "code_ref": "processors/kernels.py · modeling_utils.py",
+        "what_it_is": "Apply the same weights to both views of the book. Swap the inputs and the outputs exchange places.",
+        "measured_impact": "All 12 saved model bundles had zero buy/sell swap error in the encoder audit. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/ENCODER_AND_DE_SIMPLIFICATION_AUDIT.md)",
+        "why_it_helped": "A symmetric book gives the same result whichever side the model sees first."
+      },
+      {
+        "id": "w03-arrival-half-spread-target",
+        "rank_order": 3,
+        "method": "Charge the spread in the forecast",
+        "category_id": "math_symmetry",
+        "category_label": "Math & Symmetry",
+        "formula_badge": "p_buy, p_sell ≈ ±μ − ½s_t,  ½(e0_b + e0_s) ≤ 0",
+        "card_refs": [
+          "book-homog",
+          "ridge",
+          "l",
+          "xl"
+        ],
+        "code_ref": "processors/kernels.py · models/timeseries.py",
+        "what_it_is": "Keep the cost of crossing the spread on both sides when constructing the executable price targets.",
+        "measured_impact": "Across 12 saved bundles, the audit found zero excess predicted return from an immediate round trip. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/ENCODER_AND_DE_SIMPLIFICATION_AUDIT.md)",
+        "why_it_helped": "Buying at the ask and selling at the bid costs money even when the price stands still."
+      },
+      {
+        "id": "w04-pade-chebyshev-rational-kan",
+        "rank_order": 4,
+        "method": "Fit a rational curve to book pressure",
+        "category_id": "math_symmetry",
+        "category_label": "Math & Symmetry",
+        "formula_badge": "R(ξ) = P_4(ξ) / (1 + √(Q_3(ξ)² + ε) − 0.01)",
+        "card_refs": [
+          "book-homog",
+          "ref9",
+          "equal10"
+        ],
+        "code_ref": "models/ssm_kan.py",
+        "what_it_is": "The Padé layer learns a numerator and denominator. The experiment removed the denominator and refitted the model.",
+        "measured_impact": "On 30 January 2023, replacing the rational curve with a polynomial cut held-block Sum4 from 7.16 to 6.56 BTC. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/ENCODER_AND_DE_SIMPLIFICATION_AUDIT.md)",
+        "why_it_helped": "The curve can bend as an order consumes more of the available liquidity."
+      },
+      {
+        "id": "w05-continuous-time-exponential-memory",
+        "rank_order": 5,
+        "method": "Track both fading pressure and sudden jumps",
+        "category_id": "physics_de",
+        "category_label": "Physics & Differential Equations",
+        "formula_badge": "h_t = e^(−Γ Δt) h_{t−1} + (1 − e^(−Γ Δt))W x_t + W_cde Δz_t",
+        "card_refs": [
+          "ridge",
+          "book-homog",
+          "lob9-de4"
+        ],
+        "code_ref": "processors/orderbook.py · models/de_physics.py · models/ssm_kan.py",
+        "what_it_is": "The continuous-time state decays between updates. A separate term responds to the observed change in the book.",
+        "measured_impact": "On the January held blocks, keeping the jump term raised Sum4 from 5.92 to 6.86 BTC with one-second memory. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/ENCODER_AND_DE_SIMPLIFICATION_AUDIT.md)",
+        "why_it_helped": "A change between two updates can reveal a burst of orders that a smooth decay misses."
+      },
+      {
+        "id": "w06-overdamped-langevin-coupled-de",
+        "rank_order": 6,
+        "method": "Use both venues in the differential-equation strategy",
+        "category_id": "physics_de",
+        "category_label": "Physics & Differential Equations",
+        "formula_badge": "dx_t = −κ x_t dt + B u_t dt + κ_basis(m_B − m_A)dt",
+        "card_refs": [
+          "book-homog",
+          "rung1-dv",
+          "lob9-de4",
+          "mm96-de-dv"
+        ],
+        "code_ref": "models/de_physics.py · controllers/multimodal_dual_hjb.py",
+        "what_it_is": "Both variants used the recorded tick sizes and exchange clock. The two-venue version also had access to the second venue’s liquidity.",
+        "measured_impact": "On 26 monthly dates, the January-fitted N6 strategy earned 17.17 BTC Sum4 on one venue and 21.21 on two. The comparison changes forecasts and execution together. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/EXECUTIVE_TOP_RESULTS_TABLE.md)",
+        "why_it_helped": "A second book supplies another price signal and another place to execute."
+      },
+      {
+        "id": "w07-underdamped-kramers-phase-space",
+        "rank_order": 7,
+        "method": "Keep velocity in the Kramers model",
+        "category_id": "physics_de",
+        "category_label": "Physics & Differential Equations",
+        "formula_badge": "dx = v dt,  dv = −γv dt − ω_0² x dt + F dt",
+        "card_refs": [
+          "kramers",
+          "book-homog",
+          "lob9-de4"
+        ],
+        "code_ref": "models/de_physics.py",
+        "what_it_is": "The first-order alternative removes the velocity state from the position–velocity model and refits the forecast.",
+        "measured_impact": "On the January held blocks at 50 ms delay, keeping velocity raised net BTC from 2.32 to 3.01. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/ENCODER_AND_DE_SIMPLIFICATION_AUDIT.md)",
+        "why_it_helped": "Velocity helps the model distinguish continuing order pressure from pressure that is already subsiding."
+      },
+      {
+        "id": "w08-telegrapher-wave-pde",
+        "rank_order": 8,
+        "method": "Keep three wave-solver steps for the task",
+        "category_id": "physics_de",
+        "category_label": "Physics & Differential Equations",
+        "formula_badge": "∂_tt U + 2γ ∂_t U = c² ∇²U − v_adv ∇U + S",
+        "card_refs": [
+          "telegraph",
+          "book-homog",
+          "lob9-de4"
+        ],
+        "code_ref": "models/de_physics.py",
+        "what_it_is": "The Telegrapher model moves order pressure across price levels in discrete steps. The two-step version is available for separate experiments.",
+        "measured_impact": "On the January held blocks, two steps cut model time by 25.7% and raised Sum4 by 0.06 BTC. Combined stress fell from 1.04 to 0.74 BTC, so three steps remain the default. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/ENCODER_AND_DE_SIMPLIFICATION_AUDIT.md)",
+        "why_it_helped": "A smaller solver ran faster, but changed the trades placed under fees and delay."
+      },
+      {
+        "id": "w09-joseph-kalman-belief-filter",
+        "rank_order": 9,
+        "method": "Keep the Kalman update numerically stable",
+        "category_id": "physics_de",
+        "category_label": "Physics & Differential Equations",
+        "formula_badge": "P⁺ = (I − KH)P⁻(I − KH)ᵀ + K R Kᵀ ⪰ 0",
+        "card_refs": [
+          "scpi",
+          "iql",
+          "rl-pillar"
+        ],
+        "code_ref": "models/distributional_rl.py",
+        "what_it_is": "The Joseph covariance update applies two matrix products and adds measurement noise. Expanding those terms can cancel small positive values.",
+        "measured_impact": "In the five-hour stale-quote test, the factored update kept the expected variance of 0.025. The expanded calculation rounded it to zero. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/tests/test_rl_methods.py#L185-L199)",
+        "why_it_helped": "After a long gap between quotes, the filter still needs an uncertainty estimate to weight the next observation."
+      },
+      {
+        "id": "w10-zero-gate-film",
+        "rank_order": 10,
+        "method": "Start the news input at zero weight",
+        "category_id": "dl_multimodal",
+        "category_label": "Deep Learning & Multimodal News",
+        "formula_badge": "f_DE(x) ⊙ (1 + h_s tanh(α_s)γ(m_even)) + ‖x‖_rms β_odd",
+        "card_refs": [
+          "n6-sv",
+          "n6-dv"
+        ],
+        "code_ref": "models/lob_de_news_fusion.py · models/multimodal.py",
+        "what_it_is": "The FiLM gate initially leaves the market-only forecast intact. February was one event day. The news audit also tested muted and shuffled inputs.",
+        "measured_impact": "N6 earned 2.37 BTC Sum4 on 1 February 2023 versus 1.86 for the book model. Across the 26-date news audit the text-enabled strategy earned 0.50 BTC less in Base. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/NEWS_VALUE_DECISION_MEMO.md) · [Task accounts](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/EXECUTIVE_TOP_RESULTS_TABLE.md)",
+        "why_it_helped": "A new text model can learn a correction while preserving the original book forecast at initialization."
+      },
+      {
+        "id": "w11-causal-news-hawkes-mm96",
+        "rank_order": 11,
+        "method": "Give different news topics separate inputs",
+        "category_id": "dl_multimodal",
+        "category_label": "Deep Learning & Multimodal News",
+        "formula_badge": "avail_ns ≥ pub_ns + lag_ns,  H_t = e^(−Δt/τ) H_{t⁻} + v_t",
+        "card_refs": [
+          "mm96-de-dv",
+          "mm96-de-sv",
+          "n6-dv",
+          "rung5"
+        ],
+        "code_ref": "processors/multimodal_sync.py · processors/news_domains.py · processors/news_macro.py",
+        "what_it_is": "The comparison also removes the synchronization and feature-extraction layers of the grouped encoder. Only headlines already received enter the forecast.",
+        "measured_impact": "In the January encoder study, collapsing the grouped news encoder lowered 30-second forecast correlation from 0.252 to 0.226. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/ENCODER_AND_DE_SIMPLIFICATION_AUDIT.md)",
+        "why_it_helped": "Separate groups let the model respond differently to a central-bank headline and an exchange-specific event."
+      },
+      {
+        "id": "w12-queue-queried-cross-attention",
+        "rank_order": 12,
+        "method": "Use the order book to weight news topics",
+        "category_id": "dl_multimodal",
+        "category_label": "Deep Learning & Multimodal News",
+        "formula_badge": "A_t = softmax(Q(u_t²) K_evenᵀ / √d_k),  +‖x‖_rms A_t V_odd",
+        "card_refs": [
+          "resattn-multi-dv",
+          "resattn-sv"
+        ],
+        "code_ref": "models/multimodal.py",
+        "what_it_is": "Residual cross-attention takes its query from the current book and weights six groups of news features. The recorded earnings include the controller.",
+        "measured_impact": "The full multi-day attention strategy earned 5.22 BTC across the two high-fee accounts on the fixed-tick 26-date replay. This is a strategy-level result. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/METHOD_MINI_ARCHITECTURES.md#L699-L716)",
+        "why_it_helped": "The same headline can matter differently when the two order books disagree."
+      },
+      {
+        "id": "w13-noncrossing-64-quantile-head",
+        "rank_order": 13,
+        "method": "Keep forecast quantiles in order",
+        "category_id": "dl_multimodal",
+        "category_label": "Deep Learning & Multimodal News",
+        "formula_badge": "q̂_{k+1}(s,a) = q̂_k(s,a) + softplus(Δ_k(s,a))",
+        "card_refs": [
+          "scpi",
+          "iql",
+          "rl-pillar"
+        ],
+        "code_ref": "models/distributional_rl.py",
+        "what_it_is": "Build each quantile by adding a nonnegative increment to the previous one. The result measures the shape of the forecast distribution.",
+        "measured_impact": "The 24 fitted RL folds had zero quantile crossings in the model audit. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/RL_METHODS_RESEARCH_AND_INTEGRATION.md)",
+        "why_it_helped": "A predicted lower price bound should stay below the corresponding upper bound."
+      },
+      {
+        "id": "w14-branchfree-z2-linear-leaf-trees",
+        "rank_order": 14,
+        "method": "Fit small linear models inside tree leaves",
+        "category_id": "ml_trees_cal",
+        "category_label": "ML, Trees & Calibration",
+        "formula_badge": "f_tree(x) = ½(T_lin(x) − T_lin(−x))  via SIMD GEMM",
+        "card_refs": [
+          "tree",
+          "ref-tree",
+          "equal10",
+          "m"
+        ],
+        "code_ref": "models/tree_ensembles.py",
+        "what_it_is": "The study evaluated both tree families on the same recordings and also tested blending the new trees with neural forecasts.",
+        "measured_impact": "With January-only training, the bagged linear-leaf trees earned 14.04 BTC Sum4 across 26 dates. The library’s earlier trees earned 4.69. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/experiments/tree_bagging/RESULTS.md)",
+        "why_it_helped": "Trees split at sharp thresholds. A linear leaf can still respond smoothly on either side."
+      },
+      {
+        "id": "w15-purged-embargoed-6block-cv",
+        "rank_order": 15,
+        "method": "Leave time gaps around validation blocks",
+        "category_id": "ml_trees_cal",
+        "category_label": "ML, Trees & Calibration",
+        "formula_badge": "Default gap = 300 seconds of targets + 150 seconds of feature history",
+        "card_refs": [
+          "book-homog",
+          "ridge",
+          "equal10",
+          "selector-static"
+        ],
+        "code_ref": "selection/splits.py · data/splits.py · calibration/calibrator.py",
+        "what_it_is": "The standard splitter removes training examples near the held block. Its default 450-second gap covers the feature and outcome windows.",
+        "measured_impact": "The January calibration study measured a slope of 2.221 with a single-part fit and 1.901 with the held-block procedure. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/experiments/deep_research_v43/research/01_methods_and_dead_ends.md)",
+        "why_it_helped": "Nearby examples can share the same future price move. A time gap keeps that move out of the fit."
+      },
+      {
+        "id": "w16-bookclock-pava-moc",
+        "rank_order": 16,
+        "method": "Recalibrate after prices arrive",
+        "category_id": "ml_trees_cal",
+        "category_label": "ML, Trees & Calibration",
+        "formula_badge": "v̂_K(t) = PAVA((w_0 v⁰ + S_wr) / (w_0 + S_w)),  t_mat ≥ 31 s",
+        "card_refs": [
+          "l",
+          "xl",
+          "selector-online",
+          "m"
+        ],
+        "code_ref": "selection/monotone.py · selection/online.py · autonomy/clock.py",
+        "what_it_is": "Tier L waits until the required prices are observable, fits a monotone curve and preserves the scale of large forecasts.",
+        "measured_impact": "Across 26 dates, online monotone calibration plus a 0.5-basis-point higher entry threshold raised Sum4 from 18.11 to 20.41 BTC. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/AUTODRIVE_METHODS_AND_METRICS_ANALYSIS.md)",
+        "why_it_helped": "Using completed outcomes keeps the forecast’s scale aligned with what recent trades actually earned."
+      },
+      {
+        "id": "w17-oof-teacher-student-distillation",
+        "rank_order": 17,
+        "method": "Teach a small model with ensemble forecasts",
+        "category_id": "ml_trees_cal",
+        "category_label": "ML, Trees & Calibration",
+        "formula_badge": "θ̂_stu = argmin_θ ‖S_θ(x_i) − T_Equal10^(−b(i))(x_i)‖_W²",
+        "card_refs": [
+          "m",
+          "s",
+          "stu1",
+          "stu4"
+        ],
+        "code_ref": "autodrive/ · probabilistic/",
+        "what_it_is": "The student learns only from teacher predictions made with the corresponding training block held aside.",
+        "measured_impact": "The 30 KB linear student earned 7.34 BTC Sum4 across 26 dates. Training on price outcomes earned 3.58. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/experiments/autonomy_shadow/outputs/TIERS.md)",
+        "why_it_helped": "Averaging several teachers gives the small model a steadier target than the next price movement."
+      },
+      {
+        "id": "w18-heterogeneous-equal10-diversity",
+        "rank_order": 18,
+        "method": "Average forecasts from different model families",
+        "category_id": "online_ensembles",
+        "category_label": "Online Learning & Ensembles",
+        "formula_badge": "f̄(x) = (1/10) Σ_{m=1}^{10} f_m(x),  Var(ε̄) = σ²(ρ + (1−ρ)/10)",
+        "card_refs": [
+          "equal10",
+          "ref9",
+          "xl",
+          "l"
+        ],
+        "code_ref": "autodrive/forecasts.py · autodrive/scores.py · models/ensembles.py",
+        "what_it_is": "This comparison changes both the family mix and the weights. Each family receives one vote.",
+        "measured_impact": "Adding the tree and weighting all ten families equally raised 26-date Sum4 from 17.47 to 18.11 BTC. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/AUTODRIVE_METHODS_AND_METRICS_ANALYSIS.md)",
+        "why_it_helped": "Adding a tree gives the ensemble a way to capture thresholds that smooth models can miss."
+      },
+      {
+        "id": "w19-wintenberger-boahedge-simplex",
+        "rank_order": 19,
+        "method": "Limit how fast expert weights change",
+        "category_id": "online_ensembles",
+        "category_label": "Online Learning & Ensembles",
+        "formula_badge": "v_{t,m} ∝ π_{0,m} η_{t,m} exp(−η_{t,m} C_{t,m}),  η_{s,m} = min(1/R, √(ln K/V))",
+        "card_refs": [
+          "selector-online"
+        ],
+        "code_ref": "selection/online.py",
+        "what_it_is": "The online selector combines second-order expert weighting with calibration. The reported comparison evaluates the whole selector.",
+        "measured_impact": "The online selector earned 21.34 BTC Sum4 across 26 dates versus 17.47 for the reference. The paired 90% interval for the gain included zero. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/AUTODRIVE_METHODS_AND_METRICS_ANALYSIS.md)",
+        "why_it_helped": "A noisy burst carries less influence when online weights move in small, loss-sensitive steps."
+      },
+      {
+        "id": "w20-mcs-upgma-clone-clustering",
+        "rank_order": 20,
+        "method": "Group near-duplicate models before selection",
+        "category_id": "online_ensembles",
+        "category_label": "Online Learning & Ensembles",
+        "formula_badge": "MCS_{α=0.20} (stationary bootstrap) + UPGMA(ρ ≥ 0.95, cap 1.25/M)",
+        "card_refs": [
+          "selector-static",
+          "selector-online"
+        ],
+        "code_ref": "selection/selector.py · selection/weights.py",
+        "what_it_is": "The selector prunes weak candidates, clusters correlated forecasts and shrinks the remaining weights.",
+        "measured_impact": "Across seven development pairs with 20 candidates, the clustered and regularized selector earned 10.85 BTC Sum4. Selecting the best training result earned 3.55. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/experiments/adaptive_method_selection/RESULTS.md)",
+        "why_it_helped": "Twenty slightly different versions of one forecast should not receive twenty independent votes."
+      },
+      {
+        "id": "w21-paired-empirical-bayes-shrinkage",
+        "rank_order": 21,
+        "method": "Shrink estimated differences between models",
+        "category_id": "online_ensembles",
+        "category_label": "Online Learning & Ensembles",
+        "formula_badge": "s̃_{m,b} = s_{m,b} − Σ_k w_{0,k} s_{k,b},  ŵ = (1−λ)w_raw + λ w_0",
+        "card_refs": [
+          "selector-static",
+          "selector-online"
+        ],
+        "code_ref": "selection/selector.py · selection/weights.py · webapp/model_selector.py",
+        "what_it_is": "The paired empirical-Bayes update shrinks uncertain differences toward the common average before assigning weights.",
+        "measured_impact": "On 1 February 2023, the updated static selector earned 1.91 BTC Sum4 versus 1.19 for the earlier clustered selector. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/experiments/adaptive_method_selection/RESULTS.md)",
+        "why_it_helped": "Estimating how much each model beats its peers reduces the influence of a lucky training block."
+      },
+      {
+        "id": "w22-halton-qmc-auto-best-router",
+        "rank_order": 22,
+        "method": "Choose a Studio model from the opening minutes",
+        "category_id": "online_ensembles",
+        "category_label": "Online Learning & Ensembles",
+        "formula_badge": "Opening sample = 15% of the recording, 32 routing draws",
+        "card_refs": [
+          "xl",
+          "l",
+          "selector-online",
+          "book-homog",
+          "runtime"
+        ],
+        "code_ref": "webapp/model_selector.py · webapp/static_export.py",
+        "what_it_is": "The router samples the first 15% of the recording, rejects isolated price spikes and scores options using a Halton sequence.",
+        "measured_impact": "On Studio’s synthetic active day, the low-latency router moved Base from −0.325 to +0.426 BTC. This is a simulated demonstration. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/AUTO_MODEL_SELECTION_ALGORITHM.md)",
+        "why_it_helped": "An opening sample captures spread and trading activity before the routing decision."
+      },
+      {
+        "id": "w23-hjb-free-boundary-comfort-band",
+        "rank_order": 23,
+        "method": "Require extra evidence before reversing",
+        "category_id": "control_execution",
+        "category_label": "Optimal Control & Execution",
+        "formula_badge": "Δq_t = 0  while  ê_t ∈ [L_t, U_t],  H_rt = 2f + c_extra + κτ",
+        "card_refs": [
+          "xl",
+          "l",
+          "mood-hjb",
+          "market-mood"
+        ],
+        "code_ref": "controllers/base.py · controllers/rational_hjb.py · controllers/mood_trajectory_hjb.py",
+        "what_it_is": "The controller holds the existing position inside a no-trade band and places a new order once the forecast clears the switching cost.",
+        "measured_impact": "Removing the reversal margin lowered all four January accounts and cost 0.0084 BTC Sum4 in the controller study. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/CONTROLLERS_AND_DP_SIMPLIFICATION_STUDY.md)",
+        "why_it_helped": "Reversing a position pays another spread and another fee. A margin filters small sign changes."
+      },
+      {
+        "id": "w24-shadow-paper-fleet-ftl",
+        "rank_order": 24,
+        "method": "Choose an entry threshold with paper accounts",
+        "category_id": "control_execution",
+        "category_label": "Optimal Control & Execution",
+        "formula_badge": "E_j(t) = c_j(t) − q_j(t)/m_t,  Δ_caution ∈ {0.00, 0.25, 0.50, 0.75, 1.00} bp",
+        "card_refs": [
+          "xl",
+          "lowcharge"
+        ],
+        "code_ref": "autonomy/shadow.py · autonomy/scheduled.py · autonomy/arbiters.py",
+        "what_it_is": "The five simulated accounts share market inputs. Each keeps its own inventory and fees before the supervisor chooses a threshold.",
+        "measured_impact": "Tier XL gained 1.26 BTC Sum4 over Tier L across 26 dates. One date supplied 1.19 BTC, and the paired interval included zero. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/AUTODRIVE_METHODS_AND_METRICS_ANALYSIS.md)",
+        "why_it_helped": "Tracking five thresholds shows which one has recently earned the most after fees."
+      },
+      {
+        "id": "w25-dual-venue-bellman-qvi-dp",
+        "rank_order": 25,
+        "method": "Let liquidity refill on routine exits",
+        "category_id": "control_execution",
+        "category_label": "Optimal Control & Execution",
+        "formula_badge": "V_t(q) = max{ V_{t+1}(q),  max_{Δq}[ê_t − c|Δq| − ½η q'² + V_{t+1}(q')] }",
+        "card_refs": [
+          "mm96-de-dv",
+          "n6-dv",
+          "resattn-multi-dv",
+          "lob9-de4"
+        ],
+        "code_ref": "controllers/dp_bellman.py · dp/bellman_solvers.py",
+        "what_it_is": "The Bellman controller can split a routine exit across refill opportunities and switch to an urgent exit when the signal reverses.",
+        "measured_impact": "On 1 February 2023, the 1.05-second refill policy gained 0.0096 BTC Sum4 against a fixed three-second close. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/CONTROLLERS_AND_DP_SIMPLIFICATION_STUDY.md)",
+        "why_it_helped": "Spacing exit orders can give the book time to replenish before the next piece trades."
+      },
+      {
+        "id": "w26-supported-two-stage-recourse-rl",
+        "rank_order": 26,
+        "method": "Limit reinforcement learning on unfamiliar books",
+        "category_id": "control_execution",
+        "category_label": "Optimal Control & Execution",
+        "formula_badge": "Probe first. Reduce the adjustment outside the fitted support.",
+        "card_refs": [
+          "scpi",
+          "iql",
+          "rl-pillar"
+        ],
+        "code_ref": "controllers/scpi_rl.py · models/distributional_rl.py",
+        "what_it_is": "Both multi-day model families tested the same supported policy against its fallback-disabled control, including their trading costs.",
+        "measured_impact": "On 15 dates in 2024–25, the fallback gained 0.693 BTC Sum4 for the book-only model. The news-input model lost 0.173 BTC on the same comparison. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/RL_METHODS_RESEARCH_AND_INTEGRATION.md)",
+        "why_it_helped": "The controller falls back to its existing policy when the current book has little training support."
+      },
+      {
+        "id": "w27-four-phase-eod-wind-down",
+        "rank_order": 27,
+        "method": "Flatten both venues before the cutoff",
+        "category_id": "control_execution",
+        "category_label": "Optimal Control & Execution",
+        "formula_badge": "q(0) = (0,0),  q(23:50) = (0,0)  ⟹  R = Σ (Amt_i / Px_i)(Side_i − Fee)",
+        "card_refs": [
+          "xl",
+          "l",
+          "mm96-de-dv",
+          "n6-dv"
+        ],
+        "code_ref": "controllers/base.py · engine/session.py · researcher_test_solution.py",
+        "what_it_is": "The controller narrows its trading window near the close and liquidates any remaining position within the task deadline.",
+        "measured_impact": "The historical RL audit finished flat in all 2,704 sessions. Its largest difference from 50-digit decimal settlement was 1.66e−12 BTC. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/RL_METHODS_RESEARCH_AND_INTEGRATION.md)",
+        "why_it_helped": "Closing every position makes the final account balance reproducible directly from fills and fees."
+      },
+      {
+        "id": "w28-hotloop-vectorization-onnx-cpp20",
+        "rank_order": 28,
+        "method": "Batch the order-book scan",
+        "category_id": "control_execution",
+        "category_label": "Optimal Control & Execution",
+        "formula_badge": "Historical queue scan timing for 4,096 events, 24.70 → 1.92 ms",
+        "card_refs": [
+          "runtime",
+          "xl",
+          "router",
+          "s"
+        ],
+        "code_ref": "processors/ · selection/ · controllers/ · export/onnx_exporter.py · cpp/",
+        "what_it_is": "The linked benchmark identifies the measured revisions. The release audit checks the final strategy’s financial results separately.",
+        "measured_impact": "For 4,096 events, the original kernel benchmark measured 24.70 ms on the baseline and 1.92 ms on the proposal. The timing applies to that kernel and those revisions. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/RESEARCHER_TEST_TRUST_AND_SIMPLIFICATION_AUDIT.md)",
+        "why_it_helped": "Processing a block of queue events together reduces interpreter overhead in a frequently called calculation."
+      }
+    ],
+    "failed_methods": [
+      {
+        "id": "f01-zscore-mean-subtraction",
+        "rank_order": 1,
+        "method": "Subtract a training-day mean from every input",
+        "category_id": "math_symmetry",
+        "category_label": "Math & Symmetry",
+        "formula_badge": "(x_t − μ_train) / σ_train,  tanh(W x + b)",
+        "card_refs": [
+          "rung1",
+          "book-homog"
+        ],
+        "code_ref": "processors/kernels.py · models/layers.py (ablation)",
+        "what_it_is": "The scaling audit compares complete model families. It measures proportional response as input size changes.",
+        "measured_impact": "At ten times the input scale, the earlier reference models had 51–80% relative scaling error. The homogeneous models stayed below one part per million. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/OLIVIE_AI_FROM_ZERO_TEXTBOOK.md#L359-L371)",
+        "why_it_didnt_help": "Centering on one day’s imbalance can turn a balanced book into a directional signal on another day."
+      },
+      {
+        "id": "f02-demeaning-target-returns",
+        "rank_order": 2,
+        "method": "Cancel the spread when building price targets",
+        "category_id": "math_symmetry",
+        "category_label": "Math & Symmetry",
+        "formula_badge": "ỹ_t = y_t − ȳ_day   or   ½(p_buy − p_sell) on cols 0..47",
+        "card_refs": [
+          "ridge",
+          "book-homog"
+        ],
+        "code_ref": "processors/kernels.py · models/timeseries.py (ablation)",
+        "what_it_is": "Keep the shared cost term when deriving executable buy and sell edges. The check measures price consistency.",
+        "measured_impact": "The encoder audit requires zero excess predicted edge on an instant round trip. All 12 retained bundles met that condition. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/ENCODER_AND_DE_SIMPLIFICATION_AUDIT.md)",
+        "why_it_didnt_help": "Subtracting mirrored buy and sell targets removes the crossing cost paid in both directions."
+      },
+      {
+        "id": "f03-uniform-bar-resampling",
+        "rank_order": 3,
+        "method": "Replace jumps with smooth decay alone",
+        "category_id": "physics_de",
+        "category_label": "Physics & Differential Equations",
+        "formula_badge": "Jump term removed: W × change in book state = 0",
+        "card_refs": [
+          "kramers",
+          "telegraph",
+          "lob9-de4"
+        ],
+        "code_ref": "models/ssm_kan.py",
+        "what_it_is": "The H2b experiment changes the state update. It tests the jump term directly.",
+        "measured_impact": "Removing the jump term cut January held-block Sum4 by 0.94 BTC at one-second memory and by 1.12 BTC at three seconds. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/ENCODER_AND_DE_SIMPLIFICATION_AUDIT.md)",
+        "why_it_didnt_help": "Smoothing through an abrupt order-book change discards the size and direction of that event."
+      },
+      {
+        "id": "f04-unconstrained-deep-transformers-1day",
+        "rank_order": 4,
+        "method": "Fit a much larger outcome network on one day",
+        "category_id": "dl_multimodal",
+        "category_label": "Deep Learning & Multimodal News",
+        "formula_badge": "13,500 → 357,000 fitted weights",
+        "card_refs": [
+          "flow-pillar",
+          "stu1",
+          "probnet"
+        ],
+        "code_ref": "experiments/deep_research_v43/research/01_methods_and_dead_ends.md",
+        "what_it_is": "The development study compared networks of several sizes using the same one-day training setup.",
+        "measured_impact": "On the 18-date design comparison, the 13,500-weight network earned 21.24 BTC and the 357,000-weight network earned 15.27. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/experiments/deep_research_v43/research/01_methods_and_dead_ends.md)",
+        "why_it_didnt_help": "More weights can learn the peculiarities of that recording without improving the trades they select elsewhere."
+      },
+      {
+        "id": "f05-raw-768d-text-concatenation",
+        "rank_order": 5,
+        "method": "Flatten all headline features into one layer",
+        "category_id": "dl_multimodal",
+        "category_label": "Deep Learning & Multimodal News",
+        "formula_badge": "10 topic encoders → 1 dense input layer",
+        "card_refs": [
+          "n6-sv",
+          "n6-dv",
+          "mm96-de-dv"
+        ],
+        "code_ref": "docs/ENCODER_AND_DE_SIMPLIFICATION_AUDIT.md (H1e) · docs/NEWS_VALUE_DECISION_MEMO.md",
+        "what_it_is": "The H1e ablation replaces the grouped news encoder with one linear layer and reports both execution settings.",
+        "measured_impact": "On the January held blocks, the flat model lost 0.125 BTC Sum4 at one-second memory. At three-second memory it gained 0.384 BTC. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/ENCODER_AND_DE_SIMPLIFICATION_AUDIT.md)",
+        "why_it_didnt_help": "A single dense input loses some of the topic and timing structure that helps relate news to the book."
+      },
+      {
+        "id": "f06-article-published-at-timestamp-leak",
+        "rank_order": 6,
+        "method": "Use a headline before it arrives",
+        "category_id": "dl_multimodal",
+        "category_label": "Deep Learning & Multimodal News",
+        "formula_badge": "t_join = published_at  (< receipt_utc)  or  macro_month = '2023-01'",
+        "card_refs": [
+          "n6-sv",
+          "mm96-de-dv",
+          "rung5"
+        ],
+        "code_ref": "processors/multimodal_sync.py · docs/NEWS_SYNC_AND_RESEARCHER_TASK_HONESTY_AUDIT.md",
+        "what_it_is": "Join news and macro features by the time the value became available to the strategy.",
+        "measured_impact": "The feed tests reject a receipt placed before its allowed publication delay. They also check the effect of placing an event exactly at the cutoff. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/tests/test_news_sync_and_task_honesty.py)",
+        "why_it_didnt_help": "A publication timestamp can precede the recording system’s first opportunity to act on the headline."
+      },
+      {
+        "id": "f07-naive-unclustered-checkpoint-averaging",
+        "rank_order": 7,
+        "method": "Pick the model with the best training profit",
+        "category_id": "online_ensembles",
+        "category_label": "Online Learning & Ensembles",
+        "formula_badge": "Selected model = highest training-block profit",
+        "card_refs": [
+          "selector-static",
+          "selector-online",
+          "v43a"
+        ],
+        "code_ref": "experiments/adaptive_method_selection/RESULTS.md · selection/selector.py",
+        "what_it_is": "The comparable runs had the same execution settings, development dates and candidate pool.",
+        "measured_impact": "With 20 candidates and seven development pairs, the training winner earned 3.55 BTC Sum4 and the regularized static selector earned 10.85. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/experiments/adaptive_method_selection/RESULTS.md)",
+        "why_it_didnt_help": "Selecting one winner rewards the model that happened to fit the largest training moves."
+      },
+      {
+        "id": "f08-unconstrained-offline-q-learning",
+        "rank_order": 8,
+        "method": "Let an online actor change every execution decision",
+        "category_id": "control_execution",
+        "category_label": "Optimal Control & Execution",
+        "formula_badge": "Learned actor and frozen actor, same controller and recordings",
+        "card_refs": [
+          "scpi",
+          "iql",
+          "rl-pillar"
+        ],
+        "code_ref": "experiments/online_execution_rl/",
+        "what_it_is": "The study locks the chosen actor before its monthly replay and records fees and gross cash separately.",
+        "measured_impact": "Across 26 monthly dates, the selected actor earned 14.96 BTC in Base versus 15.15 for its frozen control. It trailed in all four scenarios. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/experiments/online_execution_rl/RESULTS.md)",
+        "why_it_didnt_help": "A learned policy saved fees by trading less and surrendered enough gross profit to outweigh the savings."
+      },
+      {
+        "id": "f09-zero-band-sign-flipping-execution",
+        "rank_order": 9,
+        "method": "Reverse as soon as the forecast changes sign",
+        "category_id": "control_execution",
+        "category_label": "Optimal Control & Execution",
+        "formula_badge": "Extra reversal margin = 0",
+        "card_refs": [
+          "xl",
+          "l",
+          "mm96-de-dv"
+        ],
+        "code_ref": "controllers/rational_hjb.py",
+        "what_it_is": "The ablation sets the extra reversal margin to zero and keeps the rest of the controller configuration.",
+        "measured_impact": "Removing reversal hysteresis cost 0.0046 BTC in the January 50 ms account and 0.0048 BTC in February under the same delay. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/CONTROLLERS_AND_DP_SIMPLIFICATION_STUDY.md)",
+        "why_it_didnt_help": "Weak signals can trigger repeated reversals whose expected gains are smaller than their trading costs."
+      },
+      {
+        "id": "f10-unmatured-sub31s-online-recalibration",
+        "rank_order": 10,
+        "method": "Update a forecast before its outcome is visible",
+        "category_id": "ml_trees_cal",
+        "category_label": "ML, Trees & Calibration",
+        "formula_badge": "t_update < t_i + Δ_wire + 30 s  (or BookClock.known_at ignored)",
+        "card_refs": [
+          "l",
+          "xl",
+          "selector-online"
+        ],
+        "code_ref": "autonomy/clock.py · selection/monotone.py · researcher_test_solution.py",
+        "what_it_is": "Use the later of the minimum delay and the required quote’s actual receipt time.",
+        "measured_impact": "In the delayed-feed test, the 120-second observation arrives about 60 seconds late. The update waits for its receipt. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/tests/test_autonomy_causality.py#L42-L53)",
+        "why_it_didnt_help": "A late quote can make a 30-second outcome unknowable even after 30 seconds have passed."
+      },
+      {
+        "id": "f11-equal-vote-normalized-pava-t2",
+        "rank_order": 11,
+        "method": "Give quiet and busy periods equal weight at high fees",
+        "category_id": "ml_trees_cal",
+        "category_label": "ML, Trees & Calibration",
+        "formula_badge": "w_i ≡ 1 (1 vote per burst / $25k const)  or  norm(w_seen) = 0.50",
+        "card_refs": [
+          "t2",
+          "l",
+          "xl"
+        ],
+        "code_ref": "selection/monotone.py · experiments/deep_research_v43/research/02_calibration_and_ensemble.md",
+        "what_it_is": "The high-fee subtotal adds two accounts, one at ordinary delay and one at 50 ms delay.",
+        "measured_impact": "Across 26 dates, the T2 variant’s high-fee subtotal fell from XL’s 5.89 to 1.35 BTC. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/AUTODRIVE_METHODS_AND_METRICS_ANALYSIS.md)",
+        "why_it_didnt_help": "Normalizing each period reduced the influence of trading bursts with moves large enough to cover the higher fees."
+      },
+      {
+        "id": "f12-aggressive-first-order-hedge-irls",
+        "rank_order": 12,
+        "method": "Add another robust blend to XL",
+        "category_id": "online_ensembles",
+        "category_label": "Online Learning & Ensembles",
+        "formula_badge": "V43-A = Huber-weighted forecast + XL controller + capped participation adjustment",
+        "card_refs": [
+          "v43a",
+          "selector-online",
+          "xl"
+        ],
+        "code_ref": "selection/xl_compat.py · autonomy/arbiters.py · experiments/deep_research_v43/",
+        "what_it_is": "The Huber-fitted blend improved its high-fee subtotal but lost ground when market participation was capped.",
+        "measured_impact": "V43-A earned 21.63 BTC Sum4 versus XL’s 21.67 over 26 dates. Their paired 90% interval ranged from −2.80 to +2.50 BTC. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/AUTODRIVE_METHODS_AND_METRICS_ANALYSIS.md)",
+        "why_it_didnt_help": "The extra fitted blend changed which opportunities the strategy took, with little overall gain."
+      },
+      {
+        "id": "f13-overparameterized-1day-meta-gating",
+        "rank_order": 13,
+        "method": "Gate every trade on high confidence",
+        "category_id": "dl_multimodal",
+        "category_label": "Deep Learning & Multimodal News",
+        "formula_badge": "Trade only if the estimated probability clears the 84% cutoff",
+        "card_refs": [
+          "probnet",
+          "probgate",
+          "v43p"
+        ],
+        "code_ref": "probabilistic/",
+        "what_it_is": "The study evaluates a fixed entry filter and a learned probabilistic replacement against the same Tier L reference.",
+        "measured_impact": "Across 26 dates, the 84% confidence gate earned 13.89 BTC Sum4 and the fitted probability model earned 9.45. Tier L earned 20.41. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/AUTODRIVE_METHODS_AND_METRICS_ANALYSIS.md)",
+        "why_it_didnt_help": "A fixed confidence threshold can reject small opportunities that still pay their trading costs."
+      },
+      {
+        "id": "f14-flat-clipped-tails-online-rls",
+        "rank_order": 14,
+        "method": "Clip large forecasts or rapidly refit their weights",
+        "category_id": "ml_trees_cal",
+        "category_label": "ML, Trees & Calibration",
+        "formula_badge": "clip(f, ±q_{0.99})  &  θ_t = RLS_{≥31s}(x_t, r_t) (#fam03q)",
+        "card_refs": [
+          "fam03q",
+          "probnet",
+          "selector-online"
+        ],
+        "code_ref": "probabilistic/ · experiments/adaptive_method_selection/RESULTS.md",
+        "what_it_is": "These alternatives target large forecasts differently. The quantified experiment concerns the calibration tail.",
+        "measured_impact": "On January held blocks the flat-tail calibration earned 4.16 BTC Sum4 and the tail-preserving selector earned 5.73. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/experiments/adaptive_method_selection/RESULTS.md)",
+        "why_it_didnt_help": "Clipping hides the difference between a strong and a very strong signal. Nearby returns can repeat one shock during refitting."
+      },
+      {
+        "id": "f15-random-iid-kfold-overlapping-labels",
+        "rank_order": 15,
+        "method": "Randomly split neighboring training examples",
+        "category_id": "ml_trees_cal",
+        "category_label": "ML, Trees & Calibration",
+        "formula_badge": "KFold(shuffle=True)  on  r_{t → t+30s}  (embargo = 0 s)",
+        "card_refs": [
+          "tree",
+          "ridge",
+          "selector-static"
+        ],
+        "code_ref": "selection/splits.py · data/splits.py",
+        "what_it_is": "Use contiguous held blocks and remove neighboring training samples whose windows touch the held block.",
+        "measured_impact": "The standard time splitter enforces a 450-second gap, covering up to 300 seconds of outcome and 150 seconds of feature history. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/src/trading_olivie/selection/splits.py#L10-L26)",
+        "why_it_didnt_help": "Training and validation can then share a feature window or the future move that defines the target."
+      },
+      {
+        "id": "f16-passive-orders-or-impatient-close",
+        "rank_order": 16,
+        "method": "Close on a rigid timer",
+        "category_id": "control_execution",
+        "category_label": "Optimal Control & Execution",
+        "formula_badge": "Routine refill interval: 1.05 seconds or a fixed 3 seconds",
+        "card_refs": [
+          "mm96-de-dv",
+          "scpi",
+          "flow-pillar"
+        ],
+        "code_ref": "controllers/dp_bellman.py",
+        "what_it_is": "The matched B2 experiment changes only the routine exit policy. Both versions settle all orders under the same clock.",
+        "measured_impact": "A fixed three-second close lost 0.000585 BTC in January at 50 ms delay and 0.009582 BTC Sum4 in February. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/CONTROLLERS_AND_DP_SIMPLIFICATION_STUDY.md)",
+        "why_it_didnt_help": "A fixed exit can sweep several price levels before depleted liquidity has returned."
+      },
+      {
+        "id": "f17-negative-caution-impatience-lowering",
+        "rank_order": 17,
+        "method": "Lower the entry threshold after quiet trading",
+        "category_id": "control_execution",
+        "category_label": "Optimal Control & Execution",
+        "formula_badge": "Entry threshold change = −0.60 basis points",
+        "card_refs": [
+          "xl",
+          "l",
+          "lowcharge"
+        ],
+        "code_ref": "experiments/deep_research_v43/research/01_methods_and_dead_ends.md (v40 A20–A49)",
+        "what_it_is": "Thresholds control the gap between forecast value and trading costs. Relaxing the gap increases turnover.",
+        "measured_impact": "The −0.60-basis-point threshold experiment lost 2.25 BTC across the 26-date comparison while reaching about 97% of venue volume. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/experiments/deep_research_v43/research/01_methods_and_dead_ends.md)",
+        "why_it_didnt_help": "Time spent flat supplies no evidence that the next opportunity will cover its fees."
+      },
+      {
+        "id": "f18-unregularized-covariance-inversion",
+        "rank_order": 18,
+        "method": "Expand the covariance update algebraically",
+        "category_id": "math_symmetry",
+        "category_label": "Math & Symmetry",
+        "formula_badge": "Joseph update: P⁺ = (I − KH)P⁻(I − KH)ᵀ + KRKᵀ",
+        "card_refs": [
+          "ridge",
+          "equal10",
+          "scpi"
+        ],
+        "code_ref": "models/distributional_rl.py",
+        "what_it_is": "The same model and observations were evaluated with the two floating-point expressions.",
+        "measured_impact": "In the five-hour stale-quote case, the expanded update returned zero variance. The factored calculation returned 0.025. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/tests/test_rl_methods.py#L185-L199)",
+        "why_it_didnt_help": "After a long pause, subtracting nearly equal large terms can erase the filter’s remaining uncertainty."
+      },
+      {
+        "id": "f19-second-order-student-calibration-leak",
+        "rank_order": 19,
+        "method": "Use a student’s training predictions to calibrate it",
+        "category_id": "ml_trees_cal",
+        "category_label": "ML, Trees & Calibration",
+        "formula_badge": "Teacher prediction → student fit → calibration",
+        "card_refs": [
+          "stu1",
+          "stu4",
+          "fusion"
+        ],
+        "code_ref": "experiments/deep_research_v43/research/01_methods_and_dead_ends.md",
+        "what_it_is": "Fit the student from held-block teacher predictions and preserve the independently fitted teacher calibration.",
+        "measured_impact": "On 30 January 2023, this two-stage reuse inflated the apparent student result to 8.24 BTC against the 4.91 BTC reference. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/experiments/deep_research_v43/research/01_methods_and_dead_ends.md)",
+        "why_it_didnt_help": "The calibrator can indirectly reuse information from the examples it is supposed to evaluate."
+      },
+      {
+        "id": "f20-frozen-coarse-grid-on-micro-grid",
+        "rank_order": 20,
+        "method": "Reuse a fixed-depth model after the price grid changes",
+        "category_id": "physics_de",
+        "category_label": "Physics & Differential Equations",
+        "formula_badge": "10 rungs × $0.50/$23k (2.2 bp)  →  10 rungs × $0.10/$95k (0.1 bp)",
+        "card_refs": [
+          "xl",
+          "l",
+          "book-homog"
+        ],
+        "code_ref": "autonomy/domain.py · docs/AUTODRIVE_METHODS_AND_METRICS_ANALYSIS.md (§4)",
+        "what_it_is": "The model was fitted on 30 January 2023. The later fine-grid comparison helps explain where that fit transferred poorly.",
+        "measured_impact": "On nine later 2025 fine-grid recordings, frozen XL lost 1.14 BTC Sum4 and six dates finished negative. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/AUTODRIVE_METHODS_AND_METRICS_ANALYSIS.md)",
+        "why_it_didnt_help": "Ten price levels cover a much narrower part of the book after tick sizes shrink and the asset price rises."
+      }
+    ]
+  },
+  "playbookTables": {
+    "section_id": "chapter-g0-master-playbook-tables",
+    "categories": [
+      {
+        "id": "math_symmetry",
+        "label": "Math & Symmetry"
+      },
+      {
+        "id": "physics_de",
+        "label": "Physics & Differential Equations"
+      },
+      {
+        "id": "dl_multimodal",
+        "label": "Deep Learning & Multimodal News"
+      },
+      {
+        "id": "ml_trees_cal",
+        "label": "ML, Trees & Calibration"
+      },
+      {
+        "id": "online_ensembles",
+        "label": "Online Learning & Ensembles"
+      },
+      {
+        "id": "control_execution",
+        "label": "Optimal Control & Execution"
+      }
+    ],
+    "worked_methods": [
+      {
+        "id": "w01-scale-free-division",
+        "rank_order": 1,
+        "method": "Scale-aware ridge regression",
+        "category_id": "math_symmetry",
+        "category_label": "Math & Symmetry",
+        "formula_badge": "z_t = x_t / s_t,  f(αx) = αf(x)",
+        "card_refs": [
+          "ridge",
+          "book-homog",
+          "xl"
+        ],
+        "code_ref": "processors/kernels.py · models/layers.py · models/scale_free_ridge.py",
+        "what_it_is": "The fitted line uses dimensionless inputs and one gain that can adapt as outcomes arrive.",
+        "measured_impact": "On 26 monthly dates, volatility scaling with an online gain raised Sum4 from 5.09 to 8.71 BTC. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/AUTODRIVE_METHODS_AND_METRICS_ANALYSIS.md)",
+        "why_it_helped": "Scaling by recent volatility lets the same forecast respond to quiet and busy books."
+      },
+      {
+        "id": "w02-z2-mirror-parity",
+        "rank_order": 2,
+        "method": "Mirror the buy and sell inputs",
+        "category_id": "math_symmetry",
+        "category_label": "Math & Symmetry",
+        "formula_badge": "u_odd = ½(x_buy − x_sell)/s_t,  f(−x) = −f(x)",
+        "card_refs": [
+          "book-homog",
+          "ridge",
+          "equal10",
+          "xl"
+        ],
+        "code_ref": "processors/kernels.py · modeling_utils.py",
+        "what_it_is": "Apply the same weights to both views of the book. Swap the inputs and the outputs exchange places.",
+        "measured_impact": "All 12 saved model bundles had zero buy/sell swap error in the encoder audit. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/ENCODER_AND_DE_SIMPLIFICATION_AUDIT.md)",
+        "why_it_helped": "A symmetric book gives the same result whichever side the model sees first."
+      },
+      {
+        "id": "w03-arrival-half-spread-target",
+        "rank_order": 3,
+        "method": "Charge the spread in the forecast",
+        "category_id": "math_symmetry",
+        "category_label": "Math & Symmetry",
+        "formula_badge": "p_buy, p_sell ≈ ±μ − ½s_t,  ½(e0_b + e0_s) ≤ 0",
+        "card_refs": [
+          "book-homog",
+          "ridge",
+          "l",
+          "xl"
+        ],
+        "code_ref": "processors/kernels.py · models/timeseries.py",
+        "what_it_is": "Keep the cost of crossing the spread on both sides when constructing the executable price targets.",
+        "measured_impact": "Across 12 saved bundles, the audit found zero excess predicted return from an immediate round trip. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/ENCODER_AND_DE_SIMPLIFICATION_AUDIT.md)",
+        "why_it_helped": "Buying at the ask and selling at the bid costs money even when the price stands still."
+      },
+      {
+        "id": "w04-pade-chebyshev-rational-kan",
+        "rank_order": 4,
+        "method": "Fit a rational curve to book pressure",
+        "category_id": "math_symmetry",
+        "category_label": "Math & Symmetry",
+        "formula_badge": "R(ξ) = P_4(ξ) / (1 + √(Q_3(ξ)² + ε) − 0.01)",
+        "card_refs": [
+          "book-homog",
+          "ref9",
+          "equal10"
+        ],
+        "code_ref": "models/ssm_kan.py",
+        "what_it_is": "The Padé layer learns a numerator and denominator. The experiment removed the denominator and refitted the model.",
+        "measured_impact": "On 30 January 2023, replacing the rational curve with a polynomial cut held-block Sum4 from 7.16 to 6.56 BTC. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/ENCODER_AND_DE_SIMPLIFICATION_AUDIT.md)",
+        "why_it_helped": "The curve can bend as an order consumes more of the available liquidity."
+      },
+      {
+        "id": "w05-continuous-time-exponential-memory",
+        "rank_order": 5,
+        "method": "Track both fading pressure and sudden jumps",
+        "category_id": "physics_de",
+        "category_label": "Physics & Differential Equations",
+        "formula_badge": "h_t = e^(−Γ Δt) h_{t−1} + (1 − e^(−Γ Δt))W x_t + W_cde Δz_t",
+        "card_refs": [
+          "ridge",
+          "book-homog",
+          "lob9-de4"
+        ],
+        "code_ref": "processors/orderbook.py · models/de_physics.py · models/ssm_kan.py",
+        "what_it_is": "The continuous-time state decays between updates. A separate term responds to the observed change in the book.",
+        "measured_impact": "On the January held blocks, keeping the jump term raised Sum4 from 5.92 to 6.86 BTC with one-second memory. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/ENCODER_AND_DE_SIMPLIFICATION_AUDIT.md)",
+        "why_it_helped": "A change between two updates can reveal a burst of orders that a smooth decay misses."
+      },
+      {
+        "id": "w06-overdamped-langevin-coupled-de",
+        "rank_order": 6,
+        "method": "Use both venues in the differential-equation strategy",
+        "category_id": "physics_de",
+        "category_label": "Physics & Differential Equations",
+        "formula_badge": "dx_t = −κ x_t dt + B u_t dt + κ_basis(m_B − m_A)dt",
+        "card_refs": [
+          "book-homog",
+          "rung1-dv",
+          "lob9-de4",
+          "mm96-de-dv"
+        ],
+        "code_ref": "models/de_physics.py · controllers/multimodal_dual_hjb.py",
+        "what_it_is": "Both variants used the recorded tick sizes and exchange clock. The two-venue version also had access to the second venue’s liquidity.",
+        "measured_impact": "On 26 monthly dates, the January-fitted N6 strategy earned 17.17 BTC Sum4 on one venue and 21.21 on two. The comparison changes forecasts and execution together. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/EXECUTIVE_TOP_RESULTS_TABLE.md)",
+        "why_it_helped": "A second book supplies another price signal and another place to execute."
+      },
+      {
+        "id": "w07-underdamped-kramers-phase-space",
+        "rank_order": 7,
+        "method": "Keep velocity in the Kramers model",
+        "category_id": "physics_de",
+        "category_label": "Physics & Differential Equations",
+        "formula_badge": "dx = v dt,  dv = −γv dt − ω_0² x dt + F dt",
+        "card_refs": [
+          "kramers",
+          "book-homog",
+          "lob9-de4"
+        ],
+        "code_ref": "models/de_physics.py",
+        "what_it_is": "The first-order alternative removes the velocity state from the position–velocity model and refits the forecast.",
+        "measured_impact": "On the January held blocks at 50 ms delay, keeping velocity raised net BTC from 2.32 to 3.01. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/ENCODER_AND_DE_SIMPLIFICATION_AUDIT.md)",
+        "why_it_helped": "Velocity helps the model distinguish continuing order pressure from pressure that is already subsiding."
+      },
+      {
+        "id": "w08-telegrapher-wave-pde",
+        "rank_order": 8,
+        "method": "Keep three wave-solver steps for the task",
+        "category_id": "physics_de",
+        "category_label": "Physics & Differential Equations",
+        "formula_badge": "∂_tt U + 2γ ∂_t U = c² ∇²U − v_adv ∇U + S",
+        "card_refs": [
+          "telegraph",
+          "book-homog",
+          "lob9-de4"
+        ],
+        "code_ref": "models/de_physics.py",
+        "what_it_is": "The Telegrapher model moves order pressure across price levels in discrete steps. The two-step version is available for separate experiments.",
+        "measured_impact": "On the January held blocks, two steps cut model time by 25.7% and raised Sum4 by 0.06 BTC. Combined stress fell from 1.04 to 0.74 BTC, so three steps remain the default. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/ENCODER_AND_DE_SIMPLIFICATION_AUDIT.md)",
+        "why_it_helped": "A smaller solver ran faster, but changed the trades placed under fees and delay."
+      },
+      {
+        "id": "w09-joseph-kalman-belief-filter",
+        "rank_order": 9,
+        "method": "Keep the Kalman update numerically stable",
+        "category_id": "physics_de",
+        "category_label": "Physics & Differential Equations",
+        "formula_badge": "P⁺ = (I − KH)P⁻(I − KH)ᵀ + K R Kᵀ ⪰ 0",
+        "card_refs": [
+          "scpi",
+          "iql",
+          "rl-pillar"
+        ],
+        "code_ref": "models/distributional_rl.py",
+        "what_it_is": "The Joseph covariance update applies two matrix products and adds measurement noise. Expanding those terms can cancel small positive values.",
+        "measured_impact": "In the five-hour stale-quote test, the factored update kept the expected variance of 0.025. The expanded calculation rounded it to zero. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/tests/test_rl_methods.py#L185-L199)",
+        "why_it_helped": "After a long gap between quotes, the filter still needs an uncertainty estimate to weight the next observation."
+      },
+      {
+        "id": "w10-zero-gate-film",
+        "rank_order": 10,
+        "method": "Start the news input at zero weight",
+        "category_id": "dl_multimodal",
+        "category_label": "Deep Learning & Multimodal News",
+        "formula_badge": "f_DE(x) ⊙ (1 + h_s tanh(α_s)γ(m_even)) + ‖x‖_rms β_odd",
+        "card_refs": [
+          "n6-sv",
+          "n6-dv"
+        ],
+        "code_ref": "models/lob_de_news_fusion.py · models/multimodal.py",
+        "what_it_is": "The FiLM gate initially leaves the market-only forecast intact. February was one event day. The news audit also tested muted and shuffled inputs.",
+        "measured_impact": "N6 earned 2.37 BTC Sum4 on 1 February 2023 versus 1.86 for the book model. Across the 26-date news audit the text-enabled strategy earned 0.50 BTC less in Base. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/NEWS_VALUE_DECISION_MEMO.md) · [Task accounts](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/EXECUTIVE_TOP_RESULTS_TABLE.md)",
+        "why_it_helped": "A new text model can learn a correction while preserving the original book forecast at initialization."
+      },
+      {
+        "id": "w11-causal-news-hawkes-mm96",
+        "rank_order": 11,
+        "method": "Give different news topics separate inputs",
+        "category_id": "dl_multimodal",
+        "category_label": "Deep Learning & Multimodal News",
+        "formula_badge": "avail_ns ≥ pub_ns + lag_ns,  H_t = e^(−Δt/τ) H_{t⁻} + v_t",
+        "card_refs": [
+          "mm96-de-dv",
+          "mm96-de-sv",
+          "n6-dv",
+          "rung5"
+        ],
+        "code_ref": "processors/multimodal_sync.py · processors/news_domains.py · processors/news_macro.py",
+        "what_it_is": "The comparison also removes the synchronization and feature-extraction layers of the grouped encoder. Only headlines already received enter the forecast.",
+        "measured_impact": "In the January encoder study, collapsing the grouped news encoder lowered 30-second forecast correlation from 0.252 to 0.226. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/ENCODER_AND_DE_SIMPLIFICATION_AUDIT.md)",
+        "why_it_helped": "Separate groups let the model respond differently to a central-bank headline and an exchange-specific event."
+      },
+      {
+        "id": "w12-queue-queried-cross-attention",
+        "rank_order": 12,
+        "method": "Use the order book to weight news topics",
+        "category_id": "dl_multimodal",
+        "category_label": "Deep Learning & Multimodal News",
+        "formula_badge": "A_t = softmax(Q(u_t²) K_evenᵀ / √d_k),  +‖x‖_rms A_t V_odd",
+        "card_refs": [
+          "resattn-multi-dv",
+          "resattn-sv"
+        ],
+        "code_ref": "models/multimodal.py",
+        "what_it_is": "Residual cross-attention takes its query from the current book and weights six groups of news features. The recorded earnings include the controller.",
+        "measured_impact": "The full multi-day attention strategy earned 5.22 BTC across the two high-fee accounts on the fixed-tick 26-date replay. This is a strategy-level result. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/METHOD_MINI_ARCHITECTURES.md#L699-L716)",
+        "why_it_helped": "The same headline can matter differently when the two order books disagree."
+      },
+      {
+        "id": "w13-noncrossing-64-quantile-head",
+        "rank_order": 13,
+        "method": "Keep forecast quantiles in order",
+        "category_id": "dl_multimodal",
+        "category_label": "Deep Learning & Multimodal News",
+        "formula_badge": "q̂_{k+1}(s,a) = q̂_k(s,a) + softplus(Δ_k(s,a))",
+        "card_refs": [
+          "scpi",
+          "iql",
+          "rl-pillar"
+        ],
+        "code_ref": "models/distributional_rl.py",
+        "what_it_is": "Build each quantile by adding a nonnegative increment to the previous one. The result measures the shape of the forecast distribution.",
+        "measured_impact": "The 24 fitted RL folds had zero quantile crossings in the model audit. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/RL_METHODS_RESEARCH_AND_INTEGRATION.md)",
+        "why_it_helped": "A predicted lower price bound should stay below the corresponding upper bound."
+      },
+      {
+        "id": "w14-branchfree-z2-linear-leaf-trees",
+        "rank_order": 14,
+        "method": "Fit small linear models inside tree leaves",
+        "category_id": "ml_trees_cal",
+        "category_label": "ML, Trees & Calibration",
+        "formula_badge": "f_tree(x) = ½(T_lin(x) − T_lin(−x))  via SIMD GEMM",
+        "card_refs": [
+          "tree",
+          "ref-tree",
+          "equal10",
+          "m"
+        ],
+        "code_ref": "models/tree_ensembles.py",
+        "what_it_is": "The study evaluated both tree families on the same recordings and also tested blending the new trees with neural forecasts.",
+        "measured_impact": "With January-only training, the bagged linear-leaf trees earned 14.04 BTC Sum4 across 26 dates. The library’s earlier trees earned 4.69. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/experiments/tree_bagging/RESULTS.md)",
+        "why_it_helped": "Trees split at sharp thresholds. A linear leaf can still respond smoothly on either side."
+      },
+      {
+        "id": "w15-purged-embargoed-6block-cv",
+        "rank_order": 15,
+        "method": "Leave time gaps around validation blocks",
+        "category_id": "ml_trees_cal",
+        "category_label": "ML, Trees & Calibration",
+        "formula_badge": "Default gap = 300 seconds of targets + 150 seconds of feature history",
+        "card_refs": [
+          "book-homog",
+          "ridge",
+          "equal10",
+          "selector-static"
+        ],
+        "code_ref": "selection/splits.py · data/splits.py · calibration/calibrator.py",
+        "what_it_is": "The standard splitter removes training examples near the held block. Its default 450-second gap covers the feature and outcome windows.",
+        "measured_impact": "The January calibration study measured a slope of 2.221 with a single-part fit and 1.901 with the held-block procedure. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/experiments/deep_research_v43/research/01_methods_and_dead_ends.md)",
+        "why_it_helped": "Nearby examples can share the same future price move. A time gap keeps that move out of the fit."
+      },
+      {
+        "id": "w16-bookclock-pava-moc",
+        "rank_order": 16,
+        "method": "Recalibrate after prices arrive",
+        "category_id": "ml_trees_cal",
+        "category_label": "ML, Trees & Calibration",
+        "formula_badge": "v̂_K(t) = PAVA((w_0 v⁰ + S_wr) / (w_0 + S_w)),  t_mat ≥ 31 s",
+        "card_refs": [
+          "l",
+          "xl",
+          "selector-online",
+          "m"
+        ],
+        "code_ref": "selection/monotone.py · selection/online.py · autonomy/clock.py",
+        "what_it_is": "Tier L waits until the required prices are observable, fits a monotone curve and preserves the scale of large forecasts.",
+        "measured_impact": "Across 26 dates, online monotone calibration plus a 0.5-basis-point higher entry threshold raised Sum4 from 18.11 to 20.41 BTC. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/AUTODRIVE_METHODS_AND_METRICS_ANALYSIS.md)",
+        "why_it_helped": "Using completed outcomes keeps the forecast’s scale aligned with what recent trades actually earned."
+      },
+      {
+        "id": "w17-oof-teacher-student-distillation",
+        "rank_order": 17,
+        "method": "Teach a small model with ensemble forecasts",
+        "category_id": "ml_trees_cal",
+        "category_label": "ML, Trees & Calibration",
+        "formula_badge": "θ̂_stu = argmin_θ ‖S_θ(x_i) − T_Equal10^(−b(i))(x_i)‖_W²",
+        "card_refs": [
+          "m",
+          "s",
+          "stu1",
+          "stu4"
+        ],
+        "code_ref": "autodrive/ · probabilistic/",
+        "what_it_is": "The student learns only from teacher predictions made with the corresponding training block held aside.",
+        "measured_impact": "The 30 KB linear student earned 7.34 BTC Sum4 across 26 dates. Training on price outcomes earned 3.58. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/experiments/autonomy_shadow/outputs/TIERS.md)",
+        "why_it_helped": "Averaging several teachers gives the small model a steadier target than the next price movement."
+      },
+      {
+        "id": "w18-heterogeneous-equal10-diversity",
+        "rank_order": 18,
+        "method": "Average forecasts from different model families",
+        "category_id": "online_ensembles",
+        "category_label": "Online Learning & Ensembles",
+        "formula_badge": "f̄(x) = (1/10) Σ_{m=1}^{10} f_m(x),  Var(ε̄) = σ²(ρ + (1−ρ)/10)",
+        "card_refs": [
+          "equal10",
+          "ref9",
+          "xl",
+          "l"
+        ],
+        "code_ref": "autodrive/forecasts.py · autodrive/scores.py · models/ensembles.py",
+        "what_it_is": "This comparison changes both the family mix and the weights. Each family receives one vote.",
+        "measured_impact": "Adding the tree and weighting all ten families equally raised 26-date Sum4 from 17.47 to 18.11 BTC. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/AUTODRIVE_METHODS_AND_METRICS_ANALYSIS.md)",
+        "why_it_helped": "Adding a tree gives the ensemble a way to capture thresholds that smooth models can miss."
+      },
+      {
+        "id": "w19-wintenberger-boahedge-simplex",
+        "rank_order": 19,
+        "method": "Limit how fast expert weights change",
+        "category_id": "online_ensembles",
+        "category_label": "Online Learning & Ensembles",
+        "formula_badge": "v_{t,m} ∝ π_{0,m} η_{t,m} exp(−η_{t,m} C_{t,m}),  η_{s,m} = min(1/R, √(ln K/V))",
+        "card_refs": [
+          "selector-online"
+        ],
+        "code_ref": "selection/online.py",
+        "what_it_is": "The online selector combines second-order expert weighting with calibration. The reported comparison evaluates the whole selector.",
+        "measured_impact": "The online selector earned 21.34 BTC Sum4 across 26 dates versus 17.47 for the reference. The paired 90% interval for the gain included zero. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/AUTODRIVE_METHODS_AND_METRICS_ANALYSIS.md)",
+        "why_it_helped": "A noisy burst carries less influence when online weights move in small, loss-sensitive steps."
+      },
+      {
+        "id": "w20-mcs-upgma-clone-clustering",
+        "rank_order": 20,
+        "method": "Group near-duplicate models before selection",
+        "category_id": "online_ensembles",
+        "category_label": "Online Learning & Ensembles",
+        "formula_badge": "MCS_{α=0.20} (stationary bootstrap) + UPGMA(ρ ≥ 0.95, cap 1.25/M)",
+        "card_refs": [
+          "selector-static",
+          "selector-online"
+        ],
+        "code_ref": "selection/selector.py · selection/weights.py",
+        "what_it_is": "The selector prunes weak candidates, clusters correlated forecasts and shrinks the remaining weights.",
+        "measured_impact": "Across seven development pairs with 20 candidates, the clustered and regularized selector earned 10.85 BTC Sum4. Selecting the best training result earned 3.55. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/experiments/adaptive_method_selection/RESULTS.md)",
+        "why_it_helped": "Twenty slightly different versions of one forecast should not receive twenty independent votes."
+      },
+      {
+        "id": "w21-paired-empirical-bayes-shrinkage",
+        "rank_order": 21,
+        "method": "Shrink estimated differences between models",
+        "category_id": "online_ensembles",
+        "category_label": "Online Learning & Ensembles",
+        "formula_badge": "s̃_{m,b} = s_{m,b} − Σ_k w_{0,k} s_{k,b},  ŵ = (1−λ)w_raw + λ w_0",
+        "card_refs": [
+          "selector-static",
+          "selector-online"
+        ],
+        "code_ref": "selection/selector.py · selection/weights.py · webapp/model_selector.py",
+        "what_it_is": "The paired empirical-Bayes update shrinks uncertain differences toward the common average before assigning weights.",
+        "measured_impact": "On 1 February 2023, the updated static selector earned 1.91 BTC Sum4 versus 1.19 for the earlier clustered selector. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/experiments/adaptive_method_selection/RESULTS.md)",
+        "why_it_helped": "Estimating how much each model beats its peers reduces the influence of a lucky training block."
+      },
+      {
+        "id": "w22-halton-qmc-auto-best-router",
+        "rank_order": 22,
+        "method": "Choose a Studio model from the opening minutes",
+        "category_id": "online_ensembles",
+        "category_label": "Online Learning & Ensembles",
+        "formula_badge": "Opening sample = 15% of the recording, 32 routing draws",
+        "card_refs": [
+          "xl",
+          "l",
+          "selector-online",
+          "book-homog",
+          "runtime"
+        ],
+        "code_ref": "webapp/model_selector.py · webapp/static_export.py",
+        "what_it_is": "The router samples the first 15% of the recording, rejects isolated price spikes and scores options using a Halton sequence.",
+        "measured_impact": "On Studio’s synthetic active day, the low-latency router moved Base from −0.325 to +0.426 BTC. This is a simulated demonstration. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/AUTO_MODEL_SELECTION_ALGORITHM.md)",
+        "why_it_helped": "An opening sample captures spread and trading activity before the routing decision."
+      },
+      {
+        "id": "w23-hjb-free-boundary-comfort-band",
+        "rank_order": 23,
+        "method": "Require extra evidence before reversing",
+        "category_id": "control_execution",
+        "category_label": "Optimal Control & Execution",
+        "formula_badge": "Δq_t = 0  while  ê_t ∈ [L_t, U_t],  H_rt = 2f + c_extra + κτ",
+        "card_refs": [
+          "xl",
+          "l",
+          "mood-hjb",
+          "market-mood"
+        ],
+        "code_ref": "controllers/base.py · controllers/rational_hjb.py · controllers/mood_trajectory_hjb.py",
+        "what_it_is": "The controller holds the existing position inside a no-trade band and places a new order once the forecast clears the switching cost.",
+        "measured_impact": "Removing the reversal margin lowered all four January accounts and cost 0.0084 BTC Sum4 in the controller study. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/CONTROLLERS_AND_DP_SIMPLIFICATION_STUDY.md)",
+        "why_it_helped": "Reversing a position pays another spread and another fee. A margin filters small sign changes."
+      },
+      {
+        "id": "w24-shadow-paper-fleet-ftl",
+        "rank_order": 24,
+        "method": "Choose an entry threshold with paper accounts",
+        "category_id": "control_execution",
+        "category_label": "Optimal Control & Execution",
+        "formula_badge": "E_j(t) = c_j(t) − q_j(t)/m_t,  Δ_caution ∈ {0.00, 0.25, 0.50, 0.75, 1.00} bp",
+        "card_refs": [
+          "xl",
+          "lowcharge"
+        ],
+        "code_ref": "autonomy/shadow.py · autonomy/scheduled.py · autonomy/arbiters.py",
+        "what_it_is": "The five simulated accounts share market inputs. Each keeps its own inventory and fees before the supervisor chooses a threshold.",
+        "measured_impact": "Tier XL gained 1.26 BTC Sum4 over Tier L across 26 dates. One date supplied 1.19 BTC, and the paired interval included zero. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/AUTODRIVE_METHODS_AND_METRICS_ANALYSIS.md)",
+        "why_it_helped": "Tracking five thresholds shows which one has recently earned the most after fees."
+      },
+      {
+        "id": "w25-dual-venue-bellman-qvi-dp",
+        "rank_order": 25,
+        "method": "Let liquidity refill on routine exits",
+        "category_id": "control_execution",
+        "category_label": "Optimal Control & Execution",
+        "formula_badge": "V_t(q) = max{ V_{t+1}(q),  max_{Δq}[ê_t − c|Δq| − ½η q'² + V_{t+1}(q')] }",
+        "card_refs": [
+          "mm96-de-dv",
+          "n6-dv",
+          "resattn-multi-dv",
+          "lob9-de4"
+        ],
+        "code_ref": "controllers/dp_bellman.py · dp/bellman_solvers.py",
+        "what_it_is": "The Bellman controller can split a routine exit across refill opportunities and switch to an urgent exit when the signal reverses.",
+        "measured_impact": "On 1 February 2023, the 1.05-second refill policy gained 0.0096 BTC Sum4 against a fixed three-second close. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/CONTROLLERS_AND_DP_SIMPLIFICATION_STUDY.md)",
+        "why_it_helped": "Spacing exit orders can give the book time to replenish before the next piece trades."
+      },
+      {
+        "id": "w26-supported-two-stage-recourse-rl",
+        "rank_order": 26,
+        "method": "Limit reinforcement learning on unfamiliar books",
+        "category_id": "control_execution",
+        "category_label": "Optimal Control & Execution",
+        "formula_badge": "Probe first. Reduce the adjustment outside the fitted support.",
+        "card_refs": [
+          "scpi",
+          "iql",
+          "rl-pillar"
+        ],
+        "code_ref": "controllers/scpi_rl.py · models/distributional_rl.py",
+        "what_it_is": "Both multi-day model families tested the same supported policy against its fallback-disabled control, including their trading costs.",
+        "measured_impact": "On 15 dates in 2024–25, the fallback gained 0.693 BTC Sum4 for the book-only model. The news-input model lost 0.173 BTC on the same comparison. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/RL_METHODS_RESEARCH_AND_INTEGRATION.md)",
+        "why_it_helped": "The controller falls back to its existing policy when the current book has little training support."
+      },
+      {
+        "id": "w27-four-phase-eod-wind-down",
+        "rank_order": 27,
+        "method": "Flatten both venues before the cutoff",
+        "category_id": "control_execution",
+        "category_label": "Optimal Control & Execution",
+        "formula_badge": "q(0) = (0,0),  q(23:50) = (0,0)  ⟹  R = Σ (Amt_i / Px_i)(Side_i − Fee)",
+        "card_refs": [
+          "xl",
+          "l",
+          "mm96-de-dv",
+          "n6-dv"
+        ],
+        "code_ref": "controllers/base.py · engine/session.py · researcher_test_solution.py",
+        "what_it_is": "The controller narrows its trading window near the close and liquidates any remaining position within the task deadline.",
+        "measured_impact": "The historical RL audit finished flat in all 2,704 sessions. Its largest difference from 50-digit decimal settlement was 1.66e−12 BTC. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/RL_METHODS_RESEARCH_AND_INTEGRATION.md)",
+        "why_it_helped": "Closing every position makes the final account balance reproducible directly from fills and fees."
+      },
+      {
+        "id": "w28-hotloop-vectorization-onnx-cpp20",
+        "rank_order": 28,
+        "method": "Batch the order-book scan",
+        "category_id": "control_execution",
+        "category_label": "Optimal Control & Execution",
+        "formula_badge": "Historical queue scan timing for 4,096 events, 24.70 → 1.92 ms",
+        "card_refs": [
+          "runtime",
+          "xl",
+          "router",
+          "s"
+        ],
+        "code_ref": "processors/ · selection/ · controllers/ · export/onnx_exporter.py · cpp/",
+        "what_it_is": "The linked benchmark identifies the measured revisions. The release audit checks the final strategy’s financial results separately.",
+        "measured_impact": "For 4,096 events, the original kernel benchmark measured 24.70 ms on the baseline and 1.92 ms on the proposal. The timing applies to that kernel and those revisions. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/RESEARCHER_TEST_TRUST_AND_SIMPLIFICATION_AUDIT.md)",
+        "why_it_helped": "Processing a block of queue events together reduces interpreter overhead in a frequently called calculation."
+      }
+    ],
+    "failed_methods": [
+      {
+        "id": "f01-zscore-mean-subtraction",
+        "rank_order": 1,
+        "method": "Subtract a training-day mean from every input",
+        "category_id": "math_symmetry",
+        "category_label": "Math & Symmetry",
+        "formula_badge": "(x_t − μ_train) / σ_train,  tanh(W x + b)",
+        "card_refs": [
+          "rung1",
+          "book-homog"
+        ],
+        "code_ref": "processors/kernels.py · models/layers.py (ablation)",
+        "what_it_is": "The scaling audit compares complete model families. It measures proportional response as input size changes.",
+        "measured_impact": "At ten times the input scale, the earlier reference models had 51–80% relative scaling error. The homogeneous models stayed below one part per million. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/OLIVIE_AI_FROM_ZERO_TEXTBOOK.md#L359-L371)",
+        "why_it_didnt_help": "Centering on one day’s imbalance can turn a balanced book into a directional signal on another day."
+      },
+      {
+        "id": "f02-demeaning-target-returns",
+        "rank_order": 2,
+        "method": "Cancel the spread when building price targets",
+        "category_id": "math_symmetry",
+        "category_label": "Math & Symmetry",
+        "formula_badge": "ỹ_t = y_t − ȳ_day   or   ½(p_buy − p_sell) on cols 0..47",
+        "card_refs": [
+          "ridge",
+          "book-homog"
+        ],
+        "code_ref": "processors/kernels.py · models/timeseries.py (ablation)",
+        "what_it_is": "Keep the shared cost term when deriving executable buy and sell edges. The check measures price consistency.",
+        "measured_impact": "The encoder audit requires zero excess predicted edge on an instant round trip. All 12 retained bundles met that condition. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/ENCODER_AND_DE_SIMPLIFICATION_AUDIT.md)",
+        "why_it_didnt_help": "Subtracting mirrored buy and sell targets removes the crossing cost paid in both directions."
+      },
+      {
+        "id": "f03-uniform-bar-resampling",
+        "rank_order": 3,
+        "method": "Replace jumps with smooth decay alone",
+        "category_id": "physics_de",
+        "category_label": "Physics & Differential Equations",
+        "formula_badge": "Jump term removed: W × change in book state = 0",
+        "card_refs": [
+          "kramers",
+          "telegraph",
+          "lob9-de4"
+        ],
+        "code_ref": "models/ssm_kan.py",
+        "what_it_is": "The H2b experiment changes the state update. It tests the jump term directly.",
+        "measured_impact": "Removing the jump term cut January held-block Sum4 by 0.94 BTC at one-second memory and by 1.12 BTC at three seconds. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/ENCODER_AND_DE_SIMPLIFICATION_AUDIT.md)",
+        "why_it_didnt_help": "Smoothing through an abrupt order-book change discards the size and direction of that event."
+      },
+      {
+        "id": "f04-unconstrained-deep-transformers-1day",
+        "rank_order": 4,
+        "method": "Fit a much larger outcome network on one day",
+        "category_id": "dl_multimodal",
+        "category_label": "Deep Learning & Multimodal News",
+        "formula_badge": "13,500 → 357,000 fitted weights",
+        "card_refs": [
+          "flow-pillar",
+          "stu1",
+          "probnet"
+        ],
+        "code_ref": "experiments/deep_research_v43/research/01_methods_and_dead_ends.md",
+        "what_it_is": "The development study compared networks of several sizes using the same one-day training setup.",
+        "measured_impact": "On the 18-date design comparison, the 13,500-weight network earned 21.24 BTC and the 357,000-weight network earned 15.27. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/experiments/deep_research_v43/research/01_methods_and_dead_ends.md)",
+        "why_it_didnt_help": "More weights can learn the peculiarities of that recording without improving the trades they select elsewhere."
+      },
+      {
+        "id": "f05-raw-768d-text-concatenation",
+        "rank_order": 5,
+        "method": "Flatten all headline features into one layer",
+        "category_id": "dl_multimodal",
+        "category_label": "Deep Learning & Multimodal News",
+        "formula_badge": "10 topic encoders → 1 dense input layer",
+        "card_refs": [
+          "n6-sv",
+          "n6-dv",
+          "mm96-de-dv"
+        ],
+        "code_ref": "docs/ENCODER_AND_DE_SIMPLIFICATION_AUDIT.md (H1e) · docs/NEWS_VALUE_DECISION_MEMO.md",
+        "what_it_is": "The H1e ablation replaces the grouped news encoder with one linear layer and reports both execution settings.",
+        "measured_impact": "On the January held blocks, the flat model lost 0.125 BTC Sum4 at one-second memory. At three-second memory it gained 0.384 BTC. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/ENCODER_AND_DE_SIMPLIFICATION_AUDIT.md)",
+        "why_it_didnt_help": "A single dense input loses some of the topic and timing structure that helps relate news to the book."
+      },
+      {
+        "id": "f06-article-published-at-timestamp-leak",
+        "rank_order": 6,
+        "method": "Use a headline before it arrives",
+        "category_id": "dl_multimodal",
+        "category_label": "Deep Learning & Multimodal News",
+        "formula_badge": "t_join = published_at  (< receipt_utc)  or  macro_month = '2023-01'",
+        "card_refs": [
+          "n6-sv",
+          "mm96-de-dv",
+          "rung5"
+        ],
+        "code_ref": "processors/multimodal_sync.py · docs/NEWS_SYNC_AND_RESEARCHER_TASK_HONESTY_AUDIT.md",
+        "what_it_is": "Join news and macro features by the time the value became available to the strategy.",
+        "measured_impact": "The feed tests reject a receipt placed before its allowed publication delay. They also check the effect of placing an event exactly at the cutoff. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/tests/test_news_sync_and_task_honesty.py)",
+        "why_it_didnt_help": "A publication timestamp can precede the recording system’s first opportunity to act on the headline."
+      },
+      {
+        "id": "f07-naive-unclustered-checkpoint-averaging",
+        "rank_order": 7,
+        "method": "Pick the model with the best training profit",
+        "category_id": "online_ensembles",
+        "category_label": "Online Learning & Ensembles",
+        "formula_badge": "Selected model = highest training-block profit",
+        "card_refs": [
+          "selector-static",
+          "selector-online",
+          "v43a"
+        ],
+        "code_ref": "experiments/adaptive_method_selection/RESULTS.md · selection/selector.py",
+        "what_it_is": "The comparable runs had the same execution settings, development dates and candidate pool.",
+        "measured_impact": "With 20 candidates and seven development pairs, the training winner earned 3.55 BTC Sum4 and the regularized static selector earned 10.85. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/experiments/adaptive_method_selection/RESULTS.md)",
+        "why_it_didnt_help": "Selecting one winner rewards the model that happened to fit the largest training moves."
+      },
+      {
+        "id": "f08-unconstrained-offline-q-learning",
+        "rank_order": 8,
+        "method": "Let an online actor change every execution decision",
+        "category_id": "control_execution",
+        "category_label": "Optimal Control & Execution",
+        "formula_badge": "Learned actor and frozen actor, same controller and recordings",
+        "card_refs": [
+          "scpi",
+          "iql",
+          "rl-pillar"
+        ],
+        "code_ref": "experiments/online_execution_rl/",
+        "what_it_is": "The study locks the chosen actor before its monthly replay and records fees and gross cash separately.",
+        "measured_impact": "Across 26 monthly dates, the selected actor earned 14.96 BTC in Base versus 15.15 for its frozen control. It trailed in all four scenarios. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/experiments/online_execution_rl/RESULTS.md)",
+        "why_it_didnt_help": "A learned policy saved fees by trading less and surrendered enough gross profit to outweigh the savings."
+      },
+      {
+        "id": "f09-zero-band-sign-flipping-execution",
+        "rank_order": 9,
+        "method": "Reverse as soon as the forecast changes sign",
+        "category_id": "control_execution",
+        "category_label": "Optimal Control & Execution",
+        "formula_badge": "Extra reversal margin = 0",
+        "card_refs": [
+          "xl",
+          "l",
+          "mm96-de-dv"
+        ],
+        "code_ref": "controllers/rational_hjb.py",
+        "what_it_is": "The ablation sets the extra reversal margin to zero and keeps the rest of the controller configuration.",
+        "measured_impact": "Removing reversal hysteresis cost 0.0046 BTC in the January 50 ms account and 0.0048 BTC in February under the same delay. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/CONTROLLERS_AND_DP_SIMPLIFICATION_STUDY.md)",
+        "why_it_didnt_help": "Weak signals can trigger repeated reversals whose expected gains are smaller than their trading costs."
+      },
+      {
+        "id": "f10-unmatured-sub31s-online-recalibration",
+        "rank_order": 10,
+        "method": "Update a forecast before its outcome is visible",
+        "category_id": "ml_trees_cal",
+        "category_label": "ML, Trees & Calibration",
+        "formula_badge": "t_update < t_i + Δ_wire + 30 s  (or BookClock.known_at ignored)",
+        "card_refs": [
+          "l",
+          "xl",
+          "selector-online"
+        ],
+        "code_ref": "autonomy/clock.py · selection/monotone.py · researcher_test_solution.py",
+        "what_it_is": "Use the later of the minimum delay and the required quote’s actual receipt time.",
+        "measured_impact": "In the delayed-feed test, the 120-second observation arrives about 60 seconds late. The update waits for its receipt. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/tests/test_autonomy_causality.py#L42-L53)",
+        "why_it_didnt_help": "A late quote can make a 30-second outcome unknowable even after 30 seconds have passed."
+      },
+      {
+        "id": "f11-equal-vote-normalized-pava-t2",
+        "rank_order": 11,
+        "method": "Give quiet and busy periods equal weight at high fees",
+        "category_id": "ml_trees_cal",
+        "category_label": "ML, Trees & Calibration",
+        "formula_badge": "w_i ≡ 1 (1 vote per burst / $25k const)  or  norm(w_seen) = 0.50",
+        "card_refs": [
+          "t2",
+          "l",
+          "xl"
+        ],
+        "code_ref": "selection/monotone.py · experiments/deep_research_v43/research/02_calibration_and_ensemble.md",
+        "what_it_is": "The high-fee subtotal adds two accounts, one at ordinary delay and one at 50 ms delay.",
+        "measured_impact": "Across 26 dates, the T2 variant’s high-fee subtotal fell from XL’s 5.89 to 1.35 BTC. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/AUTODRIVE_METHODS_AND_METRICS_ANALYSIS.md)",
+        "why_it_didnt_help": "Normalizing each period reduced the influence of trading bursts with moves large enough to cover the higher fees."
+      },
+      {
+        "id": "f12-aggressive-first-order-hedge-irls",
+        "rank_order": 12,
+        "method": "Add another robust blend to XL",
+        "category_id": "online_ensembles",
+        "category_label": "Online Learning & Ensembles",
+        "formula_badge": "V43-A = Huber-weighted forecast + XL controller + capped participation adjustment",
+        "card_refs": [
+          "v43a",
+          "selector-online",
+          "xl"
+        ],
+        "code_ref": "selection/xl_compat.py · autonomy/arbiters.py · experiments/deep_research_v43/",
+        "what_it_is": "The Huber-fitted blend improved its high-fee subtotal but lost ground when market participation was capped.",
+        "measured_impact": "V43-A earned 21.63 BTC Sum4 versus XL’s 21.67 over 26 dates. Their paired 90% interval ranged from −2.80 to +2.50 BTC. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/AUTODRIVE_METHODS_AND_METRICS_ANALYSIS.md)",
+        "why_it_didnt_help": "The extra fitted blend changed which opportunities the strategy took, with little overall gain."
+      },
+      {
+        "id": "f13-overparameterized-1day-meta-gating",
+        "rank_order": 13,
+        "method": "Gate every trade on high confidence",
+        "category_id": "dl_multimodal",
+        "category_label": "Deep Learning & Multimodal News",
+        "formula_badge": "Trade only if the estimated probability clears the 84% cutoff",
+        "card_refs": [
+          "probnet",
+          "probgate",
+          "v43p"
+        ],
+        "code_ref": "probabilistic/",
+        "what_it_is": "The study evaluates a fixed entry filter and a learned probabilistic replacement against the same Tier L reference.",
+        "measured_impact": "Across 26 dates, the 84% confidence gate earned 13.89 BTC Sum4 and the fitted probability model earned 9.45. Tier L earned 20.41. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/AUTODRIVE_METHODS_AND_METRICS_ANALYSIS.md)",
+        "why_it_didnt_help": "A fixed confidence threshold can reject small opportunities that still pay their trading costs."
+      },
+      {
+        "id": "f14-flat-clipped-tails-online-rls",
+        "rank_order": 14,
+        "method": "Clip large forecasts or rapidly refit their weights",
+        "category_id": "ml_trees_cal",
+        "category_label": "ML, Trees & Calibration",
+        "formula_badge": "clip(f, ±q_{0.99})  &  θ_t = RLS_{≥31s}(x_t, r_t) (#fam03q)",
+        "card_refs": [
+          "fam03q",
+          "probnet",
+          "selector-online"
+        ],
+        "code_ref": "probabilistic/ · experiments/adaptive_method_selection/RESULTS.md",
+        "what_it_is": "These alternatives target large forecasts differently. The quantified experiment concerns the calibration tail.",
+        "measured_impact": "On January held blocks the flat-tail calibration earned 4.16 BTC Sum4 and the tail-preserving selector earned 5.73. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/experiments/adaptive_method_selection/RESULTS.md)",
+        "why_it_didnt_help": "Clipping hides the difference between a strong and a very strong signal. Nearby returns can repeat one shock during refitting."
+      },
+      {
+        "id": "f15-random-iid-kfold-overlapping-labels",
+        "rank_order": 15,
+        "method": "Randomly split neighboring training examples",
+        "category_id": "ml_trees_cal",
+        "category_label": "ML, Trees & Calibration",
+        "formula_badge": "KFold(shuffle=True)  on  r_{t → t+30s}  (embargo = 0 s)",
+        "card_refs": [
+          "tree",
+          "ridge",
+          "selector-static"
+        ],
+        "code_ref": "selection/splits.py · data/splits.py",
+        "what_it_is": "Use contiguous held blocks and remove neighboring training samples whose windows touch the held block.",
+        "measured_impact": "The standard time splitter enforces a 450-second gap, covering up to 300 seconds of outcome and 150 seconds of feature history. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/src/trading_olivie/selection/splits.py#L10-L26)",
+        "why_it_didnt_help": "Training and validation can then share a feature window or the future move that defines the target."
+      },
+      {
+        "id": "f16-passive-orders-or-impatient-close",
+        "rank_order": 16,
+        "method": "Close on a rigid timer",
+        "category_id": "control_execution",
+        "category_label": "Optimal Control & Execution",
+        "formula_badge": "Routine refill interval: 1.05 seconds or a fixed 3 seconds",
+        "card_refs": [
+          "mm96-de-dv",
+          "scpi",
+          "flow-pillar"
+        ],
+        "code_ref": "controllers/dp_bellman.py",
+        "what_it_is": "The matched B2 experiment changes only the routine exit policy. Both versions settle all orders under the same clock.",
+        "measured_impact": "A fixed three-second close lost 0.000585 BTC in January at 50 ms delay and 0.009582 BTC Sum4 in February. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/CONTROLLERS_AND_DP_SIMPLIFICATION_STUDY.md)",
+        "why_it_didnt_help": "A fixed exit can sweep several price levels before depleted liquidity has returned."
+      },
+      {
+        "id": "f17-negative-caution-impatience-lowering",
+        "rank_order": 17,
+        "method": "Lower the entry threshold after quiet trading",
+        "category_id": "control_execution",
+        "category_label": "Optimal Control & Execution",
+        "formula_badge": "Entry threshold change = −0.60 basis points",
+        "card_refs": [
+          "xl",
+          "l",
+          "lowcharge"
+        ],
+        "code_ref": "experiments/deep_research_v43/research/01_methods_and_dead_ends.md (v40 A20–A49)",
+        "what_it_is": "Thresholds control the gap between forecast value and trading costs. Relaxing the gap increases turnover.",
+        "measured_impact": "The −0.60-basis-point threshold experiment lost 2.25 BTC across the 26-date comparison while reaching about 97% of venue volume. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/experiments/deep_research_v43/research/01_methods_and_dead_ends.md)",
+        "why_it_didnt_help": "Time spent flat supplies no evidence that the next opportunity will cover its fees."
+      },
+      {
+        "id": "f18-unregularized-covariance-inversion",
+        "rank_order": 18,
+        "method": "Expand the covariance update algebraically",
+        "category_id": "math_symmetry",
+        "category_label": "Math & Symmetry",
+        "formula_badge": "Joseph update: P⁺ = (I − KH)P⁻(I − KH)ᵀ + KRKᵀ",
+        "card_refs": [
+          "ridge",
+          "equal10",
+          "scpi"
+        ],
+        "code_ref": "models/distributional_rl.py",
+        "what_it_is": "The same model and observations were evaluated with the two floating-point expressions.",
+        "measured_impact": "In the five-hour stale-quote case, the expanded update returned zero variance. The factored calculation returned 0.025. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/tests/test_rl_methods.py#L185-L199)",
+        "why_it_didnt_help": "After a long pause, subtracting nearly equal large terms can erase the filter’s remaining uncertainty."
+      },
+      {
+        "id": "f19-second-order-student-calibration-leak",
+        "rank_order": 19,
+        "method": "Use a student’s training predictions to calibrate it",
+        "category_id": "ml_trees_cal",
+        "category_label": "ML, Trees & Calibration",
+        "formula_badge": "Teacher prediction → student fit → calibration",
+        "card_refs": [
+          "stu1",
+          "stu4",
+          "fusion"
+        ],
+        "code_ref": "experiments/deep_research_v43/research/01_methods_and_dead_ends.md",
+        "what_it_is": "Fit the student from held-block teacher predictions and preserve the independently fitted teacher calibration.",
+        "measured_impact": "On 30 January 2023, this two-stage reuse inflated the apparent student result to 8.24 BTC against the 4.91 BTC reference. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/experiments/deep_research_v43/research/01_methods_and_dead_ends.md)",
+        "why_it_didnt_help": "The calibrator can indirectly reuse information from the examples it is supposed to evaluate."
+      },
+      {
+        "id": "f20-frozen-coarse-grid-on-micro-grid",
+        "rank_order": 20,
+        "method": "Reuse a fixed-depth model after the price grid changes",
+        "category_id": "physics_de",
+        "category_label": "Physics & Differential Equations",
+        "formula_badge": "10 rungs × $0.50/$23k (2.2 bp)  →  10 rungs × $0.10/$95k (0.1 bp)",
+        "card_refs": [
+          "xl",
+          "l",
+          "book-homog"
+        ],
+        "code_ref": "autonomy/domain.py · docs/AUTODRIVE_METHODS_AND_METRICS_ANALYSIS.md (§4)",
+        "what_it_is": "The model was fitted on 30 January 2023. The later fine-grid comparison helps explain where that fit transferred poorly.",
+        "measured_impact": "On nine later 2025 fine-grid recordings, frozen XL lost 1.14 BTC Sum4 and six dates finished negative. [Evidence](https://github.com/daniil-777/tradingOlivie/blob/05ea63a8408539c68709392bfcfbf0ef3c12383b/docs/AUTODRIVE_METHODS_AND_METRICS_ANALYSIS.md)",
+        "why_it_didnt_help": "Ten price levels cover a much narrower part of the book after tick sizes shrink and the asset price rises."
+      }
+    ]
+  },
   "top10_showcase": {
     "section_title": "Top 10 Flagship Methods & Scenario Decision Matrix",
     "section_subtitle": "Scope-separated rankings across Track A (fitted on `2023-01-30` alone, 1-day task-eligible) and Track B (multi-day pre-cutoff $\\le$ `2023-01-30`), with recorded multi-scenario benchmarks, plain-words intuition, and honest failure boundaries.",
@@ -7016,3 +8762,4 @@ globalThis.OLIVIE_METHODS_BOOK_DATA = {
     "markdown": "# Part IV — Capstone Synthesis: The Autonomous-Driving Ladder, Scientific Negative Controls, Studio `auto_best` Router & Minimal Reference Implementation\n\n> **Unifying Cards 1–50 into One Coherent Engineering System** · From `30 KB` linear dot products (`Tier S`) to `42 MB` causal-isotonic supervised autonomy (`Tier XL`), pre-registered negative-control firewalls, deterministic Halton Quasi-Monte Carlo routing (`auto_best`), and a self-contained runnable reference engine.\n\n![Capstone Architecture Map: Autonomous-Driving Ladder, auto_best Router & Negative Controls](./static/book_cards/autodrive-capstone-map.svg)\n\n---\n\n## IV.1 — The Complete Autonomous-Driving Architecture & Compression Ladder\n\nAcross Parts I, II, and III, we studied fifty distinct mathematical models—ranging from closed-form volatility-deflated ridge regression and sign-antisymmetric decision trees to partial-differential-equation solvers, liquid state-space models, homogeneous SwiGLU networks, online simplex experts, and runtime paper-account supervisors. Viewed one card at a time, fifty methods can look like a crowded museum. Viewed along **two orthogonal axes**—**runtime compute budget** and **causal adaptation depth**—the entire `tradingOlivie` library snaps into a single engineering ladder modeled after an autonomous-driving stack:\n\n1. **Perception (`Equal10` / Distilled Students)**: Ten structurally diverse model families inspect the live two-sided waiting line of buy and sell price offers (the limit order book) and emit sign-odd directional forecasts `f(-x) = -f(x)` in dimensionless local volatility units.\n2. **Causal Traction Calibration (`MOC`, `selection/monotone.py`)**: A `BookClock`-gated 25-bin Pool Adjacent Violators (`PAVA`) S-curve refreshes every `10 s` using only historical in-day observations whose wire transit delay plus `30 s` evaluation window (`>= 31 s`) has physically elapsed, blending `50%` fit-day prior mass with `50%` matured today outcomes.\n3. **Runtime Safety Supervision (`5-Copy Paper FTL`, `autonomy/shadow.py`)**: Five parallel virtual controllers per fee tier test caution shifts `{0.00, +0.25, +0.50, +0.75, +1.00}` basis points (`1 bp = 10^-4 = 0.01%` of midpoint price), defaulting to `+0.50 bp` during the 2-hour opening warmup and handing live control every 30 minutes to whichever virtual copy has accumulated the highest causally settled paper BTC equity `E_j = c_j - q_j / m(t)`.\n4. **Impulse Comfort-Band Control (`RationalHJBController`, `controllers/rational_hjb.py`)**: Holds current dollar inventory `q in [-$1M, +$1M]` inside a fee-widened deadzone band so noisy sub-hurdle fluctuations incur zero transaction tolls, and enforces a deterministic linear flatten-to-zero schedule over the final 10 minutes of the UTC day.\n\n### Side-by-Side Architecture Ladder (Fitted on `2023-01-30` Alone; Read Once on `L26`)\n\n| Tier / Router | Card | Bundle Size | CPU Latency | Neural Nets | Online Calibration & Supervision | `L26 1 s Sum4` | `L26 3 s Sum4` | High-Fee `HF2` | `Cap25 Base` (`25%` Vol Cap) | Uncapped Vol Share |\n|---|---:|---:|---:|---:|---|---:|---:|---:|---:|---:|\n| **Label-Trained Ridge** *(baseline)* | — | `30 KB` | `0.02 ms` | `0` | Frozen fit-day line only | `+3.58 BTC` | — | — | — | — |\n| **Autodrive Tier S** (`s`) | [38](part3_autodrive_and_selectors.md#s) | `30 KB` | `0.02 ms` | `0` | Distilled from `Equal10` OOF; frozen line | `+7.3430 BTC` | `+6.3526 BTC` | `+0.1612 BTC` | `+2.6914 BTC` | `32.6%` |\n| **Autodrive Tier M** (`m`) | [37](part3_autodrive_and_selectors.md#m) | `2.2 MB` | `0.67 ms` | `0` | Distilled Ridge + 6-Bag Z2 Trees + Causal `MOC` | `+17.9903 BTC` | `+15.9667 BTC` | `+3.3181 BTC` | **`+3.9148 BTC`** | `43.6%` |\n| **Selector v2 Static** (`selector-static`) | [43](part3_autodrive_and_selectors.md#selector-static) | `~34 MB` | `2.05 ms` | `6–8` | Offline `MCS` + Paired-EB; frozen runtime | `+16.9571 BTC` | `+15.2654 BTC` | `+2.5169 BTC` | `+2.1961 BTC` | `48.4%` |\n| **9-Family Continuous Ref** | — | `40 MB` | `1.88 ms` | `8` | 9 smooth neural/PDE/linear families; frozen line | `+17.4664 BTC` | `+15.3201 BTC` | `+3.0638 BTC` | `+1.7149 BTC` | `48.5%` |\n| **Equal10** (`equal10`) | [34](part3_autodrive_and_selectors.md#equal10) | `42 MB` | `1.95 ms` | `8` | Adds 10th family (`tree_lin`); uniform `1/10` + frozen line | `+18.1077 BTC` | `+15.9410 BTC` | `+3.3177 BTC` | `+2.2169 BTC` | `48.2%` |\n| **Autodrive Tier L** (`l`) | [36](part3_autodrive_and_selectors.md#l) | `42 MB` | `2.07 ms` | `8` | `Equal10` + Causal 25-Bin `MOC` (`+0.50 bp`, no `FTL`) | `+20.4112 BTC` | `+17.8730 BTC` | `+4.6010 BTC` | `+2.1283 BTC` | `53.8%` |\n| **Selector v2 Online** (`selector-online`) | [42](part3_autodrive_and_selectors.md#selector-online) | `~34 MB` | `2.19 ms` | `6–8` | `MCS` + Paired-EB + Causal `BOAhedge` + Tail `MOC` | `+21.3376 BTC` | `+18.8993 BTC` | `+5.6177 BTC` | `+2.5145 BTC` | `55.2%` |\n| **Autodrive Tier XL** (`xl`, *Incumbent*) | [35](part3_autodrive_and_selectors.md#xl) | `42 MB` | `2.17 ms` | `8` | `Equal10` + Causal 25-Bin `MOC` + 5-Copy Paper `FTL` | **`+21.6724 BTC`** | **`+20.2434 BTC`** | `+5.8857 BTC` | `+2.7112 BTC` | `56.3%` |\n| **1-Student Distilled** (`stu1`, *Unpromoted*) | [40](part3_autodrive_and_selectors.md#stu1) | `1.4 MB` | `0.45 ms` | `1` | 6-fold Homog SwiGLU (`nXL`) + Teacher `MOC` firewall | `+22.6961 BTC` | — | **`+6.9564 BTC`** | — | `53.7%` |\n| **4-Student Distilled** (`stu4`, *Unpromoted*) | [41](part3_autodrive_and_selectors.md#stu4) | `2.6 MB` | `0.22 ms` | `4` | 4-scale Homog SwiGLU (`nM..nXL`) + Teacher `MOC` | `+23.2069 BTC` | — | `+6.2340 BTC` | — | `53.9%` |\n\n### The Additive Attribution Waterfall\n\nEvery step up the shipped ladder has an exact, auditable causal delta on `L26 1 s Sum4`:\n\n$$\n\\begin{aligned}\nS_{\\text{Label Ridge}} &= +3.58\\text{ BTC} \\\\\n&\\longrightarrow S_{\\text{Tier S}} = +7.34\\text{ BTC} \\quad (\\Delta = +3.76\\text{ BTC: Teacher OOF Distillation Denoising}) \\\\\n&\\longrightarrow S_{\\text{Tier M}} = +17.99\\text{ BTC} \\quad (\\Delta = +10.65\\text{ BTC: Compiled Z2 Linear-Leaf Trees + Causal MOC}) \\\\\nS_{\\text{9-Fam Smooth Ref}} &= +17.47\\text{ BTC} \\\\\n&\\longrightarrow S_{\\text{Equal10}} = +18.11\\text{ BTC} \\quad (\\Delta = +0.64\\text{ BTC: 10th Bounded Tree Family, Zero Mix Weights}) \\\\\n&\\longrightarrow S_{\\text{Tier L}} = +20.41\\text{ BTC} \\quad (\\Delta = -0.71\\text{ BTC Static Shape} + 3.01\\text{ BTC 10 s BookClock Refresh}) \\\\\n&\\longrightarrow S_{\\text{Tier XL}} = +21.67\\text{ BTC} \\quad (\\Delta = +1.26\\text{ BTC: 5-Copy Paper Equity FTL Supervisor}).\n\\end{aligned}\n$$\n\n### Statistical Power & The 2025 Fine-Tick Regime Boundary\n\nHonest model cards report confidence intervals and failure boundaries with the same prominence as point totals:\n\n- **26-Day Statistical Resolution**: Across the 26 held-out days of `L26`, daily portfolio outcomes fluctuate with market volatility. Under a Politis–Romano stationary bootstrap, `Tier XL`'s `+4.21 BTC` gain over the 9-family continuous reference carries a 90% confidence interval of `[-1.29 .. +9.49] BTC` (`level`—meaning 26 days of volatile daily totals cannot separate a ~0.16 BTC/day improvement from zero at strict two-sided significance without paired scenario consistency checks like `Selector v2 Online`'s `17/26` wins, `t = 2.83`, and **White Reality Check** `p = 0.0812`—a bootstrap multiple-testing p-value accounting for candidate search).\n- **Volume-Capped Inversion (`Cap25 Base`)**: When our 60-second order flow is capped at `<= 25%` of observed market volume, `Tier M` (`+3.9148 BTC`, `43.6%` uncapped share) beats `Tier XL` (`+2.7112 BTC`, `56.3%` uncapped share) by **+1.20 BTC** because `Tier M`'s sparser distilled signal naturally conserves 60-second participation quota for sharp dislocations without integral phase lag.\n- **The 2025 `$0.10`-Tick Blind Read (`-1.140 BTC`)**: Pre-`2024-08-01` (including the `2023-01-30` fit day at ~$23k BTC), BitMEX XBTUSD traded on **`$0.50` ticks** (`~0.22 bp`, creating thick tick-bound queues). On `2024-08-01`, the venue **narrowed** its minimum price step 5x (`$0.50 -> $0.10`), and across 9 blind 2025 days (~$95k BTC) 1 tick was `~0.01 bp`—roughly **20x finer in relative basis points**, fragmenting top-of-book depth across micro-levels! Read once on those 9 blind 2025 days, `Tier XL` scored `-1.140 BTC` Sum4: causal output calibration (`MOC`) and threshold supervision (`FTL`) can bend scalar output curves and raise caution hurdles, yet cannot re-learn raw input queue physics across a 20x finer relative price grid.\n\n---\n\n## IV.2 — Why Honest Negative Controls Matter: Eight Failure Archetypes\n\nIn most academic papers and commercial whitepapers, ideas that fail to beat the baseline disappear into the trash bin, leaving students with the false impression that every complex equation works on the first try—and condemning future engineers to repeat the exact same dead ends. Part III preserved **seven complete negative-control and honest-exit cards (`Cards 44–50`)** plus the **`v41` student-calibration firewall (`Cards 40–41`)**. Together, they form an engineering vaccination guide against the eight most seductive traps in sequential decision AI:\n\n| # | Failure Archetype | Card & Method | What Looked Smart on Paper | What Happened on `L26` (Read Once) | Root Mathematical Cause |\n|---:|---|---|---|---|---|\n| 1 | **Redundant Upstream Clamping & Lone-Dissenter Suppression** | [Card 44 (`v43a`)](part3_autodrive_and_selectors.md#v43a) | 3-step IRLS Huber M-estimator (`delta = 1.345`, 0 free params) clamps `±17,000 bp` holiday family spikes. | `+21.6272` vs `+21.6724 BTC XL` (`-0.05 BTC`, White RC `p = 1.0000` tie) -> **Honest Exit kept `XL`**. | Downstream 25-bin `MOC` *already* clamped extreme blend spikes, while row-wise MAD treated the lone bounded tree family (`1 vs 9` correlated smooth models) as an outlier! |\n| 2 | **Integral Windup Across Clustered Alpha Bursts** | [Card 45 (`v43p`)](part3_autodrive_and_selectors.md#v43p) | Lagrange dual shadow price `lambda_t` (`eta = 0.08 bp/s`) smoothly rations rolling 60 s participation below `20%`. | Uncapped diff `0.000000 BTC`, yet `Cap25 Base` dropped `+2.71 -> +1.49 BTC` (`-1.22 BTC`, `p = 0.0312`)! | High-alpha trades arrive in clustered 10 s bursts, not steady Poisson streams; `lambda_t` wound up mid-burst and lingered high, blocking follow-on breakout waves. |\n| 3 | **Overlapping-Horizon Overconfidence & Full-Inventory Masking** | [Card 46 (`fam03q`)](part3_autodrive_and_selectors.md#fam03q) | Information-form Bayesian online linear readout (`RLS`) updates every `10 s` on matured `>= 31 s` residuals. | Untempered v1 drifted (`+17.48 BTC`); `4.1x` overlap-tempered v2 hit `+20.76 BTC` (`+0.35` vs `L`, `p = 0.52` noise). | `19–34` burst rows share one 30 s shock (`4.1x` variance inflation) AND fire *after* position is already maxed at `±$1M`: `+16%` all-rows open-loop skill was `-6%` on first-entry rows! |\n| 4 | **Single-Day Collinear Stacking & Tail-Rank Scrambling** | [Card 47 (`probnet`)](part3_autodrive_and_selectors.md#probnet) | `2 x 32` SiLU MLP + `beta`-NLL + 5 non-crossing softplus quantiles + 4-cost BCE (`Brier skill +0.040`). | Collapsed from `+20.41` (`Tier L`) to `+9.45 BTC` (`ProbNet L/XL`: `-5.29` / `-0.65 BTC`)! | 1 day has only `~144` independent top-5% clusters to constrain 3,720 weights on `0.95`-correlated inputs, and `±8` MAD clipping crushed `15-MAD` breakouts (`+1.99` vs `+2.26 bp` top-5% return). |\n| 5 | **Pessimistic 1-Sigma LCB Over-Pruning in Repeated Play** | [Card 48 (`probgate`)](part3_autodrive_and_selectors.md#probgate) | Require `P(true bin edge > cost) >= 84.13%` using 30 s cluster + 6-segment drift standard errors (`SE_k`). | `Comb` rose `+0.71 BTC`, while `Base` plunged `-4.10 BTC` and `L26 Sum4` lost `-6.52 BTC` (`+13.89 BTC`). | `Phi^-1(0.8413) = 1.0` subtracts `1.0 * SE_k` from every trade; for a bounded-stake repeat player (`~10^5` bets), risk-neutral optimum is `p* = 50%` (`z = 0`). |\n| 6 | **Two-Day Validation Mirages & Activity-Weight Stripping** | [Card 49 (`t2`)](part3_autodrive_and_selectors.md#t2) | Deduplicate contiguous 30 s bursts into 1 equal vote (`T2`) on high-fee calibration maps. | Beat `XL` by `+1.03 BTC` on 2 days (`02-01: +2.97 BTC`), then lost `-4.54 BTC` on `L26` (`HF2: +5.89 -> +1.35 BTC`)! | Clearing a `3.65 bp` hurdle physically requires high-volume bursts; collapsing each burst to 1 vote let quiet false alarms pull calibrated upper bins below `3.65 bp`. |\n| 7 | **Scope Crossing & Calibration/Controller Geometry Clash** | [Card 50 (`fusion`)](part3_autodrive_and_selectors.md#fusion) | Convex blend `(1 - alpha) e_1d + alpha e_md` of 1-day `Equal10` (`+21.67`) and multi-day `M0` (`+25.06`). | Ineligible for 1-day track AND scored `+19.34 BTC`—trailing **both** parents (`-5.72` vs `M0`, `-2.33` vs `XL`)! | Closed-loop fee utility is non-convex: 1-day `MOC`'s flat upper clamp chopped `M0`'s tail while impatient HJB exits churned `M0`'s `-0.88 bp` Bellman QVI hold band. |\n| 8 | **Second-Order Cross-Fitting Calibration Leakage** | [Cards 40–41 (`stu*`)](part3_autodrive_and_selectors.md#stu1) | Re-fit student calibration slope on 6-fold cross-fitted student predictions (`stu:`) of teacher OOF targets. | Inflated fit-day score by `+8.24 BTC` via 20–30% over-steep slopes before `tstu:` firewall caught it! | Teacher fold `T_{(-k)}` trained on block `m`'s true labels, so student fold `S_{(-m)}` trained on `T_{(-k)}` indirectly saw block `m`! Reusing the teacher's calibrator (`tstu:`) severs the loop. |\n\n> [!IMPORTANT]\n> **The Golden Rule of Negative Controls in `tradingOlivie`:** Whenever an online filter, neural stacker, or confidence gate improves an *offline proxy metric* (row MSE, global Brier score, or a 2-day check), ask three questions before celebrating:\n> 1. *Does the improvement land on **actionable first-entry timestamps**, or inside already-maxed-out inventory bursts (`fam03q`)?*\n> 2. *Does it preserve **top-5% extreme-tail rank** and **burst-activity weighting** needed to clear `3.65 bp` high-fee hurdles (`probnet`, `t2`)?*\n> 3. *Did it clear a **pre-registered gate** with stationary-bootstrap uncertainty accounted for, or is keeping the simpler incumbent (`V43-A`, `V43-P`, `shadow_lowcharge`) the honest engineering call?*\n\n---\n\n## IV.3 — Inside the Studio `auto_best` Router (`CausalEmpiricalBayesModelSelector`)\n\nWhen a user opens a historical or live day in the interactive `tradingOlivie` Studio and selects **`auto_best`** (`src/trading_olivie/webapp/model_selector.py`), the system must decide—**strictly causally, in less than half a millisecond (`0.34 ms`), with identical behavior in Python and Browser JavaScript**—which of five shipped model engines should drive the session:\n\n- `autodrive_xl` (Card 35: full 10-family + causal `MOC` + 5-copy paper `FTL` supervisor),\n- `autodrive_l` (Card 36: 10-family + causal `MOC`, zero shadow-fleet overhead),\n- `selector_v2` (Card 42: `AdaptiveMethodSelector v2` Online `MCS` + `BOAhedge` + tail-slope `MOC`),\n- `homog_de` (Part II: compact degree-1 homogeneous differential-equation specialist),\n- `onnx_cpu_fast` (Card 38 / Part I: ultra-low-latency `30 KB` linear ONNX operator).\n\n### Four Flaws in Legacy Heuristic Routing That `auto_best` Eliminated\n\nEarlier prototype routers (`select_model`) suffered from four subtle flaws that `CausalEmpiricalBayesModelSelector` systematically repaired:\n\n1. **Full-Day End-of-Day Lookahead**: Legacy code computed realized volatility across the *entire* 24-hour file (`00:00–24:00 UTC`) before choosing which model to run at `00:00 UTC`! `auto_best` slices strictly the **opening `15%` causal prefix** (`K_end = clamp(floor(0.15 * N), min(N, 64), N)`, deterministically strided to at most `25,000` ticks), observing zero post-prefix prices.\n2. **Sample-Duration Non-Invariance (`sqrt(T_hr)` Bug)**: Comparing raw cumulative variance against a fixed threshold (`rv >= 81.2`) meant a 24-hour file looked `2.45x` \"more volatile\" than a 4-hour snippet of the exact same calm market! `auto_best` normalizes diffusive variation to **per-hour bipower volatility (`hourly_bipower_vol_bps`)**.\n3. **Single-Tick Glitch Breakdown**: One corrupt feed packet (`100 bp` bad print snapped back on the next tick) squared into a `10,000 bp^2` spike in ordinary realized variance, tricking legacy rules into emergency mode. `auto_best` runs a **2-pass neighbor median despike filter** followed by **Barndorff-Nielsen–Shephard bipower variation**.\n4. **Active-Flow `onnx_cpu_fast` Spread-Crossing Drag**: On active two-sided `$0.50`-tick sessions (`synthetic_active_day`, `0.431 bp` median spread), routing low-fee `Base` sessions to `onnx_cpu_fast` lost `-0.325 BTC` via excessive comfort-band crossings where `autodrive_l` earned `+0.426 BTC`. `auto_best` penalizes linear spread-crossing drag on tight spreads and reserves `onnx_cpu_fast` for genuine jump-dominated regimes or ultra-tight latency budgets.\n\n### Step-by-Step Mathematical Pipeline of `auto_best`\n\n#### Step 1: Causal 15% Prefix Slice & 2-Pass Neighbor Glitch Despike\n\nGiven $N$ total tape events, take prefix indices $0 \\le i < K_{\\text{end}} = \\operatorname{clip}(\\lfloor 0.15 N \\rfloor, \\min(N, 64), N)$ (subsampled by stride $s = \\lceil K_{\\text{end}} / 25{,}000 \\rceil$). Any isolated midpoint print $m_i$ that jumps away from *both* immediate neighbors $m_{i-1}, m_{i+1}$ in opposite signs by more than $6\\times$ local median absolute step is replaced over two passes by $\\frac{1}{2}(m_{i-1} + m_{i+1})$.\n\n#### Step 2: Six Scale-Free Microstructure Descriptors\n\nFrom the despiked opening prefix (spanning elapsed hours $\\Delta T_{\\text{hr}} > 0$), `auto_best` extracts six physically interpretable, scale-invariant coordinates $x \\in \\mathbb{R}^6$:\n\n| Coordinate $d$ | Descriptor Name | Formula / Physical Meaning (Plain Language) |\n|---:|---|---|\n| 1 | `median_spread_bps` | $\\operatorname{median}_i\\!\\left(10^4 \\cdot \\frac{a_i - b_i}{m_i}\\right)$: typical immediate gap between best sell ($a_i$) and best buy ($b_i$) offers in basis points. |\n| 2 | `tick_binding_ratio` | $\\frac{1}{K}\\sum_i \\mathbb{I}(a_i - b_i \\le 1.05\\,\\Delta_{\\text{tick}})$: fraction of time the offer gap is pinned at a single minimum price grid step. |\n| 3 | `hourly_bipower_vol_bps` | $\\sqrt{\\frac{\\pi}{2\\,\\Delta T_{\\text{hr}}}\\sum_{i=2}^{K} \\|r_i\\|\\,\\|r_{i-1}\\|}$: continuous diffusive volatility per hour (in `bp / sqrt(hr)`), where multiplying adjacent absolute returns cancels isolated 1-tick jumps! |\n| 4 | `jump_variation_share` | $\\operatorname{clip}\\!\\left(\\frac{\\text{RV} - \\text{BV}}{\\max(\\text{RV}, \\varepsilon)}, 0, 1\\right)$: fraction of total squared price movement (`RV = sum r_i^2`) driven by discontinuous price jumps rather than smooth diffusion. |\n| 5 | `ofi_persistence` | First-order lag-1 autocorrelation $\\hat{\\rho}_1(\\text{flow}_i) \\in [-1, 1]$ of net arrival-minus-cancellation queue flow imbalance. |\n| 6 | `dual_venue_complete` | Fraction $\\in [0, 1]$ of prefix events carrying synchronized secondary reference-venue quotes. |\n\n#### Step 3: Bounded `tanh` Standardization & `DomainGate` Novelty Shrinkage\n\nEach descriptor $x_d$ is standardized against reference center $\\mu_d$ and scale $s_d$ through a smooth saturating map so no extreme crisis day can blow up linear utility weights:\n\n$$\nz_d = 2.5\\,\\tanh\\!\\left(\\frac{x_d - \\mu_d}{2.5\\,s_d}\\right) \\in (-2.5, +2.5), \\qquad \\omega_{\\text{nov}}(z) = \\exp\\!\\left(-\\frac{1}{2}\\max\\!\\big(0, \\|z\\|_2 - \\tau_{\\text{dom}}\\big)^2\\right) \\in (0, 1].\n$$\n\nWhen the opening prefix looks familiar ($\\|z\\|_2 \\le \\tau_{\\text{dom}}$), $\\omega_{\\text{nov}} = 1$ trusts the regime-conditional tilts fully; on unprecedented out-of-domain microstructure ($\\|z\\|_2 \\gg \\tau_{\\text{dom}}$), $\\omega_{\\text{nov}} \\to 0$ shrinks every model's score smoothly back toward the safe global Empirical-Bayes prior!\n\n#### Step 4: Multi-Criteria Empirical-Bayes Utility & `B = 32` Antithetic Halton QMC Stability\n\nFor each candidate model $m \\in \\{\\text{XL}, \\text{L}, \\text{SelectorV2}, \\text{HomogDE}, \\text{ONNXFast}\\}$ under user-selected fee $c_{\\text{fee}}$, wire delay $\\Delta_{\\text{wire}}$, and CPU latency budget $L_{\\text{max}}$:\n\n$$\nU_m(z) = \\mu^{\\text{prior}}_m + \\omega_{\\text{nov}}(z)\\,\\langle \\beta_m, z \\rangle - \\lambda_{\\text{risk}}\\,\\sigma^{\\text{down}}_m(c_{\\text{fee}}, \\Delta_{\\text{wire}}) - \\lambda_{\\text{lat}}\\max\\!\\left(0, \\ln\\frac{\\text{lat}_m}{L_{\\text{max}}}\\right).\n$$\n\nInstead of picking $\\arg\\max_m U_m(z)$ blindly on a knife-edge boundary, `auto_best` evaluates **deterministic `B = 32` Quasi-Monte Carlo stability**: it generates 16 low-discrepancy 6-dimensional Halton points (bases `2, 3, 5, 7, 11, 13`), maps them through Peter Acklam's rational inverse-normal approximation $\\Phi^{-1}(u)$ to obtain perturbations $+\\varepsilon_b$ paired with antithetic $-\\varepsilon_b$ ($2 \\times 16 = 32$ zero-mean balanced draws, identical to 15 decimal places in Python and Browser JS without any random-seed drift!), and requires **both**:\n\n1. **QMC Win Stability**: candidate $m^*$ wins at least $65\\%$ of the 32 perturbed prefix evaluations ($\\ge 21 / 32$), AND\n2. **Hysteresis Utility Margin**: $U_{m^*}(z) - U_{m_{\\text{safe}}}(z) \\ge 0.030$.\n\nIf either check fails on a borderline morning, `auto_best` deterministically falls back to the safe prior (`autodrive_xl` under high fees/delay, or `autodrive_l` under tight low-fee latency budgets).\n\n---\n\n## IV.4 — Complete End-to-End Minimal Reference Implementation\n\nThe ~130-line Python + NumPy module below implements the **complete core loop of `Autodrive Tier XL` from scratch**—combining sign-odd multi-family perception, `BookClock` causal maturity gating (`>= 31 s`), supported-bin `PAVA` 25-bin monotone recalibration (`10 s` refresh, `50%` prior blend), the 5-copy paper-account `FollowTheLeader` runtime supervisor (`2 h` warmup on `+0.50 bp`, `30 min` re-selection on settled causal BTC equity `c - q / m`), comfort-band impulse control with mandatory final-10-minute linear flattening, and a built-in **12:00 UTC tape-truncation causality test**.\n\nEvery line is valid, runnable Python 3 + NumPy:\n\n```python\nfrom __future__ import annotations\nimport numpy as np\n\nSHIFTS_BP = (0.00, 0.25, 0.50, 0.75, 1.00)\n\ndef pava_supported(values: np.ndarray, weights: np.ndarray) -> np.ndarray:\n    \"\"\"Pool Adjacent Violators Algorithm (non-decreasing) on strictly positive weights.\"\"\"\n    pools: list[list[float]] = []  # [weighted_sum, weight_sum, bin_count]\n    for val, w in zip(values, weights):\n        pools.append([float(val * w), float(w), 1])\n        while len(pools) >= 2:\n            s0, w0, c0 = pools[-2]\n            s1, w1, c1 = pools[-1]\n            if (s0 / w0) <= (s1 / w1):\n                break\n            pools[-2] = [s0 + s1, w0 + w1, c0 + c1]\n            pools.pop()\n    out = np.empty(len(values), dtype=np.float64)\n    pos = 0\n    for s_val, w_val, count in pools:\n        out[pos : pos + int(count)] = s_val / w_val\n        pos += int(count)\n    return out\n\ndef odd_diverse_perception(\n    x_state: np.ndarray, linear_bank: np.ndarray, tree_thresh: np.ndarray, tree_leaf: np.ndarray\n) -> np.ndarray:\n    \"\"\"Minimal Equal10-style odd perception: 9 smooth linear/tanh channels + 1 odd tree channel.\"\"\"\n    rms = np.sqrt(np.mean(x_state * x_state, axis=-1, keepdims=True) + 1e-6)\n    u = x_state / rms\n    # 9 smooth homogeneous channels + 1 bounded piecewise-constant odd tree channel\n    smooth_9 = rms * np.tanh(u @ linear_bank)  # [N, 9]\n    pos_leaf = np.sum(np.where(x_state[:, :len(tree_thresh)] > tree_thresh, tree_leaf, -tree_leaf), axis=-1, keepdims=True)\n    all_10 = np.concatenate([smooth_9, pos_leaf], axis=-1)\n    # Exact float64 uniform 1/10 average -> float32\n    return np.mean(all_10.astype(np.float64), axis=-1).astype(np.float32)\n\ndef step_comfort_band_controller(\n    curr_usd: float,\n    edge_bp: float,\n    fee_bp: float,\n    rem_day_s: float,\n    shift_bp: float = 0.0,\n    max_usd: float = 1_000_000.0,\n) -> float:\n    \"\"\"Sign-symmetric scheduled HJB comfort-band controller with final 600s flatten-to-zero.\"\"\"\n    if rem_day_s <= 0.0:\n        return 0.0\n    cap = max_usd * min(1.0, rem_day_s / 600.0)\n    # shift_bp widens the positive entry hurdle symmetrically (0.0 signal -> 0.0 position!)\n    entry_hurdle = fee_bp + 0.35 + shift_bp\n    exit_hurdle = -0.15\n    target = curr_usd\n    if edge_bp > entry_hurdle:\n        target = cap\n    elif edge_bp < -entry_hurdle:\n        target = -cap\n    elif (curr_usd > 0.0 and edge_bp < exit_hurdle) or (curr_usd < 0.0 and edge_bp > -exit_hurdle):\n        target = 0.0\n    return float(np.clip(target, -cap, cap))\n\nclass MinimalAutodriveXL:\n    \"\"\"Self-contained reference engine: Causal BookClock MOC + 5-Copy Paper FTL Supervisor.\"\"\"\n\n    def __init__(self, knots: np.ndarray, fit_y: np.ndarray, fit_w: np.ndarray, fee_bp: float = 0.50):\n        self.knots = np.asarray(knots, dtype=np.float64)\n        self.fit_y = np.asarray(fit_y, dtype=np.float64)\n        fw = np.asarray(fit_w, dtype=np.float64)\n        # Unnormalized USD-activity prior_w + supported-bin mask (selection/monotone.py:248-249)\n        self.prior_w = 0.50 * fw + 1e-4 * float(np.sum(fw))\n        self.known = np.flatnonzero(fw > 0.0)\n        self.seen_w = np.zeros_like(fw)\n        self.seen_wr = np.zeros_like(fw)\n        self.moc_y = self.fit_y.copy()\n        self.fee_bp = fee_bp\n        # Pending observations: (maturity_time_s, bin_idx, realized_return_bp, usd_weight)\n        self.maturity_queue: list[tuple[float, int, float, float]] = []\n        self.last_moc_refresh_s = -1e9\n        self.last_ftl_step_s = 7200.0\n        self.active_copy = 2  # +0.50 bp default during 7,200 s warmup\n        # 5 paper accounts: settled BTC cash c_j and USD inventory q_j\n        self.paper_cash_btc = np.zeros(5, dtype=np.float64)\n        self.paper_pos_usd = np.zeros(5, dtype=np.float64)\n        self.live_cash_btc = 0.0\n        self.live_pos_usd = 0.0\n\n    def _refresh_causal_moc(self, now_s: float) -> None:\n        if now_s - self.last_moc_refresh_s < 10.0:\n            return\n        waiting: list[tuple[float, int, float, float]] = []\n        updated = False\n        for mat_s, b_idx, r_bp, w_obs in self.maturity_queue:\n            if mat_s <= now_s:\n                self.seen_w[b_idx] += w_obs\n                self.seen_wr[b_idx] += w_obs * r_bp\n                updated = True\n            else:\n                waiting.append((mat_s, b_idx, r_bp, w_obs))\n        self.maturity_queue = waiting\n        if updated:\n            vals = (self.prior_w * self.fit_y + self.seen_wr) / (self.prior_w + self.seen_w)\n            vals[self.known] = pava_supported(vals[self.known], (self.prior_w + self.seen_w)[self.known])\n            self.moc_y = vals\n        self.last_moc_refresh_s = now_s\n\n    def on_event(\n        self, now_s: float, day_end_s: float, mid_usd: float, raw_z: float, future_30s_ret_bp: float, wire_delay_s: float = 0.005\n    ) -> float:\n        # 1. BookClock causal MOC refresh (uses ONLY observations matured >= 31 s ago)\n        self._refresh_causal_moc(now_s)\n        cal_edge_bp = float(np.interp(raw_z, self.knots, self.moc_y))\n\n        # 2. 30-minute Follow-The-Leader paper supervisor handoff after 7,200 s warmup\n        if now_s >= self.last_ftl_step_s:\n            equity_btc = self.paper_cash_btc - self.paper_pos_usd / mid_usd\n            self.active_copy = int(np.argmax(equity_btc))\n            self.last_ftl_step_s += 1800.0\n\n        # 3. Step all 5 shadow copies + live active controller with flat-end schedule\n        # Inverse-contract convention (shadow.py): fill dq adds (dq / m) - fee_btc to cash c,\n        # and open USD contracts q mark to c - q / m (closing +q sells at m -> -q / m BTC).\n        rem_s = max(0.0, day_end_s - now_s)\n        for j, shift_bp in enumerate(SHIFTS_BP):\n            new_q = step_comfort_band_controller(\n                self.paper_pos_usd[j], cal_edge_bp, self.fee_bp, rem_s, shift_bp=shift_bp\n            )\n            dq = new_q - self.paper_pos_usd[j]\n            if dq != 0.0:\n                fee_btc = abs(dq) * (self.fee_bp * 1e-4) / mid_usd\n                self.paper_cash_btc[j] += (dq / mid_usd) - fee_btc\n                self.paper_pos_usd[j] = new_q\n\n        new_live_q = step_comfort_band_controller(\n            self.live_pos_usd, cal_edge_bp, self.fee_bp, rem_s, shift_bp=SHIFTS_BP[self.active_copy]\n        )\n        dq_live = new_live_q - self.live_pos_usd\n        if dq_live != 0.0:\n            self.live_cash_btc += (dq_live / mid_usd) - abs(dq_live) * (self.fee_bp * 1e-4) / mid_usd\n            self.live_pos_usd = new_live_q\n\n        # 4. Enqueue current event's outcome to unlock strictly at max(now + 31s, now + wire + 30s)\n        mat_s = max(now_s + 31.0, now_s + wire_delay_s + 30.0)\n        bin_idx = int(np.clip(np.searchsorted(self.knots, raw_z), 0, len(self.knots) - 1))\n        self.maturity_queue.append((mat_s, bin_idx, future_30s_ret_bp, 25_000.0))\n        return self.live_pos_usd\n\ndef run_truncation_causality_check() -> None:\n    \"\"\"Confirm odd zero-signal invariance and 0.0 pre-cut discrepancy at 12:00 UTC.\"\"\"\n    for s_bp in SHIFTS_BP:\n        assert step_comfort_band_controller(0.0, 0.0, 0.50, 3600.0, shift_bp=s_bp) == 0.0\n    rng = np.random.default_rng(42)\n    n_events = 2_400\n    times_s = np.linspace(0.0, 86_400.0, n_events)\n    x_feat = rng.standard_normal((n_events, 16))\n    w_lin = rng.standard_normal((16, 9)) * 0.35\n    t_th, t_lf = np.zeros(8), rng.uniform(0.1, 0.4, size=8)\n    z_scores = 1.8 * odd_diverse_perception(x_feat, w_lin, t_th, t_lf)\n    ret_30s_bp = 0.65 * z_scores + rng.standard_normal(n_events) * 4.0\n    mids = 30_000.0 * np.exp(np.cumsum(rng.standard_normal(n_events) * 1e-4))\n    knots = np.linspace(-3.0, 3.0, 25)\n    prior_y = 0.60 * knots\n    # Realistic fit-day USD bin weights with 2 unsupported outer extended knots (= 0.0)\n    prior_w = np.array([0.0] + [250_000.0] * 23 + [0.0])\n\n    full_eng = MinimalAutodriveXL(knots, prior_y, prior_w)\n    full_pos = [full_eng.on_event(float(t), 86_400.0, float(m), float(z), float(r))\n                for t, m, z, r in zip(times_s, mids, z_scores, ret_30s_bp)]\n\n    cut_mask = times_s <= 43_200.0  # Cut tape in half at 12:00 UTC\n    cut_eng = MinimalAutodriveXL(knots, prior_y, prior_w)\n    cut_pos = [cut_eng.on_event(float(t), 86_400.0, float(m), float(z), float(r))\n               for t, m, z, r in zip(times_s[cut_mask], mids[cut_mask], z_scores[cut_mask], ret_30s_bp[cut_mask])]\n\n    max_diff = float(np.max(np.abs(np.array(full_pos[:len(cut_pos)]) - np.array(cut_pos))))\n    assert max_diff == 0.0, f\"Causality violation: {max_diff}\"\n    assert full_pos[-1] == 0.0, f\"End-of-day position not flat: {full_pos[-1]}\"\n\nif __name__ == \"__main__\":\n    run_truncation_causality_check()\n```\n\n---\n\n## IV.5 — Capstone Student Mastery Q&A\n\n**Q1: Looking across all 50 Model Cards, why did architectural diversity (`Equal10`) + online scalar output calibration (`MOC`) + 1D threshold supervision (`FTL`) beat end-to-end deep meta-learning (`ProbNet`) and online multivariate RLS (`fam03q`)?**\n\n**A1:** Because **sample complexity must match the effective number of independent feedback episodes!** One 24-hour training day contains roughly `3,000` non-overlapping 30-second windows (`~144` in the top 5% tail), and one live morning contains only `240` non-overlapping 30-second windows. That sample budget is far too small to invert a `10 x 10` nearly collinear model covariance matrix (`ProbNet`, `fam03q` multivariate rotation), yet *plenty* large enough to estimate a **monotone 1D non-decreasing curve** (`MOC` via `PAVA`, whose metric entropy is low because monotonicity forbids oscillations) and select among **five 1D scalar threshold copies** (`FTL`)! Put your high parameter count inside domain-structured *perception* families (sign-odd PDEs, SSMs, homogeneous SwiGLU, bagged trees), average them uniformly (`1/10`), and keep online adaptation low-dimensional, monotone, and causally gated.\n\n**Q2: When deploying in the real world with limited CPU or strict market-share limits, which card should an engineer actually pick?**\n\n**A2:** Match the tier to the binding physical constraint:\n- **Full CPU (`~2.2 ms`) & tick-bound `$0.50` / recorded `$0.10` regime (`L26`), uncapped**: Pick **`Autodrive Tier XL` ([Card 35](part3_autodrive_and_selectors.md#xl))** (`+21.67 BTC` 1 s, `+20.24 BTC` 3 s) or **`AdaptiveMethodSelector v2 Online` ([Card 42](part3_autodrive_and_selectors.md#selector-online))** (`+21.34 BTC`, automated catalog selection).\n- **Sub-millisecond CPU without PyTorch (`0.67 ms`, `2.2 MB`) OR strict `<= 25%` market-volume cap**: Pick **`Autodrive Tier M` ([Card 37](part3_autodrive_and_selectors.md#m))** (`+17.99 BTC` uncapped, `#2` overall `+3.91 BTC` on `Cap25 Base`).\n- **Sub-millisecond uniform neural tensor runtime (`0.22–0.45 ms`)**: Study **`tstuXL` / `tstus4` ([Cards 40–41](part3_autodrive_and_selectors.md#stu1))** with the mandatory `tstu:` teacher-calibrator firewall.\n- **Hard `20 µs` / `30 KB` embedded or jump-dominated emergency fallback**: Pick **`Autodrive Tier S` ([Card 38](part3_autodrive_and_selectors.md#s))** (`+7.34 BTC` Base-oriented linear floor).\n- **Interactive multi-regime dispatch**: Let **`Studio auto_best`** inspect the opening `15%` causal prefix and route with `B = 32` Halton QMC stability.\n\n**Q3: Why does `run_truncation_causality_check()` in Section IV.4 cut the tape in half at 12:00 UTC—what bug class does a truncation test catch that unit tests miss?**\n\n**A3:** Truncation testing is the gold-standard black-box detector for **silent temporal lookahead**! Any accidental full-array `mean()`, `std()`, `quantile()`, forward-looking `searchsorted` timestamp alignment, end-of-day volatility normalization (like legacy `select_model`!), or premature calibration update (`mat_s < now_s + 30s`) changes at least one number in `00:00–12:00 UTC` when `12:00–24:00 UTC` rows are deleted. Requiring exact `0.0` pre-cut difference across arbitrary cut times enforces physical time causality end-to-end.\n\n**Q4: `FTL` ([Card 35](part3_autodrive_and_selectors.md#xl)), `lowcharge` ([Card 39](part3_autodrive_and_selectors.md#lowcharge)), `V43-P` ([Card 45](part3_autodrive_and_selectors.md#v43p)), and `probgate` ([Card 48](part3_autodrive_and_selectors.md#probgate)) all add a dynamic nonnegative penalty $+\\Delta_t$ to the HJB positive entry hurdle—what unifying principle determines when a dynamic hurdle helps vs starves closed-loop control?**\n\n**A4:** Compare the four controllers along three exact physical properties:\n1. **Zero Benign-Regime Bias ($\\Delta_t \\to 0$ when signals agree & fills earn profit)**: `FTL` freely selects copy `0` (`+0.00 bp`) on clean trending days, and `lowcharge` ($\\tfrac{1}{2}\\sigma_{\\text{fam}}(t)$, i.e., `0.50 * sigma_fam`) vanishes whenever the 10 perception families agree—whereas `probgate` ($\\widehat{\\text{SE}}_k(t)$, i.e., `+1.0 * SE_k`) imposes a permanent positive hurdle bias against the risk-neutral $z^* = 0$ ($p^* = 50\\%$) optimum across 100,000 repeated bounded-stake bets (`-6.52 BTC`).\n2. **Timescale Separation from Clustered Alpha Bursts**: Order-book opportunities arrive in intense `10–20 s` bursts. `lowcharge` acts *instantaneously* (`0 s` lag) and `FTL` adapts on slow `30-minute` macro-windows (`>> 20 s`), whereas `V43-P`'s integral shadow price $\\lambda_t$ integrates on the *exact same* `10–60 s` timescale as a burst—staying near `0` on low-value pre-burst ticks and peaking at `+3..4 bp` right in the middle of the high-alpha breakout (`-1.22 BTC` on `Cap25 Base`)!\n3. **Closed-Loop Feedback Alignment**: `FTL` scores candidate hurdles directly on **causally settled, fee-netted paper BTC equity** (which weights actionable first-entry decisions by their true inventory-capped impact), rather than open-loop variance or volume surrogates."
   }
 };
+globalThis.OLIVIE_BOOK_DATA = globalThis.OLIVIE_METHODS_BOOK_DATA;

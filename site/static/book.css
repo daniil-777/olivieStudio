@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Olivie Methods Model Card Book v2.5.1
+   Olivie Methods Model Card Book v2.6.0
    Google Cloud Model Cards × Gemma Technical Report × Distill.pub Styling
    Zero External CDN Dependencies · Material Design 3 Light & Dark Themes
    Adaptive Text Size & UI Scale (70%..200%, shared with Olivie Studio)
@@ -1472,6 +1472,409 @@ code {
 
 .matrix-slug-chip:hover {
   background: var(--bg-blue-tonal-hover);
+}
+
+/* ==========================================================================
+   Chapter G0 — Google Cloud / Material Design 3 Master Playbook 2-Column Tables
+   ========================================================================== */
+
+.playbook-showcase-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin: 22px 0 24px;
+  min-width: 0;
+}
+
+.playbook-filter-bar {
+  background: var(--bg-tonal);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.playbook-filter-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.playbook-search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 18rem;
+  min-width: 0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  padding: 6px 12px;
+  color: var(--ink-muted);
+}
+
+.playbook-search-box:focus-within {
+  border-color: var(--accent-blue);
+  box-shadow: var(--focus-ring);
+}
+
+.playbook-keyword-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--ink-primary);
+  font-size: 0.88rem;
+  font-family: inherit;
+}
+
+.playbook-clear-btn {
+  border: none;
+  background: var(--bg-blue-tonal);
+  color: var(--accent-blue-ink);
+  border-radius: var(--radius-pill);
+  padding: 3px 10px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.playbook-filter-status {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+.playbook-cat-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.playbook-cat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.playbook-cat-pill:hover {
+  border-color: var(--accent-blue);
+  color: var(--ink-primary);
+}
+
+.playbook-cat-pill.is-active {
+  background: var(--accent-blue);
+  border-color: var(--accent-blue);
+  color: var(--btn-filled-ink);
+}
+
+.playbook-cat-pill.is-active .playbook-pill-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: var(--btn-filled-ink);
+}
+
+.playbook-pill-count {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-tonal);
+  color: var(--ink-muted);
+}
+
+.playbook-cat-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--accent-blue);
+}
+
+.playbook-cat-dot.is-cat-math_symmetry { background: #1a73e8; }
+.playbook-cat-dot.is-cat-physics_de { background: #9334e6; }
+.playbook-cat-dot.is-cat-dl_multimodal { background: #00897b; }
+.playbook-cat-dot.is-cat-ml_trees_cal { background: #e37400; }
+.playbook-cat-dot.is-cat-online_ensembles { background: #1e8e3e; }
+.playbook-cat-dot.is-cat-control_execution { background: #3f51b5; }
+
+.playbook-table-card {
+  scroll-margin-top: calc(var(--book-topbar-height, 60px) + 12px);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+}
+
+.playbook-table-card.is-worked-card {
+  border-top: 4px solid var(--pos-ink);
+}
+
+.playbook-table-card.is-failed-card {
+  border-top: 4px solid var(--neg-ink);
+}
+
+.playbook-table-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.playbook-table-header.is-worked {
+  background: var(--pos-bg);
+}
+
+.playbook-table-header.is-failed {
+  background: var(--neg-bg);
+}
+
+.playbook-table-title {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.3;
+  color: var(--ink-primary);
+}
+
+.playbook-count-badge {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.playbook-count-badge.is-worked {
+  background: var(--bg-surface);
+  color: var(--pos-ink);
+  border: 1px solid var(--pos-border);
+}
+
+.playbook-count-badge.is-failed {
+  background: var(--bg-surface);
+  color: var(--neg-ink);
+  border: 1px solid var(--neg-border);
+}
+
+.playbook-table-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.playbook-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 0.88rem;
+}
+
+.playbook-table thead th {
+  background: var(--bg-tonal);
+  color: var(--ink-secondary);
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-align: left;
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.playbook-table thead th:first-child {
+  width: 34%;
+}
+
+.playbook-table thead th:last-child {
+  width: 66%;
+}
+
+.playbook-table tbody td {
+  padding: 15px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.playbook-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.playbook-table tbody tr:hover {
+  background: var(--bg-tonal);
+}
+
+.playbook-method-name {
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink-primary);
+  margin-bottom: 7px;
+}
+
+.playbook-formula-wrap {
+  margin-bottom: 7px;
+}
+
+.playbook-formula-chip {
+  display: inline-block;
+  max-width: 100%;
+  padding: 3px 8px;
+  border-radius: var(--radius-xs);
+  background: var(--bg-tonal);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-primary);
+  overflow-wrap: anywhere;
+}
+
+.playbook-card-refs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 6px;
+}
+
+.playbook-code-ref {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  word-break: break-word;
+}
+
+.playbook-col-explanation {
+  text-align: left;
+}
+
+.playbook-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.playbook-evidence {
+  margin-top: 4px;
+}
+
+.playbook-evidence summary {
+  color: var(--accent-blue-ink);
+  cursor: pointer;
+  font-size: 0.82rem;
+  line-height: 1.8;
+  width: fit-content;
+}
+
+.playbook-evidence[open] > :not(summary) {
+  margin: 7px 0;
+}
+
+.playbook-exp-beat {
+  font-size: 0.87rem;
+  line-height: 1.5;
+  color: var(--ink-primary);
+}
+
+.playbook-impact-bar {
+  margin-top: 2px;
+  padding: 8px 11px;
+  border-radius: var(--radius-xs);
+  font-size: 0.82rem;
+  line-height: 1.44;
+  color: var(--ink-primary);
+}
+
+.playbook-impact-bar.is-worked {
+  background: var(--pos-bg);
+  border: 1px solid var(--pos-border);
+  border-left: 3.5px solid var(--pos-ink);
+}
+
+.playbook-impact-bar.is-failed {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  border-left: 3.5px solid var(--neg-ink);
+}
+
+.playbook-empty-msg {
+  margin: 0;
+  padding: 18px;
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 680px) {
+  .playbook-table,
+  .playbook-table tbody,
+  .playbook-table tr,
+  .playbook-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .playbook-table thead {
+    display: none;
+  }
+
+  .playbook-table tbody tr {
+    border-bottom: 2px solid var(--border-hairline);
+    padding: 12px 14px;
+  }
+
+  .playbook-table tbody td {
+    padding: 6px 0;
+    border-bottom: none;
+  }
+
+  .playbook-table tbody td.playbook-col-method {
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--border-subtle);
+    margin-bottom: 8px;
+  }
+}
+
+[data-text-scale-tier="xlarge"] .playbook-table,
+[data-text-scale-tier="xlarge"] .playbook-table tbody,
+[data-text-scale-tier="xlarge"] .playbook-table tr,
+[data-text-scale-tier="xlarge"] .playbook-table td {
+  display: block;
+  width: 100%;
+}
+
+[data-text-scale-tier="xlarge"] .playbook-table thead {
+  display: none;
+}
+
+[data-text-scale-tier="xlarge"] .playbook-table tbody tr {
+  border-bottom: 2px solid var(--border-hairline);
+  padding: 12px 14px;
+}
+
+[data-text-scale-tier="xlarge"] .playbook-table tbody td {
+  padding: 6px 0;
+  border-bottom: none;
 }
 
 .prose-body h1,

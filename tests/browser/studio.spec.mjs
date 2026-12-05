@@ -374,6 +374,49 @@ test('50 method cards, chapter deep links, search and diagrams', async ({ page }
   await expect(page.locator('#interactive-top10-showcase')).toBeAttached();
 });
 
+test('the General playbook filters both tables and links to the method cards', async ({ page }) => {
+  await page.goto('book.html#chapter-g0-master-playbook-tables');
+  const chapter = page.locator('#chapter-g0-master-playbook-tables');
+  await expect(chapter).toBeInViewport();
+  const worked = chapter.locator('#playbook-worked-tbody tr:visible');
+  const failed = chapter.locator('#playbook-failed-tbody tr:visible');
+  await expect(worked).toHaveCount(28);
+  await expect(failed).toHaveCount(20);
+
+  await chapter.getByRole('link', { name: 'What didn’t help', exact: true }).click();
+  const failedTitle = chapter.locator('#playbook-table-failed h3');
+  await expect(failedTitle).toBeInViewport();
+  await expect.poll(() => failedTitle.evaluate(heading =>
+    heading.getBoundingClientRect().top >= document.querySelector('.book-topbar').getBoundingClientRect().bottom)
+  ).toBe(true);
+  await chapter.getByRole('link', { name: 'What helped', exact: true }).click();
+  await expect(chapter.locator('#playbook-table-worked h3')).toBeInViewport();
+
+  await chapter.locator('[data-playbook-cat="math_symmetry"]').click();
+  await expect(worked).toHaveCount(4);
+  await expect(failed).toHaveCount(3);
+  await chapter.getByRole('searchbox', { name: 'Filter playbook methods by keyword' }).fill('no-such-method-zz');
+  await expect(worked).toHaveCount(0);
+  await expect(failed).toHaveCount(0);
+  await expect(chapter.locator('#playbook-worked-empty')).toBeVisible();
+  await expect(chapter.locator('#playbook-failed-empty')).toBeVisible();
+  await chapter.getByRole('button', { name: 'Clear', exact: true }).click();
+  await expect(worked).toHaveCount(28);
+  await expect(failed).toHaveCount(20);
+
+  const firstRow = worked.first();
+  const evidence = firstRow.locator('details');
+  await expect(firstRow).toContainText('Scaling by recent volatility');
+  await expect(evidence).not.toHaveAttribute('open', '');
+  await evidence.locator('summary').click();
+  await expect(evidence.getByRole('link', { name: 'Evidence' })).toHaveAttribute('href', /AUTODRIVE_METHODS_AND_METRICS_ANALYSIS/);
+  await expect(evidence).toContainText('5.09 to 8.71 BTC');
+  await firstRow.getByRole('link', { name: '#ridge', exact: true }).click();
+  await expect(page.locator('article#ridge')).toBeInViewport();
+  await page.goto('book.html#chapter-g5-simplified-math-and-trust');
+  await expect(page.locator('#chapter-g5-simplified-math-and-trust')).toBeInViewport();
+});
+
 test('the explorer labels missing and failed comparisons', async ({ page }) => {
   const incomplete = structuredClone(ledger);
   Object.assign(incomplete.summary, { cell_checks_passed: 0, cell_checks_total: 0, missing_reference_count: 1 });

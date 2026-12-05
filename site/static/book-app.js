@@ -1,5 +1,5 @@
 /**
- * Olivie Methods Model Card Book v2.5.1 — Interactive Reader, General Synthesis & Math Typesetter
+ * Olivie Methods Model Card Book v2.6.0 — Interactive Reader, General Synthesis & Math Typesetter
  * Zero external CDN dependencies · Offline & GitHub Pages safe · Shared M3 Theme & Text Scale
  */
 (() => {
@@ -305,6 +305,11 @@
     "partg": "part-g",
     "general-synthesis": "part-g",
     "general-chapters": "part-g",
+    "playbook": "chapter-g0-master-playbook-tables",
+    "master-playbook": "chapter-g0-master-playbook-tables",
+    "playbook-tables": "chapter-g0-master-playbook-tables",
+    "chapter-g0": "chapter-g0-master-playbook-tables",
+    "g0": "chapter-g0-master-playbook-tables",
     "what-worked": "chapter-g1-what-worked-math",
     "math-that-worked": "chapter-g1-what-worked-math",
     "chapter-g1": "chapter-g1-what-worked-math",
@@ -325,6 +330,11 @@
     "top-10-best-methods": "chapter-g4-top-10-methods",
     "chapter-g4": "chapter-g4-top-10-methods",
     "g4": "chapter-g4-top-10-methods",
+    "simplified-core": "chapter-g5-simplified-math-and-trust",
+    "simplified-math": "chapter-g5-simplified-math-and-trust",
+    "task-trust": "chapter-g5-simplified-math-and-trust",
+    "chapter-g5": "chapter-g5-simplified-math-and-trust",
+    "g5": "chapter-g5-simplified-math-and-trust",
     "part1": "part-1",
     "part2": "part-2",
     "part3": "part-3",
@@ -1134,12 +1144,15 @@
     if (
       h.includes("METHOD_MINI_ARCHITECTURES.md#") ||
       h.includes("OLIVIE_METHODS_MODEL_CARD_BOOK.md#") ||
-      /(?:part[0-4]|general_ch[1-4])_[A-Za-z0-9_]+\.md#/i.test(h)
+      /(?:part[0-4]|general_ch[1-5])_[A-Za-z0-9_]+\.md#/i.test(h)
     ) {
       return `#${resolveBookAnchorAlias(h.split("#")[1])}`;
     }
     if (/part0_foundations\.md$/i.test(h)) {
       return "#chapter-0-foundations";
+    }
+    if (/general_ch0_master_playbook_tables\.md$/i.test(h)) {
+      return "#chapter-g0-master-playbook-tables";
     }
     if (/general_ch1_math_that_worked\.md$/i.test(h)) {
       return "#chapter-g1-what-worked-math";
@@ -1152,6 +1165,9 @@
     }
     if (/general_ch4_top_10_best_methods\.md$/i.test(h)) {
       return "#chapter-g4-top-10-methods";
+    }
+    if (/general_ch5_simplified_math_and_task_trust\.md$/i.test(h)) {
+      return "#chapter-g5-simplified-math-and-trust";
     }
     if (/part1_families_1_to_3\.md$/i.test(h)) {
       return "#part-1";
@@ -1583,7 +1599,7 @@
     return terms.every((term) => haystack.includes(term));
   }
 
-  function buildGeneralChapterSearchHaystack(chapterObj, top10Showcase) {
+  function buildGeneralChapterSearchHaystack(chapterObj, top10Showcase, playbookTables) {
     if (!chapterObj) {
       return "";
     }
@@ -1600,6 +1616,25 @@
       chapterObj.markdown,
       ...(chapterObj.aliases || []),
     ];
+    if (chapterObj.id === "chapter-g0-master-playbook-tables" && playbookTables) {
+      for (const row of [
+        ...(playbookTables.worked_methods || []),
+        ...(playbookTables.failed_methods || []),
+      ]) {
+        chunks.push(
+          row.method,
+          row.category_label,
+          row.formula_badge,
+          row.code_ref,
+          row.what_it_is,
+          row.why_it_helped,
+          row.why_it_didnt_help,
+          row.better_alternative,
+          row.measured_impact,
+          ...(row.card_refs || [])
+        );
+      }
+    }
     if (chapterObj.id === "chapter-g4-top-10-methods" && top10Showcase) {
       chunks.push(top10Showcase.section_title, top10Showcase.section_subtitle);
       for (const item of top10Showcase.top10 || []) {
@@ -1633,12 +1668,12 @@
     return chapterObj._searchHaystack;
   }
 
-  function matchesGeneralChapterSearch(chapterObj, query, top10Showcase) {
+  function matchesGeneralChapterSearch(chapterObj, query, top10Showcase, playbookTables) {
     const q = String(query ?? "").trim().toLowerCase();
     if (!q) {
       return true;
     }
-    const haystack = buildGeneralChapterSearchHaystack(chapterObj, top10Showcase);
+    const haystack = buildGeneralChapterSearchHaystack(chapterObj, top10Showcase, playbookTables);
     const terms = q.split(/\s+/).filter(Boolean);
     return terms.every((term) => haystack.includes(term));
   }
@@ -1687,6 +1722,216 @@
       cleaned = cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
     }
     return cleaned;
+  }
+
+  function splitG0MarkdownForPlaybookShowcase(rawMd) {
+    const src = String(rawMd ?? "");
+    const mStaticTable = src.match(
+      /^(?:---\s*\n+)?##\s+(?:G0\.2\b|Master\s+Table\s+1\b|Table\s+1\b)/im
+    );
+    const mPipeTable = src.match(/^\|\s*Method\s*\|\s*Explanation\s*\|/im);
+    const cutIdx =
+      mStaticTable && typeof mStaticTable.index === "number"
+        ? mStaticTable.index
+        : mPipeTable && typeof mPipeTable.index === "number"
+          ? mPipeTable.index
+          : -1;
+    if (cutIdx !== -1) {
+      const introMd = src.slice(0, cutIdx).trimEnd();
+      const rest = src.slice(cutIdx);
+      const mQaTail = rest.match(/^(?:---\s*\n+)?#{2,3}\s+Check Your Understanding\b/im);
+      const tailMd =
+        mQaTail && typeof mQaTail.index === "number"
+          ? rest
+              .slice(mQaTail.index)
+              .replace(/^(?:---\s*\n+)+/, "")
+              .trimStart()
+          : "";
+      return { introMd, tailMd };
+    }
+    const mQaDirect = src.match(/^(?:---\s*\n+)?#{2,3}\s+Check Your Understanding\b/im);
+    if (mQaDirect && typeof mQaDirect.index === "number") {
+      const introMd = src.slice(0, mQaDirect.index).trimEnd();
+      const tailMd = src
+        .slice(mQaDirect.index)
+        .replace(/^(?:---\s*\n+)+/, "")
+        .trimStart();
+      return { introMd, tailMd };
+    }
+    return { introMd: src, tailMd: "" };
+  }
+
+  function renderPlaybookTablesHtml(playbookTables) {
+    if (
+      !playbookTables ||
+      (!Array.isArray(playbookTables.worked_methods) && !Array.isArray(playbookTables.failed_methods))
+    ) {
+      return "";
+    }
+    const categories = Array.isArray(playbookTables.categories) ? playbookTables.categories : [];
+    const worked = Array.isArray(playbookTables.worked_methods) ? playbookTables.worked_methods : [];
+    const failed = Array.isArray(playbookTables.failed_methods) ? playbookTables.failed_methods : [];
+    if (worked.length === 0 && failed.length === 0) {
+      return "";
+    }
+
+    const totalAll = worked.length + failed.length;
+    const catCount = new Map();
+    for (const r of [...worked, ...failed]) {
+      const cid = String(r.category_id || "");
+      catCount.set(cid, (catCount.get(cid) || 0) + 1);
+    }
+
+    const catPillsHtml = [
+      `<button type="button" class="playbook-cat-pill is-active" data-playbook-cat="all" aria-pressed="true">All Domains <span class="playbook-pill-count">${totalAll}</span></button>`,
+      ...categories.map((cat) => {
+        const cid = escapeHtml(cat.id);
+        const cnt = catCount.get(cat.id) || 0;
+        return `<button type="button" class="playbook-cat-pill is-cat-${cid}" data-playbook-cat="${cid}" aria-pressed="false"><span class="playbook-cat-dot is-cat-${cid}" aria-hidden="true"></span>${escapeHtml(cat.label)} <span class="playbook-pill-count">${cnt}</span></button>`;
+      }),
+    ].join("");
+
+    function renderRowHtml(row, isFailed) {
+      const catId = escapeHtml(row.category_id || "math_symmetry");
+      const formulaHtml = row.formula_badge
+        ? `<div class="playbook-formula-wrap"><code class="playbook-formula-chip">${renderInlineRichText(row.formula_badge)}</code></div>`
+        : "";
+      const cardChips = (row.card_refs || [])
+        .map((rawSlug) => {
+          const sl = String(rawSlug || "").replace(/^#/, "").trim();
+          if (!sl) {
+            return "";
+          }
+          const slEsc = escapeHtml(sl);
+          return `<a href="#${slEsc}" class="matrix-slug-chip js-open-card-slug" data-target-slug="${slEsc}">#${slEsc}</a>`;
+        })
+        .filter(Boolean)
+        .join("");
+      const codeRefHtml = row.code_ref
+        ? `<div class="playbook-code-ref"><code>${escapeHtml(row.code_ref)}</code></div>`
+        : "";
+      const whyBody = isFailed
+        ? row.why_it_didnt_help || row.why_it_failed || ""
+        : row.why_it_helped || "";
+      const altHtml =
+        isFailed && row.better_alternative
+          ? `<div class="playbook-exp-beat is-alt">${renderInlineRichText(row.better_alternative)}</div>`
+          : "";
+      const impactCls = isFailed ? "is-failed" : "is-worked";
+      const searchStr = escapeHtml(
+        [
+          row.method,
+          row.category_label,
+          row.formula_badge,
+          row.code_ref,
+          row.what_it_is,
+          whyBody,
+          row.better_alternative,
+          row.measured_impact,
+          ...(row.card_refs || []),
+        ]
+          .filter(Boolean)
+          .join(" ")
+          .toLowerCase()
+      );
+
+      return `
+        <tr class="playbook-row ${isFailed ? "is-failed-row" : "is-worked-row"}" data-cat="${catId}" data-search="${searchStr}">
+          <td class="playbook-col-method" data-col-label="Method">
+            <div class="playbook-method-name">${renderInlineRichText(row.method)}</div>
+          </td>
+          <td class="playbook-col-explanation" data-col-label="Explanation">
+            <div class="playbook-exp-beat">${renderInlineRichText(whyBody)}</div>
+            <details class="playbook-evidence">
+              <summary aria-label="Result and sources for ${escapeHtml(row.method)}">Result and sources</summary>
+              <div class="playbook-impact-bar ${impactCls}">${renderInlineRichText(row.measured_impact)}</div>
+              <div class="playbook-exp-beat">${renderInlineRichText(row.what_it_is)}</div>
+              ${altHtml}
+              ${formulaHtml}
+              ${cardChips ? `<div class="playbook-card-refs">${cardChips}</div>` : ""}
+              ${codeRefHtml}
+            </details>
+          </td>
+        </tr>`;
+    }
+
+    const workedRowsHtml = worked.map((row) => renderRowHtml(row, false)).join("\n");
+    const failedRowsHtml = failed.map((row) => renderRowHtml(row, true)).join("\n");
+
+    return `
+      <section class="playbook-showcase-wrap" id="interactive-playbook-tables" aria-label="Interactive Master Engineering Playbook Tables">
+        <nav class="playbook-jump" aria-label="Jump to a results table">
+          <a href="#playbook-table-worked">What helped</a>
+          <a href="#playbook-table-failed">What didn’t help</a>
+        </nav>
+        <div class="playbook-filter-bar" role="region" aria-label="Filter Master Playbook Tables">
+          <div class="playbook-filter-top">
+            <div class="playbook-search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+              </svg>
+              <input
+                type="search"
+                id="playbook-keyword-input"
+                class="playbook-keyword-input"
+                placeholder="Search methods, formulas or results"
+                autocomplete="off"
+                aria-label="Filter playbook methods by keyword"
+              />
+              <button type="button" id="playbook-filter-clear" class="playbook-clear-btn" hidden>Clear</button>
+            </div>
+            <span class="playbook-filter-status" id="playbook-filter-status" aria-live="polite">
+              Showing ${worked.length} worked · ${failed.length} didn't help
+            </span>
+          </div>
+          <div class="playbook-cat-pills" id="playbook-cat-pills" role="group" aria-label="Filter by engineering domain">
+            ${catPillsHtml}
+          </div>
+        </div>
+
+        <div class="playbook-table-card is-worked-card" id="playbook-table-worked">
+          <div class="playbook-table-header is-worked">
+            <div>
+              <h3 class="playbook-table-title">What helped</h3>
+            </div>
+            <span class="playbook-count-badge is-worked" id="playbook-worked-count">${worked.length} Methods</span>
+          </div>
+          <div class="playbook-table-scroll">
+            <table class="playbook-table">
+              <thead>
+                <tr>
+                  <th scope="col">Method</th>
+                  <th scope="col">Explanation</th>
+                </tr>
+              </thead>
+              <tbody id="playbook-worked-tbody">${workedRowsHtml}</tbody>
+            </table>
+          </div>
+          <p class="playbook-empty-msg" id="playbook-worked-empty" hidden>No worked methods match the active domain and keyword filter.</p>
+        </div>
+
+        <div class="playbook-table-card is-failed-card" id="playbook-table-failed">
+          <div class="playbook-table-header is-failed">
+            <div>
+              <h3 class="playbook-table-title">What didn’t help</h3>
+            </div>
+            <span class="playbook-count-badge is-failed" id="playbook-failed-count">${failed.length} Methods</span>
+          </div>
+          <div class="playbook-table-scroll">
+            <table class="playbook-table">
+              <thead>
+                <tr>
+                  <th scope="col">Method</th>
+                  <th scope="col">Explanation</th>
+                </tr>
+              </thead>
+              <tbody id="playbook-failed-tbody">${failedRowsHtml}</tbody>
+            </table>
+          </div>
+          <p class="playbook-empty-msg" id="playbook-failed-empty" hidden>No negative-control methods match the active domain and keyword filter.</p>
+        </div>
+      </section>`;
   }
 
   function splitG4MarkdownForInteractiveShowcase(rawMd) {
@@ -1861,7 +2106,7 @@
       </section>`;
   }
 
-  function renderGeneralChapterHtml(chapterObj, top10Showcase, studyModeAllOpen) {
+  function renderGeneralChapterHtml(chapterObj, top10Showcase, studyModeAllOpen, playbookTables) {
     if (!chapterObj) {
       return "";
     }
@@ -1871,7 +2116,7 @@
     }
     const chCode = String(chapterObj.chapter_code || "G");
     const pillMod =
-      chId === "chapter-g4-top-10-methods"
+      chId === "chapter-g4-top-10-methods" || chId === "chapter-g0-master-playbook-tables"
         ? " is-gold"
         : chId === "chapter-g3-what-did-not-work"
           ? " is-warn"
@@ -1887,13 +2132,23 @@
       diagramDesc: chapterObj.diagram_desc || "",
     };
 
+    const playbookHtml =
+      chId === "chapter-g0-master-playbook-tables" && playbookTables
+        ? renderPlaybookTablesHtml(playbookTables)
+        : "";
+
     const showcaseHtml =
       chId === "chapter-g4-top-10-methods" && top10Showcase
         ? renderTop10ShowcaseHtml(top10Showcase)
         : "";
 
     let bodyFlowHtml = "";
-    if (showcaseHtml) {
+    if (playbookHtml) {
+      const { introMd, tailMd } = splitG0MarkdownForPlaybookShowcase(chapterObj.markdown || "");
+      const introHtml = renderMarkdownChapter(introMd, mdRenderOpts);
+      const tailHtml = tailMd ? renderMarkdownChapter(tailMd, mdRenderOpts) : "";
+      bodyFlowHtml = `${introHtml}\n${playbookHtml}\n${tailHtml}`;
+    } else if (showcaseHtml) {
       const { introMd, tailMd } = splitG4MarkdownForInteractiveShowcase(chapterObj.markdown || "");
       const introHtml = renderMarkdownChapter(introMd, mdRenderOpts);
       const tailHtml = tailMd ? renderMarkdownChapter(tailMd, mdRenderOpts) : "";
@@ -1906,7 +2161,7 @@
       ${aliasesSpans}
       <div class="general-ch-banner-bar">
         <div class="general-ch-pills">
-          <span class="general-ch-pill${pillMod}">Part G · Synthesis Chapter ${escapeHtml(chCode)} / G4</span>
+          <span class="general-ch-pill${pillMod}">Part G · Synthesis Chapter ${escapeHtml(chCode)} / G5</span>
           <span class="mc-pill is-num">#${escapeHtml(primaryAlias)}</span>
         </div>
         <div class="mc-header-actions">
@@ -2285,6 +2540,8 @@
     matchesGeneralChapterSearch,
     filterCards,
     normalizeWhenToChooseText,
+    splitG0MarkdownForPlaybookShowcase,
+    renderPlaybookTablesHtml,
     splitG4MarkdownForInteractiveShowcase,
     renderTop10ShowcaseHtml,
     renderGeneralChapterHtml,
@@ -2354,6 +2611,7 @@
     const generalChapters = Array.isArray(bookData.general_chapters)
       ? bookData.general_chapters
       : [];
+    const playbookTables = bookData.playbook_tables || bookData.playbookTables || null;
     const top10Showcase = bookData.top10_showcase || null;
     const top10Items = (top10Showcase && Array.isArray(top10Showcase.top10))
       ? top10Showcase.top10
@@ -2558,11 +2816,130 @@
     for (const gCh of generalChapters) {
       const gEl = document.getElementById(gCh.id);
       if (gEl) {
-        gEl.innerHTML = renderGeneralChapterHtml(gCh, top10Showcase, appState.studyModeAllOpen);
+        gEl.innerHTML = renderGeneralChapterHtml(
+          gCh,
+          top10Showcase,
+          appState.studyModeAllOpen,
+          playbookTables
+        );
         wireSvgFallbacks(gEl);
         generalElsById.set(gCh.id, gEl);
       }
     }
+
+    // Wire interactive category pills & instant keyword filter inside Chapter G0 Master Playbook Tables
+    function wirePlaybookTableFilters() {
+      const wrapEl = document.getElementById("interactive-playbook-tables");
+      if (!wrapEl) {
+        return;
+      }
+      const catBar = document.getElementById("playbook-cat-pills");
+      const kwInput = document.getElementById("playbook-keyword-input");
+      const clearBtn = document.getElementById("playbook-filter-clear");
+      const statusEl = document.getElementById("playbook-filter-status");
+      const workedTbody = document.getElementById("playbook-worked-tbody");
+      const failedTbody = document.getElementById("playbook-failed-tbody");
+      const workedCountEl = document.getElementById("playbook-worked-count");
+      const failedCountEl = document.getElementById("playbook-failed-count");
+      const workedEmptyEl = document.getElementById("playbook-worked-empty");
+      const failedEmptyEl = document.getElementById("playbook-failed-empty");
+
+      let activeCat = "all";
+      let activeKw = "";
+
+      function applyPlaybookFilter() {
+        const terms = activeKw.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        let visWorked = 0;
+        let visFailed = 0;
+
+        if (workedTbody) {
+          workedTbody.querySelectorAll("tr.playbook-row").forEach((tr) => {
+            const catOk = activeCat === "all" || tr.getAttribute("data-cat") === activeCat;
+            const hay = tr.getAttribute("data-search") || "";
+            const kwOk = terms.length === 0 || terms.every((t) => hay.includes(t));
+            const show = catOk && kwOk;
+            tr.hidden = !show;
+            if (show) {
+              visWorked += 1;
+            }
+          });
+        }
+        if (failedTbody) {
+          failedTbody.querySelectorAll("tr.playbook-row").forEach((tr) => {
+            const catOk = activeCat === "all" || tr.getAttribute("data-cat") === activeCat;
+            const hay = tr.getAttribute("data-search") || "";
+            const kwOk = terms.length === 0 || terms.every((t) => hay.includes(t));
+            const show = catOk && kwOk;
+            tr.hidden = !show;
+            if (show) {
+              visFailed += 1;
+            }
+          });
+        }
+
+        if (workedCountEl) {
+          workedCountEl.textContent = `${visWorked} ${visWorked === 1 ? "Method" : "Methods"}`;
+        }
+        if (failedCountEl) {
+          failedCountEl.textContent = `${visFailed} ${visFailed === 1 ? "Method" : "Methods"}`;
+        }
+        if (workedEmptyEl) {
+          workedEmptyEl.hidden = visWorked > 0;
+        }
+        if (failedEmptyEl) {
+          failedEmptyEl.hidden = visFailed > 0;
+        }
+        if (statusEl) {
+          statusEl.textContent = `Showing ${visWorked} worked · ${visFailed} didn't help`;
+        }
+        if (clearBtn) {
+          clearBtn.hidden = activeCat === "all" && !activeKw.trim();
+        }
+      }
+
+      if (catBar) {
+        catBar.addEventListener("click", (ev) => {
+          const btn = ev.target.closest("[data-playbook-cat]");
+          if (!btn) {
+            return;
+          }
+          activeCat = btn.getAttribute("data-playbook-cat") || "all";
+          catBar.querySelectorAll("[data-playbook-cat]").forEach((el) => {
+            const isAct = el === btn;
+            el.classList.toggle("is-active", isAct);
+            el.setAttribute("aria-pressed", isAct ? "true" : "false");
+          });
+          applyPlaybookFilter();
+        });
+      }
+
+      if (kwInput) {
+        kwInput.addEventListener("input", () => {
+          activeKw = kwInput.value || "";
+          applyPlaybookFilter();
+        });
+      }
+
+      if (clearBtn) {
+        clearBtn.addEventListener("click", () => {
+          activeCat = "all";
+          activeKw = "";
+          if (kwInput) {
+            kwInput.value = "";
+          }
+          if (catBar) {
+            catBar.querySelectorAll("[data-playbook-cat]").forEach((el) => {
+              const isAct = el.getAttribute("data-playbook-cat") === "all";
+              el.classList.toggle("is-active", isAct);
+              el.setAttribute("aria-pressed", isAct ? "true" : "false");
+            });
+          }
+          applyPlaybookFilter();
+        });
+      }
+    }
+
+    wirePlaybookTableFilters();
 
     if (capstoneEl && bookData.capstone) {
       capstoneEl.innerHTML = renderMarkdownChapter(bookData.capstone.markdown, {
@@ -2618,8 +2995,8 @@
             const isVis = visibleGeneralIdsSet.has(gCh.id);
             const dimCls = isVis ? "" : " is-dimmed";
             const dotHtml =
-              gCh.id === "chapter-g4-top-10-methods"
-                ? '<span class="toc-role-dot is-gold" title="Ranked Top 10 Showcase &amp; Decision Matrix"></span>'
+              gCh.id === "chapter-g4-top-10-methods" || gCh.id === "chapter-g0-master-playbook-tables"
+                ? '<span class="toc-role-dot is-gold" title="Master Reference Showcase"></span>'
                 : "";
             return `
               <li>
@@ -2634,7 +3011,7 @@
 
         groupsHtml.push(`
           <div class="toc-group is-part-g">
-            <div class="toc-group-label">General Synthesis</div>
+            <div class="toc-group-label">General Synthesis · Ch. G0–G5</div>
             <ul class="toc-list">${gItemsHtml}</ul>
           </div>`);
       }
@@ -2718,7 +3095,7 @@
         capstoneEl.hidden = !showFoundationsAndCapstone;
       }
 
-      // Determine visible General Synthesis Chapters (G1..G4) & highlight search matches
+      // Determine visible General Synthesis Chapters (G1..G5) & highlight search matches
       const allowGeneralInMode =
         (appState.mode === "full" || appState.mode === "general_top10" || Boolean(trimmedQuery)) &&
         appState.familyNumber === 0;
@@ -2736,7 +3113,12 @@
             if (!gEl) {
               continue;
             }
-            const matchesG = matchesGeneralChapterSearch(gCh, trimmedQuery, top10Showcase);
+            const matchesG = matchesGeneralChapterSearch(
+              gCh,
+              trimmedQuery,
+              top10Showcase,
+              playbookTables
+            );
             gEl.hidden = !matchesG;
             if (matchesG) {
               visibleGeneralIdsSet.add(gCh.id);
@@ -2778,9 +3160,9 @@
 
       if (visibleSummaryEl) {
         if (!hasActiveFilters) {
-          visibleSummaryEl.textContent = `Showing Chapter 0, General Chapters G1–G4, all ${visibleCards.length} / ${allCards.length} Model Cards, and Capstone`;
+          visibleSummaryEl.textContent = `Showing Chapter 0, General Chapters G1–G5, all ${visibleCards.length} / ${allCards.length} Model Cards, and Capstone`;
         } else if (appState.mode === "general_top10" && !trimmedQuery) {
-          visibleSummaryEl.textContent = `Showing General Synthesis Chapters G1–G4 + the ${visibleCards.length} Ranked Top-10 Model Cards`;
+          visibleSummaryEl.textContent = `Showing General Synthesis Chapters G1–G5 + the ${visibleCards.length} Ranked Top-10 Model Cards`;
         } else if (trimmedQuery) {
           visibleSummaryEl.textContent = `Showing ${visibleGeneralIdsSet.size} / ${generalChapters.length} General Chapters + ${visibleCards.length} / ${allCards.length} Model Cards matching "${trimmedQuery}"`;
         } else {
