@@ -411,6 +411,10 @@ test('the General playbook filters both tables and links to the method cards', a
   await evidence.locator('summary').click();
   await expect(evidence.getByRole('link', { name: 'Evidence' })).toHaveAttribute('href', /AUTODRIVE_METHODS_AND_METRICS_ANALYSIS/);
   await expect(evidence).toContainText('5.09 to 8.71 BTC');
+  const news = failed.filter({ hasText: 'Use headline text to veto a trade' }).locator('details');
+  await news.locator('summary').click();
+  await expect(news).toContainText('0 of 13,907 openings');
+  await expect(news.getByRole('link', { name: 'Evidence' })).toHaveAttribute('href', /counterfactual_entry_value\/RESULTS\.md$/);
   await firstRow.getByRole('link', { name: '#ridge', exact: true }).click();
   await expect(page.locator('article#ridge')).toBeInViewport();
   await page.goto('book.html#chapter-g5-simplified-math-and-trust');
