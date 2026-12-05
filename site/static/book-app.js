@@ -2115,8 +2115,10 @@
       return renderMarkdownChapter(chapterObj.markdown || "");
     }
     const chCode = String(chapterObj.chapter_code || "G");
+    const isPlaybook = chId === "chapter-g0-master-playbook-tables";
+    const chapterLabel = isPlaybook ? "Part G · Method tables" : `Part G · Synthesis Chapter ${chCode} / G5`;
     const pillMod =
-      chId === "chapter-g4-top-10-methods" || chId === "chapter-g0-master-playbook-tables"
+      chId === "chapter-g4-top-10-methods" || isPlaybook
         ? " is-gold"
         : chId === "chapter-g3-what-did-not-work"
           ? " is-warn"
@@ -2133,7 +2135,7 @@
     };
 
     const playbookHtml =
-      chId === "chapter-g0-master-playbook-tables" && playbookTables
+      isPlaybook && playbookTables
         ? renderPlaybookTablesHtml(playbookTables)
         : "";
 
@@ -2161,7 +2163,7 @@
       ${aliasesSpans}
       <div class="general-ch-banner-bar">
         <div class="general-ch-pills">
-          <span class="general-ch-pill${pillMod}">Part G · Synthesis Chapter ${escapeHtml(chCode)} / G5</span>
+          <span class="general-ch-pill${pillMod}">${escapeHtml(chapterLabel)}</span>
           <span class="mc-pill is-num">#${escapeHtml(primaryAlias)}</span>
         </div>
         <div class="mc-header-actions">

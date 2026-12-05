@@ -376,7 +376,7 @@ test('50 method cards, chapter deep links, search and diagrams', async ({ page }
 
 test('the General playbook filters both tables and links to the method cards', async ({ page }) => {
   await page.goto('book.html');
-  await page.getByRole('link', { name: 'What helped and what didn’t (G0)', exact: true }).click();
+  await page.getByRole('link', { name: 'What helped and what didn’t', exact: true }).click();
   const chapter = page.locator('#chapter-g0-master-playbook-tables');
   await expect(chapter).toBeInViewport();
   const worked = chapter.locator('#playbook-worked-tbody tr:visible');
