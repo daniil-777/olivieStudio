@@ -375,7 +375,8 @@ test('50 method cards, chapter deep links, search and diagrams', async ({ page }
 });
 
 test('the General playbook filters both tables and links to the method cards', async ({ page }) => {
-  await page.goto('book.html#chapter-g0-master-playbook-tables');
+  await page.goto('book.html');
+  await page.getByRole('link', { name: 'What helped and what didn’t (G0)', exact: true }).click();
   const chapter = page.locator('#chapter-g0-master-playbook-tables');
   await expect(chapter).toBeInViewport();
   const worked = chapter.locator('#playbook-worked-tbody tr:visible');
@@ -417,7 +418,7 @@ test('the General playbook filters both tables and links to the method cards', a
   await expect(news.getByRole('link', { name: 'Evidence' })).toHaveAttribute('href', /counterfactual_entry_value\/RESULTS\.md$/);
   await firstRow.getByRole('link', { name: '#ridge', exact: true }).click();
   await expect(page.locator('article#ridge')).toBeInViewport();
-  await page.goto('book.html#chapter-g5-simplified-math-and-trust');
+  await page.getByRole('link', { name: 'From forecast to settlement (G5)', exact: true }).click();
   const stages = page.locator('#chapter-g5-simplified-math-and-trust');
   await expect(stages).toBeInViewport();
   const methods = stages.getByRole('table').filter({ hasText: 'G4 method' });

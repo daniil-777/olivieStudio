@@ -17,64 +17,64 @@
   <rect x="30.0" y="76.0" width="214.0" height="136.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6"/>
   <circle cx="43.0" cy="89.0" r="9.0" fill="#1A73E8"/>
   <text x="43.0" y="92.4" font-size="10.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
-  <text x="137.0" y="121.4" font-size="10.7" font-weight="700" fill="#174EA6" text-anchor="middle">Scale-Free ℤ₂ State</text>
-  <text x="137.0" y="134.6" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">z_t = Π_ℤ₂(x_t / s_t)</text>
-  <text x="137.0" y="147.8" font-size="9.1" font-weight="500" fill="#334155" text-anchor="middle">Divide by Spread / RMS s_t</text>
-  <text x="137.0" y="161.0" font-size="9.1" font-weight="500" fill="#334155" text-anchor="middle">Mirror Swap Buy ↔ Sell</text>
-  <text x="137.0" y="174.2" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">Preserves −½s_t Arrival Cost</text>
+  <text x="137.0" y="121.4" font-size="10.7" font-weight="700" fill="#174EA6" text-anchor="middle">Compare buy and sell views</text>
+  <text x="137.0" y="134.6" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">Odd = (buy − sell) / (2s)</text>
+  <text x="137.0" y="147.8" font-size="9.1" font-weight="500" fill="#334155" text-anchor="middle">Even = (buy + sell) / (2s)</text>
+  <text x="137.0" y="161.0" font-size="9.1" font-weight="500" fill="#334155" text-anchor="middle">Use one scale s for both views</text>
+  <text x="137.0" y="174.2" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">Swapping sides reverses the odd term</text>
   <rect x="258.0" y="76.0" width="214.0" height="136.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6"/>
   <circle cx="271.0" cy="89.0" r="9.0" fill="#9334E6"/>
   <text x="271.0" y="92.4" font-size="10.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
-  <text x="365.0" y="121.4" font-size="10.7" font-weight="700" fill="#681DA8" text-anchor="middle">Physics + Zero-Gate Text</text>
-  <text x="365.0" y="134.6" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">h_t = e^(−ΓΔt) h_{t−1}</text>
-  <text x="365.0" y="147.8" font-size="9.3" font-weight="500" fill="#334155" text-anchor="middle">+ (1 + γ_t) ⊙ ϕ(z_t) + β_t</text>
-  <text x="365.0" y="161.0" font-size="9.1" font-weight="500" fill="#334155" text-anchor="middle">Decaying-state example</text>
-  <text x="365.0" y="174.2" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">N6 starts with zero gates</text>
+  <text x="365.0" y="121.4" font-size="10.7" font-weight="700" fill="#681DA8" text-anchor="middle">Produce a forecast</text>
+  <text x="365.0" y="134.6" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">Memory = exp(−ΓΔt) × prior state</text>
+  <text x="365.0" y="147.8" font-size="9.3" font-weight="500" fill="#334155" text-anchor="middle">New order flow updates the signal</text>
+  <text x="365.0" y="161.0" font-size="9.1" font-weight="500" fill="#334155" text-anchor="middle">N6 can also use text</text>
+  <text x="365.0" y="174.2" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">Its news gates start at zero</text>
   <rect x="486.0" y="76.0" width="214.0" height="136.0" rx="12.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.6"/>
   <circle cx="499.0" cy="89.0" r="9.0" fill="#E37400"/>
   <text x="499.0" y="92.4" font-size="10.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
-  <text x="593.0" y="121.4" font-size="10.7" font-weight="700" fill="#B06000" text-anchor="middle">Matured PAVA &amp; Simplex</text>
-  <text x="593.0" y="134.6" font-size="9.3" font-weight="500" fill="#334155" text-anchor="middle">ê_t = PAVA_{≥31s}(∑ w_m f_m)</text>
-  <text x="593.0" y="147.8" font-size="9.1" font-weight="500" fill="#334155" text-anchor="middle">BookClock ≥ 31 s Maturity</text>
-  <text x="593.0" y="161.0" font-size="9.1" font-weight="500" fill="#334155" text-anchor="middle">Unnormalized USD Prior</text>
-  <text x="593.0" y="174.2" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">Predictable BOA / 1/10 Mix</text>
+  <text x="593.0" y="121.4" font-size="10.7" font-weight="700" fill="#B06000" text-anchor="middle">Calibrate the forecast</text>
+  <text x="593.0" y="134.6" font-size="9.3" font-weight="500" fill="#334155" text-anchor="middle">Combine expert forecasts</text>
+  <text x="593.0" y="147.8" font-size="9.1" font-weight="500" fill="#334155" text-anchor="middle">Wait for outcomes to mature</text>
+  <text x="593.0" y="161.0" font-size="9.1" font-weight="500" fill="#334155" text-anchor="middle">Fit a nondecreasing map</text>
+  <text x="593.0" y="174.2" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">Higher scores keep their order</text>
   <rect x="714.0" y="76.0" width="214.0" height="136.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.6"/>
   <circle cx="727.0" cy="89.0" r="9.0" fill="#1E8E3E"/>
   <text x="727.0" y="92.4" font-size="10.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
-  <text x="821.0" y="121.4" font-size="10.7" font-weight="700" fill="#0D652D" text-anchor="middle">Comfort Band &amp; BTC Sum</text>
-  <text x="821.0" y="134.6" font-size="9.3" font-weight="500" fill="#334155" text-anchor="middle">Δq_t = target − prior position</text>
-  <text x="821.0" y="147.8" font-size="9.1" font-weight="500" fill="#334155" text-anchor="middle">Hold Inside [L_t, U_t] Zone</text>
-  <text x="821.0" y="161.0" font-size="9.2" font-weight="500" fill="#334155" text-anchor="middle">R = ∑ (A_i/P_i)(Side_i − f)</text>
-  <text x="821.0" y="174.2" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">Exact [0, 0] EOD Flatten</text>
+  <text x="821.0" y="121.4" font-size="10.7" font-weight="700" fill="#0D652D" text-anchor="middle">Trade and settle</text>
+  <text x="821.0" y="134.6" font-size="9.3" font-weight="500" fill="#334155" text-anchor="middle">Order = target − current position</text>
+  <text x="821.0" y="147.8" font-size="9.1" font-weight="500" fill="#334155" text-anchor="middle">Account for fees and spread</text>
+  <text x="821.0" y="161.0" font-size="9.2" font-weight="500" fill="#334155" text-anchor="middle">Sum BTC cash flows from the fills</text>
+  <text x="821.0" y="174.2" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">Finish flat on each venue</text>
   <path d="M 245 144 L 256 144" fill="none" stroke="#1A73E8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
   <path d="M 473 144 L 484 144" fill="none" stroke="#9334E6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
   <path d="M 701 144 L 712 144" fill="none" stroke="#E37400" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-amber)"/>
   <rect x="18.0" y="232.0" width="924.0" height="94.0" rx="12" fill="#E6F4EA" fill-opacity="0.42" stroke="#1E8E3E" stroke-width="1.2" stroke-dasharray="5,4"/>
   <text x="30.0" y="248.5" font-size="10.4" font-weight="700" fill="#0D652D" text-anchor="start">Six Researcher Test checks</text>
   <rect x="30.0" y="256.0" width="143.0" height="60.0" rx="10.0" fill="#174EA6" stroke="#0D3B82" stroke-width="1.6"/>
-  <text x="101.5" y="275.3" font-size="9.9" font-weight="700" fill="#FFFFFF" text-anchor="middle">① 2023-01-30 Fit</text>
-  <text x="101.5" y="289.8" font-size="8.8" font-weight="500" fill="#FFFFFF" text-anchor="middle">1-Day Track Alone</text>
-  <text x="101.5" y="304.3" font-size="8.7" font-weight="500" fill="#FFFFFF" text-anchor="middle">0 Post-Jan Tuning</text>
+  <text x="101.5" y="275.3" font-size="9.9" font-weight="700" fill="#FFFFFF" text-anchor="middle">① Fit date</text>
+  <text x="101.5" y="289.8" font-size="8.8" font-weight="500" fill="#FFFFFF" text-anchor="middle">One-day task</text>
+  <text x="101.5" y="304.3" font-size="8.7" font-weight="500" fill="#FFFFFF" text-anchor="middle">January 30 only</text>
   <rect x="181.4" y="256.0" width="143.0" height="60.0" rx="10.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6"/>
-  <text x="252.9" y="275.3" font-size="9.9" font-weight="700" fill="#174EA6" text-anchor="middle">② Prefix Replay</text>
+  <text x="252.9" y="275.3" font-size="9.9" font-weight="700" fill="#174EA6" text-anchor="middle">② Prefix replay</text>
   <text x="252.9" y="289.8" font-size="8.8" font-weight="500" fill="#334155" text-anchor="middle">Score error ≤ 1e−6</text>
-  <text x="252.9" y="304.3" font-size="8.7" font-weight="500" fill="#334155" text-anchor="middle">Pre-cut fills match</text>
+  <text x="252.9" y="304.3" font-size="8.7" font-weight="500" fill="#334155" text-anchor="middle">Eligible fills match</text>
   <rect x="332.8" y="256.0" width="143.0" height="60.0" rx="10.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6"/>
-  <text x="404.3" y="275.3" font-size="9.9" font-weight="700" fill="#681DA8" text-anchor="middle">③ ≤ $1.0M Cap</text>
-  <text x="404.3" y="289.8" font-size="8.8" font-weight="500" fill="#334155" text-anchor="middle">BitMEX &amp; Deribit</text>
-  <text x="404.3" y="304.3" font-size="8.7" font-weight="500" fill="#334155" text-anchor="middle">Independent Guard</text>
+  <text x="404.3" y="275.3" font-size="9.9" font-weight="700" fill="#681DA8" text-anchor="middle">③ Position limit</text>
+  <text x="404.3" y="289.8" font-size="8.8" font-weight="500" fill="#334155" text-anchor="middle">USD 1 million</text>
+  <text x="404.3" y="304.3" font-size="8.7" font-weight="500" fill="#334155" text-anchor="middle">per venue</text>
   <rect x="484.2" y="256.0" width="143.0" height="60.0" rx="10.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.6"/>
-  <text x="555.7" y="275.3" font-size="9.9" font-weight="700" fill="#B06000" text-anchor="middle">④ $0 EOD Flatten</text>
-  <text x="555.7" y="289.8" font-size="8.8" font-weight="500" fill="#334155" text-anchor="middle">0 Start · 0 Final</text>
-  <text x="555.7" y="304.3" font-size="8.7" font-weight="500" fill="#334155" text-anchor="middle">23:50 UTC Cutoff</text>
+  <text x="555.7" y="275.3" font-size="9.9" font-weight="700" fill="#B06000" text-anchor="middle">④ Finish flat</text>
+  <text x="555.7" y="289.8" font-size="8.8" font-weight="500" fill="#334155" text-anchor="middle">Both venues</text>
+  <text x="555.7" y="304.3" font-size="8.7" font-weight="500" fill="#334155" text-anchor="middle">23:50 UTC cutoff</text>
   <rect x="635.6" y="256.0" width="143.0" height="60.0" rx="10.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.6"/>
-  <text x="707.1" y="275.3" font-size="9.9" font-weight="700" fill="#0D652D" text-anchor="middle">⑤ &lt; 1e−12 BTC</text>
-  <text x="707.1" y="289.8" font-size="8.8" font-weight="500" fill="#334155" text-anchor="middle">∑(A/P)(Side−Fee)</text>
-  <text x="707.1" y="304.3" font-size="8.7" font-weight="500" fill="#334155" text-anchor="middle">50-Digit Decimal</text>
+  <text x="707.1" y="275.3" font-size="9.9" font-weight="700" fill="#0D652D" text-anchor="middle">⑤ BTC settlement</text>
+  <text x="707.1" y="289.8" font-size="8.8" font-weight="500" fill="#334155" text-anchor="middle">Compare fills with</text>
+  <text x="707.1" y="304.3" font-size="8.7" font-weight="500" fill="#334155" text-anchor="middle">decimal accounting</text>
   <rect x="787.0" y="256.0" width="143.0" height="60.0" rx="10.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.6"/>
-  <text x="858.5" y="275.3" font-size="9.9" font-weight="700" fill="#0D652D" text-anchor="middle">⑥ 4-Scenario ≥</text>
-  <text x="858.5" y="289.8" font-size="8.8" font-weight="500" fill="#334155" text-anchor="middle">Base · HF · 50ms</text>
-  <text x="858.5" y="304.3" font-size="8.7" font-weight="500" fill="#334155" text-anchor="middle">Combined Non-Deg</text>
+  <text x="858.5" y="275.3" font-size="9.9" font-weight="700" fill="#0D652D" text-anchor="middle">⑥ Four scenarios</text>
+  <text x="858.5" y="289.8" font-size="8.8" font-weight="500" fill="#334155" text-anchor="middle">Compare net BTC</text>
+  <text x="858.5" y="304.3" font-size="8.7" font-weight="500" fill="#334155" text-anchor="middle">with main in each</text>
   <rect x="22.0" y="334" width="12" height="12" rx="3" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2"/>
   <text x="40.0" y="344.0" font-size="9.8" font-weight="600" fill="#334155" text-anchor="start">Stage 1: ℤ₂ Scale-Free State</text>
   <rect x="252.0" y="334" width="12" height="12" rx="3" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.2"/>
