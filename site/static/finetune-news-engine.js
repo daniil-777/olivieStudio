@@ -27,7 +27,9 @@
  */
 
 (function (root, factory) {
-  const api = factory();
+  const optimizer = root.OlivieOptimizer ||
+    (typeof require === "function" ? require("./optimizer.js") : null);
+  const api = factory(optimizer);
   if (typeof module === "object" && module.exports) {
     module.exports = api;
   }
@@ -40,7 +42,7 @@
     : typeof self !== "undefined"
       ? self
       : this,
-  function () {
+  function (optimizer) {
     "use strict";
 
     const MAX_UPLOAD_BYTES = 256 * 1024 * 1024;
@@ -2471,6 +2473,8 @@
             (sortedDays.some((d) => d.day_utc === recDay) ? recDay : dayHint),
           published_utc: toIsoUtc(pubMs),
           receipt_utc: toIsoUtc(recMs),
+          timing_basis: Number.isFinite(Date.parse(obj.published_utc || obj.published_at)) &&
+            Number.isFinite(Date.parse(obj.receipt_utc || obj.received_at)) ? "supplied" : "estimated",
           title,
           url,
           publisher: String(obj.publisher ?? obj.source ?? "Custom JSONL"),
@@ -2530,6 +2534,7 @@
             day_utc: targetDay,
             published_utc: toIsoUtc(pubMs),
             receipt_utc: toIsoUtc(recMs),
+            timing_basis: Number.isFinite(Date.parse(pubRaw)) && Number.isFinite(Date.parse(grab("receipt_utc"))) ? "supplied" : "estimated",
             title,
             url: link,
             publisher: "Custom RSS/Atom Feed",
@@ -2592,6 +2597,7 @@
           day_utc: assignedDay,
           published_utc: toIsoUtc(pubMs),
           receipt_utc: toIsoUtc(recMs),
+          timing_basis: isoMatches?.length >= 2 && isoMatches.slice(0, 2).every(v => Number.isFinite(Date.parse(v))) ? "supplied" : "estimated",
           title: cleanedTitle,
           url,
           publisher: "Custom Researcher Input",
@@ -2693,7 +2699,8 @@
       );
 
       const pubMs = parseIsoMs(rawArt.published_utc, dayMeta.day_utc, 43200);
-      const recMs = parseIsoMs(rawArt.receipt_utc || rawArt.published_utc, dayMeta.day_utc, 43203);
+      const suppliedReceipt = parseIsoMs(rawArt.receipt_utc || rawArt.published_utc, dayMeta.day_utc, 43203);
+      const recMs = Math.max(pubMs, suppliedReceipt);
       const asofStartMs = parseIsoMs(dayMeta.asof_start_utc, dayMeta.day_utc, 240);
       const asofEndMs = parseIsoMs(dayMeta.asof_end_utc, dayMeta.day_utc, 85800);
 
@@ -2726,6 +2733,8 @@
           url,
           publisher: String(rawArt.publisher || sourceDomain),
           source_domain: sourceDomain,
+          source_origin: rawArt.source_origin,
+          timing_basis: suppliedReceipt < pubMs ? "adjusted" : rawArt.timing_basis,
           category: String(rawArt.category || "market_structure"),
           causal_status: causalStatus,
           latency_sec: latencySec,
@@ -2817,7 +2826,11 @@
 
         const dayCustom = customParsed.filter((c) => c.day_utc === dm.day_utc);
         const dayLive = liveItems.filter(c => (c.day_utc || String(c.receipt_utc || "").slice(0, 10)) === dm.day_utc);
-        const rawCombined = [...baseList, ...dayLive, ...dayCustom];
+        const rawCombined = [
+          ...baseList.map(article => ({...article, source_origin: "curated_historical_archive", timing_basis: "illustrative"})),
+          ...dayLive.map(article => ({...article, source_origin: "live_feed", timing_basis: "probe"})),
+          ...dayCustom.map(article => ({...article, source_origin: "custom_user_input"})),
+        ];
 
         const encodedDayItems = rawCombined.map((rawArt, idx) =>
           encodeSingleArticleFloat64(rawArt, idx, dm)
@@ -3504,7 +3517,8 @@
       const isMultiMode = mode === "2_multi_day" || mode === "4_multi_day_news";
       if (initialization === "zero" && useNews) throw new Error("Choose a market-only training day mode for a scratch run.");
 
-      if (options.base_model_id && !BASE_MODELS_MAP.has(String(options.base_model_id))) {
+      const autoPrior = options.base_model_id === "auto" && initialization === "prior";
+      if (!autoPrior && options.base_model_id && !BASE_MODELS_MAP.has(String(options.base_model_id))) {
         throw new Error(`Unknown adapter prior: ${options.base_model_id}`);
       }
       const baseModelId = BASE_MODELS_MAP.has(String(options.base_model_id || ""))
@@ -3612,6 +3626,26 @@
 
     function runOnlineFinetuneSync(options = {}, onProgress = null) {
       const prepared = prepareOnlineFit(options, onProgress, "prior");
+      if (options.base_model_id === "auto") {
+        const trials = [], excluded = [];
+        const {valPartitions, useNews, sessions} = prepared;
+        for (const spec of BASE_MODELS_MAP.values()) {
+          const reason = useNews && !spec.supports_news ? "news" :
+            sessions.length > 1 && !spec.supports_multiday ? "multiday" : null;
+          if (reason) excluded.push({id: spec.model_id, reason});
+          else trials.push({id: spec.model_id,
+            score: evalValPortfolioBtc(valPartitions, useNews, getPriorParams(spec, useNews))});
+        }
+        const ranked = optimizer.rankLabPriors(trials);
+        prepared.baseModelId = ranked[0].id;
+        prepared.baseSpec = BASE_MODELS_MAP.get(ranked[0].id);
+        const {session, start} = valPartitions[0];
+        prepared.priorSelection = {
+          criterion: "net_sum4_btc", winner: ranked[0].id, ranked, excluded,
+          ties: ranked.filter(row => row.rank === 1).map(row => row.id),
+          day_utc: session.day_utc, start_row: start, end_row: session.n,
+        };
+      }
       const { emit, baseSpec, useNews, sessions, trainPartitions, valPartitions, auditNotes } = prepared;
 
       emit(72, "ridge_solve", "Solving Float64 Cholesky Tikhonov-regularized Ridge toward pretrained theta_0...");
@@ -4103,6 +4137,7 @@
         compute_target: "browser_worker",
         requested_compute_target: computeTargetObj.id,
         fit_work: fitWork,
+        ...(prepared.priorSelection && {prior_selection: prepared.priorSelection}),
         train_days_utc: trainDaysUtc,
         train_fingerprints: trainFingerprints,
         weights_sha256: weightsSha256,
@@ -4138,6 +4173,7 @@
         compute_target: "browser_worker",
         requested_compute_target: computeTargetObj.id,
         fit_work: fitWork,
+        ...(prepared.priorSelection && {prior_selection: prepared.priorSelection}),
         runtime_label: "Browser worker · CPU",
         elapsed_ms: elapsedMs,
         days_summary: daysSummary,
@@ -4893,11 +4929,13 @@
 
       const timestampsPct = indices.map((idx) => roundDec((100.0 * idx) / Math.max(n - 1, 1), 2));
       const timestampsUtc = indices.map((idx) => {
-        const sec = clamp(Math.round(session.tSec[idx]), 0, 86399);
+        const milliseconds = clamp(Math.round(1000 * session.tSec[idx]), 0, 86399999);
+        const sec = Math.floor(milliseconds / 1000);
         const hh = String(Math.floor(sec / 3600)).padStart(2, "0");
         const mm = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
         const ss = String(sec % 60).padStart(2, "0");
-        return `${hh}:${mm}:${ss}`;
+        const fraction = milliseconds % 1000;
+        return `${hh}:${mm}:${ss}` + (fraction ? "." + String(fraction).padStart(3, "0") : "");
       });
 
       const sum4At = (tr, idx) =>
@@ -4914,6 +4952,9 @@
         finetuned_cum_btc: ftCumSum4,
         delta_cum_btc: deltaCum,
         pretrained_base_cum_btc: indices.map((idx) => roundDec(preTraces.base[idx], 6)),
+        pretrained_higher_fees_cum_btc: indices.map((idx) => roundDec(preTraces.higher_fees[idx], 6)),
+        pretrained_delay_50ms_cum_btc: indices.map((idx) => roundDec(preTraces.delay_50ms[idx], 6)),
+        pretrained_combined_cum_btc: indices.map((idx) => roundDec(preTraces.combined[idx], 6)),
         finetuned_base_cum_btc: indices.map((idx) => roundDec(ftTraces.base[idx], 6)),
         finetuned_higher_fees_cum_btc: indices.map((idx) => roundDec(ftTraces.higher_fees[idx], 6)),
         finetuned_delay_50ms_cum_btc: indices.map((idx) => roundDec(ftTraces.delay_50ms[idx], 6)),
@@ -5041,6 +5082,9 @@
         equityCurve.finetuned_cum_btc[lastIdx] = ftSc.sum4;
         equityCurve.delta_cum_btc[lastIdx] = deltaScenarios.sum4;
         equityCurve.pretrained_base_cum_btc[lastIdx] = preSc.base;
+        equityCurve.pretrained_higher_fees_cum_btc[lastIdx] = preSc.higher_fees;
+        equityCurve.pretrained_delay_50ms_cum_btc[lastIdx] = preSc.delay_50ms;
+        equityCurve.pretrained_combined_cum_btc[lastIdx] = preSc.combined;
         equityCurve.finetuned_base_cum_btc[lastIdx] = ftSc.base;
         equityCurve.finetuned_higher_fees_cum_btc[lastIdx] = ftSc.higher_fees;
         equityCurve.finetuned_delay_50ms_cum_btc[lastIdx] = ftSc.delay_50ms;

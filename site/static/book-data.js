@@ -293,6 +293,488 @@ globalThis.OLIVIE_METHODS_BOOK_DATA = {
       "card_count": 17
     }
   ],
+  "news_attribution": {
+    "id": "news-attribution",
+    "title": "What did news add?",
+    "markdown": "## What did news add?\n\nOn the two task recordings, adding the archived news feed to the N6 trading model earned an extra **1.409 BTC** at standard fees and a 5 ms order delay. With higher fees and a 50 ms delay, the same change cost **0.464 BTC**. Tests that isolate the wording show a smaller, less consistent effect.\n\n### Net BTC in four trading conditions\n\nEach cell is the change in net profit, in bitcoin (BTC), after exchange fees. A positive value favors the added input. The task dates are January 30 and February 1, 2023. The later three are April 1, May 1 and June 1, 2025. The 26 monthly recordings include February 1, 2023. Each row compares runs on the same market recordings.\n\n| Matched change | Base | Higher fees | 50 ms | Both |\n| --- | ---: | ---: | ---: | ---: |\n| Add the publication feed to N6 · task dates | +1.409 | +1.600 | +0.465 | −0.464 |\n| Add the publication feed to N6 · later three | +0.069 | +0.118 | +0.109 | +0.122 |\n| Restore wording scores with arrivals fixed · task dates | +0.056 | −0.029 | +0.187 | 0.000 |\n| Restore wording scores with arrivals fixed · monthly 26 | −0.208 | −0.133 | +0.038 | −0.111 |\n| Use the news model N6 in place of market-only N0 · monthly 26 | −0.502 | +0.847 | −1.047 | +1.241 |\n\nBase and Higher fees both use a 5 ms order delay. The 50 ms column changes only the delay. The last column combines both changes. Standard fees per fill are 0.50 basis points on BitMEX and 1.00 on Deribit. Higher fees are 1.75 and 5.00 respectively. One basis point is 0.01%.\n\n**What the feed changed.** The first two rows add archived articles, filings and grouped event counts to the same N6 experts, with all four spot-market feeds retained. N6 uses those inputs to adjust its order-book forecast. Its router gives the news expert more or less weight as earlier 30-second forecasts mature. The middle rows use a separate model and turn on four financial sentiment scores while preserving each arrival, source group and model weight. On the later three dates the full N6 still lost 0.105 BTC under both stresses despite its relative gain. [N6 model card](part1_families_1_to_3.md#n6-sv) · [Source interventions](https://github.com/daniil-777/tradingOlivie/blob/main/experiments/n6_source_attribution/RESULTS.md) · [Wording controls](https://github.com/daniil-777/tradingOlivie/blob/main/experiments/market_dynamics/NEWS_SOURCE_RESULTS.md)\n\n**Why trading less helped under higher fees.** In the last row, N6 made 16,905 fewer fills in Base. It saved 0.495 BTC in fees and gave up 0.997 BTC in gross profit. With higher fees it made 3,433 fewer fills, saved 0.367 BTC in fees and earned 0.480 BTC more before fees. It beat N0 on 11 of 26 Base dates. A 95% interval for the mean daily change, resampling three consecutive dates together, ran from −0.080 to +0.045 BTC. [Matched daily accounts](https://github.com/daniil-777/tradingOlivie/blob/main/benchmarks/news_causal_study/results/daily_ledger.csv)\n\n**What the timing controls show.** On February 1, 2023, N6 gained 0.531 BTC over N0 in Base. Holding the entire news input at its January 30 training-day average retained 85% of that gain. Feeding the model the features from 30 minutes earlier retained 80%. The US Federal Reserve released its statement at 19:00 UTC. The first burst of matching headlines from the three higher-ranked source tiers became usable at 19:31 on the replay clock. Actual subscriber receipt times are unknown. [Frozen text controls](https://github.com/daniil-777/tradingOlivie/blob/main/docs/NEWS_VALUE_DECISION_MEMO.md) · [Control implementation](https://github.com/daniil-777/tradingOlivie/blob/main/benchmarks/news_causal_study/run_staged_news_study.py) · [Archive clock](https://github.com/daniil-777/tradingOlivie/blob/main/experiments/archive_release/TIMING.md)\n\n**When a forecast changed an order.** On the 26 monthly dates, adding dated text to a separate entry filter blocked just 4 of 142,869 eligible Base proposals. Its 0.0048 BTC gain came from one date. In two prospectively recorded Deribit hours, actual headlines changed 1,268 forecasts relative to masked wording. Both variants placed zero orders. These comparisons measure how a strategy reacted to available news. They leave open whether the articles caused the market moves. [Entry decisions](https://github.com/daniil-777/tradingOlivie/blob/main/experiments/counterfactual_entry_value/RESULTS.md) · [Prospective order records](https://github.com/daniil-777/tradingOlivie/blob/main/experiments/prospective_news/RESULTS.md)"
+  },
+  "method_variants": {
+    "FewDays5_Multimodal_DP_Mood_DV": {
+      "slug": "intraday-mood",
+      "name": "Five-day news and market-regime controller · two venues",
+      "description": "The models fit five trading days, combine market and news features, and use dynamic programming to decide how much inventory to hold. It can trade on BitMEX and Deribit."
+    },
+    "FewDays5_Multimodal_DP_Mood_SV": {
+      "slug": "intraday-mood",
+      "name": "Five-day news and market-regime controller · BitMEX only",
+      "description": "The models fit five trading days, combine market and news features, and use dynamic programming to decide how much inventory to hold. It trades on BitMEX alone."
+    },
+    "MultiDay_LOB9_Plus_HomogDE4_SV": {
+      "slug": "lob9-de4",
+      "name": "Nine book models with four dynamics models · BitMEX only",
+      "description": "A multi-day fit combines nine order-book predictors with four scale-homogeneous differential-equation predictors. Each forecast horizon can weight the members differently. It trades on BitMEX alone. This row uses the historical fixed $0.50 price grid."
+    },
+    "MultiDay_MM96_HomogDE_DP_DV": {
+      "slug": "mm96-de-dv",
+      "name": "Multi-day MM96 with Bellman execution · two venues",
+      "description": "A multi-day model combines 96 news and market-context features with a scale-homogeneous order-book forecast. A Bellman controller weighs the value of changing inventory against execution costs. It can trade on BitMEX and Deribit. This row uses the historical fixed $0.50 price grid."
+    },
+    "MultiDay_MM96_HomogDE_DP_DV__recorded_asof": {
+      "slug": "mm96-de-dv",
+      "name": "Multi-day MM96 with Bellman execution · two venues · recorded ticks",
+      "description": "A multi-day model combines 96 news and market-context features with a scale-homogeneous order-book forecast. A Bellman controller weighs the value of changing inventory against execution costs. It can trade on BitMEX and Deribit. The replay uses each recording’s price grid and the latest book at the order’s exchange timestamp."
+    },
+    "MultiDay_MM96_HomogDE_DP_SV": {
+      "slug": "mm96-de-sv",
+      "name": "Multi-day MM96 with Bellman execution · BitMEX only",
+      "description": "A multi-day model combines 96 news and market-context features with a scale-homogeneous order-book forecast. A Bellman controller weighs the value of changing inventory against execution costs. It trades on BitMEX alone. This row uses the historical fixed $0.50 price grid."
+    },
+    "MultiDay_MM96_HomogDE_DP_SV__recorded_asof": {
+      "slug": "mm96-de-sv",
+      "name": "Multi-day MM96 with Bellman execution · BitMEX only · recorded ticks",
+      "description": "A multi-day model combines 96 news and market-context features with a scale-homogeneous order-book forecast. A Bellman controller weighs the value of changing inventory against execution costs. It trades on BitMEX alone. The replay uses each recording’s price grid and the latest book at the order’s exchange timestamp."
+    },
+    "MultiDay_ResAttnHomogMM_DV": {
+      "slug": "resattn-multi-dv",
+      "name": "Multi-day residual news attention · two venues",
+      "description": "Fitted on several historical sessions, the model uses the order book to weight news representations. Its residual connection preserves a direct path for the market forecast. It can trade on BitMEX and Deribit. This row uses the historical fixed $0.50 price grid."
+    },
+    "MultiDay_ResAttnHomogMM_SV": {
+      "slug": "resattn-multi-dv",
+      "name": "Multi-day residual news attention · BitMEX only",
+      "description": "Fitted on several historical sessions, the model uses the order book to weight news representations. Its residual connection preserves a direct path for the market forecast. It trades on BitMEX alone. This row uses the historical fixed $0.50 price grid."
+    },
+    "OneDay_LOB_HomogDE_ResAttnNews_DV": {
+      "slug": "n6-dv",
+      "name": "One-day N6 with gated news · two venues",
+      "description": "N6 starts with a market-only differential-equation forecast. News learns to rescale and shift that forecast through a correction initialized at zero. It can trade on BitMEX and Deribit. This row uses the historical fixed $0.50 price grid."
+    },
+    "OneDay_LOB_HomogDE_ResAttnNews_DV__recorded_asof": {
+      "slug": "n6-dv",
+      "name": "One-day N6 with gated news · two venues · recorded ticks",
+      "description": "N6 starts with a market-only differential-equation forecast. News learns to rescale and shift that forecast through a correction initialized at zero. It can trade on BitMEX and Deribit. The replay uses each recording’s price grid and the latest book at the order’s exchange timestamp."
+    },
+    "OneDay_LOB_HomogDE_ResAttnNews_SV": {
+      "slug": "n6-sv",
+      "name": "One-day N6 with gated news · BitMEX only",
+      "description": "N6 starts with a market-only differential-equation forecast. News learns to rescale and shift that forecast through a correction initialized at zero. It trades on BitMEX alone. This row uses the historical fixed $0.50 price grid."
+    },
+    "OneDay_LOB_HomogDE_ResAttnNews_SV__recorded_asof": {
+      "slug": "n6-sv",
+      "name": "One-day N6 with gated news · BitMEX only · recorded ticks",
+      "description": "N6 starts with a market-only differential-equation forecast. News learns to rescale and shift that forecast through a correction initialized at zero. It trades on BitMEX alone. The replay uses each recording’s price grid and the latest book at the order’s exchange timestamp."
+    },
+    "OneDay_Multimodal_DP_Mood_DV": {
+      "slug": "intraday-mood",
+      "name": "One-day MM96 with market-regime control · two venues",
+      "description": "A 96-channel intraday news representation and a persistent market-state estimate supplement the order book. Dynamic programming then selects a position after trading costs. It can trade on BitMEX and Deribit. This row uses the historical fixed $0.50 price grid."
+    },
+    "OneDay_Multimodal_DP_Mood_SV": {
+      "slug": "intraday-mood",
+      "name": "One-day MM96 with market-regime control · BitMEX only",
+      "description": "A 96-channel intraday news representation and a persistent market-state estimate supplement the order book. Dynamic programming then selects a position after trading costs. It trades on BitMEX alone. This row uses the historical fixed $0.50 price grid."
+    },
+    "OneDay_Pure_Improved_LOB_HomogDE_SV": {
+      "slug": "book-homog",
+      "name": "Improved market-only N0 · BitMEX only",
+      "description": "N0 uses the one-day homogeneous order-book model with its news inputs muted. This provides a comparison for the news correction in N6. It trades on BitMEX alone. This row uses the historical fixed $0.50 price grid."
+    },
+    "OneDay_Pure_Improved_LOB_HomogDE_SV__recorded_asof": {
+      "slug": "book-homog",
+      "name": "Improved market-only N0 · BitMEX only · recorded ticks",
+      "description": "N0 uses the one-day homogeneous order-book model with its news inputs muted. This provides a comparison for the news correction in N6. It trades on BitMEX alone. The replay uses each recording’s price grid and the latest book at the order’s exchange timestamp."
+    },
+    "OneDay_ResAttnHomogMM_DV": {
+      "slug": "resattn-sv",
+      "name": "One-day residual news attention · two venues",
+      "description": "Fitted on the January 30 task recording, the model uses the order book to weight news representations. Its residual connection preserves a direct path for the market forecast. It can trade on BitMEX and Deribit. This row uses the historical fixed $0.50 price grid."
+    },
+    "OneDay_ResAttnHomogMM_SV": {
+      "slug": "resattn-sv",
+      "name": "One-day residual news attention · BitMEX only",
+      "description": "Fitted on the January 30 task recording, the model uses the order book to weight news representations. Its residual connection preserves a direct path for the market forecast. It trades on BitMEX alone. This row uses the historical fixed $0.50 price grid."
+    },
+    "Prior_v1_MultiDay_MM64_DV": {
+      "slug": "rung5",
+      "name": "Legacy multi-day MM64 · two venues",
+      "description": "The earlier model uses 64 multimodal channels, including 24 directional and 40 direction-invariant features. This ledger row comes from the archived first-generation aggregate. It can trade on BitMEX and Deribit. This row uses the historical fixed $0.50 price grid."
+    },
+    "Prior_v1_MultiDay_MM64_SV": {
+      "slug": "rung4",
+      "name": "Legacy multi-day MM64 · BitMEX only",
+      "description": "The earlier model uses 64 multimodal channels, including 24 directional and 40 direction-invariant features. This ledger row comes from the archived first-generation aggregate. It trades on BitMEX alone. This row uses the historical fixed $0.50 price grid."
+    },
+    "Pure_HomogDE8_1Day_SV": {
+      "slug": "book-homog",
+      "name": "One-day eight-model physics ensemble · BitMEX only",
+      "description": "Eight scale-homogeneous differential-equation models form the entire forecast bank. They use market data and are fitted on January 30 alone. It trades on BitMEX alone. This row uses the historical fixed $0.50 price grid."
+    },
+    "Pure_HomogDE8_MultiDay_SV": {
+      "slug": "lob9-de4",
+      "name": "Multi-day eight-model physics ensemble · BitMEX only",
+      "description": "Eight scale-homogeneous differential-equation models form the entire forecast bank. They use market data and are fitted on 14 historical sessions. It trades on BitMEX alone. This row uses the historical fixed $0.50 price grid."
+    },
+    "Rung1_1Day_LOB_SingleVenue": {
+      "slug": "rung1",
+      "name": "Rung 1 · one-day order-book ensemble",
+      "description": "Seven market models estimate future changes in the BitMEX book from the January 30 recording. The single-venue controller converts their combined forecasts into positions."
+    },
+    "Rung2_5Day_FewDays_LOB_SingleVenue": {
+      "slug": "five-day",
+      "name": "Rung 2 · five-day order-book ensemble",
+      "description": "The order-book and differential-equation ensemble learns from five sessions. It pools more market regimes while retaining the single-venue execution setup."
+    },
+    "Rung3_MultiDay_LOB_TS28_SingleVenue": {
+      "slug": "lob-ts28",
+      "name": "Rung 3 · multi-day book model with TS28",
+      "description": "Twenty-eight slower time-series features provide context for faster order-book and dynamics forecasts. The historical account trades on BitMEX only."
+    },
+    "Rung4_MultiDay_Multimodal_MM96_DP_Mood_SingleVenue": {
+      "slug": "rung4",
+      "name": "Rung 4 · multi-day news and regime ensemble · BitMEX only",
+      "description": "Ten news domains feed a 96-channel representation. Separate forecast horizons can use different mixtures, and the controller accounts for persistence of the current regime. It trades on BitMEX alone."
+    },
+    "Rung5_MultiDay_Multimodal_MM96_DP_Mood_DualVenue": {
+      "slug": "rung5",
+      "name": "Rung 5 · multi-day news and regime ensemble · two venues",
+      "description": "Ten news domains feed a 96-channel representation. Separate forecast horizons can use different mixtures, and the controller accounts for persistence of the current regime. It can trade on BitMEX and Deribit."
+    },
+    "TrackA_1Day_LOB_DualVenue": {
+      "slug": "rung1-dv",
+      "name": "Track A · one-day order-book ensemble · two venues",
+      "description": "The one-day book ensemble trades the two venues jointly. Its controller keeps separate inventories and accounts for the cost of each exchange. It can trade on BitMEX and Deribit. This row uses the historical fixed $0.50 price grid."
+    },
+    "TrackA_1Day_LOB_HomogDE_DV": {
+      "slug": "rung1-dv",
+      "name": "Track A · one-day homogeneous dynamics · two venues",
+      "description": "This Track A variant adds scale-homogeneous dynamics to the one-day market forecast. Scaling the book signal scales the modeled response, which limits dependence on its typical training-day size. It can trade on BitMEX and Deribit. This row uses the historical fixed $0.50 price grid."
+    },
+    "TrackA_1Day_LOB_HomogDE_SV": {
+      "slug": "book-homog",
+      "name": "Track A · one-day homogeneous dynamics · BitMEX only",
+      "description": "This Track A variant adds scale-homogeneous dynamics to the one-day market forecast. Scaling the book signal scales the modeled response, which limits dependence on its typical training-day size. It trades on BitMEX alone. This row uses the historical fixed $0.50 price grid."
+    },
+    "autodrive_l_v40": {
+      "slug": "l",
+      "name": "Autodrive L · online calibration",
+      "description": "Ten model families get equal forecast weights. A monotone calibration curve updates only after earlier outcomes mature, and a single controller trades the result."
+    },
+    "autodrive_m_v40": {
+      "slug": "m",
+      "name": "Autodrive M · distilled linear model and trees",
+      "description": "A small linear student imitates the teacher’s forecasts and combines them with a tree model. A calibration curve adapts as completed outcomes arrive."
+    },
+    "autodrive_s_v40": {
+      "slug": "s",
+      "name": "Autodrive S · frozen linear student",
+      "description": "The smallest tier approximates the ensemble with a linear model and holds its fitted calibration fixed during the session."
+    },
+    "autodrive_xl_v40": {
+      "slug": "xl",
+      "name": "Autodrive XL · five shadow controllers",
+      "description": "Tier L supplies the forecast. Five simulated controllers use different entry margins, while the live controller follows the leading eligible copy using past settled results."
+    },
+    "champion_plus_tree_lin_v38": {
+      "slug": "ref-tree",
+      "name": "Nine-family reference with a tree contribution",
+      "description": "The reference forecast takes three quarters of the final weight and a mirror-symmetric bagged tree model takes one quarter. These proportions are fixed."
+    },
+    "equal10_v39": {
+      "slug": "equal10",
+      "name": "Equal10 · equal-weight forecast ensemble",
+      "description": "Nine reference families and one tree family contribute equally. This comparison uses the original fixed linear calibration and isolates the forecast mixture."
+    },
+    "fusion_fork_f_v42": {
+      "slug": "fusion",
+      "name": "Fusion F · multi-day and one-day forecasts",
+      "description": "This research variant blends a multi-day order-book forecast with a one-day forecast. The multi-day component makes it ineligible for a comparison restricted to fitting on January 30 alone."
+    },
+    "lb1d_adi_prony": {
+      "slug": "rung1",
+      "name": "ADI–Prony · fast and slow book dynamics",
+      "description": "The model treats order-book streams measured over several decay times as a two-dimensional grid. Alternating updates along its two axes capture how fast and slow responses interact."
+    },
+    "lb1d_bellman_aim_distiller": {
+      "slug": "rl-pillar",
+      "name": "Bellman target-position distillation",
+      "description": "A learned model imitates the positions recommended by a Bellman controller from the current book and market regime. The leaderboard evaluates this auxiliary target by correlation."
+    },
+    "lb1d_bilinear_tucker_multimodal": {
+      "slug": "resattn-sv",
+      "name": "Low-rank Tucker book–news interactions",
+      "description": "The order book and news are projected into small feature spaces. Multiplying their components allows the effect of the same news signal to depend on the book state."
+    },
+    "lb1d_chebyshev_rational_kan": {
+      "slug": "rung1",
+      "name": "Rational Chebyshev network",
+      "description": "The model learns nonlinear responses using ratios of Chebyshev-polynomial expansions and keeps a direct linear path. The rational part can describe sharp changes in response to an imbalance."
+    },
+    "lb1d_cross_attn_multimodal": {
+      "slug": "resattn-sv",
+      "name": "Order-book queries over news groups",
+      "description": "The order book forms a query over news groups. The model gives each group a different weight at each decision and combines the weighted information with the market features."
+    },
+    "lb1d_domain_grouped_multimodal": {
+      "slug": "intraday-mood",
+      "name": "Domain-grouped news fusion",
+      "description": "The model keeps news topics in separate groups before combining them with the order book. Topic-specific gates can amplify or suppress each group’s contribution."
+    },
+    "lb1d_fokker_planck_km": {
+      "slug": "kramers",
+      "name": "Fokker–Planck · drift, diffusion and jumps",
+      "description": "The model describes order-book changes using drift, diffusion and higher-order terms for asymmetric and unusually large moves. A learned readout converts these features into forecasts."
+    },
+    "lb1d_gauge_regime_moe": {
+      "slug": "market-mood",
+      "name": "Regime-gated mixture of experts",
+      "description": "A router changes the weights of specialist predictors using features that stay the same when buy and sell are exchanged. Both sides therefore receive the same regime choice."
+    },
+    "lb1d_google_tide": {
+      "slug": "rung1",
+      "name": "TiDE · dense encoder of recent events",
+      "description": "The model compresses each recent book observation, keeps the elapsed time between events and passes the finite history through dense residual layers to make the forecast."
+    },
+    "lb1d_griffin_fdt": {
+      "slug": "rung1",
+      "name": "Griffin · decaying memory and local attention",
+      "description": "A recurrent state decays with elapsed time between book updates. Local attention retrieves recent observations, and the fluctuation–dissipation scaling adjusts the update to the time gap."
+    },
+    "lb1d_homog_liquid_ssm": {
+      "slug": "rung1",
+      "name": "Homogeneous liquid state-space model",
+      "description": "The current input controls how quickly the hidden state forgets earlier book observations. The homogeneous formulation carries signal magnitude separately from that changing time scale."
+    },
+    "lb1d_homog_swiglu_mlp": {
+      "slug": "rung1",
+      "name": "Homogeneous gated perceptron",
+      "description": "A linear signal is multiplied by a gate computed from its normalized direction. This lets the network change the response shape while preserving proportionality to the input scale."
+    },
+    "lb1d_horizon_decoupled_ensemble": {
+      "slug": "rung1",
+      "name": "Ensemble with separate horizon weights",
+      "description": "Different forecast horizons and outputs learn their own mixtures of component models. The weights are nonnegative and sum to one for each output."
+    },
+    "lb1d_lorentz_liquid_ssm": {
+      "slug": "rung1",
+      "name": "Lorentz-normalized liquid state-space model",
+      "description": "This liquid-state model applies Lorentz-style normalization to the signal and learns how quickly the state should decay between observations."
+    },
+    "lb1d_mori_zwanzig": {
+      "slug": "kramers",
+      "name": "Mori–Zwanzig · market memory",
+      "description": "The model combines a response to the present state with a learned memory of earlier order flow. Several decaying components represent influences that disappear at different speeds."
+    },
+    "lb1d_multihorizon_mood_forecaster": {
+      "slug": "mood-hjb",
+      "name": "Multi-horizon market-regime forecaster",
+      "description": "This auxiliary model predicts regime probabilities and volatility surprises at several horizons using market-state diagnostics. Its ledger entry reports forecast correlation."
+    },
+    "lb1d_patch_tsmixer": {
+      "slug": "rung1",
+      "name": "Patch mixer for order-book history",
+      "description": "The model splits past book events into short blocks. It alternates mixing information across blocks and across feature channels before predicting from the latest state."
+    },
+    "lb1d_port_hamiltonian": {
+      "slug": "kramers",
+      "name": "Dissipative port-Hamiltonian network",
+      "description": "An energy-based state update separates reversible motion from dissipation. Incoming order-book information drives the system, whose learned energy and damping determine the forecast response."
+    },
+    "lb1d_ridge_langevin": {
+      "slug": "ridge",
+      "name": "Langevin ridge regression",
+      "description": "A closed-form linear fit uses paired buy/sell reflections and weights samples by filled dollar value. Ridge regularization stabilizes the coefficient estimate."
+    },
+    "lb1d_rough_hawkes_wavenet": {
+      "slug": "flow-pillar",
+      "name": "Rough Hawkes WaveNet for order flow",
+      "description": "A causal convolutional network combines earlier order flow at several time scales. Arrival-rate features capture bursts of related events, and lead–lag features describe their order across venues."
+    },
+    "lb1d_tft_varsel": {
+      "slug": "rung1",
+      "name": "Temporal fusion with variable selection",
+      "description": "Groups of market features are encoded separately. A soft selection gate changes their relative importance at each observation before the model produces its forecast."
+    },
+    "lb1d_uddo_physres": {
+      "slug": "kramers",
+      "name": "Driven, damped order-book oscillator",
+      "description": "The model tracks a latent displacement and velocity. A learned forcing term drives the oscillator, while damping limits how long the response to an order-book shock persists."
+    },
+    "lb1d_unsupervised_mood_consensus": {
+      "slug": "market-mood",
+      "name": "Unsupervised market-regime consensus",
+      "description": "Four detectors combine observable market diagnostics into a persistent regime estimate without needing future-return labels. This auxiliary row is evaluated by correlation."
+    },
+    "lb1d_z2_antisym_gbdt": {
+      "slug": "tree",
+      "name": "Buy–sell symmetric boosted trees",
+      "description": "Gradient boosting fits nonlinear market responses on compressed features. The predictor evaluates reflected inputs together so swapping buy and sell reverses the directional signal."
+    },
+    "lb1d_zerogate_film_multimodal": {
+      "slug": "n6-sv",
+      "name": "Zero-gate news modulation",
+      "description": "The standalone network learns how news may rescale and shift a market representation. The news contribution starts at zero, so early predictions come from the book features."
+    },
+    "lb1d_zoh_cde_leadlag_ssm": {
+      "slug": "rung1",
+      "name": "Zero-order-hold lead–lag state model",
+      "description": "The recurrent state treats the input as constant between book events. An interaction between the preceding state and current increment describes the sequence in which the venues move."
+    },
+    "live_readout_fam03q_v41": {
+      "slug": "fam03q",
+      "name": "fam03q · online ridge readout on L",
+      "description": "Tier L’s underlying predictors stay fixed. A regularized final layer updates from completed forecast errors and reduces the influence of overlapping observations."
+    },
+    "multiday_lob9_dv_m0d_recorded_tick": {
+      "slug": "lob9-de4",
+      "name": "Multi-day LOB9 and DE4 · two venues",
+      "description": "The bank combines nine book-based models and four dynamics models. The evaluation uses recorded price ticks and the exchange book available at order execution. The controller can trade on both BitMEX and Deribit."
+    },
+    "multiday_lob9_m0_recorded_tick": {
+      "slug": "lob9-de4",
+      "name": "Multi-day LOB9 and DE4 · BitMEX only",
+      "description": "The bank combines nine book-based models and four dynamics models. The evaluation uses recorded price ticks and the exchange book available at order execution. The controller trades on BitMEX only."
+    },
+    "prob_gate84_on_l_v41": {
+      "slug": "probgate",
+      "name": "Tier L with an 84% cost-coverage gate",
+      "description": "This entry rule requires sufficient posterior probability that the forecast covers trading costs. Noisy or sparsely populated score bins face a higher hurdle."
+    },
+    "probnet_m_v41": {
+      "slug": "probnet",
+      "name": "ProbNet M · distributional forecast mixture",
+      "description": "A small neural network combines family forecasts and estimates a mean, dispersion and quantiles. This trading variant uses its predicted mean as the decision signal."
+    },
+    "published_champion_recorded_tick": {
+      "slug": "ref9",
+      "name": "Original nine-family reference · recorded ticks",
+      "description": "The original one-day reference combines forecasts from nine market-model families. Its archived account here uses each recording’s price grid and execution on the exchange clock."
+    },
+    "remix0_retrained_l_v41": {
+      "slug": "l",
+      "name": "remix0 · independently refitted Tier L",
+      "description": "This reproducibility run rebuilds the Tier L mixture from a fresh fit on the same January day, then applies its causal calibration. The comparison measures variation from refitting."
+    },
+    "scale_free_ridge_gain_v37": {
+      "slug": "ridge",
+      "name": "Scale-free ridge with online gain",
+      "description": "Ridge regression learns the forecast direction from normalized market inputs. A gain factor adjusts its amplitude as earlier outcomes become observable."
+    },
+    "selector_v2_scenario_online_v41": {
+      "slug": "selector-online",
+      "name": "Adaptive selector v2 · scenario-online",
+      "description": "The selector screens and diversifies model families on the fitting day. During replay, each scenario can update the surviving models’ weights and forecast calibration from matured observations."
+    },
+    "selector_v2_static_v41": {
+      "slug": "selector-static",
+      "name": "Adaptive selector v2 · static",
+      "description": "This preset ranks and combines candidates using fitting-day evidence. The selected mixture and calibration stay fixed when the strategy sees a new session."
+    },
+    "shadow_ftl_dmix_v40": {
+      "slug": "lowcharge",
+      "name": "Distilled forecast mixture with leader switching",
+      "description": "This variant gives the shadow controllers a distilled forecast mixture. The live controller follows the eligible shadow with the strongest observed record."
+    },
+    "shadow_ftl_eq5_v40": {
+      "slug": "lowcharge",
+      "name": "Five shadow copies with equal allocation",
+      "description": "The same five margin settings run in parallel, and each receives an equal share. The comparison isolates the effect of allocating to one leading copy in XL."
+    },
+    "shadow_ftl_fasthf_v40_posthoc": {
+      "slug": "lowcharge",
+      "name": "XL with a faster high-fee calibration",
+      "description": "This exploratory variant changes how quickly the high-fee calibration adapts while keeping leader selection. Its later recheck did not support adopting the change."
+    },
+    "shadow_lowcharge_v40": {
+      "slug": "lowcharge",
+      "name": "XL with a low-fee disagreement charge",
+      "description": "When fees are low, disagreement among forecast families raises the required entry advantage. The five-copy supervisor remains active."
+    },
+    "t2_plus_xl_v42": {
+      "slug": "t2",
+      "name": "T2 + XL · high-fee calibration by decision",
+      "description": "This variant changes the high-fee map used by XL. It reduces repeated evidence from bursts of closely spaced observations before deciding whether the expected edge pays the fee."
+    },
+    "tree_lin_v38": {
+      "slug": "tree",
+      "name": "Mirror-symmetric bagged trees with linear leaves",
+      "description": "Shallow trees are learned on resampled blocks. Their leaves fit local linear responses, and paired buy/sell evaluations impose directional symmetry."
+    },
+    "tstu_xl_distilled_v41": {
+      "slug": "stu1",
+      "name": "One neural student distilled from XL",
+      "description": "A compact neural student learns the XL teacher’s forecasts. The ledger reports this student separately from the full teacher and the four-student ensemble."
+    },
+    "tstus4_distilled_v41": {
+      "slug": "stu4",
+      "name": "Four independently trained students",
+      "description": "Four neural students are distilled from teacher signals and their forecasts are averaged. This reduces dependence on any single student fit."
+    },
+    "v22_expectile_iql": {
+      "slug": "iql",
+      "name": "Expectile IQL · offline action values",
+      "description": "An offline reinforcement-learning critic estimates the return from eligible actions using expectile regression. Its action overlay is evaluated against the matched execution controller."
+    },
+    "v22_homogde_mood_trajectory_hjb_v2_dv": {
+      "slug": "mood-hjb",
+      "name": "Market-regime trajectory with HJB execution",
+      "description": "The model projects market regimes over several horizons and passes that trajectory to a dynamic-programming controller. The controller jointly manages BitMEX and Deribit inventories."
+    },
+    "v22_january_nested_6x5_locked_sv0": {
+      "slug": "n6-nested",
+      "name": "Nested January N6 · locked single-venue execution",
+      "description": "January uses six outer and five inner blocks, with time gaps around held-out data. This row pairs the nested N6 forecasts with the locked single-venue execution setup and freezes the February model."
+    },
+    "v22_january_nested_6x5_stock_dp": {
+      "slug": "n6-nested",
+      "name": "Nested January N6 · original Bellman execution",
+      "description": "The same six-by-five January isolation is used here with the standard Bellman controller. Comparing the two nested entries distinguishes the execution rule from the training split."
+    },
+    "v22_laconic_v14": {
+      "slug": "flow-rule",
+      "name": "Laconic v14 · one-second taker bursts",
+      "description": "Five rules follow bursts of aggressive buying or selling over one second. Confirmation, position additions and holding times obey preset thresholds for each trading scenario."
+    },
+    "v22_nextgen_v4_dual_attn": {
+      "slug": "flow-pillar",
+      "name": "NextGen v4 · cross-venue flow confirmation",
+      "description": "The rule-based strategy adds to a position in steps with different thresholds for buys and sells. Orders on Deribit require confirming flow there."
+    },
+    "v22_olivie_flow_v2": {
+      "slug": "flow-rule",
+      "name": "Olivie Flow v2 · multi-scale order flow",
+      "description": "The rule-based controller combines aggressive trades and order-book imbalance on several time scales. It adjusts the entry threshold to market conditions and times retries against the venue queue."
+    },
+    "v22_rl_matched_teacher_base": {
+      "slug": "rl-pillar",
+      "name": "Matched Bellman execution teacher",
+      "description": "The two-venue Bellman controller manages ordinary exits and patiently completes timed-out closes as liquidity becomes available. This reference isolates the contribution of the learned execution overlay."
+    },
+    "v22_rolling_n6_adaptive_5m": {
+      "slug": "router",
+      "name": "Adaptive N6 news router · five-minute memory",
+      "description": "The router compares completed 30-second forecasts from a bank-news expert and a market expert. Their recent errors determine the weight of the news forecast before the next trade."
+    },
+    "v22_rolling_n6_bank_parent": {
+      "slug": "router-bank",
+      "name": "N6 · fixed bank-news expert",
+      "description": "This reference uses the frozen bank-filtered news expert throughout the recording. It provides the fixed-weight comparison for adaptive five-minute routing."
+    },
+    "v22_scpi_qr_recourse_v2": {
+      "slug": "scpi",
+      "name": "SCPI with supported quantile recourse",
+      "description": "The controller evaluates an opening together with possible actions after a fill. A quantile critic estimates outcomes, and a support check limits reliance on actions poorly represented in the fitting data."
+    },
+    "v43_a_honest_exit": {
+      "slug": "v43a",
+      "name": "V43-A · robust reweighting and participation pacing",
+      "description": "Three rounds of Huber reweighting reduce the influence of large residuals in the forecast mixture. The variant also uses causal calibration, a shadow supervisor and a volume-participation controller."
+    },
+    "v43_p_honest_exit": {
+      "slug": "v43p",
+      "name": "V43-P · participation control on XL",
+      "description": "The XL forecast and shadow selection are retained. A participation controller paces new exposure when the strategy approaches its allowed share of market volume."
+    }
+  },
   "foundations": {
     "id": "chapter-0-foundations",
     "title": "Chapter 0 — Foundations & Mental Models (Zero Finance Jargon)",

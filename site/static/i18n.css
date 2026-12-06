@@ -13,3 +13,13 @@ html[lang="ru"] .top-bar-actions, html[lang="ru"] .topbar-actions { min-width: 0
   .ol-language svg { width: 15px; }
   .ol-language-code { font-size: .62rem; }
 }
+
+/* Keep account, language and theme together when the surrounding toolbar wraps. */
+.header-utilities {
+  display: inline-flex;
+  align-items: center;
+  gap: inherit;
+  flex: none;
+  margin-inline-start: auto;
+}
+.top-bar-actions, .topbar-actions { margin-inline-start: auto; }

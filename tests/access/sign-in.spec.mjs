@@ -67,6 +67,9 @@ test('the signed-in worker runs a replay and training choices, and sign-out clos
   await second.click();
   await expect(second).toHaveAttribute('aria-pressed', 'true');
   await expect(first).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.getByLabel('Training mode', {exact: true})).toHaveValue('1_single_day');
+  await expect(page.locator('#finetune-mode-select option')).toHaveCount(4);
+  await expect(page.locator('#finetune-news-lab-card')).toBeHidden();
   await expect(page.locator('#finetune-training-budget')).toHaveValue('120000');
   for (const option of [first, second]) await expect(option).toHaveCSS('border-top-color', 'rgb(26, 115, 232)');
   const a = await first.boundingBox();

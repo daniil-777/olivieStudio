@@ -21,8 +21,8 @@
 
 | Tab | What you can do |
 | --- | --- |
-| Run Day Studio | Choose one of three sample days or upload a tape. Select a model, run the replay and inspect the four account outcomes, inventory and PnL curves. |
-| Online Fine-Tune & News Lab | Fit a small signal adapter on timestamped prices, with optional news. Inspect the fit receipt, compare on a target day, exchange a bundle or download a PyTorch example. |
+| Run Day Studio | Choose one of three sample days or upload a tape. Select a model, run the replay and inspect four separate PnL curves. A figure above the results ledger compares seven methods on the same date. Select a method name to open its book explanation. |
+| Online Fine-Tune & News Lab | Choose a training approach, upload dated prices, select a model and fit it. News modes display the time-stamped feed. Open a later target day to compare the four execution accounts and their net PnL. |
 | Model optimizer | Rank published models under matching execution assumptions, search measured temporal-model settings, or fit and evaluate the SDK selector on dated recordings through a connected server. |
 | All-Methods Benchmark | Search, sort, compare and export the catalog. Open any of the eight README tables, inspect one method across dates or compare methods on one date. |
 | Next-Day Probabilistic Forecast | Choose a session, optionally add market text and examine the forecast quantiles and regime probabilities. |

@@ -49,6 +49,7 @@
   const reports = {};
   let active = "strategies", data, loading, context, mounted = false, busy = false;
   let status = null, loadError = false;
+  let labComparison = null;
   const node = (tag, value, className) => {
     const el = document.createElement(tag);
     if (value !== undefined) el.textContent = value;
@@ -409,7 +410,27 @@
     root.querySelectorAll("[data-opt-key]").forEach(el => { el.textContent = name(el.dataset.optKey); });
     root.querySelectorAll("[data-opt-en]").forEach(el => { el.textContent = tr(el.dataset.optEn, el.dataset.optRu); });
     root.querySelectorAll("[data-opt-aria]").forEach(el => el.setAttribute("aria-label",name(el.dataset.optAria)));
+    showLabComparison();
     present();
+  }
+  function showLabComparison() {
+    let box = $("opt-lab-comparison");
+    if (!labComparison?.ranked?.length) { box?.remove(); return; }
+    if (!box) {
+      box = node("details", undefined, "opt-card");
+      box.id = "opt-lab-comparison";
+      $("opt-form").before(box);
+    }
+    box.replaceChildren();
+    const r = labComparison;
+    box.append(node("summary", tr("Lab prior selection", "Отбор начальной модели в лаборатории") + " · " + r.winner));
+    paragraph(box,
+      "Lab selection window on " + r.day_utc + ", " + (r.end_row-r.start_row) + " snapshots. Scores sum the net BTC from four independent simulated accounts before fine-tuning.",
+      "Отрезок отбора в лаборатории за " + r.day_utc + ", снимков стакана: " + (r.end_row-r.start_row) + ". Оценка суммирует чистую прибыль в BTC на четырёх независимых модельных счетах до дообучения.");
+    table(box, [tr("Rank","Место"),tr("Adapter prior","Начальная модель"),"Sum4 · BTC"],
+      r.ranked.map(row => [row.rank,row.id,format(row.score,6,true)]));
+    const back = label("a","Return to the lab","Вернуться в лабораторию");
+    back.href = "#finetune"; box.append(back);
   }
   function clearCurrent() { delete reports[active]; status = null; updateStatus(); showResults(); }
   function binding() {
@@ -527,6 +548,7 @@
   }));
   document.addEventListener("olivie:localechange",translate);
   window.OlivieOptimizerUI = {
+    setLabComparison(receipt) {labComparison = receipt; showLabComparison();},
     configure(params) {context = params;},
     activate,
     runtimeChanged() {if (mounted) updateStatus();},

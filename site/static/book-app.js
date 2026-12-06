@@ -1452,14 +1452,19 @@
         }
         const theadHtml =
           "<thead><tr>" +
-          headerCells.map((h) => `<th>${renderInlineRichText(h)}</th>`).join("") +
+          headerCells.map((h) => `<th${opts.rowHeaders ? ' scope="col"' : ""}>${renderInlineRichText(h)}</th>`).join("") +
           "</tr></thead>";
         const tbodyHtml =
           "<tbody>" +
           bodyRows
             .map(
-              (r) =>
-                "<tr>" + r.map((c) => `<td>${renderInlineRichText(c)}</td>`).join("") + "</tr>"
+              (r) => "<tr>" + r.map((cell, index) => {
+                const text = renderInlineRichText(cell);
+                if (!opts.rowHeaders) return `<td>${text}</td>`;
+                if (index === 0) return `<th scope="row">${text}</th>`;
+                const label = escapeHtml(headerCells[index] || "");
+                return `<td><span class="book-mobile-column" aria-hidden="true">${label}</span>${text}</td>`;
+              }).join("") + "</tr>"
             )
             .join("") +
           "</tbody>";
@@ -2189,7 +2194,7 @@
      Model Card HTML Builder
      ======================================================================== */
 
-  function renderModelCardHtml(card, studyModeAllOpen) {
+  function renderModelCardHtml(card, studyModeAllOpen, variant) {
     const cNumStr = String(card.card_number).padStart(2, "0");
     const slugEsc = escapeHtml(card.slug);
     const svgSrc = escapeHtml(card.diagram_svg || `./static/book_cards/${card.slug}.svg`);
@@ -2314,6 +2319,11 @@
             </div>
           </div>
         </header>
+
+        ${variant?.slug === card.slug ? `<aside class="book-method-variant" data-book-variant="${escapeHtml(variant.id)}" aria-labelledby="variant-${slugEsc}">
+          <h4 id="variant-${slugEsc}">${escapeHtml(variant.name)}</h4>
+          <p>${escapeHtml(variant.description)}</p>
+        </aside>` : ""}
 
         <!-- 1. Google Cloud 6-Cell Metadata Badge Grid -->
         <div class="mc-spec-grid" aria-label="Model card metadata specifications">
@@ -2572,7 +2582,10 @@
   function initBookReaderApp() {
     const englishBook = globalThis.OLIVIE_METHODS_BOOK_DATA;
     let bookData = englishBook;
+    const requestedMethod = new URLSearchParams(window.location.search).get("method");
     const topbarEl = document.getElementById("book-topbar");
+    const newsEl = document.getElementById("news-attribution");
+    const newsLink = document.getElementById("news-attribution-link");
     const foundationsEl = document.getElementById("chapter-0-foundations");
     const partGContainerEl = document.getElementById("part-g");
     const partGBannerEl = document.getElementById("part-g-banner");
@@ -2650,7 +2663,7 @@
       query: "",
       studyModeAllOpen: false,
       lightboxZoomed: false,
-      activeSectionId: "chapter-0-foundations",
+      activeSectionId: "news-attribution",
       top10Slugs: top10SlugsSet,
       top10RankBySlug,
     };
@@ -2827,6 +2840,12 @@
     const generalElsById = new Map();
 
     function renderProseChapters() {
+      const news = bookData.news_attribution;
+      if (newsEl && news) {
+        newsEl.innerHTML = renderMarkdownChapter(news.markdown, { rowHeaders: true });
+        newsEl.querySelector(".book-table-scroll")?.setAttribute("tabindex", "0");
+        if (newsLink) newsLink.textContent = news.title;
+      }
       // Render static Foundations, Part G General Synthesis Chapters, & Capstone chapters
       if (foundationsEl && bookData.foundations) {
         foundationsEl.innerHTML = renderMarkdownChapter(bookData.foundations.markdown, {
@@ -3005,6 +3024,7 @@
         <div class="toc-group">
           <div class="toc-group-label">Foundations</div>
           <ul class="toc-list">
+            ${bookData.news_attribution ? `<li><a href="#news-attribution" class="toc-link${showFoundationsAndCapstone ? "" : " is-dimmed"}" data-toc-id="news-attribution"><span class="toc-title-text">${escapeHtml(bookData.news_attribution.title)}</span></a></li>` : ""}
             <li>
               <a href="#chapter-0-foundations" class="toc-link${showFoundationsAndCapstone ? "" : " is-dimmed"}" data-toc-id="chapter-0-foundations">
                 <span class="toc-num">Ch.0</span>
@@ -3111,12 +3131,17 @@
     }
 
     function renderMainStream() {
+      const variants = bookData.method_variants || {};
+      const variant = requestedMethod && Object.hasOwn(variants, requestedMethod)
+        ? { ...variants[requestedMethod], id: requestedMethod } : null;
+      const renderVisibleCard = (card) => renderModelCardHtml(card, appState.studyModeAllOpen, variant);
       const trimmedQuery = appState.query.trim();
       const visibleCards = filterCards(allCards, appState);
       const visibleSlugsSet = new Set(visibleCards.map((c) => c.slug));
 
       const showFoundationsAndCapstone =
         appState.mode === "full" && appState.familyNumber === 0 && !trimmedQuery;
+      if (newsEl) newsEl.hidden = !showFoundationsAndCapstone;
       if (foundationsEl) {
         foundationsEl.hidden = !showFoundationsAndCapstone;
       }
@@ -3218,7 +3243,7 @@
                 <p class="part-banner-sub">Full technical chapters for the 10 flagship architectures highlighted in Chapter G4, ordered from Rank #1 to Rank #10.</p>
               </div>
               <div class="cards-stream-container">
-                ${visibleCards.map((c) => renderModelCardHtml(c, appState.studyModeAllOpen)).join("\n")}
+                ${visibleCards.map(renderVisibleCard).join("\n")}
               </div>
             </div>`;
           prepareBookImages(cardsStreamEl);
@@ -3239,7 +3264,7 @@
                   ${part.part_subtitle ? `<p class="part-banner-sub">${escapeHtml(part.part_subtitle)}</p>` : ""}
                 </div>
                 <div class="cards-stream-container">
-                  ${pCards.map((c) => renderModelCardHtml(c, appState.studyModeAllOpen)).join("\n")}
+                  ${pCards.map(renderVisibleCard).join("\n")}
                 </div>
               </div>`);
           }
@@ -3588,6 +3613,7 @@
       let targetEl = document.getElementById(cleanId);
       const isCardTarget = cardsBySlug.has(cleanId) || /^card-\d+$/.test(cleanId);
       const isProseTarget =
+        cleanId === "news-attribution" ||
         cleanId === "chapter-0-foundations" ||
         cleanId === "chapter-4-capstone" ||
         cleanId === "part-g" ||
@@ -3645,7 +3671,7 @@
         window.requestAnimationFrame(() => {
           scrollTicking = false;
           const candidates = document.querySelectorAll(
-            "#chapter-0-foundations:not([hidden]), .is-general-chapter:not([hidden]), .model-card, #chapter-4-capstone:not([hidden])"
+            "#news-attribution:not([hidden]), #chapter-0-foundations:not([hidden]), .is-general-chapter:not([hidden]), .model-card, #chapter-4-capstone:not([hidden])"
           );
           let currentId = appState.activeSectionId;
           const spyThreshold = Math.min(200, (topbarEl ? topbarEl.offsetHeight : 60) + 90);

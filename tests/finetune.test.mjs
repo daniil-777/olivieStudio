@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
+import '../site/static/optimizer.js';
 import '../site/static/finetune-news-engine.js';
 
 const engine = globalThis.OlivieFinetuneNewsEngine;
@@ -107,4 +108,63 @@ test('target simulation cannot book a future quote before its timestamp', () => 
     assert.deepEqual(first.equity_curve[field].slice(0, 80), changed.equity_curve[field].slice(0, 80));
   }
   assert.equal(first.equity_curve.finetuned_pos_usd.at(-1), 0);
+});
+
+
+test('automatic prior selection replays compatible families on one chronological window', () => {
+  const days = [tape('2025-01-08'), tape('2025-01-09', -1)];
+  for (const mode of ['1_single_day', '2_multi_day', '3_single_day_news', '4_multi_day_news']) {
+    const multi = mode.includes('multi'), news = mode.endsWith('_news');
+    const cohort = multi ? [...days].reverse() : days.slice(0,1);
+    const automatic = fit(cohort, {mode, base_model_id: 'auto'});
+    const receipt = automatic.model_bundle.prior_selection;
+    assert.deepEqual(receipt, automatic.prior_selection);
+    assert.equal(receipt.ranked.length, news ? 5 : 7);
+    assert.equal(receipt.excluded.length, news ? 2 : 0);
+    assert.equal(receipt.day_utc, multi ? '2025-01-09' : '2025-01-08');
+    assert.equal(receipt.start_row, multi ? 0 : 192);
+    assert.equal(receipt.end_row, 240);
+    for (const row of receipt.ranked) {
+      const manual = fit(cohort, {mode, base_model_id: row.id});
+      assert.equal(row.score, manual.training_metrics.pretrained_val_btc);
+      if (row.id === receipt.winner) assert.equal(automatic.model_bundle.weights_sha256, manual.model_bundle.weights_sha256);
+    }
+    assert.equal(receipt.ranked[0].id, automatic.base_model_id);
+    assert.equal(automatic.base_model_id, receipt.winner);
+  }
+  const tied = globalThis.OlivieOptimizer.rankLabPriors([{id:'z',score:0},{id:'a',score:0},{id:'b',score:-1}]);
+  assert.deepEqual(tied.map(r => [r.id,r.rank]), [['a',1],['z',1],['b',3]]);
+  assert.throws(() => globalThis.OlivieOptimizer.rankLabPriors([{id:'a',score:NaN}]));
+});
+
+test('target replay records both curves for every scenario and pins the closing fill', () => {
+  const {model_bundle} = fit([tape('2025-01-08')], {base_model_id:'auto'});
+  const result = engine.runFinetunedPredictionSync({
+    model_bundle, eval_file_payload: tape('2025-01-09'), mode: '1_single_day',
+  });
+  for (const side of ['pretrained','finetuned']) {
+    for (const scenario of ['base','higher_fees','delay_50ms','combined','sum4']) {
+      const curve = result.equity_curve[side + '_' + (scenario === 'sum4' ? '' : scenario + '_') + 'cum_btc'];
+      assert.equal(curve.length, result.equity_curve.timestamps_utc.length);
+      assert.equal(curve.at(-1), result[side + '_scenarios'][scenario]);
+    }
+  }
+  assert.equal(result.evaluation_relation,'later');
+  assert.equal(model_bundle.prior_selection.day_utc, '2025-01-08');
+});
+
+test('article provenance separates archival examples, supplied UTC times and inferred availability', () => {
+  const day = '2024-09-17';
+  const article = (title, times) => ({title, url:'https://example.com/news', day_utc:day, ...times});
+  const items = [
+    article('Supplied', {published_utc:day+'T12:00:00Z',receipt_utc:day+'T12:00:04Z'}),
+    article('Estimated', {published_utc:day+'T13:00:00Z'}),
+    article('Adjusted', {published_utc:day+'T14:00:00Z',receipt_utc:day+'T13:00:00Z'}),
+  ];
+  const result = engine.extractAndEncodeNewsSync({mode:'3_single_day_news',days_meta:[{day_utc:day}],
+    custom_news_text:JSON.stringify(items)});
+  const custom = result.articles.filter(a => a.source_origin === 'custom_user_input');
+  assert.deepEqual(custom.map(a => a.timing_basis), ['supplied','estimated','adjusted']);
+  assert.equal(custom[2].receipt_utc,custom[2].published_utc);
+  assert.ok(result.articles.some(a => a.timing_basis === 'illustrative' && a.source_origin === 'curated_historical_archive'));
 });

@@ -38,7 +38,9 @@
   <link rel="icon" type="image/png" sizes="512x512" href="./static/olivie-icon.png" />
   <link rel="apple-touch-icon" href="./static/olivie-icon.png" />
   <link rel="stylesheet" href="./static/styles.css" />
+  <link rel="stylesheet" href="./static/overview-figures.css" />
   <link rel="stylesheet" href="./static/optimizer.css" />
+  <link rel="stylesheet" href="./static/finetune-lab.css" />
 </head>
 <body>
   <!-- Google Material 3 Top Application Bar -->
@@ -251,7 +253,6 @@
 
       <!-- Right Status & Theme Controls -->
       <div class="top-bar-actions">
-        <span data-olivie-language-picker></span>
         <a
           href="./book.html"
           class="methods-book-pill"
@@ -295,21 +296,24 @@
           <span class="text-size-pct mono" id="text-size-btn-label">100%</span>
         </button>
 
-        <button
-          type="button"
-          class="icon-btn"
-          id="theme-toggle-btn"
-          aria-label="Toggle Light and Dark Material theme"
-          title="Switch Light / Dark theme"
-        >
-          <svg class="theme-icon theme-icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
-            <circle cx="12" cy="12" r="4.5" />
-            <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" stroke-linecap="round" />
-          </svg>
-          <svg class="theme-icon theme-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
-            <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" stroke-linejoin="round" />
-          </svg>
-        </button>
+        <div class="header-utilities">
+          <span data-olivie-language-picker></span>
+          <button
+            type="button"
+            class="icon-btn"
+            id="theme-toggle-btn"
+            aria-label="Toggle Light and Dark Material theme"
+            title="Switch Light / Dark theme"
+          >
+            <svg class="theme-icon theme-icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.5" />
+              <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" stroke-linecap="round" />
+            </svg>
+            <svg class="theme-icon theme-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
 
@@ -817,53 +821,30 @@
             </p>
           </div>
 
-          <!-- Interactive High-DPI Dual Charts -->
-          <div class="charts-two-stack">
-            <!-- Chart 1: 4-Scenario Cumulative BTC PnL -->
-            <div class="m3-card chart-card">
-              <div class="chart-card-header">
-                <div>
-                  <h3 class="chart-title">4-Scenario Cumulative Net PnL (BTC)</h3>
-                  <p class="chart-subtitle">Exchange-clock exact replay · Hover for synchronized UTC scenario inspection</p>
-                </div>
-                <div class="series-toggle-row" id="pnl-series-toggles" role="group" aria-label="Toggle PnL scenario curves">
-                  <button type="button" class="series-chip is-on" data-series="base">
-                    <span class="series-swatch swatch-base"></span>Base
-                  </button>
-                  <button type="button" class="series-chip is-on" data-series="higher_fees">
-                    <span class="series-swatch swatch-hf"></span>Higher Fees
-                  </button>
-                  <button type="button" class="series-chip is-on" data-series="delay_50ms">
-                    <span class="series-swatch swatch-delay"></span>50ms Delay
-                  </button>
-                  <button type="button" class="series-chip is-on" data-series="combined">
-                    <span class="series-swatch swatch-comb"></span>Combined
-                  </button>
-                </div>
+          <div class="m3-card chart-card">
+            <div class="chart-card-header">
+              <div>
+                <h3 class="chart-title">4-Scenario Cumulative Net PnL (BTC)</h3>
+                <p class="chart-subtitle">Exchange-clock exact replay · Hover for synchronized UTC scenario inspection</p>
               </div>
-              <div class="canvas-stage" id="pnl-canvas-stage">
-                <canvas id="pnl-curve-canvas" aria-label="4-Scenario cumulative BTC PnL chart"></canvas>
-                <div class="chart-tooltip" id="pnl-chart-tooltip" hidden></div>
+              <div class="series-toggle-row" id="pnl-series-toggles" role="group" aria-label="Toggle PnL scenario curves">
+                <button type="button" class="series-chip is-on" data-series="base">
+                  <span class="series-swatch swatch-base"></span>Base
+                </button>
+                <button type="button" class="series-chip is-on" data-series="higher_fees">
+                  <span class="series-swatch swatch-hf"></span>Higher Fees
+                </button>
+                <button type="button" class="series-chip is-on" data-series="delay_50ms">
+                  <span class="series-swatch swatch-delay"></span>50ms Delay
+                </button>
+                <button type="button" class="series-chip is-on" data-series="combined">
+                  <span class="series-swatch swatch-comb"></span>Combined
+                </button>
               </div>
             </div>
-
-            <!-- Chart 2: Mid-Price & Inventory Exposure (±$1M Cap) -->
-            <div class="m3-card chart-card">
-              <div class="chart-card-header">
-                <div>
-                  <h3 class="chart-title">Mid-Price Trajectory (USD) &amp; Net Inventory Exposure (±$1.0M Cap)</h3>
-                  <p class="chart-subtitle">Bounded venue exposure with mandatory 23:50 UTC flat-to-flat settlement</p>
-                </div>
-                <div class="chart-legend-inline">
-                  <span class="legend-item"><span class="series-swatch swatch-mid"></span>Mid-Price ($)</span>
-                  <span class="legend-item"><span class="series-swatch swatch-inv"></span>Inventory ($M)</span>
-                  <span class="legend-item"><span class="series-swatch swatch-cap"></span>±$1.0M Cap</span>
-                </div>
-              </div>
-              <div class="canvas-stage canvas-stage-compact" id="inv-canvas-stage">
-                <canvas id="mid-inventory-canvas" aria-label="Mid-price and inventory USD chart"></canvas>
-                <div class="chart-tooltip" id="inv-chart-tooltip" hidden></div>
-              </div>
+            <div class="canvas-stage" id="pnl-canvas-stage">
+              <canvas id="pnl-curve-canvas" aria-label="4-Scenario cumulative BTC PnL chart"></canvas>
+              <div class="chart-tooltip" id="pnl-chart-tooltip" hidden></div>
             </div>
           </div>
 
@@ -912,6 +893,7 @@
       </div>
 
       <!-- Full-Width Inline Overall Methods & Scenarios Results Ledger on Tab 1 -->
+      <olivie-overview-figure kind="scenario-pnl"></olivie-overview-figure>
       <div class="m3-card table-card studio-overall-card" id="studio-overall-results-card">
         <div class="studio-overall-header">
           <div class="studio-overall-titles">
@@ -979,9 +961,7 @@
           <div class="finetune-hero-header">
             <div>
               <div class="finetune-title-row">
-                <h2 class="card-title finetune-hero-title">Synchronous Online Model Fine-Tuning &amp; Multimodal News Lab</h2>
-                <span class="tonal-badge badge-blue mono" id="finetune-active-mode-pill">Mode 3 · 1-Day + News</span>
-                <span class="tonal-badge badge-pos" id="finetune-safety-pill">Zero-Pickle · Empirical-Bayes Shrinkage</span>
+                <h2 class="card-title finetune-hero-title">Online Fine-Tune &amp; News Lab</h2>
               </div>
               <p class="card-subtitle">
                 Fine-tune a family prior or train a market signal from scratch. Use a synthetic preset or upload timestamped prices.
@@ -1017,79 +997,15 @@
             </div>
           </div>
 
-          <div
-            class="finetune-modes-grid"
-            id="finetune-mode-grid"
-            role="radiogroup"
-            aria-label="Select synchronous online training mode"
-          >
-            <button
-              type="button"
-              class="ft-mode-card"
-              data-ft-mode="1_single_day"
-              role="radio"
-              aria-checked="false"
-            >
-              <div class="ft-mode-top">
-                <span class="ft-mode-num">Mode 1</span>
-                <span class="ft-mode-tag">LOB · 1-Day</span>
-              </div>
-              <strong class="ft-mode-title">1 · Upload One Day</strong>
-              <span class="ft-mode-desc">
-                Fit on the opening window. Leave a gap before the final selection window.
-              </span>
-            </button>
-
-            <button
-              type="button"
-              class="ft-mode-card"
-              data-ft-mode="2_multi_day"
-              role="radio"
-              aria-checked="false"
-            >
-              <div class="ft-mode-top">
-                <span class="ft-mode-num">Mode 2</span>
-                <span class="ft-mode-tag">LOB · Multi-Day</span>
-              </div>
-              <strong class="ft-mode-title">2 · Upload Multiple Days</strong>
-              <span class="ft-mode-desc">
-                Fit on the earlier days. Use the final day for selection.
-              </span>
-            </button>
-
-            <button
-              type="button"
-              class="ft-mode-card is-selected"
-              data-ft-mode="3_single_day_news"
-              role="radio"
-              aria-checked="true"
-            >
-              <div class="ft-mode-top">
-                <span class="ft-mode-num">Mode 3</span>
-                <span class="ft-mode-tag is-news">1-Day + News FiLM</span>
-              </div>
-              <strong class="ft-mode-title">3 · One Day + Extract &amp; Encode News</strong>
-              <span class="ft-mode-desc">
-                Same-day LOB + news link harvesting + Olivie <code>Domain-24</code> &amp; <code>N6 FiLM</code> shock-gate encoding
-              </span>
-            </button>
-
-            <button
-              type="button"
-              class="ft-mode-card"
-              data-ft-mode="4_multi_day_news"
-              role="radio"
-              aria-checked="false"
-            >
-              <div class="ft-mode-top">
-                <span class="ft-mode-num">Mode 4</span>
-                <span class="ft-mode-tag is-news">Multi-Day + Hawkes</span>
-              </div>
-              <strong class="ft-mode-title">4 · Multi-Day + Cross-Day News Analysis</strong>
-              <span class="ft-mode-desc">
-                Multi-day LOB + multi-day news link gathering, <code>Hawkes</code> narrative carry &amp; <code>Macro-Mood-96</code> fusion
-              </span>
-            </button>
+          <div class="ft-mode-field">
+            <label class="field-inline-label" for="finetune-mode-select">Training mode</label>
+            <select class="m3-select ft-full-select" id="finetune-mode-select" aria-describedby="ft-mode-description">
+              <option value="1_single_day">One day · market</option>
+              <option value="2_multi_day">Multiple days · market</option>
+              <option value="3_single_day_news" selected>One day · market and news</option>
+              <option value="4_multi_day_news">Multiple days · market and news</option>
+            </select>
+            <p class="card-subtitle" id="ft-mode-description"></p>
           </div>
         </div>
 
@@ -1099,11 +1015,10 @@
           <div class="m3-card finetune-upload-card">
             <div class="card-header-compact">
               <div class="step-title-group">
-                <span class="step-num-badge">1</span>
                 <div>
-                  <h3 class="card-title" id="finetune-upload-card-title">Training Market Day(s) Upload</h3>
+                  <h3 class="card-title" id="finetune-upload-card-title">Training days</h3>
                   <p class="card-subtitle" id="finetune-upload-card-sub">
-                    Chronological LOB session ingestion with zero-copy Float64 / gzip / NPZ stream parsing
+                    Upload timestamped order-book recordings or choose a synthetic preset.
                   </p>
                 </div>
               </div>
@@ -1210,7 +1125,6 @@
           <div class="m3-card finetune-weights-card" id="finetune-weights-compute-card">
             <div class="card-header-compact">
               <div class="step-title-group">
-                <span class="step-num-badge">2</span>
                 <div>
                   <h3 class="card-title">Model Setup &amp; Run</h3>
                   <p class="card-subtitle" id="ft-model-setup-description">Ridge regression starts from the selected family’s signal coefficients.</p>
@@ -1227,6 +1141,7 @@
                 class="m3-select ft-full-select"
                 aria-label="Select pretrained Olivie base model for warm-start fine-tuning"
               >
+                <option value="auto" selected>Automatic · compare eligible priors</option>
                 <option value="n6_film_news_de">N6 FiLM News + Homog-DE Residual Fusion (n6_film_news_de)</option>
                 <option value="autodrive_xl_v40">Autodrive Tier XL · Equal-10 + MoC + 5-Copy FTL (autodrive_xl_v40)</option>
                 <option value="mm96_mood_dp_de">Macro-Mood-96 + Homog-DE + Bellman DP (mm96_mood_dp_de)</option>
@@ -1236,6 +1151,14 @@
                 <option value="autodrive_l_v40">Autodrive Tier L · Fast MoC Ensemble (autodrive_l_v40)</option>
               </select>
 
+              <div class="ft-prior-selection">
+                <p class="card-subtitle" id="ft-prior-rule"></p>
+                <details id="ft-prior-receipt" hidden>
+                  <summary>View prior comparison</summary>
+                  <div id="ft-prior-ranked"></div>
+                </details>
+                <a class="ft-optimizer-link" id="ft-open-optimizer" href="#optimizer">Compare published models in the optimizer</a>
+              </div>
               <div class="ft-base-meta-strip" id="finetune-base-meta-strip">
                 <span class="ft-meta-pill mono" id="ft-base-sha256" title="Family catalog identifier">SHA-256: —</span>
                 <span class="ft-meta-pill mono" id="ft-base-params">Params: —</span>
@@ -1411,8 +1334,7 @@
           <div class="ft-news-header">
             <div>
               <div class="finetune-title-row">
-                <span class="step-num-badge">3</span>
-                <h3 class="card-title">Same-Day &amp; Multi-Day News Link Extractor &amp; Olivie Multimodal Encoders</h3>
+                <h3 class="card-title">News sources and timing</h3>
                 <span class="tonal-badge badge-blue" id="ft-news-mode-status-badge">Active in Modes 3 &amp; 4 · 1-Click Ready</span>
               </div>
               <p class="card-subtitle">
@@ -1422,7 +1344,7 @@
             <div class="ft-news-controls">
               <label class="ft-live-toggle" for="finetune-fetch-live-toggle" title="Attempt 2.0s CORS-safe live feed fetch before merging historical archive">
                 <input type="checkbox" id="finetune-fetch-live-toggle" />
-                <span>Live Public RSS Probe</span>
+                <span>Check live sources</span>
               </label>
               <button type="button" class="m3-tonal-btn" id="extract-news-now-btn">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -1431,33 +1353,6 @@
                 </svg>
                 <span id="extract-news-btn-label">Extract &amp; Encode News Links Now</span>
               </button>
-            </div>
-          </div>
-
-          <!-- 4-Stage Olivie News Pipeline Diagram Strip -->
-          <div class="ft-news-pipeline-strip" id="finetune-news-pipeline-strip" aria-label="Four-stage causal news encoding pipeline">
-            <div class="ft-pipe-stage">
-              <span class="ft-pipe-step">Stage 1</span>
-              <strong class="ft-pipe-title">1. Day &amp; Exchange As-Of Clock</strong>
-              <span class="ft-pipe-sub">UTC trading session bounds &amp; monotone <code>ExchangeAsOfIndex</code></span>
-            </div>
-            <div class="ft-pipe-arrow" aria-hidden="true">→</div>
-            <div class="ft-pipe-stage">
-              <span class="ft-pipe-step">Stage 2</span>
-              <strong class="ft-pipe-title">2. News Link Gatherer</strong>
-              <span class="ft-pipe-sub">SEC, Fed/BLS, Reuters, CoinDesk, BitMEX &amp; custom RSS/JSONL URLs</span>
-            </div>
-            <div class="ft-pipe-arrow" aria-hidden="true">→</div>
-            <div class="ft-pipe-stage is-gate">
-              <span class="ft-pipe-step">Stage 3</span>
-              <strong class="ft-pipe-title">3. Causal Receipt Gate (<code>receipt &lt;= as_of</code>)</strong>
-              <span class="ft-pipe-sub">Quarantines post-close items so zero future text leaks intraday</span>
-            </div>
-            <div class="ft-pipe-arrow" aria-hidden="true">→</div>
-            <div class="ft-pipe-stage is-encoders">
-              <span class="ft-pipe-step">Stage 4</span>
-              <strong class="ft-pipe-title">4. Olivie Best Encoders</strong>
-              <span class="ft-pipe-sub"><code>Domain-24</code> · <code>Macro-Mood-96</code> · <code>N6 FiLM γ/β</code> · <code>Hawkes Kernel</code></span>
             </div>
           </div>
 
@@ -1489,42 +1384,20 @@
             <!-- Populated by finetune-ui.js -->
           </div>
 
-          <!-- Cross-Day Hawkes Mood & Shock Trajectory Chart (Mode 4 / Multi-Day + Single-Day Pulse) -->
-          <div class="ft-hawkes-chart-box" id="finetune-hawkes-chart-box">
-            <div class="ft-subchart-header">
-              <div>
-                <h4 class="chart-title" id="finetune-hawkes-title">Cross-Day Hawkes Narrative Carry &amp; Macro-Mood-96 Trajectory</h4>
-                <p class="chart-subtitle" id="finetune-hawkes-subtitle">
-                  Exponential Hawkes intensity <code>I(t) = Σ s_k exp(-κ(t - t_k))</code>, mood polarity, and volatility shock clusters
-                </p>
-              </div>
-              <div class="ft-hawkes-badges" id="finetune-hawkes-badges"></div>
-            </div>
-            <div class="ft-svg-stage">
-              <svg
-                id="finetune-hawkes-svg"
-                class="ft-responsive-svg"
-                viewBox="0 0 760 196"
-                role="img"
-                aria-label="Hawkes narrative carry and mood trajectory chart"
-              ></svg>
-            </div>
-          </div>
-
           <!-- Live Gathered & Processed News Links Ledger -->
           <div class="ft-news-table-section">
             <div class="ft-subtable-header">
-              <span class="section-overline">Live Gathered &amp; Causally Encoded News Links Ledger</span>
+              <span class="section-overline">Article timeline</span>
               <span class="rows-showing-count mono" id="finetune-news-count-badge">0 articles</span>
             </div>
             <div class="table-scroll-container ft-news-table-scroll">
               <table class="m3-data-table ft-news-table" id="finetune-news-links-table" aria-label="Gathered and encoded news links ledger">
                 <thead>
                   <tr>
-                    <th scope="col">Headline &amp; Clickable Source Link</th>
+                    <th scope="col">Headline and source</th>
                     <th scope="col">Trading Day</th>
-                    <th scope="col">Published → Receipt (UTC)</th>
-                    <th scope="col">Causal Receipt Gate</th>
+                    <th scope="col">Publication and receipt · UTC</th>
+                    <th scope="col">Availability</th>
                     <th class="num-th" scope="col">Sentiment &amp; Shock σ</th>
                     <th class="num-th" scope="col">Norm &amp; N6 FiLM (γ, β)</th>
                   </tr>
@@ -1542,7 +1415,6 @@
           <div class="ft-diag-header">
             <div>
               <div class="finetune-title-row">
-                <span class="step-num-badge">4</span>
                 <h3 class="card-title">Fit &amp; Selection Diagnostics</h3>
                 <span class="tonal-badge badge-neutral" id="ft-overfit-guard-badge">Awaiting selection</span>
                 <span class="tonal-badge badge-neutral" id="ft-causal-audit-badge">Awaiting split</span>
@@ -1616,12 +1488,11 @@
           <div class="ft-predict-header">
             <div>
               <div class="finetune-title-row">
-                <span class="step-num-badge">5</span>
-                <h3 class="card-title">Target Evaluation Day Upload &amp; Side-by-Side A/B Replay</h3>
-                <span class="tonal-badge badge-pos" id="finetune-disjoint-badge">✓ Strictly Disjoint Day</span>
+                <h3 class="card-title">Target-day evaluation</h3>
+                <span class="tonal-badge badge-pos" id="finetune-disjoint-badge">Awaiting target evaluation</span>
               </div>
               <p class="card-subtitle">
-                Upload any target market day (or load the disjoint holdout session) to compare Pretrained Base vs Best Fine-Tuned Model across all 4 stress scenarios
+                Upload a later recording or use the synthetic target to compare the starting prior and fitted model under four execution conditions.
               </p>
             </div>
             <button type="button" class="m3-tonal-btn" id="promote-finetuned-studio-btn">
@@ -1748,21 +1619,28 @@
               <div class="ft-equity-chart-box">
                 <div class="ft-subchart-header">
                   <div>
-                    <h4 class="chart-title">Intraday Cumulative BTC Equity Curve (Target Evaluation Day)</h4>
-                    <p class="chart-subtitle">Family prior (dashed) and selected adapter (solid) in the Lab’s quote-based simulator</p>
+                    <h4 class="chart-title">Cumulative target-day PnL</h4>
+                    <p class="chart-subtitle" id="ft-chart-description">Net profit and loss in BTC, marked to the midpoint between fills. The last point includes closing the position.</p>
                   </div>
-                  <div class="chart-legend-inline">
-                    <span class="legend-item"><span class="ft-line-swatch is-dashed"></span>Pretrained Base</span>
-                    <span class="legend-item"><span class="ft-line-swatch is-solid"></span>Best Fine-Tuned</span>
+                  <div class="ft-chart-selector">
+                    <label for="ft-chart-scenario">Execution scenario</label>
+                    <select class="m3-select" id="ft-chart-scenario">
+                      <option value="base">Standard conditions</option>
+                      <option value="higher_fees">Higher fees</option>
+                      <option value="delay_50ms">50 ms delay</option>
+                      <option value="combined">Higher fees and 50 ms delay</option>
+                      <option value="sum4">Sum of four independent accounts</option>
+                    </select>
                   </div>
                 </div>
+                <div class="ft-chart-values" id="ft-chart-values" aria-live="polite"></div>
                 <div class="ft-svg-stage">
                   <svg
                     id="finetune-equity-curve-svg"
                     class="ft-responsive-svg"
                     viewBox="0 0 760 228"
                     role="img"
-                    aria-label="Dual intraday cumulative BTC equity curve comparing pretrained base and fine-tuned model"
+                    aria-labelledby="ft-pnl-title ft-pnl-desc"
                   ></svg>
                 </div>
               </div>
@@ -2211,6 +2089,7 @@
       aria-labelledby="tab-btn-architecture"
       hidden
     >
+      <olivie-overview-figure kind="sdk-architecture"></olivie-overview-figure>
       <div class="section-stack">
         <!-- Dual-Mode Runtime Switcher (In-Browser WebWorker <-> Resident Local Fast Server) -->
         <div class="m3-card arch-mode-bridge-card" id="arch-mode-bridge-card">
@@ -2597,6 +2476,7 @@
     </div>
   </div>
 
+  <script src="./static/overview-figures.js" defer></script>
   <script src="./static/text-scale.js" defer></script>
   <script src="./static/method-architectures.js" defer></script>
   <script src="./static/finetune-ui.js" defer></script>

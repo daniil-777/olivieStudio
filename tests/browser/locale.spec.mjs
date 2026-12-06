@@ -118,7 +118,11 @@ test('Russian architecture labels fit their diagram and model lookups preserve t
   await expect(modal.locator('.modal-stage-title').first()).toContainText(/[А-Яа-я]/);
   const equation = await modal.locator('.modal-equation-box').textContent();
   const destination = modal.locator('#modal-open-book-chapter-link');
-  await expect(destination).toHaveAttribute('href', /book\.html\?lang=ru#/);
+  await expect.poll(() => destination.evaluate(link => new URL(link.href).searchParams.get('lang'))).toBe('ru');
+  const url = new URL(await destination.evaluate(link => link.href));
+  expect(url.pathname).toMatch(/\/book\.html$/);
+  expect(url.searchParams.get('method')).toBe(await row.getAttribute('data-row-id'));
+  expect(url.hash).toMatch(/^#[a-z0-9-]+$/);
   await page.evaluate(() => window.OlivieI18n.setLocale('en'));
   await expect(modal).toContainText('Method Provenance Notes');
   await expect(modal.locator('.modal-equation-box')).toHaveText(equation);

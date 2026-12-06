@@ -160,19 +160,29 @@ test('benchmark filters, exports, eight original tables and daily views', async 
 test('four fine-tuning modes, news, holdout checks and model exchange', async ({ page }) => {
   await openStudio(page);
   await tab(page, 'finetune');
-  const modes = await page.locator('[data-ft-mode]').evaluateAll(nodes => nodes.map(n => n.dataset.ftMode));
+  const modes = await page.locator('#finetune-mode-select option').evaluateAll(nodes => nodes.map(n => n.value));
   expect(modes).toHaveLength(4);
   let model;
   for (const mode of modes) {
-    await page.locator('[data-ft-mode="' + mode + '"]').click();
+    await page.getByLabel('Training mode', {exact: true}).selectOption(mode);
+    if (mode.endsWith('_news')) await expect(page.locator('#finetune-news-lab-card')).toBeVisible();
+    else await expect(page.locator('#finetune-news-lab-card')).toBeHidden();
     await page.locator('#run-finetune-btn').click();
     await expect(page.locator('#ft-exec-badge')).toHaveText('Complete');
     await expect(page.locator('#run-finetune-btn')).toBeEnabled();
     model = await downloadFrom(page, '#export-ready-model-btn');
     const bundle = JSON.parse(model.bytes);
     expect(bundle.mode).toBe(mode);
+    expect(bundle.prior_selection.ranked).toHaveLength(mode.endsWith('_news') ? 5 : 7);
+    expect(bundle.prior_selection.winner).toBe(bundle.base_model_id);
     expect(bundle.weights_sha256).toMatch(/^[a-f0-9]{64}$/i);
   }
+  await page.locator('#ft-open-optimizer').click();
+  await expect(page.locator('#panel-optimizer')).toBeVisible();
+  await expect(page.locator('#opt-lab-comparison')).toBeVisible();
+  await page.locator('#opt-lab-comparison summary').click();
+  await expect(page.locator('#opt-lab-comparison tbody tr')).toHaveCount(5);
+  await page.locator('#opt-lab-comparison a').click();
   await page.locator('#extract-news-now-btn').click();
   await expect(page.locator('#finetune-news-links-tbody a').first()).toBeVisible();
   await page.locator('#ft-test-overlap-btn').click();
@@ -180,6 +190,14 @@ test('four fine-tuning modes, news, holdout checks and model exchange', async ({
   await page.locator('#ft-load-holdout-btn').click();
   await expect(page.locator('#finetune-overlap-banner')).toBeHidden();
   await expect(page.locator('#finetune-predict-tbody tr').first()).toBeVisible();
+  await expect(page.locator('#finetune-news-links-tbody time').first()).toHaveAttribute('datetime', /^2024-/);
+  await expect(page.locator('#finetune-hawkes-chart-box')).toHaveCount(0);
+  const chartScenarios = ['base', 'higher_fees', 'delay_50ms', 'combined', 'sum4'];
+  for (const scenario of chartScenarios) {
+    await page.locator('#ft-chart-scenario').selectOption(scenario);
+    await expect(page.locator('#finetune-equity-curve-svg polyline')).toHaveCount(2);
+    await expect(page.locator('#ft-chart-values')).toContainText('BTC');
+  }
   const notebook = await downloadFrom(page, '#download-colab-ipynb-btn');
   expect(JSON.parse(notebook.bytes).nbformat).toBe(4);
   await page.locator('#import-ready-model-input').setInputFiles({
@@ -204,7 +222,7 @@ test('scratch training is explicit, stoppable and produces a reusable model', as
   await expect(page.locator('#finetune-training-budget')).toHaveValue('120000');
   await expect(page.locator('#run-finetune-btn')).toHaveText('Train from scratch');
   await expect(page.locator('#ft-exec-badge')).toHaveText('Ready');
-  await expect(page.locator('[data-ft-mode="3_single_day_news"]')).toBeDisabled();
+  await expect(page.locator('#finetune-mode-select option[value="3_single_day_news"]')).toBeDisabled();
   await page.locator('#run-finetune-btn').click();
   await expect(page.locator('#ft-exec-message')).toContainText('updates');
   await page.locator('#stop-finetune-btn').click();
@@ -344,7 +362,7 @@ test('changing inputs while a fit is in flight cannot activate the stale result'
   });
   await page.locator('#run-finetune-btn').click();
   await page.waitForFunction(() => typeof window.releaseHeldFit === 'function');
-  await page.locator('[data-ft-mode="2_multi_day"]').click();
+  await page.locator('#finetune-mode-select').selectOption('2_multi_day');
   await page.evaluate(() => window.releaseHeldFit());
   await expect(page.locator('#ft-exec-badge')).toHaveText('Complete');
   await expect(page.locator('#run-finetune-btn')).toBeEnabled();
@@ -449,4 +467,22 @@ test('the secondary market lab remains accessible at its own address', async ({ 
   await expect(page.locator('#accounts tr')).toHaveCount(4);
   await page.getByRole('navigation').getByText('Method guide').click();
   await expect(page.locator('#method-list article')).toHaveCount(50);
+});
+
+test('the Russian lab exposes the same mode, source, prior and PnL evidence', async ({ page }) => {
+  await page.goto('./index.html?lang=ru#finetune');
+  const select = page.getByLabel('Режим обучения', {exact: true});
+  await expect(select).toBeVisible();
+  await expect(select.locator('option')).toHaveText([
+    'Один день · рынок', 'Несколько дней · рынок', 'Один день · рынок и новости', 'Несколько дней · рынок и новости',
+  ]);
+  await select.selectOption('3_single_day_news');
+  await expect(page.locator('#finetune-news-lab-card')).toBeVisible();
+  await expect(page.locator('#ft-prior-receipt summary')).toContainText('Выбранная начальная модель');
+  await expect(page.locator('#finetune-news-links-tbody')).toContainText('Иллюстративное время');
+  await expect(page.locator('#ft-chart-values')).toContainText('Модель после обучения');
+  await page.getByLabel('Сценарий исполнения заявок', {exact: true}).selectOption('sum4');
+  await expect(page.locator('#finetune-equity-curve-svg title')).toContainText('целевой день');
+  await select.selectOption('2_multi_day');
+  await expect(page.locator('#finetune-news-lab-card')).toBeHidden();
 });

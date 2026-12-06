@@ -204,7 +204,8 @@
     apiBase: null,
     mode: "3_single_day_news",
     baseModels: [...DEFAULT_BASE_MODELS],
-    baseModelId: "n6_film_news_de",
+    baseModelId: "auto",
+    comparisonModelId: "autodrive_xl_v40",
     initialization: "prior",
     trainingBudgetMs: 120_000,
     scratchRun: null,
@@ -299,7 +300,7 @@
 
   function getActiveBaseModel() {
     return (
-      ftState.baseModels.find((m) => m.model_id === ftState.baseModelId) ||
+      ftState.baseModels.find((m) => m.model_id === (ftState.baseModelId === "auto" ? ftState.activeModelBundle?.base_model_id : ftState.baseModelId)) ||
       ftState.baseModels[0] ||
       DEFAULT_BASE_MODELS[0]
     );
@@ -444,7 +445,7 @@
         theta0: Array.isArray(rawTheta) && rawTheta.length === 10 ? rawTheta.map((x) => num(x, 0)) : def.theta0.slice(),
       };
     });
-    if (!ftState.baseModels.some((m) => m.model_id === ftState.baseModelId)) {
+    if (ftState.baseModelId !== "auto" && !ftState.baseModels.some((m) => m.model_id === ftState.baseModelId)) {
       ftState.baseModelId = ftState.baseModels[0].model_id;
       ftState.userTouchedLambda = false;
     }
@@ -512,6 +513,7 @@
 
   async function dispatchFinetuneRun(onProgress, scratchRun) {
     const b = ftState.bridge;
+    const lambda = ftState.baseModelId === "auto" && !ftState.userTouchedLambda ? null : ftState.shrinkageLambda;
     const customNewsText = document.getElementById("finetune-custom-news-input")?.value?.trim() || "";
     const activePreset = MODE_SPECS[ftState.mode]?.isMultiDay ? "preset_3day_pack" : ftState.trainPreset;
 
@@ -525,7 +527,7 @@
           fd.append("mode", ftState.mode);
           fd.append("base_model_id", ftState.baseModelId);
           fd.append("compute_target", ftState.computeTarget);
-          fd.append("shrinkage_lambda", String(ftState.shrinkageLambda));
+          if (lambda !== null) fd.append("shrinkage_lambda", String(lambda));
           fd.append("custom_news_text", customNewsText);
           fd.append("fetch_live", String(ftState.fetchLiveNews));
           reqInit = { method: "POST", body: fd };
@@ -537,7 +539,7 @@
               mode: ftState.mode,
               base_model_id: ftState.baseModelId,
               compute_target: ftState.computeTarget,
-              shrinkage_lambda: ftState.shrinkageLambda,
+              shrinkage_lambda: lambda,
               preset: activePreset,
               days_meta: getActiveDaysMeta(),
               custom_news_text: customNewsText,
@@ -563,7 +565,7 @@
       mode: ftState.mode,
       base_model_id: ftState.baseModelId,
       compute_target: ftState.computeTarget,
-      shrinkage_lambda: ftState.shrinkageLambda,
+      shrinkage_lambda: lambda,
       preset: ftState.trainFiles.length > 0 ? null : activePreset,
       files_payload: filesPayload,
       days_meta: getActiveDaysMeta(),
@@ -654,17 +656,23 @@
   // ---------------------------------------------------------------------------
   // UI Renderers: Modes, Dropzones, Base Models, News, Convergence, & A/B Eval
   // ---------------------------------------------------------------------------
+  function labText(en, ru) {
+    return window.OlivieI18n?.locale === "ru" ? ru : en;
+  }
+
   function renderModesAndDropzoneUI() {
     const spec = MODE_SPECS[ftState.mode] || MODE_SPECS["3_single_day_news"];
     const scratch = ftState.initialization === "zero";
 
-    document.querySelectorAll("#finetune-mode-grid .ft-mode-card").forEach((card) => {
-      const active = card.dataset.ftMode === ftState.mode;
-      card.disabled = scratch && MODE_SPECS[card.dataset.ftMode].usesNews;
-      card.classList.toggle("is-selected", active);
-      card.setAttribute("aria-checked", active ? "true" : "false");
-    });
-
+    const select = document.getElementById("finetune-mode-select");
+    if (select) {
+      select.value = ftState.mode;
+      for (const option of select.options) option.disabled = scratch && MODE_SPECS[option.value].usesNews;
+    }
+    const description = document.getElementById("ft-mode-description");
+    if (description) description.textContent = spec.isMultiDay
+      ? labText("Fit on earlier dates. The final training date is used for selection.", "Обучение идёт на ранних датах. Последняя дата набора отводится для отбора.")
+      : labText("Fit on the opening part of the recording. A gap separates training from the final selection window.", "Обучение идёт на начальном участке записи. От заключительного отрезка для отбора его отделяет временной разрыв.");
     const pill = document.getElementById("finetune-active-mode-pill");
     if (pill) pill.textContent = spec.shortBadge;
 
@@ -684,6 +692,7 @@
     const newsCard = document.getElementById("finetune-news-lab-card");
     const newsBadge = document.getElementById("ft-news-mode-status-badge");
     if (newsCard) {
+      newsCard.hidden = !spec.usesNews;
       newsCard.classList.toggle("is-news-active", spec.usesNews);
     }
     if (newsBadge) {
@@ -777,17 +786,24 @@
   function renderBaseModelSelector() {
     const sel = document.getElementById("finetune-base-model-select");
     if (sel) {
-      sel.innerHTML = ftState.baseModels
+      const auto = ftState.initialization === "prior" ? '<option value="auto">Automatic · compare eligible priors</option>' : "";
+      sel.innerHTML = auto + ftState.baseModels
         .map(
           (m) =>
             `<option value="${esc(m.model_id)}" ${m.model_id === ftState.baseModelId ? "selected" : ""}>${esc(m.title)} (${esc(m.model_id)})</option>`
         )
         .join("");
+      sel.value = ftState.baseModelId;
     }
     updateBaseModelMetadataUI();
   }
 
   function updateBaseModelMetadataUI() {
+    const auto = ftState.baseModelId === "auto";
+    const ready = auto && ftState.activeModelBundle;
+    const meta = document.getElementById("finetune-base-meta-strip");
+    if (meta) meta.hidden = auto && !ready;
+    renderPriorReceipt();
     const m = getActiveBaseModel();
     const shaEl = document.getElementById("ft-base-sha256");
     const parEl = document.getElementById("ft-base-params");
@@ -804,6 +820,43 @@
     if (modEl) {
       modEl.textContent = m.supports_news ? "LOB + News FiLM/Mood" : "Market LOB Only";
     }
+  }
+
+  function currentPriorReceipt() {
+    // Older bundles omit this optional receipt. Imported metadata is separate from the weight checksum.
+    const bundle = ftState.activeModelBundle, receipt = bundle?.prior_selection;
+    if (!receipt || receipt.winner !== bundle.base_model_id || receipt.criterion !== "net_sum4_btc" ||
+        !Array.isArray(receipt.ranked) || !receipt.ranked.length || receipt.ranked[0]?.id !== receipt.winner ||
+        !receipt.ranked.every(r => r && typeof r.id === "string" && Number.isFinite(r.score) && Number.isInteger(r.rank)) ||
+        !Array.isArray(receipt.excluded) || !receipt.excluded.every(r => r && typeof r.id === "string") ||
+        !Number.isInteger(receipt.start_row) || !Number.isInteger(receipt.end_row) || receipt.end_row <= receipt.start_row ||
+        !bundle.train_days_utc?.includes(receipt.day_utc)) return null;
+    return receipt;
+  }
+
+  function renderPriorReceipt() {
+    const receipt = currentPriorReceipt();
+    const rule = document.getElementById("ft-prior-rule");
+    if (rule) rule.textContent = ftState.initialization === "zero"
+      ? labText("The chosen family is a comparison only. Training starts with six zero weights.", "Выбранная модель служит для сравнения. В начале обучения все шесть весов равны нулю.")
+      : ftState.baseModelId === "auto" || receipt
+        ? labText("Replay each compatible adapter prior on the selection window. The highest combined net BTC across four independent accounts wins. Equal scores use model ID order.", "На отрезке отбора сравниваются все совместимые начальные адаптеры. Выигрывает модель с наибольшей суммарной чистой прибылью в BTC по четырём независимым счетам. При равенстве выбирается первая модель по идентификатору.")
+        : labText("This family supplies the adapter’s initial coefficients.", "Коэффициенты выбранного семейства задают начальные веса адаптера.");
+    const details = document.getElementById("ft-prior-receipt");
+    if (!details) return;
+    details.hidden = !receipt;
+    const box = document.getElementById("ft-prior-ranked");
+    if (!receipt) { box.replaceChildren(); return; }
+    const summary = details.querySelector("summary");
+    summary.textContent = labText("Selected prior", "Выбранная начальная модель") + " · " + receipt.winner;
+    const title = id => ftState.baseModels.find(m => m.model_id === id)?.title || id;
+    const excluded = (receipt.excluded || []).map(row => esc(title(row.id))).join(", ");
+    const ranked = Array.isArray(receipt.ranked) ? receipt.ranked : [];
+    const line = (a, b) => labText(a,b);
+    box.innerHTML = `<p><strong>${esc(title(receipt.winner))}</strong> · ${esc(receipt.day_utc)} · ${Number(receipt.end_row) - Number(receipt.start_row)} ${line("selection snapshots", "снимков стакана на отрезке отбора")}</p>
+      <table class="m3-data-table ft-selection-table"><thead><tr><th>${line("Rank","Место")}</th><th>${line("Starting prior","Начальная модель")}</th><th class="num-th">${line("Net BTC · Sum4","Чистая прибыль, BTC · Sum4")}</th></tr></thead>
+      <tbody>${ranked.map(row => `<tr><td>${esc(row.rank)}</td><td>${esc(title(row.id))}</td><td class="num-td mono">${fmtSigned(row.score,6)}</td></tr>`).join("")}</tbody></table>
+      ${excluded ? `<p>${line("Outside the mode’s input requirements","Несовместимы с входными данными режима")}: ${excluded}.</p>` : ""}`;
   }
 
   function renderComputeTargetsUI() {
@@ -886,14 +939,6 @@
     return Math.max(-1.0, Math.min(1.0, n));
   }
 
-  function normalizeDriftValue(v) {
-    const n = num(v, 0);
-    if (Math.abs(n) > 2.0) {
-      return Math.max(-2.0, Math.min(2.0, n / 50.0));
-    }
-    return Math.max(-2.0, Math.min(2.0, n));
-  }
-
   // ---------------------------------------------------------------------------
   // Render Section 4: News Extraction & Olivie Multimodal Encoders
   // ---------------------------------------------------------------------------
@@ -903,7 +948,6 @@
 
     const days = Array.isArray(rawNews.days_analyzed) ? rawNews.days_analyzed : [];
     const articles = Array.isArray(rawNews.articles) ? rawNews.articles : [];
-    const traj = rawNews.cross_day_trajectory || {};
 
     // 1. Per-Day Encoder Summary Strip
     const strip = document.getElementById("finetune-news-days-strip");
@@ -956,9 +1000,6 @@
         .join("");
     }
 
-    // 2. Hawkes Cross-Day Mood & Shock Trajectory SVG
-    renderHawkesTrajectorySvg(days, articles, traj);
-
     // 3. Live Gathered & Processed News Links Ledger
     const countBadge = document.getElementById("finetune-news-count-badge");
     const causalTotal = articles.filter((a) => a.causal_status !== "post_close_excluded").length;
@@ -978,8 +1019,21 @@
           const shock = num(a.shock_sigma, 0);
           const shockPct = Math.min(100, Math.max(8, (shock / 3.2) * 100));
           const shockColor = shock >= 2.1 ? "var(--warn-ink)" : "var(--accent-blue)";
-          const pubTime = String(a.published_utc || "").replace("T", " ").replace("Z", " UTC");
-          const recTime = String(a.receipt_utc || "").replace("T", " ").replace("Z", " UTC");
+          const source = {
+            curated_historical_archive: ["Curated example", "Пример из подборки"],
+            custom_user_input: ["User input", "Пользовательские данные"],
+            live_feed: ["Live source", "Оперативный источник"],
+            live_rss_feed: ["Live RSS", "Новостная RSS-лента"],
+          }[a.source_origin] || ["Source type unavailable", "Тип источника неизвестен"];
+          const timing = {
+            illustrative: ["Illustrative times", "Иллюстративное время"],
+            supplied: ["Supplied times", "Время из записи"],
+            adjusted: ["Receipt corrected to publication", "Получение приведено ко времени публикации"],
+            estimated: ["Times partly estimated", "Время частично оценено"],
+            probe: ["Probe time", "Время запроса"],
+          }[a.timing_basis] || ["Timing basis unavailable", "Происхождение времени неизвестно"];
+          const utc = (iso) => typeof iso === "string" && Number.isFinite(Date.parse(iso))
+            ? `<time datetime="${esc(iso)}" translate="no">${esc(new Date(iso).toISOString().replace("T"," ").replace(/\.000Z$/, "").replace(/Z$/, ""))}</time>` : "—";
 
           return `
             <tr>
@@ -996,21 +1050,22 @@
                   </a>
                   <div class="news-meta-line">
                     <span class="news-domain-pill" translate="no">${esc(domain)}</span>
-                    <span class="news-cat-pill">${esc(a.category || "Macro / Crypto")}</span>
+                    <span class="news-cat-pill">${labText(...source)}</span>
                     <span class="ft-small-muted" translate="no">${esc(a.publisher || "")}</span>
                   </div>
                 </div>
               </td>
               <td class="mono"><span class="prov-tag mono">${esc(a.day_utc || "—")}</span></td>
               <td class="mono">
-                <div>${esc(pubTime.slice(11) || pubTime)} → ${esc(recTime.slice(11) || recTime)}</div>
-                <div class="ft-small-muted">+${num(a.latency_sec, 2.0).toFixed(1)}s recorded interval</div>
+                <div class="ft-news-time"><span>${labText("Published","Опубликовано")}</span>${utc(a.published_utc)}</div>
+                <div class="ft-news-time"><span>${labText("Available","Доступно")}</span>${utc(a.receipt_utc)}</div>
+                <div class="ft-small-muted">${labText(...timing)}${Number.isFinite(a.latency_sec) ? " · +" + a.latency_sec + labText(" s"," с") : ""}</div>
               </td>
               <td>
                 ${
                   isExcluded
                     ? '<span class="causal-status-pill is-excluded" title="receipt_utc > exchange session close: excluded from intraday features">Post-Close Excluded</span>'
-                    : `<span class="causal-status-pill is-causal" title="receipt_utc <= exchange as_of clock">✓ Strictly Causal${isPreOpen ? " (Carry)" : ""}</span>`
+                    : `<span class="causal-status-pill is-causal" title="receipt_utc <= exchange as_of clock">${isPreOpen ? labText("Before open", "До открытия") : labText("In session", "Во время сессии")}</span>`
                 }
               </td>
               <td class="num-td">
@@ -1028,109 +1083,18 @@
             </tr>
           `;
         })
-        .join("");
+        .join("") || `<tr><td colspan="6">${labText("No articles for the selected dates.", "На выбранные даты сообщений нет.")}</td></tr>`;
     }
   }
 
-  function renderHawkesTrajectorySvg(days, articles, traj) {
-    const svg = document.getElementById("finetune-hawkes-svg");
-    const badgesEl = document.getElementById("finetune-hawkes-badges");
-    if (!svg) return;
-
-    const rawSeries = Array.isArray(traj?.mood_series) && traj.mood_series.length > 0
-      ? traj.mood_series
-      : days.map((d) => ({
-          day_utc: d.day_utc,
-          mood_index: normalizeMoodValue(d.mood_index),
-          hawkes_intensity: num(d.hawkes_carry, 0.5),
-          max_shock_sigma: num(d.max_shock_sigma, 1.0),
-        }));
-
-    // For 1-day view, expand causal articles into intra-day pulse nodes so the SVG is informative in all modes
-    const pts =
-      rawSeries.length >= 2
-        ? rawSeries.map((s) => ({
-            label: String(s.day_utc || ""),
-            mood: normalizeMoodValue(s.mood_index ?? s.mood),
-            hawkes: num(s.hawkes_intensity ?? s.hawkes_carry ?? s.shock_sigma, 0.6),
-            shock: num(s.max_shock_sigma ?? s.shock_sigma, 1.2),
-          }))
-        : articles
-            .filter((a) => a.causal_status !== "post_close_excluded")
-            .map((a, idx) => ({
-              label: String(a.receipt_utc || "").slice(11, 16) || `Event ${idx + 1}`,
-              mood: normalizeMoodValue(a.sentiment_score),
-              hawkes: num(a.shock_sigma, 1.0) * Math.exp(-0.12 * idx),
-              shock: num(a.shock_sigma, 1.0),
-            }));
-
-    if (badgesEl) {
-      const drift = normalizeDriftValue(traj?.narrative_drift);
-      const halfLife = num(traj?.hawkes_half_life_min, 360);
-      badgesEl.innerHTML = `
-        <span class="telemetry-pill mono">Drift: ${fmtSigned(drift, 3)}</span>
-        <span class="telemetry-pill mono">Hawkes t½: ${Math.round(halfLife)} min</span>
-        <span class="telemetry-pill mono">${pts.length} Causal Nodes</span>
-      `;
-    }
-
-    if (pts.length === 0) {
-      svg.innerHTML = `<text x="380" y="98" text-anchor="middle" fill="var(--ink-secondary)" font-size="12">No causal news events in range</text>`;
-      return;
-    }
-
-    const W = 760;
-    const H = 196;
-    const pad = { l: 52, r: 46, t: 18, b: 30 };
-    const pw = W - pad.l - pad.r;
-    const ph = H - pad.t - pad.b;
-
-    const maxHk = Math.max(1.5, ...pts.map((p) => Math.max(p.hawkes, p.shock)));
-    const minMood = Math.min(-0.4, ...pts.map((p) => p.mood));
-    const maxMood = Math.max(0.6, ...pts.map((p) => p.mood));
-
-    const xAt = (i) => (pts.length === 1 ? pad.l + pw / 2 : pad.l + (i / (pts.length - 1)) * pw);
-    const yHk = (v) => pad.t + (1 - Math.max(0, v) / (maxHk * 1.12)) * ph;
-    const yMood = (v) => pad.t + (1 - (v - minMood) / Math.max(0.2, maxMood - minMood)) * ph;
-
-    const hkPath = pts.map((p, i) => `${i === 0 ? "M" : "L"} ${xAt(i).toFixed(1)} ${yHk(p.hawkes).toFixed(1)}`).join(" ");
-    const hkArea =
-      pts.length >= 2
-        ? `${hkPath} L ${xAt(pts.length - 1).toFixed(1)} ${(pad.t + ph).toFixed(1)} L ${xAt(0).toFixed(1)} ${(pad.t + ph).toFixed(1)} Z`
-        : "";
-    const moodPath = pts.map((p, i) => `${i === 0 ? "M" : "L"} ${xAt(i).toFixed(1)} ${yMood(p.mood).toFixed(1)}`).join(" ");
-
-    svg.innerHTML = `
-      <rect x="${pad.l}" y="${pad.t}" width="${pw}" height="${ph}" rx="6" fill="var(--bg-surface)" stroke="var(--border-subtle)" />
-      <line x1="${pad.l}" y1="${yMood(0).toFixed(1)}" x2="${pad.l + pw}" y2="${yMood(0).toFixed(1)}" stroke="var(--chart-zero)" stroke-dasharray="4 4" stroke-width="1" />
-      ${hkArea ? `<path d="${hkArea}" fill="rgba(26, 115, 232, 0.13)" />` : ""}
-      ${pts.length >= 2 ? `<path d="${hkPath}" fill="none" stroke="var(--accent-blue)" stroke-width="2.4" stroke-linejoin="round" />` : ""}
-      ${pts.length >= 2 ? `<path d="${moodPath}" fill="none" stroke="var(--pos-ink)" stroke-width="2" stroke-dasharray="5 3" />` : ""}
-      ${pts
-        .map(
-          (p, i) => `
-        <circle cx="${xAt(i).toFixed(1)}" cy="${yHk(p.hawkes).toFixed(1)}" r="${Math.min(7, 3.5 + p.shock * 1.1).toFixed(1)}" fill="var(--accent-blue)" />
-        <circle cx="${xAt(i).toFixed(1)}" cy="${yMood(p.mood).toFixed(1)}" r="3.6" fill="var(--pos-ink)" />
-        <text x="${xAt(i).toFixed(1)}" y="${H - 9}" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" fill="var(--ink-secondary)">${esc(p.label)}</text>
-      `
-        )
-        .join("")}
-      <text x="${pad.l - 7}" y="${pad.t + 10}" text-anchor="end" font-family="var(--font-mono)" font-size="10" fill="var(--accent-blue-ink)">${maxHk.toFixed(1)}σ</text>
-      <text x="${pad.l - 7}" y="${pad.t + ph}" text-anchor="end" font-family="var(--font-mono)" font-size="10" fill="var(--ink-secondary)">0.0</text>
-      <text x="${pad.l + pw + 6}" y="${pad.t + 10}" text-anchor="start" font-family="var(--font-mono)" font-size="10" fill="var(--pos-ink)">+${maxMood.toFixed(1)}</text>
-      <text x="${pad.l + pw + 6}" y="${pad.t + ph}" text-anchor="start" font-family="var(--font-mono)" font-size="10" fill="var(--ink-secondary)">${minMood.toFixed(1)}</text>
-    `;
-  }
-
-  // ---------------------------------------------------------------------------
-  // Render Section 5: Convergence Curve & Parameter Deltas
-  // ---------------------------------------------------------------------------
   function renderFinetuneResult(res) {
     if (!res || typeof res !== "object") return;
     ftState.lastFinetuneResult = res;
     if (res.model_bundle && typeof res.model_bundle === "object") {
       ftState.activeModelBundle = res.model_bundle;
       setModelActions(true);
+      if (ftState.baseModelId === "auto" && !ftState.userTouchedLambda) syncLambdaUI(res.training_metrics.shrinkage_lambda);
+      updateBaseModelMetadataUI();
     }
 
     if (res.news_result && typeof res.news_result === "object") {
@@ -1395,60 +1359,61 @@
     renderEquityCurveSvg(res.equity_curve || {});
   }
 
-  function renderEquityCurveSvg(eq) {
+  function renderEquityCurveSvg(curve) {
     const svg = document.getElementById("finetune-equity-curve-svg");
-    if (!svg) return;
-    const preArr = Array.isArray(eq.pretrained_cum_btc) ? eq.pretrained_cum_btc.map((v) => num(v, 0)) : [];
-    const ftArr = Array.isArray(eq.finetuned_cum_btc) ? eq.finetuned_cum_btc.map((v) => num(v, 0)) : [];
-    const n = Math.min(preArr.length, ftArr.length);
-    if (n < 2) {
-      svg.innerHTML = `<text x="380" y="114" text-anchor="middle" fill="var(--ink-secondary)" font-size="12">Run target evaluation day prediction to plot intraday cumulative BTC curves</text>`;
+    const values = document.getElementById("ft-chart-values");
+    if (!svg || !values) return;
+    const scenario = document.getElementById("ft-chart-scenario").value;
+    const suffix = scenario === "sum4" ? "cum_btc" : scenario + "_cum_btc";
+    const prior = curve["pretrained_" + suffix], fitted = curve["finetuned_" + suffix];
+    const title = labText("Cumulative target-day profit and loss in BTC", "Накопленная прибыль или убыток за целевой день, BTC");
+    values.replaceChildren();
+    if (!Array.isArray(prior) || !Array.isArray(fitted) || prior.length < 2 || prior.length !== fitted.length ||
+        !prior.every(Number.isFinite) || !fitted.every(Number.isFinite)) {
+      const empty = labText("Run a target replay to see the recorded PnL path.", "Запустите воспроизведение целевого дня, чтобы увидеть динамику прибыли и убытка.");
+      svg.innerHTML = `<title id="ft-pnl-title">${title}</title><desc id="ft-pnl-desc">${empty}</desc>`;
+      values.textContent = empty;
       return;
     }
-
-    const W = 760;
-    const H = 228;
-    const pad = { l: 58, r: 24, t: 18, b: 28 };
-    const pw = W - pad.l - pad.r;
-    const ph = H - pad.t - pad.b;
-
-    let minY = Math.min(0, ...preArr, ...ftArr);
-    let maxY = Math.max(0.05, ...preArr, ...ftArr);
-    const span = Math.max(0.05, maxY - minY);
-    minY -= span * 0.1;
-    maxY += span * 0.12;
-
-    const xAt = (i) => pad.l + (i / (n - 1)) * pw;
-    const yAt = (v) => pad.t + (1 - (v - minY) / (maxY - minY)) * ph;
-
-    const prePath = preArr.slice(0, n).map((v, i) => `${i === 0 ? "M" : "L"} ${xAt(i).toFixed(1)} ${yAt(v).toFixed(1)}`).join(" ");
-    const ftPath = ftArr.slice(0, n).map((v, i) => `${i === 0 ? "M" : "L"} ${xAt(i).toFixed(1)} ${yAt(v).toFixed(1)}`).join(" ");
-    const ribbonPath =
-      ftPath +
-      " " +
-      preArr
-        .slice(0, n)
-        .map((v, idx) => {
-          const rev = n - 1 - idx;
-          return `L ${xAt(rev).toFixed(1)} ${yAt(preArr[rev]).toFixed(1)}`;
-        })
-        .join(" ") +
-      " Z";
-
-    svg.innerHTML = `
-      <rect x="${pad.l}" y="${pad.t}" width="${pw}" height="${ph}" rx="6" fill="var(--bg-surface)" stroke="var(--border-subtle)" />
-      <line x1="${pad.l}" y1="${yAt(0).toFixed(1)}" x2="${pad.l + pw}" y2="${yAt(0).toFixed(1)}" stroke="var(--chart-zero)" stroke-dasharray="4 4" stroke-width="1" />
-      <path d="${ribbonPath}" fill="rgba(19, 115, 51, 0.12)" />
-      <path d="${prePath}" fill="none" stroke="var(--ink-secondary)" stroke-width="2" stroke-dasharray="6 4" />
-      <path d="${ftPath}" fill="none" stroke="var(--accent-blue)" stroke-width="2.6" stroke-linejoin="round" />
-      <circle cx="${xAt(n - 1).toFixed(1)}" cy="${yAt(ftArr[n - 1]).toFixed(1)}" r="4" fill="var(--accent-blue)" />
-      <text x="${pad.l - 7}" y="${pad.t + 10}" text-anchor="end" font-family="var(--font-mono)" font-size="10.5" fill="var(--ink-secondary)">${fmtSigned(maxY, 2)}</text>
-      <text x="${pad.l - 7}" y="${yAt(0).toFixed(1)}" text-anchor="end" font-family="var(--font-mono)" font-size="10.5" fill="var(--ink-secondary)">0.00</text>
-      <text x="${pad.l - 7}" y="${pad.t + ph}" text-anchor="end" font-family="var(--font-mono)" font-size="10.5" fill="var(--ink-secondary)">${fmtSigned(minY, 2)}</text>
-      <text x="${pad.l}" y="${H - 8}" text-anchor="start" font-family="var(--font-mono)" font-size="10" fill="var(--ink-secondary)">00:00 UTC</text>
-      <text x="${(pad.l + pw / 2).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--ink-secondary)">12:00 UTC</text>
-      <text x="${pad.l + pw}" y="${H - 8}" text-anchor="end" font-family="var(--font-mono)" font-size="10" fill="var(--ink-secondary)">23:50 UTC [0, 0]</text>
-    `;
+    const last = fitted.length - 1;
+    const ts = curve.timestamps_utc || [];
+    // Engine clocks report UTC time-of-day. Only draw on elapsed time if the complete axis is usable.
+    const seconds = ts.map(raw => {
+      const match = /(?:^|T)(\d{2}):(\d{2}):(\d{2}(?:\.\d+)?)(?:Z|$)/.exec(String(raw));
+      return match ? +match[1] * 3600 + +match[2] * 60 + +match[3] : NaN;
+    });
+    const timed = seconds.length === fitted.length && seconds[last] > seconds[0] &&
+      seconds.every((sec, i) => Number.isFinite(sec) && (!i || sec >= seconds[i - 1]));
+    const scale = i => timed ? (seconds[i] - seconds[0]) / (seconds[last] - seconds[0]) : i / last;
+    const tick = i => timed ? ts[i].replace(/^.*T/, "").replace(/Z$/, "") : String(i + 1);
+    const left = 86, right = 736, top = 17, bottom = 186;
+    const min = Math.min(0,...prior,...fitted), max = Math.max(0,...prior,...fitted);
+    const pad = (max - min || 0.000001) * 0.10;
+    const low = min - pad, high = max + pad;
+    const x = i => left + scale(i) * (right - left);
+    const y = v => bottom - (v - low) * (bottom - top) / (high - low);
+    const points = series => series.map((v,i) => `${x(i).toFixed(2)},${y(v).toFixed(2)}`).join(" ");
+    const precision = Math.min(6,Math.max(2,1 - Math.floor(Math.log10(high - low))));
+    const f = value => new Intl.NumberFormat(window.OlivieI18n?.locale === "ru" ? "ru" : "en", {
+      minimumFractionDigits: precision, maximumFractionDigits: precision, signDisplay: "exceptZero"
+    }).format(value);
+    const names = [
+      labText("Starting prior","Начальная модель"),
+      labText("Fitted model","Модель после обучения"),
+      labText("Difference","Разница"),
+    ];
+    values.innerHTML = [prior[last],fitted[last],fitted[last] - prior[last]].map((v,i) =>
+      `<span class="ft-pnl-value ft-pnl-${i}"><span>${names[i]}</span><strong>${f(v)} BTC</strong></span>`).join("");
+    const axis = timed ? "UTC" : labText("Sample","Отсчёт");
+    const description = `${names[0]} ${f(prior[last])} BTC · ${names[1]} ${f(fitted[last])} BTC · ${axis} ${tick(0)} – ${tick(last)}`;
+    const grid = [low, (low + high) / 2, high].map(val =>
+      `<line class="ft-pnl-grid" x1="${left}" x2="${right}" y1="${y(val)}" y2="${y(val)}"/><text class="ft-pnl-tick" x="${left-10}" y="${y(val)+4}" text-anchor="end">${f(val)}</text>`).join("");
+    const ticks = [0,Math.floor(last / 2),last].filter((i,j) => !j || scale(i) > .12 && (i === last || scale(i) < .88));
+    svg.innerHTML = `<title id="ft-pnl-title">${title}</title><desc id="ft-pnl-desc">${esc(description)}</desc>
+      ${grid}<line class="ft-pnl-zero" x1="${left}" x2="${right}" y1="${y(0)}" y2="${y(0)}"/>
+      <polyline class="ft-pnl-fitted" points="${points(fitted)}"/><polyline class="ft-pnl-prior" points="${points(prior)}"/>
+      <circle cx="${right}" cy="${y(fitted[last])}" r="3.7" fill="var(--accent-blue)"/>
+      ${ticks.map(i => `<text class="ft-pnl-tick" x="${x(i)}" y="211" text-anchor="${i===0?"start":i===last?"end":"middle"}">${esc(tick(i))}${i===last?" "+axis:""}</text>`).join("")}`;
   }
 
   // ---------------------------------------------------------------------------
@@ -1467,6 +1432,7 @@
     for (const id of ["finetune-predict-tbody", "finetune-eval-session-meta", "finetune-equity-curve-svg"]) {
       document.getElementById(id)?.replaceChildren();
     }
+    renderEquityCurveSvg({});
     const badge = document.getElementById("finetune-disjoint-badge");
     if (badge) {
       badge.className = "tonal-badge badge-neutral";
@@ -1489,6 +1455,10 @@
     ftState.fitRevision++;
     ftState.activeModelBundle = null;
     ftState.lastFinetuneResult = null;
+    ftState.lastNewsResult = null;
+    window.OlivieOptimizerUI?.setLabComparison?.(null);
+    for (const id of ["finetune-news-days-strip", "finetune-news-count-badge", "finetune-news-links-tbody"]) document.getElementById(id)?.replaceChildren();
+    updateBaseModelMetadataUI();
     setModelActions(false);
     clearPrediction();
     for (const id of ["ft-active-bundle-badge", "ft-fit-work", "ft-overfit-guard-badge", "ft-causal-audit-badge",
@@ -1563,7 +1533,8 @@
   }
 
   async function extractNewsNow({ silent = false } = {}) {
-    if (ftState.isExtractingNews) return;
+    if (ftState.isExtractingNews || !MODE_SPECS[ftState.mode].usesNews) return;
+    const revision = ftState.fitRevision;
     ftState.isExtractingNews = true;
     const btn = document.getElementById("extract-news-now-btn");
     const lbl = document.getElementById("extract-news-btn-label");
@@ -1572,6 +1543,7 @@
 
     try {
       const res = await dispatchNewsExtraction();
+      if (revision !== ftState.fitRevision) return;
       renderNewsResult(res);
       if (!silent) {
         const count = Array.isArray(res?.articles) ? res.articles.length : 0;
@@ -1636,15 +1608,16 @@
     const b = ftState.bridge;
     const config = {
       mode: ftState.mode,
-      base_model_id: ftState.baseModelId,
+      base_model_id: ftState.activeModelBundle?.base_model_id || ftState.baseModelId,
       shrinkage_lambda: ftState.shrinkageLambda,
       compute_target: "colab",
       train_days_utc: getActiveDaysMeta().map((d) => d.day_utc),
     };
 
     try {
+      if (config.base_model_id === "auto") throw new Error(labText("Run the prior comparison before exporting a notebook.", "Сначала запустите сравнение начальных моделей, затем экспортируйте блокнот."));
       let nbText = null;
-      let filename = `olivie_finetune_${ftState.baseModelId}_${ftState.mode}.ipynb`;
+      let filename = `olivie_finetune_${config.base_model_id}_${ftState.mode}.ipynb`;
 
       if (b && b.getRuntimeMode() === "server") {
         const resp = await fetch(b.resolveApiEndpoint("/api/finetune/colab-notebook"), {
@@ -1882,7 +1855,7 @@
   // ---------------------------------------------------------------------------
   // Event Binding & Lifecycle
   // ---------------------------------------------------------------------------
-  function selectMode(nextMode, { focusCard = false } = {}) {
+  function selectMode(nextMode) {
     if (!MODE_SPECS[nextMode] || (ftState.initialization === "zero" && MODE_SPECS[nextMode].usesNews)) return;
     if (ftState.mode !== nextMode) invalidateFit();
     ftState.mode = nextMode;
@@ -1892,9 +1865,7 @@
       ftState.trainPreset = "preset_1day_fit";
     }
     renderModesAndDropzoneUI();
-    if (focusCard) {
-      document.querySelector(`#finetune-mode-grid [data-ft-mode="${nextMode}"]`)?.focus();
-    }
+
   }
 
   function handleTrainFilesAdded(fileList, { append = false } = {}) {
@@ -1956,7 +1927,15 @@
       button.addEventListener("click", () => {
         const initialization = button.dataset.ftInitialization;
         if (ftState.initialization === initialization) return;
+        if (initialization === "zero") {
+          ftState.priorModelId = ftState.baseModelId;
+          ftState.baseModelId = ftState.baseModelId === "auto" ? ftState.activeModelBundle?.base_model_id || ftState.comparisonModelId : ftState.baseModelId;
+        } else {
+          ftState.comparisonModelId = ftState.baseModelId;
+          ftState.baseModelId = ftState.priorModelId || "auto";
+        }
         ftState.initialization = initialization;
+        renderBaseModelSelector();
         if (initialization === "zero" && MODE_SPECS[ftState.mode].usesNews) {
           selectMode(MODE_SPECS[ftState.mode].isMultiDay ? "2_multi_day" : "1_single_day");
         } else {
@@ -1977,24 +1956,16 @@
       setFinetuneProgress(0, "stopped", "Scratch training stopped.");
     });
 
-    // 1. 4 Mode Radio Cards + Arrow Key Navigation
-    const modeCards = Array.from(document.querySelectorAll("#finetune-mode-grid .ft-mode-card"));
-    modeCards.forEach((card) => {
-      card.addEventListener("click", () => {
-        selectMode(card.dataset.ftMode);
-        if (ftState.hasBootstrappedRun) {
-          runFinetune({ silent: true });
-        }
-      });
-      card.addEventListener("keydown", (ev) => {
-        if (!["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"].includes(ev.key)) return;
-        ev.preventDefault();
-        const delta = ev.key === "ArrowRight" || ev.key === "ArrowDown" ? 1 : -1;
-        const available = modeCards.filter((option) => !option.disabled);
-        const index = available.indexOf(card);
-        const nextCard = available[(index + delta + available.length) % available.length];
-        if (nextCard?.dataset?.ftMode) selectMode(nextCard.dataset.ftMode, { focusCard: true });
-      });
+    const modeSelect = document.getElementById("finetune-mode-select");
+    modeSelect.addEventListener("change", () => {
+      selectMode(modeSelect.value);
+      if (ftState.hasBootstrappedRun) runFinetune({silent: true});
+    });
+    document.getElementById("ft-chart-scenario").addEventListener("change", () => {
+      renderEquityCurveSvg(ftState.lastPredictResult?.equity_curve || {});
+    });
+    document.getElementById("ft-open-optimizer").addEventListener("click", () => {
+      window.OlivieOptimizerUI?.setLabComparison?.(currentPriorReceipt());
     });
 
     // 2. Training Light-Blue Dropzone & Presets
@@ -2226,6 +2197,11 @@
       updateEvalDropzoneUI();
       setModelActions(false);
       bindEvents();
+      document.addEventListener("olivie:localechange", () => {
+        renderModesAndDropzoneUI();
+        renderPriorReceipt();
+        onThemeChanged();
+      });
       window.addEventListener("olivie:themechange", () => onThemeChanged());
       window.addEventListener("olivie:textscalechange", () => onThemeChanged());
     }

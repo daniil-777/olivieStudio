@@ -92,7 +92,7 @@
   function ensureFinetuneEngine() {
     if (!self.OlivieFinetuneNewsEngine && typeof importScripts === "function") {
       try {
-        importScripts("./finetune-news-engine.js");
+        importScripts("./optimizer.js", "./finetune-news-engine.js");
       } catch {
         // Fallback if loaded from a custom test harness path
       }

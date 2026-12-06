@@ -2340,11 +2340,6 @@ textarea:focus-visible,
 }
 
 /* Charts */
-.charts-two-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
 
 .chart-card {
   padding: 12px 15px 14px;
@@ -2419,9 +2414,6 @@ textarea:focus-visible,
 .swatch-hf { background: #e37400; }
 .swatch-delay { background: #1e8e3e; }
 .swatch-comb { background: #8430ce; }
-.swatch-mid { background: #1a73e8; }
-.swatch-inv { background: #137333; }
-.swatch-cap { background: #c5221f; }
 
 .legend-item {
   display: inline-flex;
@@ -2437,9 +2429,6 @@ textarea:focus-visible,
   height: clamp(196px, 14.5rem, 340px);
 }
 
-.canvas-stage-compact {
-  height: clamp(176px, 12.6rem, 300px);
-}
 
 .canvas-stage-fan {
   height: clamp(212px, 15.5rem, 360px);
@@ -6055,3 +6044,11 @@ textarea:focus-visible,
     padding: 4px;
   }
 }
+
+.method-book-link {
+  color: var(--accent-blue-ink);
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-underline-offset: 0.19em;
+}
+.method-book-link:hover { text-decoration-thickness: 2px; }

@@ -9,7 +9,7 @@ const localize = () => {
   button.setAttribute('aria-label', button.title);
 };
 localize();
-document.querySelector('[data-olivie-language-picker]')?.after(button);
+document.querySelector('[data-olivie-language-picker]')?.before(button);
 document.addEventListener('olivie:localechange', localize);
 
 let timer;

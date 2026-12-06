@@ -178,7 +178,16 @@
     };
   }
 
-  const api = {searchStrategies, searchForecasts};
+  // Lab priors have no published catalogue order. Resolve equally scored replays by stable ID.
+  function rankLabPriors(trials) {
+    const ordered = trials.slice().sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+    if (!ordered.length || ordered.some(row => !Number.isFinite(row.score))) {
+      throw new Error("No complete comparison of eligible adapter priors.");
+    }
+    return place(ordered.map((row, order) => ({...row, order})));
+  }
+
+  const api = {searchStrategies, searchForecasts, rankLabPriors};
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.OlivieOptimizer = api;
 })(globalThis);

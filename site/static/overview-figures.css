@@ -1,0 +1,14 @@
+olivie-overview-figure { display: block; min-width: 0; }
+.overview-graphic { margin: 0; min-width: 0; }
+.overview-graphic picture, .overview-graphic img { display: block; width: 100%; }
+.overview-graphic img { height: auto; }
+.overview-graphic figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1rem; margin: .65rem 0; }
+.overview-graphic figcaption a, .overview-graphic summary { font: inherit; font-size: .875rem; color: var(--md-sys-color-primary, #135773); }
+.overview-graphic figcaption a:focus-visible, .overview-graphic summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.overview-graphic summary { cursor: pointer; width: fit-content; }
+.overview-values { overflow-x: auto; margin-top: .5rem; }
+.overview-values table { border-collapse: collapse; width: 100%; font-size: .875rem; font-variant-numeric: tabular-nums; }
+.overview-values caption { text-align: left; color: var(--md-sys-color-on-surface-variant, #435a68); padding-bottom: .5rem; }
+.overview-values th, .overview-values td { padding: .5rem; text-align: right; border-bottom: 1px solid var(--md-sys-color-outline-variant, #cdd9df); }
+.overview-values tr > :first-child { text-align: left; }
+.overview-values th small { display: block; font-weight: 400; white-space: nowrap; }

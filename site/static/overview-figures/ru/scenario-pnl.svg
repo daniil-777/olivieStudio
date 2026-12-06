@@ -1,0 +1,205 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1032 573" width="1032" height="573" role="img" aria-labelledby="title description" lang="ru">
+  <title id="title">Чистый результат в четырёх сценариях (BTC)</title>
+  <desc id="description">Чистая прибыль или убыток в BTC на ранее изученной записи за 1 февраля 2023 года. Все методы обучены только на 30 января. Каждое значение относится к отдельному счёту BitMEX. Ансамбль деревьев — Базовый +1,0245 BTC, Высокие комиссии +1,0920 BTC, Увеличенная задержка +0,3809 BTC, Оба фактора +1,1657 BTC. Equal10 — Базовый +1,0109 BTC, Высокие комиссии +0,1075 BTC, Увеличенная задержка +0,1225 BTC, Оба фактора +0,3272 BTC. Autodrive S — Базовый +0,6675 BTC, Высокие комиссии +0,6709 BTC, Увеличенная задержка −0,2624 BTC, Оба фактора −0,4968 BTC. Autodrive M — Базовый +1,1467 BTC, Высокие комиссии +0,2491 BTC, Увеличенная задержка −0,2788 BTC, Оба фактора +0,2498 BTC. Autodrive L — Базовый +1,2086 BTC, Высокие комиссии +0,1283 BTC, Увеличенная задержка −0,3882 BTC, Оба фактора +0,2270 BTC. Autodrive XL — Базовый +1,4663 BTC, Высокие комиссии +0,6738 BTC, Увеличенная задержка −0,4192 BTC, Оба фактора +0,6422 BTC. Онлайн-селектор — Базовый +1,2524 BTC, Высокие комиссии +0,5133 BTC, Увеличенная задержка −0,0869 BTC, Оба фактора +0,5945 BTC</desc>
+  <metadata>{"ledger": "benchmarks/results/autodrive_v39_v43_audited_summary.json", "ledger_key": "d20230201", "receipts": "benchmarks/results/release_replay_receipts.zip!accounts.csv", "method_ids": ["tree_lin_v38", "equal10_v39", "autodrive_s_v40", "autodrive_m_v40", "autodrive_l_v40", "autodrive_xl_v40", "selector_v2_scenario_online_v41"], "fit_date": "2023-01-30", "replay_date": "2023-02-01", "venue": "BitMEX XBTUSD", "clock": "exchange_asof", "liquidity_memory_s": 1, "unit": "BTC"}</metadata>
+  <rect x="0.5" y="0.5" width="1031" height="572" rx="14" fill="white" stroke="#cdd9df" />
+  <text x="25" y="48" fill="#1c3848" font-size="32" font-weight="700" font-family="Inter, Arial, sans-serif">Чистый результат в четырёх сценариях (BTC)</text>
+  <text x="25" y="79" fill="#46616d" font-size="16" font-weight="400" font-family="Inter, Arial, sans-serif">Ранее изученная запись за 1 февраля 2023 года. Все семь методов обучены только на данных 30 января 2023 года.</text>
+  <text x="25" y="102" fill="#46616d" font-size="16" font-weight="400" font-family="Inter, Arial, sans-serif">BitMEX XBTUSD · исполнение по биржевым часам · объём своей сделки вычитается из доступной глубины на 1 с.</text>
+  <text x="25" y="150" fill="#1c3848" font-size="17.5" font-weight="700" font-family="Inter, Arial, sans-serif">Метод</text>
+  <rect x="14" y="179" width="1004" height="40" rx="3" fill="#f1f6f6" />
+  <text x="25" y="204" fill="#1c3848" font-size="15.7" font-weight="600" font-family="Inter, Arial, sans-serif">Ансамбль деревьев</text>
+  <text x="25" y="244" fill="#1c3848" font-size="15.7" font-weight="600" font-family="Inter, Arial, sans-serif">Equal10</text>
+  <rect x="14" y="259" width="1004" height="40" rx="3" fill="#f1f6f6" />
+  <text x="25" y="284" fill="#1c3848" font-size="15.7" font-weight="600" font-family="Inter, Arial, sans-serif">Autodrive S</text>
+  <text x="25" y="324" fill="#1c3848" font-size="15.7" font-weight="600" font-family="Inter, Arial, sans-serif">Autodrive M</text>
+  <rect x="14" y="339" width="1004" height="40" rx="3" fill="#f1f6f6" />
+  <text x="25" y="364" fill="#1c3848" font-size="15.7" font-weight="600" font-family="Inter, Arial, sans-serif">Autodrive L</text>
+  <text x="25" y="404" fill="#1c3848" font-size="15.7" font-weight="600" font-family="Inter, Arial, sans-serif">Autodrive XL</text>
+  <rect x="14" y="419" width="1004" height="40" rx="3" fill="#f1f6f6" />
+  <text x="25" y="444" fill="#1c3848" font-size="15.7" font-weight="600" font-family="Inter, Arial, sans-serif">Онлайн-селектор</text>
+  <text x="195" y="141" fill="#1c3848" font-size="17.2" font-weight="700" font-family="Inter, Arial, sans-serif">Базовый</text>
+  <text x="195" y="164" fill="#46616d" font-size="14" font-weight="400" font-family="Inter, Arial, sans-serif">0,50 б. п. · 5 мс</text>
+  <line x1="195" x2="195" y1="179" y2="459" stroke="#d8e2e6" stroke-width="0.7" />
+  <text x="195" y="474" text-anchor="middle" font-size="12.5" fill="#506673" font-family="Inter, Arial, sans-serif">−0,5</text>
+  <line x1="223" x2="223" y1="179" y2="459" stroke="#748d97" stroke-width="1.1" />
+  <text x="223" y="474" text-anchor="middle" font-size="12.5" fill="#506673" font-family="Inter, Arial, sans-serif">0</text>
+  <line x1="307" x2="307" y1="179" y2="459" stroke="#d8e2e6" stroke-width="0.7" />
+  <text x="307" y="474" text-anchor="middle" font-size="12.5" fill="#506673" font-family="Inter, Arial, sans-serif">+1,5</text>
+  <g id="scenario-base">
+    <g id="bar-tree_lin_v38-base" data-method="tree_lin_v38" data-scenario="base" data-net-btc="1.024493187829231">
+      <title>Ансамбль деревьев · Базовый · 1,024493187829231 BTC</title>
+      <rect x="223" y="193.6" width="57.372" height="10.8" rx="1.5" fill="#086e68" />
+      <text x="381" y="204" fill="#086e68" font-size="16.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+1,0245</text>
+    </g>
+    <g id="bar-equal10_v39-base" data-method="equal10_v39" data-scenario="base" data-net-btc="1.0109061145501523">
+      <title>Equal10 · Базовый · 1,0109061145501523 BTC</title>
+      <rect x="223" y="233.6" width="56.611" height="10.8" rx="1.5" fill="#086e68" />
+      <text x="381" y="244" fill="#086e68" font-size="16.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+1,0109</text>
+    </g>
+    <g id="bar-autodrive_s_v40-base" data-method="autodrive_s_v40" data-scenario="base" data-net-btc="0.6675264322667593">
+      <title>Autodrive S · Базовый · 0,6675264322667593 BTC</title>
+      <rect x="223" y="273.6" width="37.381" height="10.8" rx="1.5" fill="#086e68" />
+      <text x="381" y="284" fill="#086e68" font-size="16.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+0,6675</text>
+    </g>
+    <g id="bar-autodrive_m_v40-base" data-method="autodrive_m_v40" data-scenario="base" data-net-btc="1.1466781355078948">
+      <title>Autodrive M · Базовый · 1,1466781355078948 BTC</title>
+      <rect x="223" y="313.6" width="64.214" height="10.8" rx="1.5" fill="#086e68" />
+      <text x="381" y="324" fill="#086e68" font-size="16.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+1,1467</text>
+    </g>
+    <g id="bar-autodrive_l_v40-base" data-method="autodrive_l_v40" data-scenario="base" data-net-btc="1.2086085315697255">
+      <title>Autodrive L · Базовый · 1,2086085315697255 BTC</title>
+      <rect x="223" y="353.6" width="67.682" height="10.8" rx="1.5" fill="#086e68" />
+      <text x="381" y="364" fill="#086e68" font-size="16.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+1,2086</text>
+    </g>
+    <g id="bar-autodrive_xl_v40-base" data-method="autodrive_xl_v40" data-scenario="base" data-net-btc="1.46634998304387">
+      <title>Autodrive XL · Базовый · 1,46634998304387 BTC</title>
+      <rect x="223" y="393.6" width="82.116" height="10.8" rx="1.5" fill="#086e68" />
+      <text x="381" y="404" fill="#086e68" font-size="16.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+1,4663</text>
+    </g>
+    <g id="bar-selector_v2_scenario_online_v41-base" data-method="selector_v2_scenario_online_v41" data-scenario="base" data-net-btc="1.252398217104704">
+      <title>Онлайн-селектор · Базовый · 1,252398217104704 BTC</title>
+      <rect x="223" y="433.6" width="70.134" height="10.8" rx="1.5" fill="#086e68" />
+      <text x="381" y="444" fill="#086e68" font-size="16.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+1,2524</text>
+    </g>
+  </g>
+  <text x="399" y="141" fill="#1c3848" font-size="17.2" font-weight="700" font-family="Inter, Arial, sans-serif">Высокие комиссии</text>
+  <text x="399" y="164" fill="#46616d" font-size="14" font-weight="400" font-family="Inter, Arial, sans-serif">1,75 б. п. · 5 мс</text>
+  <line x1="399" x2="399" y1="179" y2="459" stroke="#d8e2e6" stroke-width="0.7" />
+  <text x="399" y="474" text-anchor="middle" font-size="12.5" fill="#506673" font-family="Inter, Arial, sans-serif">−0,5</text>
+  <line x1="427" x2="427" y1="179" y2="459" stroke="#748d97" stroke-width="1.1" />
+  <text x="427" y="474" text-anchor="middle" font-size="12.5" fill="#506673" font-family="Inter, Arial, sans-serif">0</text>
+  <line x1="511" x2="511" y1="179" y2="459" stroke="#d8e2e6" stroke-width="0.7" />
+  <text x="511" y="474" text-anchor="middle" font-size="12.5" fill="#506673" font-family="Inter, Arial, sans-serif">+1,5</text>
+  <g id="scenario-higher_fees">
+    <g id="bar-tree_lin_v38-higher_fees" data-method="tree_lin_v38" data-scenario="higher_fees" data-net-btc="1.0919702819538089">
+      <title>Ансамбль деревьев · Высокие комиссии · 1,0919702819538089 BTC</title>
+      <rect x="427" y="193.6" width="61.15" height="10.8" rx="1.5" fill="#086e68" />
+      <text x="585" y="204" fill="#086e68" font-size="16.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+1,0920</text>
+    </g>
+    <g id="bar-equal10_v39-higher_fees" data-method="equal10_v39" data-scenario="higher_fees" data-net-btc="0.10753823669173176">
+      <title>Equal10 · Высокие комиссии · 0,10753823669173176 BTC</title>
+      <rect x="427" y="233.6" width="6.022" height="10.8" rx="1.5" fill="#086e68" />
+      <text x="585" y="244" fill="#086e68" font-size="16.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+0,1075</text>
+    </g>
+    <g id="bar-autodrive_s_v40-higher_fees" data-method="autodrive_s_v40" data-scenario="higher_fees" data-net-btc="0.6708532201952333">
+      <title>Autodrive S · Высокие комиссии · 0,6708532201952333 BTC</title>
+      <rect x="427" y="273.6" width="37.568" height="10.8" rx="1.5" fill="#086e68" />
+      <text x="585" y="284" fill="#086e68" font-size="16.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+0,6709</text>
+    </g>
+    <g id="bar-autodrive_m_v40-higher_fees" data-method="autodrive_m_v40" data-scenario="higher_fees" data-net-btc="0.24910406519211434">
+      <title>Autodrive M · Высокие комиссии · 0,24910406519211434 BTC</title>
+      <rect x="427" y="313.6" width="13.95" height="10.8" rx="1.5" fill="#086e68" />
+      <text x="585" y="324" fill="#086e68" font-size="16.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+0,2491</text>
+    </g>
+    <g id="bar-autodrive_l_v40-higher_fees" data-method="autodrive_l_v40" data-scenario="higher_fees" data-net-btc="0.12834578088979023">
+      <title>Autodrive L · Высокие комиссии · 0,12834578088979023 BTC</title>
+      <rect x="427" y="353.6" width="7.187" height="10.8" rx="1.5" fill="#086e68" />
+      <text x="585" y="364" fill="#086e68" font-size="16.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+0,1283</text>
+    </g>
+    <g id="bar-autodrive_xl_v40-higher_fees" data-method="autodrive_xl_v40" data-scenario="higher_fees" data-net-btc="0.6737592646589512">
+      <title>Autodrive XL · Высокие комиссии · 0,6737592646589512 BTC</title>
+      <rect x="427" y="393.6" width="37.731" height="10.8" rx="1.5" fill="#086e68" />
+      <text x="585" y="404" fill="#086e68" font-size="16.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+0,6738</text>
+    </g>
+    <g id="bar-selector_v2_scenario_online_v41-higher_fees" data-method="selector_v2_scenario_online_v41" data-scenario="higher_fees" data-net-btc="0.513264564292089">
+      <title>Онлайн-селектор · Высокие комиссии · 0,513264564292089 BTC</title>
+      <rect x="427" y="433.6" width="28.743" height="10.8" rx="1.5" fill="#086e68" />
+      <text x="585" y="444" fill="#086e68" font-size="16.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+0,5133</text>
+    </g>
+  </g>
+  <text x="603" y="141" fill="#1c3848" font-size="17.2" font-weight="700" font-family="Inter, Arial, sans-serif">Увеличенная задержка</text>
+  <text x="603" y="164" fill="#46616d" font-size="14" font-weight="400" font-family="Inter, Arial, sans-serif">0,50 б. п. · 50 мс</text>
+  <line x1="603" x2="603" y1="179" y2="459" stroke="#d8e2e6" stroke-width="0.7" />
+  <text x="603" y="474" text-anchor="middle" font-size="12.5" fill="#506673" font-family="Inter, Arial, sans-serif">−0,5</text>
+  <line x1="631" x2="631" y1="179" y2="459" stroke="#748d97" stroke-width="1.1" />
+  <text x="631" y="474" text-anchor="middle" font-size="12.5" fill="#506673" font-family="Inter, Arial, sans-serif">0</text>
+  <line x1="715" x2="715" y1="179" y2="459" stroke="#d8e2e6" stroke-width="0.7" />
+  <text x="715" y="474" text-anchor="middle" font-size="12.5" fill="#506673" font-family="Inter, Arial, sans-serif">+1,5</text>
+  <g id="scenario-longer_delay">
+    <g id="bar-tree_lin_v38-longer_delay" data-method="tree_lin_v38" data-scenario="longer_delay" data-net-btc="0.3808682799062455">
+      <title>Ансамбль деревьев · Увеличенная задержка · 0,3808682799062455 BTC</title>
+      <rect x="631" y="193.6" width="21.329" height="10.8" rx="1.5" fill="#086e68" />
+      <text x="789" y="204" fill="#086e68" font-size="16.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+0,3809</text>
+    </g>
+    <g id="bar-equal10_v39-longer_delay" data-method="equal10_v39" data-scenario="longer_delay" data-net-btc="0.1224593660574953">
+      <title>Equal10 · Увеличенная задержка · 0,1224593660574953 BTC</title>
+      <rect x="631" y="233.6" width="6.858" height="10.8" rx="1.5" fill="#086e68" />
+      <text x="789" y="244" fill="#086e68" font-size="16.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+0,1225</text>
+    </g>
+    <g id="bar-autodrive_s_v40-longer_delay" data-method="autodrive_s_v40" data-scenario="longer_delay" data-net-btc="-0.26238244128354005">
+      <title>Autodrive S · Увеличенная задержка · -0,26238244128354005 BTC</title>
+      <rect x="616.307" y="273.6" width="14.693" height="10.8" rx="1.5" fill="#a24634" />
+      <text x="789" y="284" fill="#a24634" font-size="16.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">−0,2624</text>
+    </g>
+    <g id="bar-autodrive_m_v40-longer_delay" data-method="autodrive_m_v40" data-scenario="longer_delay" data-net-btc="-0.27879346406212985">
+      <title>Autodrive M · Увеличенная задержка · -0,27879346406212985 BTC</title>
+      <rect x="615.388" y="313.6" width="15.612" height="10.8" rx="1.5" fill="#a24634" />
+      <text x="789" y="324" fill="#a24634" font-size="16.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">−0,2788</text>
+    </g>
+    <g id="bar-autodrive_l_v40-longer_delay" data-method="autodrive_l_v40" data-scenario="longer_delay" data-net-btc="-0.38824377947935385">
+      <title>Autodrive L · Увеличенная задержка · -0,38824377947935385 BTC</title>
+      <rect x="609.258" y="353.6" width="21.742" height="10.8" rx="1.5" fill="#a24634" />
+      <text x="789" y="364" fill="#a24634" font-size="16.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">−0,3882</text>
+    </g>
+    <g id="bar-autodrive_xl_v40-longer_delay" data-method="autodrive_xl_v40" data-scenario="longer_delay" data-net-btc="-0.41918593503764934">
+      <title>Autodrive XL · Увеличенная задержка · -0,41918593503764934 BTC</title>
+      <rect x="607.526" y="393.6" width="23.474" height="10.8" rx="1.5" fill="#a24634" />
+      <text x="789" y="404" fill="#a24634" font-size="16.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">−0,4192</text>
+    </g>
+    <g id="bar-selector_v2_scenario_online_v41-longer_delay" data-method="selector_v2_scenario_online_v41" data-scenario="longer_delay" data-net-btc="-0.0869214342048347">
+      <title>Онлайн-селектор · Увеличенная задержка · -0,0869214342048347 BTC</title>
+      <rect x="626.132" y="433.6" width="4.868" height="10.8" rx="1.5" fill="#a24634" />
+      <text x="789" y="444" fill="#a24634" font-size="16.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">−0,0869</text>
+    </g>
+  </g>
+  <text x="807" y="141" fill="#1c3848" font-size="17.2" font-weight="700" font-family="Inter, Arial, sans-serif">Оба фактора</text>
+  <text x="807" y="164" fill="#46616d" font-size="14" font-weight="400" font-family="Inter, Arial, sans-serif">1,75 б. п. · 50 мс</text>
+  <line x1="807" x2="807" y1="179" y2="459" stroke="#d8e2e6" stroke-width="0.7" />
+  <text x="807" y="474" text-anchor="middle" font-size="12.5" fill="#506673" font-family="Inter, Arial, sans-serif">−0,5</text>
+  <line x1="835" x2="835" y1="179" y2="459" stroke="#748d97" stroke-width="1.1" />
+  <text x="835" y="474" text-anchor="middle" font-size="12.5" fill="#506673" font-family="Inter, Arial, sans-serif">0</text>
+  <line x1="919" x2="919" y1="179" y2="459" stroke="#d8e2e6" stroke-width="0.7" />
+  <text x="919" y="474" text-anchor="middle" font-size="12.5" fill="#506673" font-family="Inter, Arial, sans-serif">+1,5</text>
+  <g id="scenario-combined_stress">
+    <g id="bar-tree_lin_v38-combined_stress" data-method="tree_lin_v38" data-scenario="combined_stress" data-net-btc="1.1656932472064498">
+      <title>Ансамбль деревьев · Оба фактора · 1,1656932472064498 BTC</title>
+      <rect x="835" y="193.6" width="65.279" height="10.8" rx="1.5" fill="#086e68" />
+      <text x="993" y="204" fill="#086e68" font-size="16.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+1,1657</text>
+    </g>
+    <g id="bar-equal10_v39-combined_stress" data-method="equal10_v39" data-scenario="combined_stress" data-net-btc="0.32721816196383324">
+      <title>Equal10 · Оба фактора · 0,32721816196383324 BTC</title>
+      <rect x="835" y="233.6" width="18.324" height="10.8" rx="1.5" fill="#086e68" />
+      <text x="993" y="244" fill="#086e68" font-size="16.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+0,3272</text>
+    </g>
+    <g id="bar-autodrive_s_v40-combined_stress" data-method="autodrive_s_v40" data-scenario="combined_stress" data-net-btc="-0.4968300376306795">
+      <title>Autodrive S · Оба фактора · -0,4968300376306795 BTC</title>
+      <rect x="807.178" y="273.6" width="27.822" height="10.8" rx="1.5" fill="#a24634" />
+      <text x="993" y="284" fill="#a24634" font-size="16.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">−0,4968</text>
+    </g>
+    <g id="bar-autodrive_m_v40-combined_stress" data-method="autodrive_m_v40" data-scenario="combined_stress" data-net-btc="0.24982892132006868">
+      <title>Autodrive M · Оба фактора · 0,24982892132006868 BTC</title>
+      <rect x="835" y="313.6" width="13.99" height="10.8" rx="1.5" fill="#086e68" />
+      <text x="993" y="324" fill="#086e68" font-size="16.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+0,2498</text>
+    </g>
+    <g id="bar-autodrive_l_v40-combined_stress" data-method="autodrive_l_v40" data-scenario="combined_stress" data-net-btc="0.22703869175124816">
+      <title>Autodrive L · Оба фактора · 0,22703869175124816 BTC</title>
+      <rect x="835" y="353.6" width="12.714" height="10.8" rx="1.5" fill="#086e68" />
+      <text x="993" y="364" fill="#086e68" font-size="16.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+0,2270</text>
+    </g>
+    <g id="bar-autodrive_xl_v40-combined_stress" data-method="autodrive_xl_v40" data-scenario="combined_stress" data-net-btc="0.6421941024198115">
+      <title>Autodrive XL · Оба фактора · 0,6421941024198115 BTC</title>
+      <rect x="835" y="393.6" width="35.963" height="10.8" rx="1.5" fill="#086e68" />
+      <text x="993" y="404" fill="#086e68" font-size="16.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+0,6422</text>
+    </g>
+    <g id="bar-selector_v2_scenario_online_v41-combined_stress" data-method="selector_v2_scenario_online_v41" data-scenario="combined_stress" data-net-btc="0.594498122197852">
+      <title>Онлайн-селектор · Оба фактора · 0,594498122197852 BTC</title>
+      <rect x="835" y="433.6" width="33.292" height="10.8" rx="1.5" fill="#086e68" />
+      <text x="993" y="444" fill="#086e68" font-size="16.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+0,5945</text>
+    </g>
+  </g>
+  <line x1="25" x2="1007" y1="498" y2="498" stroke="#cfdbdf" />
+  <text x="25" y="527" fill="#395664" font-size="15.5" font-weight="400" font-family="Inter, Arial, sans-serif">Чистый результат в BTC после комиссий на отдельном счёте каждого сценария. У всех столбцов единая шкала.</text>
+  <text x="25" y="550" fill="#395664" font-size="15.5" font-weight="400" font-family="Inter, Arial, sans-serif">Комиссия за сделку на BitMEX дана в базисных пунктах (1 б. п. = 0,01 %). Задержка — время доставки заявки в одну сторону.</text>
+</svg>

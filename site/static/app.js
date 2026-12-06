@@ -1149,7 +1149,6 @@
   function redrawVisibleCharts() {
     if (state.activeTab === "studio" && state.lastRunResult) {
       drawScenarioPnlCanvas(state.lastRunResult);
-      drawMidInventoryCanvas(state.lastRunResult);
     } else if (state.activeTab === "benchmarks" && state.comparedIds.size >= 2) {
       drawCompareBarsCanvas();
     } else if (state.activeTab === "forecast" && state.lastForecast) {
@@ -1917,7 +1916,6 @@
     state.hoverIndex = null;
     if (state.activeTab === "studio") {
       drawScenarioPnlCanvas(res);
-      drawMidInventoryCanvas(res);
     }
   }
 
@@ -2138,159 +2136,16 @@
     }
   }
 
-  function drawMidInventoryCanvas(res) {
-    const canvas = document.getElementById("mid-inventory-canvas");
-    const prep = prepareHiDpiCanvas(canvas);
-    if (!prep) return;
-    const { ctx, width, height } = prep;
-    const tc = getThemeColors();
-
-    const sr = res.series;
-    const mids = sr.mid_price;
-    const invs = sr.inventory_usd;
-    const n = Math.min(mids.length, invs.length);
-    if (n === 0) return;
-
-    const cs = getCanvasTextScale();
-    const pad = {
-      left: Math.round(58 * cs),
-      right: Math.round(54 * cs),
-      top: Math.round(12 * cs),
-      bottom: Math.round(24 * cs),
-    };
-    const plotW = Math.max(20, width - pad.left - pad.right);
-    const totalH = Math.max(40, height - pad.top - pad.bottom);
-    const midH = totalH * 0.52;
-    const gapH = 12;
-    const invTop = pad.top + midH + gapH;
-    const invH = Math.max(24, totalH - midH - gapH);
-
-    const xAt = (i) => pad.left + (i / Math.max(1, n - 1)) * plotW;
-
-    // Top sub-panel: Mid-Price ($)
-    let minMid = Math.min(...mids);
-    let maxMid = Math.max(...mids);
-    if (maxMid - minMid < 1) {
-      minMid -= 5;
-      maxMid += 5;
-    }
-    const yMid = (v) => pad.top + (1 - (v - minMid) / (maxMid - minMid)) * midH;
-
-    ctx.strokeStyle = tc.grid;
-    ctx.lineWidth = 1;
-    ctx.strokeRect(pad.left, pad.top, plotW, midH);
-
-    ctx.strokeStyle = tc.isDark ? "#8ab4f8" : "#1a73e8";
-    ctx.lineWidth = 1.9;
-    ctx.beginPath();
-    mids.forEach((v, i) => {
-      if (i === 0) ctx.moveTo(xAt(i), yMid(v));
-      else ctx.lineTo(xAt(i), yMid(v));
-    });
-    ctx.stroke();
-
-    ctx.font = `${(10.5 * cs).toFixed(1)}px "Roboto Mono", monospace`;
-    ctx.fillStyle = tc.inkSecondary;
-    ctx.textAlign = "right";
-    ctx.textBaseline = "top";
-    ctx.fillText(chartLabel(`$${maxMid.toFixed(0)}`), pad.left - 6, pad.top);
-    ctx.textBaseline = "bottom";
-    ctx.fillText(chartLabel(`$${minMid.toFixed(0)}`), pad.left - 6, pad.top + midH);
-
-    // Bottom sub-panel: Inventory ($M, bounded by ±$1.0M)
-    const capUsd = 1050000;
-    const yInv = (v) => invTop + (1 - (v + capUsd) / (2 * capUsd)) * invH;
-    const yInv0 = yInv(0);
-
-    ctx.strokeStyle = tc.grid;
-    ctx.strokeRect(pad.left, invTop, plotW, invH);
-
-    // ±$1.0M cap lines
-    ctx.save();
-    ctx.setLineDash([3, 3]);
-    ctx.strokeStyle = tc.isDark ? "rgba(242,139,130,0.55)" : "rgba(197,34,31,0.45)";
-    [1000000, -1000000].forEach((capVal) => {
-      const yc = yInv(capVal);
-      ctx.beginPath();
-      ctx.moveTo(pad.left, yc);
-      ctx.lineTo(pad.left + plotW, yc);
-      ctx.stroke();
-    });
-    ctx.strokeStyle = tc.zero;
-    ctx.beginPath();
-    ctx.moveTo(pad.left, yInv0);
-    ctx.lineTo(pad.left + plotW, yInv0);
-    ctx.stroke();
-    ctx.restore();
-
-    // Inventory filled area + stroke
-    ctx.fillStyle = tc.isDark ? "rgba(129, 201, 149, 0.22)" : "rgba(19, 115, 51, 0.16)";
-    ctx.beginPath();
-    ctx.moveTo(xAt(0), yInv0);
-    invs.forEach((v, i) => {
-      const clamped = Math.max(-capUsd, Math.min(capUsd, v));
-      ctx.lineTo(xAt(i), yInv(clamped));
-    });
-    ctx.lineTo(xAt(n - 1), yInv0);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.strokeStyle = tc.pos;
-    ctx.lineWidth = 1.6;
-    ctx.beginPath();
-    invs.forEach((v, i) => {
-      const clamped = Math.max(-capUsd, Math.min(capUsd, v));
-      if (i === 0) ctx.moveTo(xAt(i), yInv(clamped));
-      else ctx.lineTo(xAt(i), yInv(clamped));
-    });
-    ctx.stroke();
-
-    ctx.fillStyle = tc.inkSecondary;
-    ctx.textAlign = "left";
-    ctx.textBaseline = "top";
-    ctx.fillText(chartLabel("+$1.0M"), pad.left + plotW + 5, invTop);
-    ctx.textBaseline = "middle";
-    ctx.fillText(chartLabel("$0"), pad.left + plotW + 5, yInv0);
-    ctx.textBaseline = "bottom";
-    ctx.fillText(chartLabel("-$1.0M"), pad.left + plotW + 5, invTop + invH);
-
-    // X labels (adaptive tick count prevents overlap on narrow viewports)
-    ctx.textBaseline = "top";
-    const maxInvTicks = plotW < 340 ? 2 : plotW < 540 ? 3 : 5;
-    const xSteps = Math.min(maxInvTicks, Math.max(1, n - 1));
-    for (let k = 0; k <= xSteps; k += 1) {
-      const idx = Math.round((k / Math.max(1, xSteps)) * (n - 1));
-      const label = String(sr.timestamps_utc[idx] ?? "").replace(/(\d)T(\d)/, "$1 $2").slice(-13);
-      ctx.textAlign = k === 0 ? "left" : k === xSteps ? "right" : "center";
-      ctx.fillText(chartLabel(label), xAt(idx), height - pad.bottom + 6);
-    }
-
-    if (state.hoverIndex !== null && state.hoverIndex >= 0 && state.hoverIndex < n) {
-      const hx = xAt(state.hoverIndex);
-      ctx.save();
-      ctx.setLineDash([3, 3]);
-      ctx.strokeStyle = tc.crosshair;
-      ctx.beginPath();
-      ctx.moveTo(hx, pad.top);
-      ctx.lineTo(hx, invTop + invH);
-      ctx.stroke();
-      ctx.restore();
-    }
-  }
-
   function bindChartHoverInteractions() {
     const pnlCanvas = document.getElementById("pnl-curve-canvas");
-    const invCanvas = document.getElementById("mid-inventory-canvas");
     const pnlStage = document.getElementById("pnl-canvas-stage");
-    const invStage = document.getElementById("inv-canvas-stage");
     const pnlTip = document.getElementById("pnl-chart-tooltip");
-    const invTip = document.getElementById("inv-chart-tooltip");
 
-    const onMove = (ev, canvas) => {
+    const onMove = (ev) => {
       if (!state.lastRunResult) return;
-      const rect = canvas.getBoundingClientRect();
+      const rect = pnlCanvas.getBoundingClientRect();
       const padLeft = 58;
-      const padRight = canvas === invCanvas ? 54 : 18;
+      const padRight = 18;
       const plotW = Math.max(20, rect.width - padLeft - padRight);
       const relX = Math.max(0, Math.min(plotW, ev.clientX - rect.left - padLeft));
       const relY = Math.max(0, Math.min(rect.height, ev.clientY - rect.top));
@@ -2301,7 +2156,6 @@
       const idx = Math.round((relX / plotW) * (n - 1));
       state.hoverIndex = idx;
       drawScenarioPnlCanvas(state.lastRunResult);
-      drawMidInventoryCanvas(state.lastRunResult);
 
       const ts = sr.timestamps_utc[idx] ?? "";
       const anchorX = padLeft + (idx / Math.max(1, n - 1)) * plotW;
@@ -2314,21 +2168,9 @@
           <div class="tt-row"><span>50ms Delay</span><span class="tt-val">${fmtSignedBtc(sr.cum_pnl_delay_50ms[idx], 4)} BTC</span></div>
           <div class="tt-row"><span>Combined</span><span class="tt-val">${fmtSignedBtc(sr.cum_pnl_combined[idx], 4)} BTC</span></div>
         `;
-        positionClampedTooltip(pnlTip, pnlStage, anchorX, canvas === pnlCanvas ? relY : 14, {
+        positionClampedTooltip(pnlTip, pnlStage, anchorX, relY, {
           minLeft: padLeft + 4,
           padRight: 18,
-        });
-      }
-      if (invTip && invStage) {
-        const invM = (sr.inventory_usd[idx] ?? 0) / 1e6;
-        invTip.innerHTML = `
-          <div class="tt-time">${escapeHtml(ts)}</div>
-          <div class="tt-row"><span>Mid-Price</span><span class="tt-val">$${fmtNum(sr.mid_price[idx], 2)}</span></div>
-          <div class="tt-row"><span>Inventory</span><span class="tt-val">${invM >= 0 ? "+" : ""}$${invM.toFixed(3)}M</span></div>
-        `;
-        positionClampedTooltip(invTip, invStage, anchorX, canvas === invCanvas ? relY : 14, {
-          minLeft: padLeft + 4,
-          padRight: 56,
         });
       }
     };
@@ -2336,18 +2178,13 @@
     const onLeave = () => {
       state.hoverIndex = null;
       if (pnlTip) pnlTip.hidden = true;
-      if (invTip) invTip.hidden = true;
       if (state.lastRunResult) {
         drawScenarioPnlCanvas(state.lastRunResult);
-        drawMidInventoryCanvas(state.lastRunResult);
       }
     };
 
-    [pnlCanvas, invCanvas].forEach((c) => {
-      if (!c) return;
-      c.addEventListener("mousemove", (ev) => onMove(ev, c));
-      c.addEventListener("mouseleave", onLeave);
-    });
+    pnlCanvas?.addEventListener("mousemove", onMove);
+    pnlCanvas?.addEventListener("mouseleave", onLeave);
 
     // Tab 2 Compare Bars Canvas Hover Tooltip
     const cmpCanvas = document.getElementById("compare-bars-canvas");
@@ -2638,7 +2475,7 @@
         ext?.bookSlug ||
         "xl"
     );
-    const bookUrl = `./book.html#${bookSlug}`;
+    const bookUrl = `./book.html?method=${encodeURIComponent(row.id)}#${encodeURIComponent(bookSlug)}`;
 
     return {
       iconUrl,
@@ -2782,7 +2619,7 @@
               <div class="method-cell-wrap">
                 <div class="method-title-line">
                   ${renderMethodIconHtml(r, archInfo)}
-                  <span>${escapeHtml(r.name)}</span>
+                  <a class="method-book-link" href="${escapeHtml(archInfo.bookUrl)}">${escapeHtml(r.name)}</a>
                   <button type="button" class="arch-pill-btn" data-info-id="${escapeHtml(r.id)}" title="Inspect Mini-Architecture, Pipeline &amp; Statistical Disclosure">Architecture</button>
                 </div>
                 <div class="method-badges-line">
@@ -2939,7 +2776,7 @@
               <div class="method-cell-wrap">
                 <div class="method-title-line">
                   ${renderMethodIconHtml(r, archInfo)}
-                  <span>${escapeHtml(r.name)}</span>
+                  <a class="method-book-link" href="${escapeHtml(archInfo.bookUrl)}">${escapeHtml(r.name)}</a>
                   <button type="button" class="arch-pill-btn" data-info-id="${escapeHtml(r.id)}" title="View Mini-Architecture &amp; Provenance for ${escapeHtml(r.name)}">Arch</button>
                   ${
                     hasCaveat
