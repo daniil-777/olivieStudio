@@ -1,9 +1,15 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import '../site/static/finetune-news-engine.js';
 
 const engine = globalThis.OlivieFinetuneNewsEngine;
 const fit = (files, options = {}) => engine.runOnlineFinetuneSync({ files_payload: files, ...options });
+
+test('the public Colab quickstart matches the notebook exported by Studio', async () => {
+  const file = new URL('../notebooks/olivie-studio-quickstart.ipynb', import.meta.url);
+  assert.deepEqual(JSON.parse(await readFile(file, 'utf8')), engine.buildColabNotebookObject());
+});
 
 function tape(day, direction = 1, count = 240, step = 5) {
   const rows = Array.from({ length: count }, (_, i) => {

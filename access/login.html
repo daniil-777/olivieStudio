@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; worker-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <title>Sign in · Olivie Studio</title>
+  <link rel="icon" type="image/svg+xml" href="{{ROOT}}favicon.svg">
+  <link rel="stylesheet" href="{{ROOT}}access/login.css">
+  <script type="module" src="{{ROOT}}access/login.js"></script>
+</head>
+<body>
+  <main class="access-card">
+    <div class="identity">
+      <div class="emblem"><img src="{{ROOT}}favicon.svg" width="112" height="112" alt=""></div>
+      <div class="wordmark">Olivie Studio</div>
+      <p data-copy="tagline">Market replay and model research</p>
+    </div>
+    <section class="sign-in" aria-labelledby="heading">
+      <div class="language">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+        <select id="language" aria-label="Language / Язык">
+          <option value="en" lang="en">English</option>
+          <option value="ru" lang="ru">Русский</option>
+        </select>
+      </div>
+      <h1 id="heading" data-copy="heading">Sign in</h1>
+      <form id="sign-in" method="post">
+        <label for="username" data-copy="username">Username</label>
+        <input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+        <label for="password" data-copy="password">Password</label>
+        <div class="password">
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+          <button class="reveal" id="reveal" type="button" aria-label="Show password" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="2.7"/><path class="slash" d="m3 3 18 18"/></svg>
+          </button>
+        </div>
+        <p class="error" id="error" role="alert"></p>
+        <button class="primary" type="submit" id="submit" disabled><span data-copy="submit">Sign in</span><span aria-hidden="true">→</span></button>
+      </form>
+      <noscript>Enable JavaScript to sign in. Для входа включите JavaScript.</noscript>
+    </section>
+  </main>
+</body>
+</html>

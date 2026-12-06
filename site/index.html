@@ -917,16 +917,16 @@
           <div class="studio-overall-titles">
             <div class="studio-overall-title-row">
               <h2 class="card-title studio-overall-heading">Overall Methods &amp; Scenarios Results Ledger</h2>
-              <span class="tonal-badge badge-blue mono" id="studio-overall-count-pill">Live Run + Top 15</span>
+              <span class="tonal-badge badge-blue mono" id="studio-overall-count-pill">Top 15</span>
             </div>
             <p class="card-subtitle">
-              Pins your live Studio session replay above audited multi-scenario methods across Base, Higher Fees, 50ms Delay, Combined Stress, 2-Day, and L26 panels
+              Published benchmark results. Select a column to rank methods by that measure.
             </p>
           </div>
           <div class="studio-overall-controls">
             <div class="segmented-pills" id="studio-overall-scope-pills" role="group" aria-label="Studio overall results scope">
               <button type="button" class="seg-pill is-active" data-studio-scope="top15">Top 15</button>
-              <button type="button" class="seg-pill" data-studio-scope="1day">1-Day Champions</button>
+              <button type="button" class="seg-pill" data-studio-scope="1day">1-Day Training</button>
               <button type="button" class="seg-pill" data-studio-scope="all">All 95</button>
             </div>
             <button type="button" class="m3-tonal-btn" id="open-full-benchmarks-btn">
@@ -991,11 +991,21 @@
 
           <div class="ft-training-options">
             <div class="ft-field-block">
-              <span class="field-inline-label" id="ft-training-start-label">Training start</span>
-              <div class="ft-compute-pills" role="group" aria-labelledby="ft-training-start-label">
-                <button class="ft-compute-pill is-active" type="button" data-ft-initialization="prior" aria-pressed="true">Fine-tune a prior</button>
-                <button class="ft-compute-pill" type="button" data-ft-initialization="zero" aria-pressed="false">From scratch</button>
-              </div>
+              <h3 class="ft-start-heading" id="ft-training-start-label">Choose a training approach</h3>
+              <ul class="ft-start-list" aria-labelledby="ft-training-start-label">
+                <li>
+                  <button class="ft-start-option" type="button" data-ft-initialization="prior" aria-pressed="true">
+                    <span class="ft-start-indicator" aria-hidden="true"></span>
+                    <span><strong>Fine-tune from a prior</strong><small>Start with a model family’s existing signal weights and adapt them to your data.</small></span>
+                  </button>
+                </li>
+                <li>
+                  <button class="ft-start-option" type="button" data-ft-initialization="zero" aria-pressed="false" aria-controls="ft-scratch-options">
+                    <span class="ft-start-indicator" aria-hidden="true"></span>
+                    <span><strong>Train from scratch</strong><small>Start all six signal weights at zero and learn from your prices. The standard run takes two minutes.</small></span>
+                  </button>
+                </li>
+              </ul>
             </div>
             <div class="ft-field-block" id="ft-scratch-options" hidden>
               <label class="field-inline-label" for="finetune-training-budget">Training time budget</label>

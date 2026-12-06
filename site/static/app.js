@@ -1078,8 +1078,9 @@
     indicator.style.transform = `translateX(${left + 10}px)`;
   }
 
+  const validTabs = ["studio", "finetune", "benchmarks", "forecast", "architecture", "optimizer"];
+
   function switchTab(tabId, { focusTab = false } = {}) {
-    const validTabs = ["studio", "finetune", "benchmarks", "forecast", "architecture", "optimizer"];
     const next = validTabs.includes(tabId) ? tabId : "studio";
     state.activeTab = next;
 
@@ -2736,7 +2737,7 @@
           : scope === "1day"
             ? `${rows.length} 1-Day`
             : `Top ${rows.length}`;
-      countPill.textContent = state.lastRunResult ? `Live Run + ${scopeDesc}` : scopeDesc;
+      countPill.textContent = scopeDesc;
     }
 
     document.querySelectorAll("#studio-overall-thead-row th.sortable-studio-th").forEach((th) => {
@@ -2754,66 +2755,21 @@
         : baseLabel;
     });
 
-    const renderCell = (val, colKey, emphasize = false, titleHint = "") => {
+    const renderCell = (val, colKey, emphasize = false) => {
       const n = numOrNull(val);
       const sortedCls = sortKey === colKey ? "is-sorted-col" : "";
-      const titleAttr = titleHint ? ` title="${escapeHtml(titleHint)}"` : "";
       if (n === null) {
-        return `<td class="num-td cell-null ${sortedCls}"${titleAttr}>—</td>`;
+        return `<td class="num-td cell-null ${sortedCls}">—</td>`;
       }
       if (emphasize) {
         const cls = n > 0 ? "is-pos" : n < 0 ? "is-neg" : "";
-        return `<td class="num-td ${sortedCls}"${titleAttr}><span class="pnl-badge ${cls}">${fmtSignedBtc(n, 4)}</span></td>`;
+        return `<td class="num-td ${sortedCls}"><span class="pnl-badge ${cls}">${fmtSignedBtc(n, 4)}</span></td>`;
       }
       const cls = n > 0 ? "cell-pos" : n < 0 ? "cell-neg" : "";
-      return `<td class="num-td ${cls} ${sortedCls}"${titleAttr}>${fmtSignedBtc(n, 4)}</td>`;
+      return `<td class="num-td ${cls} ${sortedCls}">${fmtSignedBtc(n, 4)}</td>`;
     };
 
-    let liveRowHtml = "";
-    const activeModelId = state.lastRunResult?.selected_model?.id || "";
-    if (state.lastRunResult) {
-      const lr = state.lastRunResult;
-      const sc = lr.scenarios;
-      const sm = lr.selected_model;
-      const ds = lr.day_summary;
-      const liveHf2 = (numOrNull(sc.higher_fees) ?? 0) + (numOrNull(sc.combined) ?? 0);
-      const liveHint = "Single-session live Studio replay; see audited rows below for historical multi-day panel totals";
-      const liveArchStub = { id: sm.id, name: sm.name, family: "Autodrive 1-Day", inputs: "market_only", tick_regime: "recorded", eligibility: "1-day" };
-      liveRowHtml = `
-        <tr class="is-live-studio-row" data-live-studio-row="true">
-          <td class="col-sticky-rank"><span class="live-star-rank" title="Pinned Live Studio Run">★</span></td>
-          <td class="col-sticky-name col-studio-sticky-name">
-            <div class="method-cell-wrap">
-              <div class="method-title-line">
-                ${renderMethodIconHtml(liveArchStub)}
-                <span>★ Live Studio Run — ${escapeHtml(sm.name)} (${escapeHtml(ds.day_label)})</span>
-              </div>
-              <div class="method-badges-line">
-                <span class="prov-tag is-live-run">Live Session Replay</span>
-                <span class="prov-tag">${escapeHtml(humanizeKey(ds.source_kind))}</span>
-                ${
-                  sm.stability_pct !== null
-                    ? `<span class="prov-tag is-shipped">Router Stability ${sm.stability_pct.toFixed(1)}%</span>`
-                    : ""
-                }
-                <span class="prov-tag is-1day">Flat EOD [0, 0]: ${sc.flat_eod ? "True" : "Check"}</span>
-              </div>
-            </div>
-          </td>
-          ${renderCell(sc.sum4, "sum4", true)}
-          ${renderCell(sc.base, "base")}
-          ${renderCell(sc.higher_fees, "higher_fees")}
-          ${renderCell(sc.delay_50ms, "delay_50ms")}
-          ${renderCell(sc.combined, "combined")}
-          ${renderCell(liveHf2, "hf2")}
-          ${renderCell(null, "d_20230130_sum4", false, liveHint)}
-          ${renderCell(null, "d_20230201_sum4", false, liveHint)}
-          ${renderCell(null, "pair_2day_sum4", false, liveHint)}
-          ${renderCell(null, "l26_1s_sum4", false, liveHint)}
-        </tr>
-      `;
-    }
-
+    const activeModelId = state.lastRunResult?.selected_model?.id;
     const benchRowsHtml = rows
       .map((r, i) => {
         const is1Day = r.eligibility === "1-day";
@@ -2834,7 +2790,7 @@
                     ${is1Day ? "1-Day (01-30)" : "Multi-Day (<=01-30)"}
                   </span>
                   ${r.shipped_in_main ? '<span class="prov-tag is-shipped">Shipped</span>' : ""}
-                  ${isActiveRef ? '<span class="prov-tag is-live-run">Selected Policy Ref</span>' : ""}
+                  ${isActiveRef ? '<span class="prov-tag is-replay-model">Used in this replay</span>' : ""}
                   <span class="prov-tag">${r.tick_regime === "recorded" ? "Manifest $0.10" : "Fixed $0.50"}</span>
                   <span class="prov-tag">${r.inputs === "market_plus_news" ? "Market+News" : "Market-Only"}</span>
                 </div>
@@ -2855,7 +2811,7 @@
       })
       .join("");
 
-    tbody.innerHTML = liveRowHtml + benchRowsHtml;
+    tbody.innerHTML = benchRowsHtml;
 
     tbody.querySelectorAll("[data-info-id]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -5119,10 +5075,12 @@
       endpoint: resolveApiEndpoint,
       connect: () => switchTab("architecture", { focusTab: true }),
     });
-    if (location.hash === "#optimizer") switchTab("optimizer");
-    window.addEventListener("hashchange", () => {
-      if (location.hash === "#optimizer") switchTab("optimizer");
-    });
+    function openLinkedTab() {
+      const tab = location.hash.slice(1);
+      if (validTabs.includes(tab)) switchTab(tab);
+    }
+    openLinkedTab();
+    window.addEventListener("hashchange", openLinkedTab);
     bindChartHoverInteractions();
     bindOmnibox();
     updateTabIndicator();
