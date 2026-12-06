@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-labelledby="title-runtime desc-runtime">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 522" width="960" height="522" role="img" aria-labelledby="title-runtime desc-runtime">
   <title id="title-runtime">Card 30: ONNX Opset-17 Compiler &amp; C++20 vs Python 3-Clock Latency Architecture</title>
   <desc id="desc-runtime">Production compilation and benchmarking pipeline separating 0.79 us zero-allocation C++20 state kernels, ONNX Runtime Opset-17 neural graphs (3.7 us/event batched, 673 us single-wake), and 92.9 ms Python wrappers on the 3-clock simulator.</desc>
   <defs>
@@ -94,4 +94,15 @@
   <text x="561" y="344" text-anchor="start" font-size="9.5" fill="#3C4043" class="f-sans">Router / Gate / Safety</text>
   <rect x="710" y="335" width="10" height="10" rx="2" fill="#174EA6" stroke="#0D3B82" stroke-width="1.2"/>
   <text x="726" y="344" text-anchor="start" font-size="9.5" fill="#3C4043" class="f-sans">Output Control Action</text>
+<g id="notation-key" role="group" aria-labelledby="notation-heading" font-family="Arial, Helvetica, sans-serif" font-size="13">
+<rect x="0" y="360" width="960" height="162" fill="#F8FAFD"/>
+<path d="M16 360H944" stroke="#CBD8EB"/>
+<text id="notation-heading" x="24" y="382" fill="#263750" font-weight="700">Notation</text>
+<text x="24" y="405" fill="#174EA6" font-weight="600">T, N, p50</text>
+<text fill="#263750"><tspan x="244" y="405">Events in one sequence, inputs per batch, and median latency. µs and ms are microseconds </tspan><tspan x="244" y="422">and milliseconds.</tspan></text>
+<text x="24" y="443" fill="#174EA6" font-weight="600">t_recv, t_sub, t_exec, t_ack</text>
+<text fill="#263750"><tspan x="244" y="443">Feed receipt, order submission, exchange execution and acknowledgement times, on the stated </tspan><tspan x="244" y="460">clocks.</tspan></text>
+<text x="24" y="481" fill="#174EA6" font-weight="600">τ_comp, τ_wire, ULP</text>
+<text fill="#263750"><tspan x="244" y="481">Compute delay, one-way wire delay and one unit in the last place of a floating-point </tspan><tspan x="244" y="498">number.</tspan></text>
+</g>
 </svg>

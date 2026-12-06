@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 505" width="960" height="505" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" lang="ru">
+  <title>Мозаика Хоукса по 10 темам и Sticky-DP для рыночных режимов (intraday-mood)</title>
+  <desc>Модель MM96 объединяет стаканную ветвь ADI–Prony, десять новостных тем с нулевыми начальными весами и четыре детектора режима. Фильтр Sticky-DP регулирует порог входа в уравнении Беллмана.</desc>
+  <defs>
+    <filter id="soft-shadow" x="-4%" y="-6%" width="108%" height="114%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.8" flood-color="#174EA6" flood-opacity="0.07" />
+    </filter>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#3C4043" /></marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#1A73E8" /></marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#9334E6" /></marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#1E8E3E" /></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#E37400" /></marker>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#174EA6" /></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#C5221F" /></marker>
+  </defs>
+  <rect x="4" y="4" width="952" height="352" rx="14" fill="#F8FAFD" stroke="#D2E3FC" stroke-width="1.5" />
+  <rect x="4" y="4" width="952" height="46" rx="14" fill="#FFFFFF" />
+  <rect x="4" y="34" width="952" height="16" fill="#FFFFFF" />
+  <line x1="4" y1="50" x2="956" y2="50" stroke="#E0E6ED" stroke-width="1.2" />
+  <rect x="20" y="14" width="135.0" height="24" rx="12" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2" />
+  <text x="87.5" y="30" text-anchor="middle" font-size="10.5" font-weight="700" fill="#174EA6" textLength="131.00" lengthAdjust="spacingAndGlyphs">КАРТОЧКА 17 · СЕМЕЙСТВО 3</text>
+  <text x="171.0" y="26" text-anchor="start" font-size="13.5" font-weight="700" fill="#202124">Мозаика Хоукса по 10 темам и Sticky-DP для рыночных режимов (intraday-mood)</text>
+  <text x="171.0" y="42" text-anchor="start" font-size="10.2" font-weight="500" fill="#5F6368">Десять тем новостей (intraday_only=True) и фильтр четырёх режимов для торговли в боковике</text>
+  <rect x="20.0" y="62.0" width="266.0" height="134.0" rx="12.0" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.3" />
+  <text x="32.0" y="78.0" font-size="10" font-weight="700" fill="#5F6368" letter-spacing="0.3">① МОЗАИКА ХОУКСА ПО 10 ТЕМАМ ВНУТРИ ДНЯ</text>
+  <rect x="29.0" y="85.0" width="46.0" height="22.0" rx="11.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.3" /><text x="52.0" y="99.4" text-anchor="middle" font-size="9.8" font-weight="600" fill="#174EA6">Пресса</text>
+  <rect x="81.0" y="85.0" width="46.0" height="22.0" rx="11.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.3" /><text x="104.0" y="99.4" text-anchor="middle" font-size="9.8" font-weight="600" fill="#174EA6">ЦБ</text>
+  <rect x="133.0" y="85.0" width="46.0" height="22.0" rx="11.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.3" /><text x="156.0" y="99.4" text-anchor="middle" font-size="9.8" font-weight="600" fill="#174EA6">Кредит</text>
+  <rect x="185.0" y="85.0" width="46.0" height="22.0" rx="11.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.3" /><text x="208.0" y="99.4" text-anchor="middle" font-size="9.8" font-weight="600" fill="#174EA6" textLength="42.00" lengthAdjust="spacingAndGlyphs">Политика</text>
+  <rect x="230.0" y="85.0" width="48.0" height="22.0" rx="11.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.3" /><text x="254.0" y="99.4" text-anchor="middle" font-size="9.8" font-weight="600" fill="#174EA6">Геопол.</text>
+  <rect x="29.0" y="115.0" width="46.0" height="22.0" rx="11.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.3" /><text x="52.0" y="129.4" text-anchor="middle" font-size="9.8" font-weight="600" fill="#174EA6">Кризис</text>
+  <rect x="81.0" y="115.0" width="46.0" height="22.0" rx="11.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.3" /><text x="104.0" y="129.4" text-anchor="middle" font-size="9.8" font-weight="600" fill="#174EA6" textLength="42.00" lengthAdjust="spacingAndGlyphs">Энергетика</text>
+  <rect x="133.0" y="115.0" width="46.0" height="22.0" rx="11.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.3" /><text x="156.0" y="129.4" text-anchor="middle" font-size="9.8" font-weight="600" fill="#174EA6" textLength="42.00" lengthAdjust="spacingAndGlyphs">Технологии</text>
+  <rect x="185.0" y="115.0" width="46.0" height="22.0" rx="11.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.3" /><text x="208.0" y="129.4" text-anchor="middle" font-size="9.8" font-weight="600" fill="#174EA6" textLength="42.00" lengthAdjust="spacingAndGlyphs">Компании</text>
+  <rect x="230.0" y="115.0" width="48.0" height="22.0" rx="11.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.3" /><text x="254.0" y="129.4" text-anchor="middle" font-size="9.8" font-weight="600" fill="#174EA6">Крипто</text>
+  <text x="153.0" y="158.0" text-anchor="middle" font-size="9.3" font-weight="600" fill="#174EA6">Постоянные за день признаки (std=0) обнуляются</text>
+  <text x="153.0" y="178.0" text-anchor="middle" font-size="9.0" font-weight="600" fill="#5F6368">Кеши dom10_v1 и dom10_v2 с фиксированными весами</text>
+  <rect x="20.0" y="208.0" width="266.0" height="88.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.8" filter="url(#soft-shadow)" />
+  <circle cx="38.0" cy="208.0" r="10.5" fill="#1A73E8" stroke="#FFFFFF" stroke-width="1.8" /><text x="38.0" y="211.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="153.0" y="234.8" text-anchor="middle" font-size="11.5" font-weight="700" fill="#174EA6">10 уровней стакана и 36 индикаторов режима</text>
+  <text x="153.0" y="249.2" text-anchor="middle" font-size="10" font-weight="500" fill="#1967D2">Дисбаланс очередей и ADI–Prony [143]</text>
+  <text x="153.0" y="263.8" text-anchor="middle" font-size="10" font-weight="500" fill="#1967D2">Скачки, сдвиг квантилей, мерцание котировок [36]</text>
+  <rect x="88.0" y="269.8" width="130.0" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1" /><text x="153.0" y="279.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#174EA6">[T x 143] + [T x 36]</text>
+  <rect x="318.0" y="68.0" width="206.0" height="118.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.8" filter="url(#soft-shadow)" />
+  <circle cx="336.0" cy="68.0" r="10.5" fill="#9334E6" stroke="#FFFFFF" stroke-width="1.8" /><text x="336.0" y="71.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="421.0" y="102.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#681DA8">Объединение по темам</text>
+  <text x="421.0" y="117.0" text-anchor="middle" font-size="10" font-weight="500" fill="#7627BB" textLength="202.00" lengthAdjust="spacingAndGlyphs">Кодировщики Z2 по темам (2 нечётных, 3 чётных)</text>
+  <text x="421.0" y="131.5" text-anchor="middle" font-size="10" font-weight="500" fill="#7627BB">Внимание softmax по темам × tanh(g_d)</text>
+  <text x="421.0" y="146.0" text-anchor="middle" font-size="10" font-weight="500" fill="#7627BB">Связь рядов с новостями</text>
+  <rect x="364.9" y="152.0" width="112.3" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#9334E6" stroke-width="1" /><text x="421.0" y="161.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#681DA8">g_d = 0 на шаге 0</text>
+  <line x1="286.0" y1="126.0" x2="316.0" y2="126.0" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#arrow-blue)" />
+  <path d="M 286 232 L 302 232 L 302 156 L 316 156" fill="none" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#arrow-blue)" />
+  <rect x="318.0" y="202.0" width="206.0" height="96.0" rx="12.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.8" filter="url(#soft-shadow)" />
+  <circle cx="336.0" cy="202.0" r="10.5" fill="#E37400" stroke="#FFFFFF" stroke-width="1.8" /><text x="336.0" y="205.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">4</text>
+  <text x="421.0" y="225.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B06000">Sticky-DP для четырёх режимов</text>
+  <text x="421.0" y="240.0" text-anchor="middle" font-size="10" font-weight="500" fill="#A65100">Тихий · обычный · всплеск · токсичный</text>
+  <text x="421.0" y="254.5" text-anchor="middle" font-size="10" font-weight="500" fill="#A65100">Скачки BNS, Васерштейн, Адамс–Маккей</text>
+  <text x="421.0" y="269.0" text-anchor="middle" font-size="10" font-weight="500" fill="#A65100">Чётная функция: mood(-x) = mood(x)</text>
+  <rect x="358.9" y="275.0" width="124.1" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#E37400" stroke-width="1" /><text x="421.0" y="284.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#B06000">p_toxic, surplus_bp</text>
+  <line x1="286.0" y1="256.0" x2="316.0" y2="256.0" stroke="#E37400" stroke-width="1.8" marker-end="url(#arrow-amber)" />
+  <rect x="556.0" y="96.0" width="196.0" height="168.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.8" filter="url(#soft-shadow)" />
+  <text x="654.0" y="148.2" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0D652D">Порог QVI Беллмана по режиму</text>
+  <text x="654.0" y="162.8" text-anchor="middle" font-size="10" font-weight="500" fill="#137333" textLength="192.00" lengthAdjust="spacingAndGlyphs">Калибровка: 6 блоков с разрывами 450 с</text>
+  <text x="654.0" y="177.2" text-anchor="middle" font-size="10" font-weight="500" fill="#137333">c_eff(t) = c_scen * (1 + k * p_tox)</text>
+  <text x="654.0" y="191.8" text-anchor="middle" font-size="10" font-weight="500" fill="#137333">В боковике расширяет зону ожидания;</text>
+  <text x="654.0" y="206.2" text-anchor="middle" font-size="10" font-weight="500" fill="#137333">срочный выход остаётся доступным</text>
+  <rect x="597.9" y="212.2" width="112.3" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#1E8E3E" stroke-width="1" /><text x="654.0" y="221.8" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#0D652D" textLength="108.20" lengthAdjust="spacingAndGlyphs">Фильтр только для входа</text>
+  <path d="M 524 127 L 540 127 L 540 156 L 554 156" fill="none" stroke="#9334E6" stroke-width="1.8" marker-end="url(#arrow-purple)" />
+  <path d="M 524 250 L 540 250 L 540 206 L 554 206" fill="none" stroke="#E37400" stroke-width="1.8" marker-end="url(#arrow-amber)" />
+  <rect x="780.0" y="108.0" width="160.0" height="144.0" rx="12.0" fill="#174EA6" stroke="#0B2E6B" stroke-width="1.8" filter="url(#soft-shadow)" />
+  <circle cx="798.0" cy="108.0" r="10.5" fill="#FFFFFF" stroke="#0B2E6B" stroke-width="1.8" /><text x="798.0" y="111.5" text-anchor="middle" font-size="10" font-weight="700" fill="#174EA6">5</text>
+  <text x="860.0" y="155.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF" textLength="156.00" lengthAdjust="spacingAndGlyphs">Управление одной очередью</text>
+  <text x="860.0" y="170.0" text-anchor="middle" font-size="10" font-weight="500" fill="#D2E3FC" textLength="156.00" lengthAdjust="spacingAndGlyphs">Лимит ±$1 млн · закрытие в 23:50</text>
+  <text x="860.0" y="184.5" text-anchor="middle" font-size="10" font-weight="500" fill="#D2E3FC">База: +3.70 BTC (2 дня)</text>
+  <text x="860.0" y="199.0" text-anchor="middle" font-size="10" font-weight="500" fill="#D2E3FC">Сумма по 4: +7.84 / +7.58</text>
+  <rect x="815.6" y="205.0" width="88.7" height="13.5" rx="6.5" fill="#0F3B82" stroke="#8AB4F8" stroke-width="1" /><text x="860.0" y="214.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#E8F0FE">intraday-mood</text>
+  <line x1="752.0" y1="180.0" x2="778.0" y2="180.0" stroke="#174EA6" stroke-width="1.8" marker-end="url(#arrow-navy)" />
+  <line x1="22" y1="331" x2="938" y2="331" stroke="#E0E6ED" stroke-width="1" />
+  <text x="24" y="347" text-anchor="start" font-size="9.8" font-weight="600" fill="#5F6368">Модули: processors/news_domains.py · models/multimodal.py · models/market_mood.py</text>
+  <text x="936" y="347" text-anchor="end" font-size="9.8" font-weight="600" fill="#174EA6">Обучение за 1 день (2023-01-30) · Псевдоним: olivie/oneday-multimodal-single-venue</text>
+<g id="notation-key" role="group" aria-labelledby="notation-heading" font-family="Arial, Helvetica, sans-serif" font-size="13">
+<rect x="0" y="360" width="960" height="145" fill="#F8FAFD"/>
+<path d="M16 360H944" stroke="#CBD8EB"/>
+<text id="notation-heading" x="24" y="382" fill="#263750" font-weight="700">Обозначения</text>
+<text x="24" y="405" fill="#174EA6" font-weight="600">g_d, t, x</text>
+<text fill="#263750"><tspan x="244" y="405">Затвор для новостной темы d, время текущего события и входные признаки стакана.</tspan></text>
+<text x="24" y="426" fill="#174EA6" font-weight="600">p_tox, c_scen, c_eff, k</text>
+<text fill="#263750"><tspan x="244" y="426">Вероятность токсичного режима, базовые издержки сценария, эффективные издержки и </tspan><tspan x="244" y="443">чувствительность к токсичности.</tspan></text>
+<text x="24" y="464" fill="#174EA6" font-weight="600">MM96, T, bp</text>
+<text fill="#263750"><tspan x="244" y="464">Вектор из 96 новостных каналов на каждое из T событий стакана. Издержки и прогнозируемое </tspan><tspan x="244" y="481">преимущество измеряются в базисных пунктах (1 б. п. = 0,01%).</tspan></text>
+</g>
+</svg>

@@ -9,7 +9,7 @@ header { min-height: 4.6rem; border-bottom: 1px solid var(--line); }
 .brand { display: inline-flex; align-items: center; gap: .36rem; color: var(--ink); font-size: 1.15rem; font-weight: 750; letter-spacing: -.035em; text-decoration: none; white-space: nowrap; }
 .brand span { font-weight: 450; }
 .brand b { display: grid; place-items: center; margin-right: .24rem; background: #153d2e; color: #c7eb8b; border-radius: 38% 63% 48% 52%; width: 1.75rem; height: 1.75rem; font: 700 1.2rem Georgia, serif; }
-nav { display: flex; gap: clamp(.75rem, 2.3vw, 2rem); }
+nav { display: flex; align-items: center; gap: clamp(.75rem, 2.3vw, 2rem); }
 nav a { font-size: .88rem; text-decoration: none; color: var(--muted); }
 nav a[aria-current] { color: var(--ink); font-weight: 700; }
 .intro { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin: clamp(2rem, 6vw, 4rem) 0 1.65rem; }
@@ -49,4 +49,5 @@ footer { border-top: 1px solid var(--line); min-height: 4.5rem; }
 .return { display: inline-block; border-radius: .4rem; text-decoration: none; }
 @media(max-width: 58rem) { form { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media(max-width: 42rem) { .intro { align-items: start; flex-direction: column; } form { grid-template-columns: repeat(2,minmax(0,1fr)); } .section-head { align-items: start; } .trace-label { display: block; } .caption { flex-wrap: wrap; } }
-@media(max-width: 23rem) { header { flex-wrap: wrap; padding-block: .65rem; } nav { width: 100%; } form { grid-template-columns: 1fr; } }
+@media(max-width: 32rem) { header { flex-wrap: wrap; padding-block: .65rem; gap: .4rem; } nav { width: 100%; } nav [data-olivie-language-picker] { margin-inline-start: auto; } }
+@media(max-width: 23rem) { form { grid-template-columns: 1fr; } }

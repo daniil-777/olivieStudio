@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 522" width="960" height="522" role="img" aria-labelledby="title-runtime desc-runtime" lang="ru">
+  <title id="title-runtime">Карточка 30. Экспорт ONNX Opset-17 и измерение задержки C++20 и Python на трёх часах</title>
+  <desc id="desc-runtime">Отдельно измеряются ядра C++20 без выделения памяти (0.79 мкс), графы ONNX (3.7 мкс на событие в пакете, 673 мкс на одно событие) и оболочки Python (92.9 мс). Симулятор учитывает приём, отправку и подтверждение.</desc>
+  <defs>
+    <style type="text/css">
+      .f-sans { font-family: "Google Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      .f-mono { font-family: "Roboto Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#5F6368" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1A73E8" />
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#9334E6" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1E8E3E" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#E37400" />
+    </marker>
+  </defs>
+  <rect x="4" y="4" width="952" height="352" rx="14" fill="#F8FAFD" stroke="#D2E3FC" stroke-width="1.5" />
+  <rect x="14" y="12" width="932" height="32" rx="8" fill="#FFFFFF" stroke="#E0E6ED" stroke-width="1" />
+  <rect x="22" y="17" width="136" height="22" rx="6" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1" />
+  <text x="90" y="32" text-anchor="middle" font-size="10.5" font-weight="700" fill="#174EA6" class="f-sans" textLength="132.00" lengthAdjust="spacingAndGlyphs">КАРТОЧКА 30 · СЕМЕЙСТВО 5</text>
+  <text x="170" y="32" text-anchor="start" font-size="13" font-weight="700" fill="#202124" class="f-sans">ONNX Opset-17 и задержки C++20 и Python в системе трёх часов</text>
+  <rect x="736" y="17" width="202" height="22" rx="6" fill="#F1F3F4" stroke="#DADCE0" stroke-width="1" />
+  <text x="837" y="31.5" text-anchor="middle" font-size="10" font-weight="600" fill="#3C4043" class="f-mono">Ядро 0.79 мкс · пакет 3.7 мкс</text>
+  <rect x="20.0" y="68.0" width="212.0" height="232.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6" />
+  <circle cx="33.5" cy="81.5" r="8.0" fill="#9334E6" />
+  <text x="33.5" y="84.8" text-anchor="middle" font-size="9.2" font-weight="700" fill="#FFFFFF" class="f-sans">1</text>
+  <rect x="169.6" y="72.5" width="56.4" height="15.5" rx="5" fill="#FFFFFF" stroke="#9334E6" stroke-width="0.9" />
+  <text x="197.8" y="83.5" text-anchor="middle" font-size="8.8" font-weight="600" fill="#9334E6" class="f-mono">Opset 17</text>
+  <text x="126.0" y="151.4" text-anchor="middle" font-size="11.0" font-weight="700" fill="#681DA8" class="f-sans">Универсальный экспорт в ONNX</text>
+  <text x="126.0" y="166.6" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">Все 34 архитектуры моделей</text>
+  <text x="126.0" y="181.8" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">1. Дополнение единичными матрицами</text>
+  <text x="126.0" y="197.0" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-mono">(1 &lt;= T &lt;= 16,384, без циклов)</text>
+  <text x="126.0" y="212.2" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">2. Округление вниз до ULP float32</text>
+  <text x="126.0" y="227.4" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">при компиляции деревьев в GEMM</text>
+  <text x="126.0" y="242.6" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">3. Встроенные Z2 и пассивность</text>
+  <rect x="266" y="58" width="276" height="252" rx="12" fill="#FFFFFF" stroke="#1E8E3E" stroke-width="1.5" />
+  <circle cx="280" cy="72" r="8.5" fill="#1E8E3E" />
+  <text x="280" y="75.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF" class="f-sans">2</text>
+  <text x="410" y="76" text-anchor="middle" font-size="10.6" font-weight="700" fill="#0D652D" class="f-sans">Три нагрузки измерены по отдельности</text>
+  <rect x="280.0" y="90.0" width="248.0" height="64.0" rx="8.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.6" />
+  <rect x="448.2" y="94.5" width="73.8" height="15.5" rx="5" fill="#FFFFFF" stroke="#1E8E3E" stroke-width="0.9" />
+  <text x="485.1" y="105.5" text-anchor="middle" font-size="8.8" font-weight="600" fill="#1E8E3E" class="f-mono" textLength="69.80" lengthAdjust="spacingAndGlyphs">Медиана 0.79 мкс</text>
+  <text x="404.0" y="127.9" text-anchor="middle" font-size="10.0" font-weight="700" fill="#0D652D" class="f-sans">Нагрузка A: ядра C++20</text>
+  <text x="404.0" y="142.1" text-anchor="middle" font-size="8.8" font-weight="500" fill="#3C4043" class="f-sans">alignas(64): поток, Калман (24 степени свободы), SCPI</text>
+  <rect x="280.0" y="164.0" width="248.0" height="64.0" rx="8.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6" />
+  <rect x="454.0" y="168.5" width="68.0" height="15.5" rx="5" fill="#FFFFFF" stroke="#1A73E8" stroke-width="0.9" />
+  <text x="488.0" y="179.5" text-anchor="middle" font-size="8.8" font-weight="600" fill="#1A73E8" class="f-mono">673 мкс, N=1</text>
+  <text x="404.0" y="201.9" text-anchor="middle" font-size="10.0" font-weight="700" fill="#174EA6" class="f-sans">Нагрузка B: OnnxModelRunner на C++20</text>
+  <text x="404.0" y="216.1" text-anchor="middle" font-size="8.8" font-weight="500" fill="#3C4043" class="f-mono">OrtValue*[8] в стеке · 3.7 мкс/событие (N=256)</text>
+  <rect x="280.0" y="238.0" width="248.0" height="60.0" rx="8.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.6" />
+  <rect x="448.2" y="242.5" width="73.8" height="15.5" rx="5" fill="#FFFFFF" stroke="#E37400" stroke-width="0.9" />
+  <text x="485.1" y="253.5" text-anchor="middle" font-size="8.8" font-weight="600" fill="#E37400" class="f-mono" textLength="69.80" lengthAdjust="spacingAndGlyphs">Медиана 92.9 мс</text>
+  <text x="404.0" y="273.9" text-anchor="middle" font-size="10.0" font-weight="700" fill="#B06000" class="f-sans">Нагрузка C: парная оболочка Python</text>
+  <text x="404.0" y="288.1" text-anchor="middle" font-size="8.8" font-weight="500" fill="#3C4043" class="f-sans">Два ансамбля eager и сборка мусора</text>
+  <rect x="576.0" y="74.0" width="178.0" height="220.0" rx="12.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.6" />
+  <circle cx="589.5" cy="87.5" r="8.0" fill="#E37400" />
+  <text x="589.5" y="90.8" text-anchor="middle" font-size="9.2" font-weight="700" fill="#FFFFFF" class="f-sans">3</text>
+  <text x="665.0" y="158.5" text-anchor="middle" font-size="11.0" font-weight="700" fill="#B06000" class="f-sans">Связь задержек трёх часов</text>
+  <text x="665.0" y="173.7" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-mono">t_sub = t_recv + tau_comp</text>
+  <text x="665.0" y="188.9" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-mono">t_exec = t_sub + tau_wire</text>
+  <text x="665.0" y="204.1" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-mono">t_ack = t_sub + 2*tau_wire</text>
+  <text x="665.0" y="219.3" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">Очередь одного ядра</text>
+  <text x="665.0" y="234.5" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">Буфер всех исполнений</text>
+  <rect x="784.0" y="96.0" width="156.0" height="176.0" rx="12.0" fill="#174EA6" stroke="#0D3B82" stroke-width="1.6" />
+  <circle cx="797.5" cy="109.5" r="8.0" fill="#FFFFFF" />
+  <text x="797.5" y="112.8" text-anchor="middle" font-size="9.2" font-weight="700" fill="#174EA6" class="f-sans">4</text>
+  <text x="862.0" y="158.5" text-anchor="middle" font-size="11.0" font-weight="700" fill="#FFFFFF" class="f-sans">Журнал исполнения</text>
+  <text x="862.0" y="173.7" text-anchor="middle" font-size="9.8" font-weight="500" fill="#E8F0FE" class="f-sans">с метками нагрузки</text>
+  <text x="862.0" y="188.9" text-anchor="middle" font-size="9.8" font-weight="500" fill="#E8F0FE" class="f-mono">tau=0: совпадают</text>
+  <text x="862.0" y="204.1" text-anchor="middle" font-size="9.8" font-weight="500" fill="#E8F0FE" class="f-sans">SHA-256 исполнений</text>
+  <text x="862.0" y="219.3" text-anchor="middle" font-size="9.8" font-weight="500" fill="#E8F0FE" class="f-sans">tau&gt;0: измеряется</text>
+  <text x="862.0" y="234.5" text-anchor="middle" font-size="9.8" font-weight="500" fill="#E8F0FE" class="f-sans">устаревание котировки</text>
+  <path d="M 232 184 L 278 196" fill="none" stroke="#9334E6" stroke-width="1.7" marker-end="url(#arr-purple)" />
+  <path d="M 528 122 L 574 148" fill="none" stroke="#1E8E3E" stroke-width="1.7" marker-end="url(#arr-green)" />
+  <path d="M 528 196 L 574 184" fill="none" stroke="#1A73E8" stroke-width="1.7" marker-end="url(#arr-blue)" />
+  <path d="M 528 268 L 574 222" fill="none" stroke="#E37400" stroke-width="1.7" marker-end="url(#arr-amber)" />
+  <path d="M 754 184 L 782 184" fill="none" stroke="#E37400" stroke-width="1.7" marker-end="url(#arr-amber)" />
+  <line x1="20" y1="328" x2="940" y2="328" stroke="#E0E6ED" stroke-width="1" />
+  <rect x="24" y="335" width="10" height="10" rx="2" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2" />
+  <text x="40" y="344" text-anchor="start" font-size="9.5" fill="#3C4043" class="f-sans">Входы и очереди</text>
+  <rect x="155" y="335" width="10" height="10" rx="2" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.2" />
+  <text x="171" y="344" text-anchor="start" font-size="9.5" fill="#3C4043" class="f-sans">Нейросети / внимание / деревья / RL</text>
+  <rect x="355" y="335" width="10" height="10" rx="2" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.2" />
+  <text x="371" y="344" text-anchor="start" font-size="9.5" fill="#3C4043" class="f-sans">ДП Беллмана / HJB / фильтр Калмана</text>
+  <rect x="545" y="335" width="10" height="10" rx="2" fill="#FEF7E0" stroke="#E37400" stroke-width="1.2" />
+  <text x="561" y="344" text-anchor="start" font-size="9.5" fill="#3C4043" class="f-sans">Маршрутизация / допуск / защита</text>
+  <rect x="710" y="335" width="10" height="10" rx="2" fill="#174EA6" stroke="#0D3B82" stroke-width="1.2" />
+  <text x="726" y="344" text-anchor="start" font-size="9.5" fill="#3C4043" class="f-sans">Управляющее действие</text>
+<g id="notation-key" role="group" aria-labelledby="notation-heading" font-family="Arial, Helvetica, sans-serif" font-size="13">
+<rect x="0" y="360" width="960" height="162" fill="#F8FAFD"/>
+<path d="M16 360H944" stroke="#CBD8EB"/>
+<text id="notation-heading" x="24" y="382" fill="#263750" font-weight="700">Обозначения</text>
+<text x="24" y="405" fill="#174EA6" font-weight="600">T, N, p50</text>
+<text fill="#263750"><tspan x="244" y="405">Число событий в последовательности, входов в пакете и медианная задержка. Мкс и мс — </tspan><tspan x="244" y="422">микросекунды и миллисекунды.</tspan></text>
+<text x="24" y="443" fill="#174EA6" font-weight="600">t_recv, t_sub, t_exec, t_ack</text>
+<text fill="#263750"><tspan x="244" y="443">Время получения данных, отправки заявки, исполнения на бирже и получения подтверждения по </tspan><tspan x="244" y="460">соответствующим часам.</tspan></text>
+<text x="24" y="481" fill="#174EA6" font-weight="600">τ_comp, τ_wire, ULP</text>
+<text fill="#263750"><tspan x="244" y="481">Задержка вычисления, односторонняя сетевая задержка и единица последнего разряда числа с </tspan><tspan x="244" y="498">плавающей запятой.</tspan></text>
+</g>
+</svg>

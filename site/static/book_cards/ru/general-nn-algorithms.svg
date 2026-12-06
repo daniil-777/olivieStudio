@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" lang="ru">
+  <title>Алгоритмы и нейросети: шесть решений, показавших улучшение</title>
+  <desc>Совмещение стакана и новостей через FiLM и перекрёстное внимание, ансамбль нейросетей и деревьев, дистилляция по OOF, обновления после 31 с, квантильное RL и исполнение через ONNX/C++20.</desc>
+  <defs>
+    <style>
+      text { font-family: 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#475569" /></marker><marker id="arr-blue" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1A73E8" /></marker><marker id="arr-purple" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#9334E6" /></marker><marker id="arr-green" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1E8E3E" /></marker><marker id="arr-amber" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#E37400" /></marker><marker id="arr-red" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#C5221F" /></marker><marker id="arr-navy" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#174EA6" /></marker>
+  </defs>
+  <rect x="2" y="2" width="956" height="356" rx="16" fill="#F8FAFD" stroke="#DCE3EE" stroke-width="1.5" />
+  <line x1="18" y1="44" x2="942" y2="44" stroke="#E2E8F0" stroke-width="1.2" />
+  <text x="20" y="27.5" font-size="12.6" font-weight="700" fill="#0F172A" text-anchor="start">Глава G2 · Шесть решений в нейросетях, деревьях, дистилляции, онлайн-обучении и компиляции</text>
+  <rect x="800.0" y="11" width="142.0" height="24" rx="12" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.2" />
+  <text x="871.0" y="26.5" font-size="10.0" font-weight="700" fill="#681DA8" text-anchor="middle">Обзор · Гл. G2</text>
+  <rect x="18.0" y="54.0" width="296.0" height="266.0" rx="12" fill="#E8F0FE" fill-opacity="0.42" stroke="#1A73E8" stroke-width="1.2" stroke-dasharray="5,4" />
+  <text x="30.0" y="70.5" font-size="10.4" font-weight="700" fill="#174EA6" text-anchor="start">① Стакан и новости</text>
+  <rect x="30.0" y="80.0" width="272.0" height="96.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6" />
+  <circle cx="43.0" cy="93.0" r="9.0" fill="#1A73E8" />
+  <text x="43.0" y="96.4" font-size="10.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="166.0" y="112.0" font-size="10.5" font-weight="700" fill="#174EA6" text-anchor="middle">FiLM с нулевым затвором (#n6-dv, #n6-sv)</text>
+  <text x="166.0" y="125.2" font-size="9.1" font-weight="500" fill="#334155" text-anchor="middle">Чётный γ(m_even) ⊙ h + нечётный β · ‖x‖_rms</text>
+  <text x="166.0" y="138.4" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">При α = 0 работает только ветвь стакана</text>
+  <text x="166.0" y="151.6" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">N6 DV: +21.21 Manifest · N6 SV: +2.37 на 1 февраля</text>
+  <rect x="30.0" y="188.0" width="272.0" height="96.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6" />
+  <circle cx="43.0" cy="201.0" r="9.0" fill="#9334E6" />
+  <text x="43.0" y="204.4" font-size="10.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="166.0" y="220.0" font-size="10.5" font-weight="700" fill="#681DA8" text-anchor="middle">Запрос внимания от стакана (#resattn-*)</text>
+  <text x="166.0" y="233.2" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">Q — запрос стакана, K и V — 6 токенов тем</text>
+  <text x="166.0" y="246.4" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">Однородность степени 1 и нечётность ℤ₂</text>
+  <text x="166.0" y="259.6" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">Multi-DV: №1 по HF2 на Fixed (+5.22 BTC)</text>
+  <rect x="35.0" y="292.0" width="262.0" height="20.0" rx="10.0" fill="#F1F5F9" stroke="#64748B" stroke-width="1.15" />
+  <text x="166.0" y="305.4" font-size="9.4" font-weight="600" fill="#1E293B" text-anchor="middle">Доступность: receipt_utc ≤ exchange_asof</text>
+  <rect x="330.0" y="54.0" width="300.0" height="266.0" rx="12" fill="#F3E8FD" fill-opacity="0.42" stroke="#9334E6" stroke-width="1.2" stroke-dasharray="5,4" />
+  <text x="342.0" y="70.5" font-size="10.4" font-weight="700" fill="#681DA8" text-anchor="start">② Разные модели и OOF-дистилляция</text>
+  <rect x="342.0" y="80.0" width="276.0" height="96.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6" />
+  <circle cx="355.0" cy="93.0" r="9.0" fill="#9334E6" />
+  <text x="355.0" y="96.4" font-size="10.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="480.0" y="112.0" font-size="10.5" font-weight="700" fill="#681DA8" text-anchor="middle">Гладкие НС/ДУ и деревья ℤ₂ (#equal10)</text>
+  <text x="480.0" y="125.2" font-size="9.1" font-weight="500" fill="#334155" text-anchor="middle">9 гладких семейств и лес без ветвлений</text>
+  <text x="480.0" y="138.4" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">Равные веса 1/10 (+0.64 BTC на L26)</text>
+  <text x="480.0" y="151.6" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">tree_lin: №1 по Cap25 Base (+4.36 BTC)</text>
+  <path d="M 480 176 L 480 186" fill="none" stroke="#1E8E3E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)" />
+  <rect x="342.0" y="188.0" width="276.0" height="96.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.6" />
+  <circle cx="355.0" cy="201.0" r="9.0" fill="#1E8E3E" />
+  <text x="355.0" y="204.4" font-size="10.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="480.0" y="220.0" font-size="10.4" font-weight="700" fill="#0D652D" text-anchor="middle">Дистилляция учитель–ученик (#m, #s)</text>
+  <text x="480.0" y="233.2" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">42 МБ Equal10 → уровень M (2.2 МБ, 0.67 мс)</text>
+  <text x="480.0" y="246.4" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">→ уровень S (30 КБ, 20 мкс) · tstuXL (0.45 мс)</text>
+  <text x="480.0" y="259.6" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">Калибровка MOC от учителя (tstu:)</text>
+  <rect x="347.0" y="292.0" width="266.0" height="20.0" rx="10.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.15" />
+  <text x="480.0" y="305.4" font-size="9.4" font-weight="600" fill="#0D652D" text-anchor="middle">Прогнозы OOF лучше шумных меток</text>
+  <rect x="646.0" y="54.0" width="296.0" height="266.0" rx="12" fill="#FEF7E0" fill-opacity="0.42" stroke="#E37400" stroke-width="1.2" stroke-dasharray="5,4" />
+  <text x="658.0" y="70.5" font-size="10.4" font-weight="700" fill="#B06000" text-anchor="start">③ Доступные исходы и исполнение C++20</text>
+  <rect x="658.0" y="80.0" width="272.0" height="96.0" rx="12.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.6" />
+  <circle cx="671.0" cy="93.0" r="9.0" fill="#E37400" />
+  <text x="671.0" y="96.4" font-size="10.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+  <text x="794.0" y="112.0" font-size="10.3" font-weight="700" fill="#B06000" text-anchor="middle">BookClock · 31 с (#xl, #selector-online)</text>
+  <text x="794.0" y="125.2" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">Исход после t + d + 30 s и получения данных</text>
+  <text x="794.0" y="138.4" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">FTL из 5 виртуальных копий (#xl: +21.67 BTC L26)</text>
+  <text x="794.0" y="151.6" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">Предсказуемый BOAhedge (#selector-online)</text>
+  <rect x="658.0" y="188.0" width="272.0" height="96.0" rx="12.0" fill="#174EA6" stroke="#0D3B82" stroke-width="1.6" />
+  <circle cx="671.0" cy="201.0" r="9.0" fill="#FFFFFF" />
+  <text x="671.0" y="204.4" font-size="10.0" font-weight="700" fill="#0D3B82" text-anchor="middle">6</text>
+  <text x="794.0" y="220.0" font-size="9.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">RL по 64 квантилям (#scpi) и C++20 (#runtime)</text>
+  <text x="794.0" y="233.2" font-size="8.9" font-weight="500" fill="#FFFFFF" text-anchor="middle">Фильтр Джозефа, 24 степени свободы · 2 этапа, 1.05 с</text>
+  <text x="794.0" y="246.4" font-size="8.9" font-weight="500" fill="#FFFFFF" text-anchor="middle">Все 34 модели компилируются в ONNX</text>
+  <text x="794.0" y="259.6" font-size="8.8" font-weight="500" fill="#FFFFFF" text-anchor="middle">3.7 мкс ONNX в пакете · 0.79 мкс C++20</text>
+  <rect x="663.0" y="292.0" width="262.0" height="20.0" rx="10.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.15" />
+  <text x="794.0" y="305.4" font-size="9.4" font-weight="600" fill="#B06000" text-anchor="middle">SHA-256 журнала: Python == C++20</text>
+  <path d="M 302 118 L 340 118" fill="none" stroke="#1A73E8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-blue)" />
+  <path d="M 302 236 L 322 236 L 322 144 L 340 144" fill="none" stroke="#9334E6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)" />
+  <path d="M 618 118 L 656 118" fill="none" stroke="#E37400" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-amber)" />
+  <path d="M 618 144 L 638 144 L 638 222 L 656 222" fill="none" stroke="#174EA6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-navy)" />
+  <path d="M 618 250 L 656 250" fill="none" stroke="#1E8E3E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)" />
+  <rect x="22.0" y="334" width="12" height="12" rx="3" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2" />
+  <text x="40.0" y="344.0" font-size="9.8" font-weight="600" fill="#334155" text-anchor="start">Новости через FiLM</text>
+  <rect x="206.0" y="334" width="12" height="12" rx="3" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.2" />
+  <text x="224.0" y="344.0" font-size="9.8" font-weight="600" fill="#334155" text-anchor="start">Внимание и разнообразие</text>
+  <rect x="390.0" y="334" width="12" height="12" rx="3" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.2" />
+  <text x="408.0" y="344.0" font-size="9.8" font-weight="600" fill="#334155" text-anchor="start">Дистилляция по OOF</text>
+  <rect x="574.0" y="334" width="12" height="12" rx="3" fill="#FEF7E0" stroke="#E37400" stroke-width="1.2" />
+  <text x="592.0" y="344.0" font-size="9.8" font-weight="600" fill="#334155" text-anchor="start">Онлайн после 31 с</text>
+  <rect x="758.0" y="334" width="12" height="12" rx="3" fill="#174EA6" stroke="#0D3B82" stroke-width="1.2" />
+  <text x="776.0" y="344.0" font-size="9.8" font-weight="600" fill="#334155" text-anchor="start">Квантильное RL, C++20 и ONNX</text>
+<g id="notation-key" role="group" aria-labelledby="notation-heading" font-family="Arial, Helvetica, sans-serif" font-size="13">
+<rect x="0" y="360" width="960" height="200" fill="#F8FAFD"/>
+<path d="M16 360H944" stroke="#CBD8EB"/>
+<text id="notation-heading" x="24" y="382" fill="#263750" font-weight="700">Обозначения</text>
+<text x="24" y="405" fill="#174EA6" font-weight="600">m_even, h, x, α</text>
+<text fill="#263750"><tspan x="244" y="405">Признаки новостей, одинаковые для обеих сторон, скрытое представление стакана, исходные </tspan><tspan x="244" y="422">признаки и затвор с нулевой инициализацией.</tspan></text>
+<text x="24" y="443" fill="#174EA6" font-weight="600">γ, β, ⊙ · Q, K, V</text>
+<text fill="#263750"><tspan x="244" y="443">FiLM задаёт множитель и сдвиг. ⊙ означает поэлементное умножение. Во внимании используются </tspan><tspan x="244" y="460">запросы, ключи и значения.</tspan></text>
+<text x="24" y="481" fill="#174EA6" font-weight="600">OOF, MOC, FTL</text>
+<text fill="#263750"><tspan x="244" y="481">Прогнозы вне обучающего блока, монотонная онлайн-калибровка и выбор лучшей из виртуальных </tspan><tspan x="244" y="498">политик по правилу «следуй за лидером».</tspan></text>
+<text x="24" y="519" fill="#174EA6" font-weight="600">t, d, 30 s</text>
+<text fill="#263750"><tspan x="244" y="519">Момент решения, сетевая задержка и горизонт доходности определяют момент исхода. Исход </tspan><tspan x="244" y="536">доступен после получения данных.</tspan></text>
+</g>
+</svg>

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 522" width="960" height="522" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" lang="ru">
+  <title>Вложенная перекрёстная проверка 6×5 без пересечения блоков (n6-nested)</title>
+  <desc>30 января разбито на шесть внешних блоков с двусторонними разрывами 450 с. Для каждого блока пять внутренних N6 обучаются на оставшихся данных. Калибровка использует внутренние прогнозы, проверка — отложенный внешний блок.</desc>
+  <defs>
+    <filter id="soft-shadow" x="-4%" y="-6%" width="108%" height="114%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.8" flood-color="#174EA6" flood-opacity="0.07" />
+    </filter>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#3C4043" /></marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#1A73E8" /></marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#9334E6" /></marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#1E8E3E" /></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#E37400" /></marker>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#174EA6" /></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#C5221F" /></marker>
+  </defs>
+  <rect x="4" y="4" width="952" height="352" rx="14" fill="#F8FAFD" stroke="#D2E3FC" stroke-width="1.5" />
+  <rect x="4" y="4" width="952" height="46" rx="14" fill="#FFFFFF" />
+  <rect x="4" y="34" width="952" height="16" fill="#FFFFFF" />
+  <line x1="4" y1="50" x2="956" y2="50" stroke="#E0E6ED" stroke-width="1.2" />
+  <rect x="20" y="14" width="135.0" height="24" rx="12" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2" />
+  <text x="87.5" y="30" text-anchor="middle" font-size="10.5" font-weight="700" fill="#174EA6" textLength="131.00" lengthAdjust="spacingAndGlyphs">КАРТОЧКА 14 · СЕМЕЙСТВО 3</text>
+  <text x="171.0" y="26" text-anchor="start" font-size="13.5" font-weight="700" fill="#202124">Вложенная перекрёстная проверка 6×5 без пересечения блоков (n6-nested)</text>
+  <text x="171.0" y="42" text-anchor="start" font-size="10.2" font-weight="500" fill="#5F6368">Базовые модели обучаются отдельно: 0 пересечений из 30 в пределах одного дня</text>
+  <rect x="20.0" y="64.0" width="188.0" height="232.0" rx="12.0" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.3" />
+  <text x="32.0" y="80.0" font-size="10" font-weight="700" fill="#5F6368" letter-spacing="0.3" textLength="172.00" lengthAdjust="spacingAndGlyphs">① ШЕСТЬ ВНЕШНИХ БЛОКОВ ДНЯ (k=1..6)</text>
+  <rect x="32.0" y="84.0" width="164.0" height="24.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.3" /><text x="114.0" y="99.4" text-anchor="middle" font-size="9.8" font-weight="600" fill="#174EA6">Блок 1 (обучение)</text>
+  <rect x="32.0" y="117.0" width="164.0" height="24.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.3" /><text x="114.0" y="132.4" text-anchor="middle" font-size="9.8" font-weight="600" fill="#174EA6">Блок 2 (обучение)</text>
+  <rect x="32.0" y="150.0" width="164.0" height="24.0" rx="12.0" fill="#FCE8E6" stroke="#C5221F" stroke-width="1.3" /><text x="114.0" y="165.4" text-anchor="middle" font-size="9.8" font-weight="600" fill="#A50E0E">Разрыв 450 с</text>
+  <rect x="32.0" y="183.0" width="164.0" height="24.0" rx="12.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.3" /><text x="114.0" y="198.4" text-anchor="middle" font-size="9.8" font-weight="600" fill="#B06000">Блок 3 (проверка k)</text>
+  <rect x="32.0" y="216.0" width="164.0" height="24.0" rx="12.0" fill="#FCE8E6" stroke="#C5221F" stroke-width="1.3" /><text x="114.0" y="231.4" text-anchor="middle" font-size="9.8" font-weight="600" fill="#A50E0E">Разрыв 450 с</text>
+  <rect x="32.0" y="249.0" width="164.0" height="24.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.3" /><text x="114.0" y="264.4" text-anchor="middle" font-size="9.8" font-weight="600" fill="#174EA6">Блоки 4–6 (обучение)</text>
+  <rect x="236.0" y="64.0" width="206.0" height="232.0" rx="12.0" fill="#FFFFFF" stroke="#9334E6" stroke-width="1.3" />
+  <text x="248.0" y="80.0" font-size="10" font-weight="700" fill="#5F6368" letter-spacing="0.3">② ПЯТЬ ВНУТРЕННИХ БЛОКОВ (l=1..5)</text>
+  <rect x="252.0" y="92.0" width="174.0" height="92.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.8" filter="url(#soft-shadow)" />
+  <text x="339.0" y="113.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#681DA8">Независимое обучение N6</text>
+  <text x="339.0" y="128.0" text-anchor="middle" font-size="10" font-weight="500" fill="#7627BB">6 × 5 = 30 моделей</text>
+  <text x="339.0" y="142.5" text-anchor="middle" font-size="10" font-weight="500" fill="#7627BB">Базовые DE и FiLM</text>
+  <text x="339.0" y="157.0" text-anchor="middle" font-size="10" font-weight="500" fill="#7627BB">не видят внешний блок k</text>
+  <rect x="291.7" y="163.0" width="94.6" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#9334E6" stroke-width="1" /><text x="339.0" y="172.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#681DA8" textLength="90.60" lengthAdjust="spacingAndGlyphs">Пересечений: 0 из 30</text>
+  <rect x="252.0" y="196.0" width="174.0" height="84.0" rx="12.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.8" filter="url(#soft-shadow)" />
+  <text x="339.0" y="220.8" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B06000">По 450 с с обеих сторон</text>
+  <text x="339.0" y="235.2" text-anchor="middle" font-size="10" font-weight="500" fill="#A65100">Горизонт меток до 300 с</text>
+  <text x="339.0" y="249.8" text-anchor="middle" font-size="10" font-weight="500" fill="#A65100">+ 150 с на затухание Прони</text>
+  <text x="339.0" y="264.2" text-anchor="middle" font-size="10" font-weight="500" fill="#A65100">D_trn cap B_450(D_val) = 0</text>
+  <line x1="208.0" y1="178.0" x2="234.0" y2="178.0" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#arrow-blue)" />
+  <rect x="470.0" y="108.0" width="148.0" height="140.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.8" filter="url(#soft-shadow)" />
+  <circle cx="488.0" cy="108.0" r="10.5" fill="#1E8E3E" stroke="#FFFFFF" stroke-width="1.8" /><text x="488.0" y="111.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="544.0" y="153.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0D652D">Внутренняя калибровка</text>
+  <text x="544.0" y="168.0" text-anchor="middle" font-size="10" font-weight="500" fill="#137333">Наклон только по</text>
+  <text x="544.0" y="182.5" text-anchor="middle" font-size="10" font-weight="500" fill="#137333">отложенным прогнозам</text>
+  <text x="544.0" y="197.0" text-anchor="middle" font-size="10" font-weight="500" fill="#137333">Внешний блок изолирован</text>
+  <rect x="490.8" y="203.0" width="106.4" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#1E8E3E" stroke-width="1" /><text x="544.0" y="212.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#0D652D">Внутренний наклон</text>
+  <line x1="442.0" y1="178.0" x2="468.0" y2="178.0" stroke="#9334E6" stroke-width="1.8" marker-end="url(#arrow-purple)" />
+  <rect x="644.0" y="108.0" width="138.0" height="140.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.8" filter="url(#soft-shadow)" />
+  <circle cx="662.0" cy="108.0" r="10.5" fill="#1E8E3E" stroke="#FFFFFF" stroke-width="1.8" /><text x="662.0" y="111.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">4</text>
+  <text x="713.0" y="153.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0D652D" textLength="134.00" lengthAdjust="spacingAndGlyphs">Сборка блоков и 1 февраля</text>
+  <text x="713.0" y="168.0" text-anchor="middle" font-size="10" font-weight="500" fill="#137333">Объединить 6 блоков</text>
+  <text x="713.0" y="182.5" text-anchor="middle" font-size="10" font-weight="500" fill="#137333">для оценки за 30 января</text>
+  <text x="713.0" y="197.0" text-anchor="middle" font-size="10" font-weight="500" fill="#137333" textLength="134.00" lengthAdjust="spacingAndGlyphs">Фиксация модели → 1 февраля</text>
+  <rect x="668.6" y="203.0" width="88.7" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#1E8E3E" stroke-width="1" /><text x="713.0" y="212.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#0D652D" textLength="84.60" lengthAdjust="spacingAndGlyphs">Неизменное ДП SV0</text>
+  <line x1="618.0" y1="178.0" x2="642.0" y2="178.0" stroke="#1E8E3E" stroke-width="1.8" marker-end="url(#arrow-green)" />
+  <rect x="808.0" y="108.0" width="132.0" height="140.0" rx="12.0" fill="#174EA6" stroke="#0B2E6B" stroke-width="1.8" filter="url(#soft-shadow)" />
+  <circle cx="826.0" cy="108.0" r="10.5" fill="#FFFFFF" stroke="#0B2E6B" stroke-width="1.8" /><text x="826.0" y="111.5" text-anchor="middle" font-size="10" font-weight="700" fill="#174EA6">5</text>
+  <text x="874.0" y="153.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">Раздельная проверка</text>
+  <text x="874.0" y="168.0" text-anchor="middle" font-size="10" font-weight="500" fill="#D2E3FC" textLength="128.00" lengthAdjust="spacingAndGlyphs">30 января: +3.89 по 4 сценариям</text>
+  <text x="874.0" y="182.5" text-anchor="middle" font-size="10" font-weight="500" fill="#D2E3FC" textLength="128.00" lengthAdjust="spacingAndGlyphs">1 февраля: +2.37 по 4 сценариям</text>
+  <text x="874.0" y="197.0" text-anchor="middle" font-size="10" font-weight="500" fill="#D2E3FC">(без изменений)</text>
+  <rect x="826.7" y="203.0" width="94.6" height="13.5" rx="6.5" fill="#0F3B82" stroke="#8AB4F8" stroke-width="1" /><text x="874.0" y="212.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#E8F0FE">Протокол проверки</text>
+  <line x1="782.0" y1="178.0" x2="806.0" y2="178.0" stroke="#174EA6" stroke-width="1.8" marker-end="url(#arrow-navy)" />
+  <line x1="22" y1="331" x2="938" y2="331" stroke="#E0E6ED" stroke-width="1" />
+  <text x="24" y="347" text-anchor="start" font-size="9.8" font-weight="600" fill="#5F6368">Модули: data/splits.py · models/lob_de_news_fusion.py · controllers/dp_bellman.py</text>
+  <text x="936" y="347" text-anchor="end" font-size="9.8" font-weight="600" fill="#174EA6">Сумма по 4 сценариям за день: +7.71 при обычной проверке, +3.89 при вложенной</text>
+<g id="notation-key" role="group" aria-labelledby="notation-heading" font-family="Arial, Helvetica, sans-serif" font-size="13">
+<rect x="0" y="360" width="960" height="162" fill="#F8FAFD"/>
+<path d="M16 360H944" stroke="#CBD8EB"/>
+<text id="notation-heading" x="24" y="382" fill="#263750" font-weight="700">Обозначения</text>
+<text x="24" y="405" fill="#174EA6" font-weight="600">k, ℓ, D, B₄₅₀</text>
+<text fill="#263750"><tspan x="244" y="405">Индексы внешнего и внутреннего блоков, наборы строк обучения и проверки и 450-секундный </tspan><tspan x="244" y="422">зазор вокруг отложенных строк.</tspan></text>
+<text x="24" y="443" fill="#174EA6" font-weight="600">∩, ∅, OOF</text>
+<text fill="#263750"><tspan x="244" y="443">∩ обозначает пересечение множеств, ∅ — пустое множество. Для OOF-прогноза целевой блок </tspan><tspan x="244" y="460">исключают из обучения.</tspan></text>
+<text x="24" y="481" fill="#174EA6" font-weight="600">Sum4, BTC</text>
+<text fill="#263750"><tspan x="244" y="481">Sum4 — сумма чистого результата в биткойнах по четырём раздельно смоделированным сочетаниям </tspan><tspan x="244" y="498">комиссий и задержки.</tspan></text>
+</g>
+</svg>

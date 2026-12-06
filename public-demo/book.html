@@ -1,7 +1,9 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f8f8f4"><title>Method guide · Olivie Studio</title><link rel="stylesheet" href="studio.css"><script type="module" src="guide.mjs"></script></head>
-<body><header><a class="brand" href="./"><b>O</b> Olivie <span>Studio</span></a><nav aria-label="Main"><a href="./">Market lab</a><a aria-current="page" href="book.html">Method guide</a></nav></header>
+<meta name="theme-color" content="#f8f8f4"><title>Method guide · Olivie Studio</title>
+<script src="../static/i18n.js"></script><link rel="stylesheet" href="../static/i18n.css">
+<link rel="stylesheet" href="studio.css"><script type="module" src="guide.mjs"></script></head>
+<body><header><a class="brand" href="./"><b>O</b> Olivie <span>Studio</span></a><nav aria-label="Main"><a href="./">Market lab</a><a aria-current="page" href="book.html">Method guide</a><span data-olivie-language-picker></span></nav></header>
 <main class="guide"><p class="eyebrow">Synthetic market simulation</p><h1>Method guide</h1><p class="lead">All three rules use the sequence of prices visible when each decision is made. A later quote determines its execution price.</p>
 <section id="lab-rules"><h2>Trend following</h2><p>Two averages follow each new price. The fast one moves 23% of the way toward that price, the slow one moves 5.5%. When the fast average leads by more than 0.08 price units, the target is one unit long. A lead in the other direction calls for one unit short. In between, the target is flat.</p></section>
 <section><h2>Mean reversion</h2><p>This rule expects price to return toward its slow average. If the current price is more than 0.08 units below that average, it targets one unit long. Above the band it targets one unit short. A sustained trend can move farther away while the position loses value.</p></section>

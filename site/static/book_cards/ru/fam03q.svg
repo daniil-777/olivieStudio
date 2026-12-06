@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 522" width="960" height="522" role="img" lang="ru">
+  <title>Карточка 46. Байесовский выходной слой fam03q в информационной форме</title>
+  <desc>Онлайн-фильтр обновляется каждые 10 секунд. Поправка на перекрытие достигает 4.1×. Выигрыш +16% по отдельным строкам исчезает в серии сигналов, когда позиция уже у лимита.</desc>
+  <defs>
+    <style>
+      text { font-family: 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#475569" /></marker><marker id="arr-blue" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1A73E8" /></marker><marker id="arr-purple" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#9334E6" /></marker><marker id="arr-green" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1E8E3E" /></marker><marker id="arr-amber" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#E37400" /></marker><marker id="arr-red" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#C5221F" /></marker><marker id="arr-navy" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#174EA6" /></marker>
+  </defs>
+  <rect x="2" y="2" width="956" height="356" rx="16" fill="#F8FAFD" stroke="#DCE3EE" stroke-width="1.5" />
+  <line x1="18" y1="44" x2="942" y2="44" stroke="#E2E8F0" stroke-width="1.2" />
+  <text x="20" y="27.5" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Карточка 46 · fam03q — онлайн-фильтр последнего слоя уровня L, отрицательный контроль</text>
+  <rect x="668.3" y="11" width="273.7" height="24" rx="12" fill="#FCE8E6" stroke="#C5221F" stroke-width="1.2" />
+  <text x="805.1" y="26.5" font-size="10.0" font-weight="700" fill="#A50E0E" text-anchor="middle">Контроль v41 · L26: +20.76 BTC (сопоставимо)</text>
+  <rect x="18.0" y="72.0" width="166.0" height="106.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6" />
+  <circle cx="31.0" cy="85.0" r="9.5" fill="#1A73E8" />
+  <text x="31.0" y="88.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="101.0" y="109.3" font-size="10.8" font-weight="700" fill="#174EA6" text-anchor="middle">Уровень L и признаки</text>
+  <text x="101.0" y="122.3" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle" textLength="162.00" lengthAdjust="spacingAndGlyphs">Фиксированный прогноз MOC e_L(t)</text>
+  <text x="101.0" y="135.3" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">+ нормированный x_t [D]</text>
+  <text x="101.0" y="148.3" font-size="9.3" font-weight="500" fill="#334155" text-anchor="middle">(10 отклонений / 16 скрытых)</text>
+  <path d="M 184 104 L 460 104" fill="none" stroke="#1E8E3E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)" />
+  <path d="M 184 152 L 224 214" fill="none" stroke="#9334E6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)" />
+  <rect x="226.0" y="156.0" width="244.0" height="154.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6" />
+  <circle cx="239.0" cy="169.0" r="9.5" fill="#9334E6" />
+  <text x="239.0" y="172.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="348.0" y="204.3" font-size="10.8" font-weight="700" fill="#681DA8" text-anchor="middle">Информационный фильтр Калмана</text>
+  <text x="348.0" y="217.3" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">Прогноз: A &lt;- lam*A, b &lt;- lam*b</text>
+  <text x="348.0" y="230.3" font-size="9.4" font-weight="500" fill="#334155" text-anchor="middle">Обновление после ≥31 с, шаг 10 с</text>
+  <text x="348.0" y="243.3" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">A += X' W_rob X,  b += X' W_rob r</text>
+  <text x="348.0" y="256.3" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">Sigma = (P0^-1 + A / s2_temp)^-1</text>
+  <text x="348.0" y="269.3" font-size="9.4" font-weight="500" fill="#334155" text-anchor="middle">Поправка дисперсии: s2 *= 3.4x..4.1x</text>
+  <path d="M 470 196 L 494 120" fill="none" stroke="#9334E6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)" />
+  <circle cx="500.0" cy="104.0" r="14.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.8" />
+  <text x="500.0" y="108.5" font-size="13.5" font-weight="700" fill="#B06000" text-anchor="middle">⊕</text>
+  <text x="500.0" y="78.0" font-size="9.8" font-weight="600" fill="#B06000" text-anchor="middle">e_L + x_t . theta_t</text>
+  <path d="M 514 104 L 552 104" fill="none" stroke="#174EA6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-navy)" />
+  <rect x="554.0" y="62.0" width="174.0" height="88.0" rx="12.0" fill="#174EA6" stroke="#0D3B82" stroke-width="1.6" />
+  <circle cx="567.0" cy="75.0" r="9.5" fill="#FFFFFF" />
+  <text x="567.0" y="78.5" font-size="10.5" font-weight="700" fill="#0D3B82" text-anchor="middle">3</text>
+  <text x="641.0" y="90.3" font-size="11.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">Один регулятор HJB</text>
+  <text x="641.0" y="103.3" font-size="9.7" font-weight="500" fill="#FFFFFF" text-anchor="middle">L26, 1 с: +20.76 BTC</text>
+  <text x="641.0" y="116.3" font-size="9.6" font-weight="500" fill="#FFFFFF" text-anchor="middle">Уровень L: +20.41</text>
+  <text x="641.0" y="129.3" font-size="9.5" font-weight="500" fill="#FFFFFF" text-anchor="middle">(+0.35, p=0.52, сопоставимо)</text>
+  <rect x="744.0" y="62.0" width="198.0" height="88.0" rx="12.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.6" />
+  <text x="843.0" y="90.3" font-size="10.5" font-weight="700" fill="#B06000" text-anchor="middle">Ошибка v1 без поправки</text>
+  <text x="843.0" y="103.3" font-size="9.3" font-weight="500" fill="#334155" text-anchor="middle">Уверенность оказалась завышена</text>
+  <text x="843.0" y="116.3" font-size="9.3" font-weight="500" fill="#334155" text-anchor="middle">в 4.1 раза → +17.48 BTC</text>
+  <text x="843.0" y="129.3" font-size="9.3" font-weight="500" fill="#334155" text-anchor="middle">После поправки: +20.76</text>
+  <rect x="494.0" y="166.0" width="448.0" height="144.0" rx="12.0" fill="#FCE8E6" stroke="#C5221F" stroke-width="1.6" />
+  <circle cx="507.0" cy="179.0" r="9.5" fill="#C5221F" />
+  <text x="507.0" y="182.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="718.0" y="215.8" font-size="10.7" font-weight="700" fill="#A50E0E" text-anchor="middle">Почему улучшение прогнозов не помогло на предельной позиции</text>
+  <text x="718.0" y="228.8" font-size="9.5" font-weight="500" fill="#7F1D1D" text-anchor="middle">Оценка по всем строкам выросла на +16%, но результат торговли — лишь на +0.35 BTC.</text>
+  <text x="718.0" y="241.8" font-size="9.4" font-weight="500" fill="#7F1D1D" text-anchor="middle">За 30 с срабатывает 19–34 сигнала подряд. Позиция уже достигает</text>
+  <text x="718.0" y="254.8" font-size="9.4" font-weight="500" fill="#7F1D1D" text-anchor="middle">лимита $1,000,000. На сделки влияет первый вход в серии. На таких строках</text>
+  <text x="718.0" y="267.8" font-size="9.4" font-weight="500" fill="#7F1D1D" text-anchor="middle">эффект сменился с +16% на −6%. Результат ниже XL (+21.67 BTC).</text>
+  <rect x="22.0" y="334" width="12" height="12" rx="3" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2" />
+  <text x="40.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Базовый уровень L и признаки x_t</text>
+  <rect x="252.0" y="334" width="12" height="12" rx="3" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.2" />
+  <text x="270.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">RLS с поправкой на перекрытие</text>
+  <rect x="482.0" y="334" width="12" height="12" rx="3" fill="#FEF7E0" stroke="#E37400" stroke-width="1.2" />
+  <text x="500.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Поправка дисперсии ×4.1</text>
+  <rect x="712.0" y="334" width="12" height="12" rx="3" fill="#FCE8E6" stroke="#C5221F" stroke-width="1.2" />
+  <text x="730.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Сигналы при полной позиции</text>
+<g id="notation-key" role="group" aria-labelledby="notation-heading" font-family="Arial, Helvetica, sans-serif" font-size="13">
+<rect x="0" y="360" width="960" height="162" fill="#F8FAFD"/>
+<path d="M16 360H944" stroke="#CBD8EB"/>
+<text id="notation-heading" x="24" y="382" fill="#263750" font-weight="700">Обозначения</text>
+<text x="24" y="405" fill="#174EA6" font-weight="600">xₜ, D, e_L, θₜ</text>
+<text fill="#263750"><tspan x="244" y="405">Вектор входов, его размерность, фиксированное преимущество Tier L и изменяемые во времени </tspan><tspan x="244" y="422">коэффициенты поправки.</tspan></text>
+<text x="24" y="443" fill="#174EA6" font-weight="600">A, b, λ, X′, W_rob, r</text>
+<text fill="#263750"><tspan x="244" y="443">Накопленные информационные матрица и вектор, коэффициент забывания, транспонированная </tspan><tspan x="244" y="460">матрица признаков, робастные веса и остатки.</tspan></text>
+<text x="24" y="481" fill="#174EA6" font-weight="600">P₀, Σ, s², p</text>
+<text fill="#263750"><tspan x="244" y="481">Априорная ковариация, обновлённая ковариация, скорректированная дисперсия шума и p-значение </tspan><tspan x="244" y="498">теста.</tspan></text>
+</g>
+</svg>

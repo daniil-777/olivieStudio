@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 505" width="960" height="505" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" lang="ru">
+  <title>Однодневная модель очереди и ансамбль из семи дифференциальных моделей (rung1)</title>
+  <desc>139 признаков стакана и скорости поступают в три ветви из семи физических и последовательностных моделей. Их прогнозы смешиваются по быстрым, средним и длинным горизонтам для управления HJB.</desc>
+  <defs>
+    <filter id="soft-shadow" x="-4%" y="-6%" width="108%" height="114%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.8" flood-color="#174EA6" flood-opacity="0.07" />
+    </filter>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#3C4043" /></marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#1A73E8" /></marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#9334E6" /></marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#1E8E3E" /></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#E37400" /></marker>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#174EA6" /></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#C5221F" /></marker>
+  </defs>
+  <rect x="4" y="4" width="952" height="352" rx="14" fill="#F8FAFD" stroke="#D2E3FC" stroke-width="1.5" />
+  <rect x="4" y="4" width="952" height="46" rx="14" fill="#FFFFFF" />
+  <rect x="4" y="34" width="952" height="16" fill="#FFFFFF" />
+  <line x1="4" y1="50" x2="956" y2="50" stroke="#E0E6ED" stroke-width="1.2" />
+  <rect x="20" y="14" width="135.0" height="24" rx="12" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2" />
+  <text x="87.5" y="30" text-anchor="middle" font-size="10.5" font-weight="700" fill="#174EA6" textLength="131.00" lengthAdjust="spacingAndGlyphs">КАРТОЧКА 02 · СЕМЕЙСТВО 1</text>
+  <text x="171.0" y="26" text-anchor="start" font-size="13.5" font-weight="700" fill="#202124">Однодневная модель очереди и ансамбль из семи дифференциальных моделей (rung1)</text>
+  <text x="171.0" y="42" text-anchor="start" font-size="10.2" font-weight="500" fill="#5F6368">Физические осцилляторы с затуханием, волновые уравнения и жидкостные модели состояний</text>
+  <rect x="22.0" y="118.0" width="138.0" height="114.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.8" filter="url(#soft-shadow)" />
+  <circle cx="40.0" cy="118.0" r="10.5" fill="#1A73E8" stroke="#FFFFFF" stroke-width="1.8" /><text x="40.0" y="121.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="91.0" y="150.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#174EA6">Очередь и скорость</text>
+  <text x="91.0" y="165.0" text-anchor="middle" font-size="10" font-weight="500" fill="#1967D2">Очередь, 10 уровней</text>
+  <text x="91.0" y="179.5" text-anchor="middle" font-size="10" font-weight="500" fill="#1967D2" textLength="134.00" lengthAdjust="spacingAndGlyphs">Наклон и скорость очереди</text>
+  <text x="91.0" y="194.0" text-anchor="middle" font-size="10" font-weight="500" fill="#1967D2">Интервал событий dt</text>
+  <rect x="58.5" y="200.0" width="65.1" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1" /><text x="91.0" y="209.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#174EA6">[T x 139]</text>
+  <rect x="186.0" y="62.0" width="224.0" height="232.0" rx="12.0" fill="#FFFFFF" stroke="#9334E6" stroke-width="1.3" stroke-dasharray="5,4" />
+  <text x="198.0" y="78.0" font-size="10" font-weight="700" fill="#5F6368" letter-spacing="0.3">② 7 МОДЕЛЕЙ ДИНАМИКИ И РЯДОВ</text>
+  <rect x="200.0" y="84.0" width="196.0" height="58.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.8" filter="url(#soft-shadow)" />
+  <text x="298.0" y="110.8" text-anchor="middle" font-size="11.5" font-weight="700" fill="#681DA8">Фаза и волны (3 модели)</text>
+  <text x="298.0" y="124.2" text-anchor="middle" font-size="10" font-weight="500" fill="#7627BB">Крамерс–Ланжевен · UDDO · волны</text>
+  <rect x="200.0" y="152.0" width="196.0" height="58.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.8" filter="url(#soft-shadow)" />
+  <text x="298.0" y="178.8" text-anchor="middle" font-size="11.5" font-weight="700" fill="#681DA8">Спектр и термостат (2 модели)</text>
+  <text x="298.0" y="192.2" text-anchor="middle" font-size="10" font-weight="500" fill="#7627BB" textLength="192.00" lengthAdjust="spacingAndGlyphs">2D ADI–Prony · термостат Мори–Цванцига</text>
+  <rect x="200.0" y="220.0" width="196.0" height="58.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.8" filter="url(#soft-shadow)" />
+  <text x="298.0" y="246.8" text-anchor="middle" font-size="11.5" font-weight="700" fill="#681DA8" textLength="192.00" lengthAdjust="spacingAndGlyphs">Причинная SSM и линейная модель (2)</text>
+  <text x="298.0" y="260.2" text-anchor="middle" font-size="10" font-weight="500" fill="#7627BB" textLength="192.00" lengthAdjust="spacingAndGlyphs">Жидкостная ZOH-CDE SSM · базовая ridge</text>
+  <path d="M 160 150 L 176 150 L 176 113 L 198 113" fill="none" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#arrow-blue)" />
+  <line x1="160.0" y1="181.0" x2="198.0" y2="181.0" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#arrow-blue)" />
+  <path d="M 160 205 L 176 205 L 176 249 L 198 249" fill="none" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#arrow-blue)" />
+  <circle cx="444.0" cy="181.0" r="14.0" fill="#FFFFFF" stroke="#9334E6" stroke-width="2" filter="url(#soft-shadow)" /><text x="444.0" y="185.5" text-anchor="middle" font-size="14" font-weight="700" fill="#9334E6">Σ</text>
+  <text x="444.0" y="207.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#3C4043">Симплекс</text>
+  <path d="M 396 113 L 444 113 L 444 165" fill="none" stroke="#9334E6" stroke-width="1.8" marker-end="url(#arrow-purple)" />
+  <line x1="396.0" y1="181.0" x2="428.0" y2="181.0" stroke="#9334E6" stroke-width="1.8" marker-end="url(#arrow-purple)" />
+  <path d="M 396 249 L 444 249 L 444 197" fill="none" stroke="#9334E6" stroke-width="1.8" marker-end="url(#arrow-purple)" />
+  <rect x="482.0" y="114.0" width="136.0" height="134.0" rx="12.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.8" filter="url(#soft-shadow)" />
+  <circle cx="500.0" cy="114.0" r="10.5" fill="#E37400" stroke="#FFFFFF" stroke-width="1.8" /><text x="500.0" y="117.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="550.0" y="149.2" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B06000" textLength="132.00" lengthAdjust="spacingAndGlyphs">Веса для трёх горизонтов</text>
+  <text x="550.0" y="163.8" text-anchor="middle" font-size="10" font-weight="500" fill="#A65100">Быстрый: 0.3–3 с</text>
+  <text x="550.0" y="178.2" text-anchor="middle" font-size="10" font-weight="500" fill="#A65100">Средний: 3–30 с</text>
+  <text x="550.0" y="192.8" text-anchor="middle" font-size="10" font-weight="500" fill="#A65100">Длинный: 100–300 с</text>
+  <text x="550.0" y="207.2" text-anchor="middle" font-size="10" font-weight="500" fill="#A65100">Предел w_i &lt;= 0.38</text>
+  <rect x="496.8" y="213.2" width="106.4" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#E37400" stroke-width="1" /><text x="550.0" y="222.8" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#B06000">Веса [7 x 74]</text>
+  <line x1="458.0" y1="181.0" x2="480.0" y2="181.0" stroke="#E37400" stroke-width="1.8" marker-end="url(#arrow-amber)" />
+  <rect x="644.0" y="114.0" width="132.0" height="134.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.8" filter="url(#soft-shadow)" />
+  <circle cx="662.0" cy="114.0" r="10.5" fill="#1E8E3E" stroke="#FFFFFF" stroke-width="1.8" /><text x="662.0" y="117.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">4</text>
+  <text x="710.0" y="156.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0D652D" textLength="128.00" lengthAdjust="spacingAndGlyphs">Калибровка по 6 блокам</text>
+  <text x="710.0" y="171.0" text-anchor="middle" font-size="10" font-weight="500" fill="#137333" textLength="128.00" lengthAdjust="spacingAndGlyphs">Разрывы по 450 с с двух сторон</text>
+  <text x="710.0" y="185.5" text-anchor="middle" font-size="10" font-weight="500" fill="#137333">Наклоны для 5 и 50 мс</text>
+  <text x="710.0" y="200.0" text-anchor="middle" font-size="10" font-weight="500" fill="#137333">Штраф за разброс оценок</text>
+  <rect x="662.7" y="206.0" width="94.6" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#1E8E3E" stroke-width="1" /><text x="710.0" y="215.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#0D652D" textLength="90.60" lengthAdjust="spacingAndGlyphs">По отложенным блокам</text>
+  <line x1="618.0" y1="181.0" x2="642.0" y2="181.0" stroke="#1E8E3E" stroke-width="1.8" marker-end="url(#arrow-green)" />
+  <rect x="802.0" y="114.0" width="138.0" height="134.0" rx="12.0" fill="#174EA6" stroke="#0B2E6B" stroke-width="1.8" filter="url(#soft-shadow)" />
+  <circle cx="820.0" cy="114.0" r="10.5" fill="#FFFFFF" stroke="#0B2E6B" stroke-width="1.8" /><text x="820.0" y="117.5" text-anchor="middle" font-size="10" font-weight="700" fill="#174EA6">5</text>
+  <text x="871.0" y="156.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF" textLength="134.00" lengthAdjust="spacingAndGlyphs">Рациональный HJB (SV)</text>
+  <text x="871.0" y="171.0" text-anchor="middle" font-size="10" font-weight="500" fill="#D2E3FC" textLength="134.00" lengthAdjust="spacingAndGlyphs">Прогноз с учётом задержки</text>
+  <text x="871.0" y="185.5" text-anchor="middle" font-size="10" font-weight="500" fill="#D2E3FC">Одна площадка ±$1M</text>
+  <text x="871.0" y="200.0" text-anchor="middle" font-size="10" font-weight="500" fill="#D2E3FC">Учёт BTC с 50 знаками</text>
+  <rect x="817.8" y="206.0" width="106.4" height="13.5" rx="6.5" fill="#0F3B82" stroke="#8AB4F8" stroke-width="1" /><text x="871.0" y="215.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#E8F0FE">olivie/oneday-sv</text>
+  <line x1="776.0" y1="181.0" x2="800.0" y2="181.0" stroke="#174EA6" stroke-width="1.8" marker-end="url(#arrow-navy)" />
+  <line x1="22" y1="331" x2="938" y2="331" stroke="#E0E6ED" stroke-width="1" />
+  <text x="24" y="347" text-anchor="start" font-size="9.8" font-weight="600" fill="#5F6368">Модули: models/de_physics.py · models/ensembles.py · controllers/rational_hjb.py</text>
+  <text x="936" y="347" text-anchor="end" font-size="9.8" font-weight="600" fill="#174EA6">Обучение за 2023-01-30 · Базовая ступень 1</text>
+<g id="notation-key" role="group" aria-labelledby="notation-heading" font-family="Arial, Helvetica, sans-serif" font-size="13">
+<rect x="0" y="360" width="960" height="145" fill="#F8FAFD"/>
+<path d="M16 360H944" stroke="#CBD8EB"/>
+<text id="notation-heading" x="24" y="382" fill="#263750" font-weight="700">Обозначения</text>
+<text x="24" y="405" fill="#174EA6" font-weight="600">T, Δt, wᵢ</text>
+<text fill="#263750"><tspan x="244" y="405">Число событий, интервал между ними в секундах и вес модели i. В каждом диапазоне горизонтов </tspan><tspan x="244" y="422">сумма весов равна единице.</tspan></text>
+<text x="24" y="443" fill="#174EA6" font-weight="600">7 × 74 · σ_ens</text>
+<text fill="#263750"><tspan x="244" y="443">Семь моделей дают по 74 выхода. σ_ens измеряет взвешенный разброс их прогнозов.</tspan></text>
+<text x="24" y="464" fill="#174EA6" font-weight="600">QP, HJB, bp</text>
+<text fill="#263750"><tspan x="244" y="464">Веса определяются квадратичной оптимизацией. Регулятор Гамильтона — Якоби — Беллмана </tspan><tspan x="244" y="481">использует базисные пункты (1 б. п. = 0,01%).</tspan></text>
+</g>
+</svg>

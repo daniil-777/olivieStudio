@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 522" width="960" height="522" role="img" lang="ru">
+  <title>Карточка 41. tstus4: ансамбль из четырёх учеников разного размера</title>
+  <desc>Четыре ученика SwiGLU (nM, nL, nL#1, nXL) обучаются по прогнозам учителя. Их ответы усредняются с весами 1/4 и калибруются причинной MOC учителя.</desc>
+  <defs>
+    <style>
+      text { font-family: 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#475569" /></marker><marker id="arr-blue" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1A73E8" /></marker><marker id="arr-purple" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#9334E6" /></marker><marker id="arr-green" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1E8E3E" /></marker><marker id="arr-amber" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#E37400" /></marker><marker id="arr-red" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#C5221F" /></marker><marker id="arr-navy" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#174EA6" /></marker>
+  </defs>
+  <rect x="2" y="2" width="956" height="356" rx="16" fill="#F8FAFD" stroke="#DCE3EE" stroke-width="1.5" />
+  <line x1="18" y1="44" x2="942" y2="44" stroke="#E2E8F0" stroke-width="1.2" />
+  <text x="20" y="27.5" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Карточка 41 · tstus4 (stu4): четыре ученика разной ширины и причинная MOC учителя</text>
+  <rect x="721.4" y="11" width="220.6" height="24" rx="12" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.2" />
+  <text x="831.7" y="26.5" font-size="10.0" font-weight="700" fill="#681DA8" text-anchor="middle">Строка отчёта v41 · L26, 1 с: +23.21 BTC</text>
+  <rect x="18.0" y="96.0" width="152.0" height="128.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6" />
+  <circle cx="31.0" cy="109.0" r="9.5" fill="#1A73E8" />
+  <text x="31.0" y="112.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="94.0" y="137.8" font-size="11.2" font-weight="700" fill="#174EA6" text-anchor="middle" textLength="148.00" lengthAdjust="spacingAndGlyphs">Нечётное состояние core95</text>
+  <text x="94.0" y="150.8" font-size="9.8" font-weight="500" fill="#334155" text-anchor="middle">И офлайн-учитель</text>
+  <text x="94.0" y="163.8" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle" textLength="148.00" lengthAdjust="spacingAndGlyphs">Отложенные прогнозы Equal10 [N x 74]</text>
+  <text x="94.0" y="176.8" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">Дистилляция 30 января</text>
+  <text x="94.0" y="189.8" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">Пакет за 0.22 мс</text>
+  <rect x="208.0" y="62.0" width="254.0" height="42.0" rx="9.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6" />
+  <text x="335.0" y="79.5" font-size="10.5" font-weight="700" fill="#681DA8" text-anchor="middle">Ученик 1: nM (w=38, d=2, gate=14)</text>
+  <text x="335.0" y="94.0" font-size="9.2" font-weight="500" fill="#334155" text-anchor="middle">Компактная быстрая сеть</text>
+  <path d="M 170 160 C 188 160, 188 83, 206 83" fill="none" stroke="#9334E6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)" />
+  <path d="M 462 83 C 488 83, 490 160, 510 160" fill="none" stroke="#9334E6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)" />
+  <rect x="208.0" y="114.0" width="254.0" height="42.0" rx="9.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6" />
+  <text x="335.0" y="131.6" font-size="10.5" font-weight="700" fill="#681DA8" text-anchor="middle">Ученик 2: nL (w=76, d=2, зерно 0)</text>
+  <text x="335.0" y="146.1" font-size="9.2" font-weight="500" fill="#334155" text-anchor="middle">Ширина модели a1, запуск 0</text>
+  <path d="M 170 160 C 188 160, 188 135, 206 135" fill="none" stroke="#9334E6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)" />
+  <path d="M 462 135 C 488 135, 490 160, 510 160" fill="none" stroke="#9334E6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)" />
+  <rect x="208.0" y="166.0" width="254.0" height="42.0" rx="9.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6" />
+  <text x="335.0" y="183.6" font-size="10.5" font-weight="700" fill="#681DA8" text-anchor="middle">Ученик 3: nL#1 (w=76, d=2, зерно +1000)</text>
+  <text x="335.0" y="198.1" font-size="9.2" font-weight="500" fill="#334155" text-anchor="middle">Независимый старт снижает разброс</text>
+  <path d="M 170 160 C 188 160, 188 187, 206 187" fill="none" stroke="#9334E6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)" />
+  <path d="M 462 187 C 488 187, 490 160, 510 160" fill="none" stroke="#9334E6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)" />
+  <rect x="208.0" y="218.0" width="254.0" height="42.0" rx="9.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6" />
+  <text x="335.0" y="235.6" font-size="10.5" font-weight="700" fill="#681DA8" text-anchor="middle">Ученик 4: nXL (w=152, d=3, gate=56)</text>
+  <text x="335.0" y="250.1" font-size="9.2" font-weight="500" fill="#334155" text-anchor="middle">Глубокая широкая сеть SwiGLU</text>
+  <path d="M 170 160 C 188 160, 188 239, 206 239" fill="none" stroke="#9334E6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)" />
+  <path d="M 462 239 C 488 239, 490 160, 510 160" fill="none" stroke="#9334E6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)" />
+  <circle cx="526.0" cy="160.0" r="15.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.8" />
+  <text x="526.0" y="164.5" font-size="13.5" font-weight="700" fill="#681DA8" text-anchor="middle">Σ</text>
+  <text x="526.0" y="134.0" font-size="9.8" font-weight="600" fill="#681DA8" text-anchor="middle">Среднее с весом 1/4</text>
+  <path d="M 541 160 L 578 160" fill="none" stroke="#1E8E3E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)" />
+  <rect x="580.0" y="92.0" width="176.0" height="136.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.6" />
+  <circle cx="593.0" cy="105.0" r="9.5" fill="#1E8E3E" />
+  <text x="593.0" y="108.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="668.0" y="137.8" font-size="11.2" font-weight="700" fill="#0D652D" text-anchor="middle">Причинная MOC учителя</text>
+  <text x="668.0" y="150.8" font-size="9.7" font-weight="500" fill="#334155" text-anchor="middle">Наследуется jan_state</text>
+  <text x="668.0" y="163.8" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">BookClock &gt;= 31 с</text>
+  <text x="668.0" y="176.8" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">PAVA раз в 10 с</text>
+  <text x="668.0" y="189.8" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">Без утечки при смешивании</text>
+  <path d="M 756 160 L 792 160" fill="none" stroke="#174EA6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-navy)" />
+  <rect x="794.0" y="92.0" width="148.0" height="136.0" rx="12.0" fill="#174EA6" stroke="#0D3B82" stroke-width="1.6" />
+  <circle cx="807.0" cy="105.0" r="9.5" fill="#FFFFFF" />
+  <text x="807.0" y="108.5" font-size="10.5" font-weight="700" fill="#0D3B82" text-anchor="middle">4</text>
+  <text x="868.0" y="137.8" font-size="11.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">Один HJB (+0.5 б. п.)</text>
+  <text x="868.0" y="150.8" font-size="9.8" font-weight="500" fill="#FFFFFF" text-anchor="middle">L26, 1 с: +23.21 BTC</text>
+  <text x="868.0" y="163.8" font-size="9.6" font-weight="500" fill="#FFFFFF" text-anchor="middle">Выше XL в 18 днях из 26</text>
+  <text x="868.0" y="176.8" font-size="9.6" font-weight="500" fill="#FFFFFF" text-anchor="middle">HF2: +6.23 BTC</text>
+  <text x="868.0" y="189.8" font-size="9.6" font-weight="500" fill="#FFFFFF" text-anchor="middle">База: +11.23 BTC</text>
+  <rect x="208.0" y="272.0" width="734.0" height="48.0" rx="12.0" fill="#FCE8E6" stroke="#C5221F" stroke-width="1.6" />
+  <text x="575.0" y="292.6" font-size="10.5" font-weight="700" fill="#A50E0E" text-anchor="middle">+23.21 BTC — наибольшая сумма L26; заранее заданные условия замены XL не выполнены</text>
+  <text x="575.0" y="307.1" font-size="9.4" font-weight="500" fill="#7F1D1D" text-anchor="middle">1 февраля: −0.0730 BTC; порог P7 не пройден (10.56–11.00 при ориентире 11.50); гибрид из 13 моделей не прошёл проверку с зерном 2</text>
+  <rect x="22.0" y="334" width="12" height="12" rx="3" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2" />
+  <text x="40.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">95 нечётных признаков и учитель</text>
+  <rect x="252.0" y="334" width="12" height="12" rx="3" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.2" />
+  <text x="270.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Ученики разной ширины и инициализации</text>
+  <rect x="482.0" y="334" width="12" height="12" rx="3" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.2" />
+  <text x="500.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Калибровка и MOC учителя</text>
+  <rect x="712.0" y="334" width="12" height="12" rx="3" fill="#FCE8E6" stroke="#C5221F" stroke-width="1.2" />
+  <text x="730.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Решение по заданному заранее порогу</text>
+<g id="notation-key" role="group" aria-labelledby="notation-heading" font-family="Arial, Helvetica, sans-serif" font-size="13">
+<rect x="0" y="360" width="960" height="162" fill="#F8FAFD"/>
+<path d="M16 360H944" stroke="#CBD8EB"/>
+<text id="notation-heading" x="24" y="382" fill="#263750" font-weight="700">Обозначения</text>
+<text x="24" y="405" fill="#174EA6" font-weight="600">N, w, d, gate</text>
+<text fill="#263750"><tspan x="244" y="405">Число событий, ширина скрытого слоя, число слоёв и ширина затвора. Веса четырёх учеников </tspan><tspan x="244" y="422">равны.</tspan></text>
+<text x="24" y="443" fill="#174EA6" font-weight="600">Σ, OOF, MOC</text>
+<text fill="#263750"><tspan x="244" y="443">Сумма по ученикам, целевые прогнозы учителя вне обучающего блока и монотонная </tspan><tspan x="244" y="460">онлайн-калибровка.</tspan></text>
+<text x="24" y="481" fill="#174EA6" font-weight="600">L26, HF2, bp</text>
+<text fill="#263750"><tspan x="244" y="481">26 ежемесячных сессий, сумма двух счетов с высокой комиссией и базисные пункты (1 б. п. = </tspan><tspan x="244" y="498">0,01%).</tspan></text>
+</g>
+</svg>

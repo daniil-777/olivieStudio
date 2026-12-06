@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 505" width="960" height="505" role="img" lang="ru">
+  <title>Карточка 45. V43-P: регулятор доли объёма с двойственной ценой и лимитом</title>
+  <desc>Над XL работает H1a: целочисленный учёт объёма за последние 60 с и интегральный регулятор порога. Без лимита результат точно совпадает с XL; при Cap25 регулятор чрезмерно ограничивает участие во всплесках.</desc>
+  <defs>
+    <style>
+      text { font-family: 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#475569" /></marker><marker id="arr-blue" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1A73E8" /></marker><marker id="arr-purple" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#9334E6" /></marker><marker id="arr-green" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1E8E3E" /></marker><marker id="arr-amber" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#E37400" /></marker><marker id="arr-red" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#C5221F" /></marker><marker id="arr-navy" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#174EA6" /></marker>
+  </defs>
+  <rect x="2" y="2" width="956" height="356" rx="16" fill="#F8FAFD" stroke="#DCE3EE" stroke-width="1.5" />
+  <line x1="18" y1="44" x2="942" y2="44" stroke="#E2E8F0" stroke-width="1.2" />
+  <text x="20" y="27.5" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Карточка 45 · V43-P: уровень XL с регулятором доли H1a по двойственной цене</text>
+  <rect x="686.0" y="11" width="256.0" height="24" rx="12" fill="#FCE8E6" stroke="#C5221F" stroke-width="1.2" />
+  <text x="814.0" y="26.5" font-size="10.0" font-weight="700" fill="#A50E0E" text-anchor="middle">Итог v43 · без лимита разность 0.0000 BTC</text>
+  <rect x="18.0" y="96.0" width="170.0" height="122.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6" />
+  <circle cx="31.0" cy="109.0" r="9.5" fill="#1A73E8" />
+  <text x="31.0" y="112.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="103.0" y="141.3" font-size="11.2" font-weight="700" fill="#174EA6" text-anchor="middle">Исходный сигнал XL</text>
+  <text x="103.0" y="154.3" font-size="9.7" font-weight="500" fill="#334155" text-anchor="middle">Equal10 и причинная MOC</text>
+  <text x="103.0" y="167.3" font-size="9.7" font-weight="500" fill="#334155" text-anchor="middle">FTL из 5 виртуальных копий</text>
+  <text x="103.0" y="180.3" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">ScheduledRationalHJB</text>
+  <path d="M 188 128 L 244 92" fill="none" stroke="#1E8E3E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)" />
+  <path d="M 188 184 L 244 206" fill="none" stroke="#E37400" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-amber)" />
+  <rect x="246.0" y="58.0" width="252.0" height="68.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.6" />
+  <circle cx="259.0" cy="71.0" r="9.5" fill="#1E8E3E" />
+  <text x="259.0" y="74.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="372.0" y="81.3" font-size="10.6" font-weight="700" fill="#0D652D" text-anchor="middle">Без лимита (max_part_rate = None)</text>
+  <text x="372.0" y="95.8" font-size="9.4" font-weight="500" fill="#334155" text-anchor="middle">needs_trades = False · прямой проход</text>
+  <text x="372.0" y="110.3" font-size="9.4" font-weight="500" fill="#334155" text-anchor="middle">Расхождение 0.000000 BTC во всех 27 днях</text>
+  <rect x="246.0" y="152.0" width="252.0" height="102.0" rx="12.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.6" />
+  <circle cx="259.0" cy="165.0" r="9.5" fill="#E37400" />
+  <text x="259.0" y="168.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="372.0" y="187.3" font-size="10.6" font-weight="700" fill="#B06000" text-anchor="middle">При лимите работает регулятор H1a</text>
+  <text x="372.0" y="200.3" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">Вход и разворот: e_open - lambda_t</text>
+  <text x="372.0" y="213.3" font-size="9.4" font-weight="500" fill="#334155" text-anchor="middle">Выход и закрытие к 23:50 всегда доступны</text>
+  <text x="372.0" y="226.3" font-size="9.4" font-weight="500" fill="#334155" text-anchor="middle">lambda_t от 0 до 4.0 б. п., eta = 0.08 б. п./с</text>
+  <rect x="246.0" y="268.0" width="252.0" height="50.0" rx="12.0" fill="#F1F5F9" stroke="#64748B" stroke-width="1.6" stroke-dasharray="5,4" />
+  <text x="372.0" y="289.6" font-size="10.2" font-weight="700" fill="#1E293B" text-anchor="middle">Целочисленные очереди Python за 60 с</text>
+  <text x="372.0" y="304.1" font-size="9.2" font-weight="500" fill="#334155" text-anchor="middle">rho_t = (V_our + V_pend) / max(V_mkt, $50k)</text>
+  <path d="M 372 268 L 372 256" fill="none" stroke="#E37400" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,4" marker-end="url(#arr-amber)" />
+  <path d="M 498 92 L 544 92" fill="none" stroke="#174EA6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-navy)" />
+  <rect x="546.0" y="58.0" width="174.0" height="68.0" rx="12.0" fill="#174EA6" stroke="#0D3B82" stroke-width="1.6" />
+  <text x="633.0" y="81.3" font-size="10.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">Повтор без лимита</text>
+  <text x="633.0" y="95.8" font-size="9.6" font-weight="500" fill="#FFFFFF" text-anchor="middle">L26, 1 с: +21.6724 BTC</text>
+  <text x="633.0" y="110.3" font-size="9.5" font-weight="500" fill="#FFFFFF" text-anchor="middle">Побитовое совпадение с XL</text>
+  <path d="M 498 202 L 544 202" fill="none" stroke="#C5221F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-red)" />
+  <rect x="546.0" y="146.0" width="396.0" height="170.0" rx="12.0" fill="#FCE8E6" stroke="#C5221F" stroke-width="1.6" />
+  <circle cx="559.0" cy="159.0" r="9.5" fill="#C5221F" />
+  <text x="559.0" y="162.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="744.0" y="202.3" font-size="10.8" font-weight="700" fill="#A50E0E" text-anchor="middle">Почему H1a ухудшил результат при лимите 25%</text>
+  <text x="744.0" y="215.3" font-size="9.6" font-weight="500" fill="#7F1D1D" text-anchor="middle">База Cap25 на L26: +1.4933 BTC против +2.7112 у XL (−1.22 BTC, p=0.031)</text>
+  <text x="744.0" y="228.3" font-size="9.4" font-weight="500" fill="#7F1D1D" text-anchor="middle">1. При лимите средняя доля XL уже была 17.9% при целевых 20%.</text>
+  <text x="744.0" y="241.3" font-size="9.4" font-weight="500" fill="#7F1D1D" text-anchor="middle">2. Сильные сигналы появлялись при всплесках объёма в пределах 60 с.</text>
+  <text x="744.0" y="254.3" font-size="9.4" font-weight="500" fill="#7F1D1D" text-anchor="middle">3. Интегральная поправка lambda_t накапливалась и медленно спадала,</text>
+  <text x="744.0" y="267.3" font-size="9.4" font-weight="500" fill="#7F1D1D" text-anchor="middle">ограничивая заявки во время наиболее прибыльных всплесков.</text>
+  <rect x="736.0" y="58.0" width="206.0" height="68.0" rx="12.0" fill="#F1F5F9" stroke="#64748B" stroke-width="1.6" />
+  <text x="839.0" y="81.3" font-size="10.6" font-weight="700" fill="#1E293B" text-anchor="middle">Результат проверки</text>
+  <text x="839.0" y="95.8" font-size="9.4" font-weight="500" fill="#334155" text-anchor="middle">Целочисленные очереди без дрейфа;</text>
+  <text x="839.0" y="110.3" font-size="9.4" font-weight="500" fill="#334155" text-anchor="middle">вариант не заменил XL</text>
+  <rect x="22.0" y="334" width="12" height="12" rx="3" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2" />
+  <text x="40.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Фиксированная основа XL</text>
+  <rect x="252.0" y="334" width="12" height="12" rx="3" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.2" />
+  <text x="270.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Точное совпадение без лимита</text>
+  <rect x="482.0" y="334" width="12" height="12" rx="3" fill="#FEF7E0" stroke="#E37400" stroke-width="1.2" />
+  <text x="500.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Двойственная цена по объёму за 60 с</text>
+  <rect x="712.0" y="334" width="12" height="12" rx="3" fill="#FCE8E6" stroke="#C5221F" stroke-width="1.2" />
+  <text x="730.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start" textLength="224.00" lengthAdjust="spacingAndGlyphs">Запаздывание ограничило сделки на всплесках</text>
+<g id="notation-key" role="group" aria-labelledby="notation-heading" font-family="Arial, Helvetica, sans-serif" font-size="13">
+<rect x="0" y="360" width="960" height="145" fill="#F8FAFD"/>
+<path d="M16 360H944" stroke="#CBD8EB"/>
+<text id="notation-heading" x="24" y="382" fill="#263750" font-weight="700">Обозначения</text>
+<text x="24" y="405" fill="#174EA6" font-weight="600">V_our, V_pend, V_mkt</text>
+<text fill="#263750"><tspan x="244" y="405">Исполненный и ожидающий исполнения объём собственных заявок и объём рынка за 60 секунд. Все </tspan><tspan x="244" y="422">три величины указаны в USD.</tspan></text>
+<text x="24" y="443" fill="#174EA6" font-weight="600">ρₜ, e_open, λₜ, η</text>
+<text fill="#263750"><tspan x="244" y="443">Доля участия в объёме, ожидаемое преимущество при входе, штраф за темп участия в б. п. и </tspan><tspan x="244" y="460">скорость его изменения в б. п./с.</tspan></text>
+<text x="24" y="481" fill="#174EA6" font-weight="600">L26, Cap25, p</text>
+<text fill="#263750"><tspan x="244" y="481">26 ежемесячных сессий, Base с лимитом 25% скользящего объёма и p-значение теста.</tspan></text>
+</g>
+</svg>

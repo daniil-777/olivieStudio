@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 505" width="960" height="505" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
   <title>Multi-Day 9-Model Queue Bank + 4-Model Homogeneous PDE Fusion (lob9-de4)</title>
   <desc>Architecture diagram for Multi-Day LOB9 + Homog DE-4: 30 pre-cutoff sessions feed two parallel branches—LOB9 tabular/SSM/mixer bank on 191 features and Homog DE-4 scale-free PDE bank on 143 features—fused via held-day simplex weights into Bellman QVI DP.</desc>
   <defs>
@@ -75,4 +75,15 @@
   <line x1="22" y1="331" x2="938" y2="331" stroke="#E0E6ED" stroke-width="1"/>
   <text x="24" y="347" text-anchor="start" font-size="9.8" font-weight="600" fill="#5F6368">Modules: models/de_physics.py · models/timeseries.py · models/ensembles.py</text>
   <text x="936" y="347" text-anchor="end" font-size="9.8" font-weight="600" fill="#174EA6">Data up to 2023-01-30 (Multi-Day, Not 1-Day Task-Eligible)</text>
+<g id="notation-key" role="group" aria-labelledby="notation-heading" font-family="Arial, Helvetica, sans-serif" font-size="13">
+<rect x="0" y="360" width="960" height="145" fill="#F8FAFD"/>
+<path d="M16 360H944" stroke="#CBD8EB"/>
+<text id="notation-heading" x="24" y="382" fill="#263750" font-weight="700">Notation</text>
+<text x="24" y="405" fill="#174EA6" font-weight="600">x, λ, f, T</text>
+<text fill="#263750"><tspan x="244" y="405">Queue features, positive amplitude multiplier, forecast, and event count.</tspan></text>
+<text x="24" y="426" fill="#174EA6" font-weight="600">LOB9, DE4, TS28</text>
+<text fill="#263750"><tspan x="244" y="426">Nine limit-order-book members, four homogeneous differential-equation members, and 28 slow </tspan><tspan x="244" y="443">features.</tspan></text>
+<text x="24" y="464" fill="#174EA6" font-weight="600">bp, 2 × 2 × 6</text>
+<text fill="#263750"><tspan x="244" y="464">One basis point is 0.01%. Each event’s execution grid indexes side, wire delay and depth </tspan><tspan x="244" y="481">rung.</tspan></text>
+</g>
 </svg>

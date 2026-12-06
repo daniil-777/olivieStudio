@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="220" height="76" viewBox="0 0 220 76" role="img" aria-labelledby="title desc">
   <title id="title">Distilled ridge and tree forecasts meet at a causal calibration map</title>
-  <desc id="desc">Two students learn the teacher forecast, one a ridge model and the other boosted trees. Tier M blends their outputs and updates a monotone touch-edge calibration from matured outcomes.</desc>
+  <desc id="desc">Two students learn the teacher forecast, one a ridge model and the other boosted trees. Tier M blends their outputs and updates a monotone touch-edge calibration from matured outcomes. NN means neural network. MOC is monotone online calibration. The extra entry margin of 0.5 basis points is 0.005 percent of price.</desc>
   <rect x="0.75" y="0.75" width="218.5" height="74.5" rx="7.5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
   <path d="M1.4 8 Q1.4 1.4 8 1.4 H212 Q218.6 1.4 218.6 8 V17.5 H1.4 Z" fill="#0F766E" fill-opacity="0.09"/>
   <line x1="1.4" y1="17.5" x2="218.6" y2="17.5" stroke="#E2E8F0" stroke-width="0.9"/>

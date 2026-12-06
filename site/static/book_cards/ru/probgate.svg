@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 543" width="960" height="543" role="img" lang="ru">
+  <title>Карточка 48. Вероятностный порог 84% для уровня L: отрицательный контроль</title>
+  <desc>Вероятность p_worth = Phi((mu_k - c) / se_k) учитывает кластерный разброс и внутридневной дрейф по шести отрезкам. Порог 0.84 соответствует нижней границе в одну стандартную ошибку и отсекает часть прибыльных базовых сделок.</desc>
+  <defs>
+    <style>
+      text { font-family: 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#475569" /></marker><marker id="arr-blue" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1A73E8" /></marker><marker id="arr-purple" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#9334E6" /></marker><marker id="arr-green" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1E8E3E" /></marker><marker id="arr-amber" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#E37400" /></marker><marker id="arr-red" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#C5221F" /></marker><marker id="arr-navy" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#174EA6" /></marker>
+  </defs>
+  <rect x="2" y="2" width="956" height="356" rx="16" fill="#F8FAFD" stroke="#DCE3EE" stroke-width="1.5" />
+  <line x1="18" y1="44" x2="942" y2="44" stroke="#E2E8F0" stroke-width="1.2" />
+  <text x="20" y="27.5" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Карточка 48 · Вероятностный порог 84% для L (ref~g1), нижняя граница в одну сигму</text>
+  <rect x="644.7" y="11" width="297.3" height="24" rx="12" fill="#FCE8E6" stroke="#C5221F" stroke-width="1.2" />
+  <text x="793.4" y="26.5" font-size="10.0" font-weight="700" fill="#A50E0E" text-anchor="middle">Контроль v41 · L26: +13.89 BTC (объём 26.7%)</text>
+  <rect x="18.0" y="96.0" width="158.0" height="122.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6" />
+  <circle cx="31.0" cy="109.0" r="9.5" fill="#1A73E8" />
+  <text x="31.0" y="112.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="97.0" y="141.3" font-size="11.2" font-weight="700" fill="#174EA6" text-anchor="middle">Уровень L с Equal10</text>
+  <text x="97.0" y="154.3" font-size="9.7" font-weight="500" fill="#334155" text-anchor="middle">Прогноз касания f_t</text>
+  <text x="97.0" y="167.3" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">Распределение по 25</text>
+  <text x="97.0" y="180.3" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">группам MOC</text>
+  <path d="M 176 130 L 216 106" fill="none" stroke="#1E8E3E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)" />
+  <path d="M 176 184 L 216 212" fill="none" stroke="#E37400" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-amber)" />
+  <rect x="218.0" y="66.0" width="226.0" height="80.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.6" />
+  <circle cx="231.0" cy="79.0" r="9.5" fill="#1E8E3E" />
+  <text x="231.0" y="82.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="331.0" y="95.3" font-size="11.0" font-weight="700" fill="#0D652D" text-anchor="middle">Среднее группы mu_k(t)</text>
+  <text x="331.0" y="109.8" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">Причинная монотонная калибровка</text>
+  <text x="331.0" y="124.3" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">BookClock &gt;= 31 с · шаг 10 с</text>
+  <rect x="218.0" y="166.0" width="226.0" height="108.0" rx="12.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.6" />
+  <circle cx="231.0" cy="179.0" r="9.5" fill="#E37400" />
+  <text x="231.0" y="182.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="331.0" y="204.3" font-size="10.8" font-weight="700" fill="#B06000" text-anchor="middle">Ошибка SE_k(t): кластеры и дрейф</text>
+  <text x="331.0" y="217.3" font-size="9.3" font-weight="500" fill="#334155" text-anchor="middle" textLength="222.00" lengthAdjust="spacingAndGlyphs">Разброс кластеров за 30 с: sd_k^2 / (a_k + n_k)</text>
+  <text x="331.0" y="230.3" font-size="9.2" font-weight="500" fill="#334155" text-anchor="middle" textLength="222.00" lengthAdjust="spacingAndGlyphs">Дрейф по 6 отрезкам: (d_k * a_k / (a_k+n_k))^2</text>
+  <text x="331.0" y="243.3" font-size="9.3" font-weight="500" fill="#334155" text-anchor="middle">Вклад убывает по мере накопления исходов</text>
+  <path d="M 444 106 L 484 146" fill="none" stroke="#1E8E3E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)" />
+  <path d="M 444 212 L 484 168" fill="none" stroke="#E37400" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-amber)" />
+  <rect x="486.0" y="96.0" width="220.0" height="130.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6" />
+  <circle cx="499.0" cy="109.0" r="9.5" fill="#9334E6" />
+  <text x="499.0" y="112.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="596.0" y="138.8" font-size="10.8" font-weight="700" fill="#681DA8" text-anchor="middle">Порог вероятности 84% (ref~g1)</text>
+  <text x="596.0" y="151.8" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">p_worth = Phi((mu_k - c) / SE_k)</text>
+  <text x="596.0" y="164.8" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">Условие p_worth &gt;= 0.8413</text>
+  <text x="596.0" y="177.8" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">&lt;=&gt; mu_k - 1.0 * SE_k &gt;= c_scen</text>
+  <text x="596.0" y="190.8" font-size="9.4" font-weight="500" fill="#334155" text-anchor="middle">Нижняя граница в одну сигму</text>
+  <path d="M 706 128 L 742 96" fill="none" stroke="#174EA6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-navy)" />
+  <path d="M 706 190 L 742 214" fill="none" stroke="#C5221F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-red)" />
+  <rect x="744.0" y="58.0" width="198.0" height="82.0" rx="12.0" fill="#174EA6" stroke="#0D3B82" stroke-width="1.6" />
+  <text x="843.0" y="88.3" font-size="10.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">Исполнение HJB с фильтром</text>
+  <text x="843.0" y="102.8" font-size="9.5" font-weight="500" fill="#FFFFFF" text-anchor="middle">Комбинированный стресс: +2.21 (+0.71)</text>
+  <text x="843.0" y="117.3" font-size="9.4" font-weight="500" fill="#FFFFFF" text-anchor="middle">Сумма убытков: −5.26 против −7.01</text>
+  <rect x="744.0" y="154.0" width="198.0" height="160.0" rx="12.0" fill="#FCE8E6" stroke="#C5221F" stroke-width="1.6" />
+  <text x="843.0" y="198.8" font-size="10.8" font-weight="700" fill="#A50E0E" text-anchor="middle">Почему снизился общий результат</text>
+  <text x="843.0" y="211.8" font-size="9.4" font-weight="500" fill="#7F1D1D" text-anchor="middle">Сумма 4 на L26: +13.89 против +20.41 у L</text>
+  <text x="843.0" y="224.8" font-size="9.2" font-weight="500" fill="#7F1D1D" text-anchor="middle">(−6.52 BTC, ДИ [−12.4…−1.0])</text>
+  <text x="843.0" y="237.8" font-size="9.4" font-weight="500" fill="#7F1D1D" text-anchor="middle">Доля упала вдвое: 53.8% → 26.7%</text>
+  <text x="843.0" y="250.8" font-size="9.4" font-weight="500" fill="#7F1D1D" text-anchor="middle">При нейтральности к риску</text>
+  <text x="843.0" y="263.8" font-size="9.4" font-weight="500" fill="#7F1D1D" text-anchor="middle">p* = 50% (z = 0); z = 1.0</text>
+  <text x="843.0" y="276.8" font-size="9.4" font-weight="500" fill="#7F1D1D" text-anchor="middle">отсекает +4.10 BTC в базе</text>
+  <rect x="30.0" y="288.0" width="660.0" height="20.0" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.1" />
+  <text x="360.0" y="301.6" font-size="9.8" font-weight="600" fill="#1E293B" text-anchor="middle">Phi(1.0) = 0.8413: порог 84% вычитает одну стандартную ошибку с поправкой на дрейф</text>
+  <rect x="22.0" y="334" width="12" height="12" rx="3" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.2" />
+  <text x="40.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Внутридневное среднее PAVA</text>
+  <rect x="252.0" y="334" width="12" height="12" rx="3" fill="#FEF7E0" stroke="#E37400" stroke-width="1.2" />
+  <text x="270.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">SE: кластеры 30 с и 6 отрезков</text>
+  <rect x="482.0" y="334" width="12" height="12" rx="3" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.2" />
+  <text x="500.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Phi^-1(0.84) = 1.0: LCB</text>
+  <rect x="712.0" y="334" width="12" height="12" rx="3" fill="#FCE8E6" stroke="#C5221F" stroke-width="1.2" />
+  <text x="730.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start" textLength="224.00" lengthAdjust="spacingAndGlyphs">Слишком строгий фильтр при низкой комиссии</text>
+<g id="notation-key" role="group" aria-labelledby="notation-heading" font-family="Arial, Helvetica, sans-serif" font-size="13">
+<rect x="0" y="360" width="960" height="183" fill="#F8FAFD"/>
+<path d="M16 360H944" stroke="#CBD8EB"/>
+<text id="notation-heading" x="24" y="382" fill="#263750" font-weight="700">Обозначения</text>
+<text x="24" y="405" fill="#174EA6" font-weight="600">fₜ, k, μₖ, SEₖ</text>
+<text fill="#263750"><tspan x="244" y="405">Прогноз для события, его калибровочный интервал, оценка среднего и стандартная ошибка в </tspan><tspan x="244" y="422">базисных пунктах.</tspan></text>
+<text x="24" y="443" fill="#174EA6" font-weight="600">sdₖ, aₖ, nₖ, dₖ</text>
+<text fill="#263750"><tspan x="244" y="443">Разброс доходности внутри интервала, априорное и текущее число кластеров и оценка дрейфа </tspan><tspan x="244" y="460">между отрезками сессии.</tspan></text>
+<text x="24" y="481" fill="#174EA6" font-weight="600">p_worth, Φ, z, c_scen</text>
+<text fill="#263750"><tspan x="244" y="481">Вероятность покрытия затрат, функция распределения стандартной нормальной величины, </tspan><tspan x="244" y="498">нормальный порог и издержки сценария.</tspan></text>
+<text x="24" y="519" fill="#174EA6" font-weight="600">LCB, EV, CI</text>
+<text fill="#263750"><tspan x="244" y="519">Нижняя доверительная граница, математическое ожидание и доверительный интервал.</tspan></text>
+</g>
+</svg>

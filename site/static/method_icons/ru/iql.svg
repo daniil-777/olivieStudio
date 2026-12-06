@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="76" viewBox="0 0 220 76" role="img" aria-labelledby="title desc" lang="ru">
+  <title id="title">Оценка верхнего экспектиля с большим весом положительных остатков</title>
+  <desc id="desc">Expectile-IQL оценивает ценность состояния по записанным действиям с асимметричной квадратичной ошибкой при tau=0.8. Разность между ценностью действия и этим ориентиром регулирует вход.</desc>
+  <rect x="0.75" y="0.75" width="218.5" height="74.5" rx="7.5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" />
+  <path d="M1.4 8 Q1.4 1.4 8 1.4 H212 Q218.6 1.4 218.6 8 V17.5 H1.4 Z" fill="#7C3AED" fill-opacity="0.09" />
+  <line x1="1.4" y1="17.5" x2="218.6" y2="17.5" stroke="#E2E8F0" stroke-width="0.9" />
+  <rect x="5" y="3.2" width="68" height="11.8" rx="3.2" fill="#EDE9FE" stroke="#7C3AED" stroke-width="0.8" />
+  <text x="39" y="11.3" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="6.6" font-weight="800" fill="#7C3AED">RL · НЕСК. ДНЕЙ</text>
+  <text x="111" y="11.5" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif" font-size="7.4" font-weight="800" fill="#0F172A">IQL t=0.8</text>
+  <rect x="149" y="3.2" width="66" height="11.8" rx="3.2" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.8" />
+  <text x="182" y="11.3" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="6.4" font-weight="700" fill="#334155">BM+DR · $0.10</text>
+
+  <rect x="5" y="20" width="57" height="36" rx="4.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.95" />
+  <g id="stage1"><ellipse cx="33.5" cy="33" rx="19" ry="9" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.2" /><ellipse cx="33.5" cy="33" rx="10" ry="4.5" fill="none" stroke="#7C3AED" stroke-width="1" stroke-dasharray="2 1.5" /><circle cx="33.5" cy="33" r="2.2" fill="#7C3AED" /></g>
+  <text x="33.5" y="52.8" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="6.6" font-weight="700" fill="#334155">Стакан и DE</text>
+  <line x1="63" y1="36.5" x2="69.5" y2="36.5" stroke="#7C3AED" stroke-width="1.5" stroke-linecap="round" />
+  <polyline points="67.2,34.0 70.0,36.5 67.2,39.0" fill="none" stroke="#7C3AED" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+
+  <rect x="71" y="20" width="76" height="36" rx="4.5" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.1" />
+  <g id="stage2"><line x1="80" y1="41" x2="138" y2="41" stroke="#CBD5E1" stroke-width="1" /><line x1="106" y1="23" x2="106" y2="43" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="1.5 1.5" /><path d="M82 37 Q95 41 106 41" fill="none" stroke="#64748B" stroke-width="1.5" /><path d="M106 41 Q120 40 136 24" fill="none" stroke="#7C3AED" stroke-width="2.1" stroke-linecap="round" /><text x="125" y="38.5" text-anchor="middle" font-family="ui-monospace,monospace" font-size="6.1" font-weight="800" fill="#7C3AED">0.8</text></g>
+  <text x="109" y="52.8" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="6.8" font-weight="800" fill="#0F172A">tau=0.8 IQL</text>
+  <line x1="148" y1="36.5" x2="154.5" y2="36.5" stroke="#7C3AED" stroke-width="1.5" stroke-linecap="round" />
+  <polyline points="152.2,34.0 155.0,36.5 152.2,39.0" fill="none" stroke="#7C3AED" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+
+  <rect x="156" y="20" width="59" height="36" rx="4.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.95" />
+  <g id="stage3"><rect x="163" y="24.5" width="20" height="17" rx="2.5" fill="#EFF6FF" stroke="#0284C7" stroke-width="1" /><text x="173" y="35" text-anchor="middle" font-family="ui-monospace,monospace" font-size="6.0" font-weight="800" fill="#0284C7">BM</text><rect x="188" y="24.5" width="20" height="17" rx="2.5" fill="#ECFDF5" stroke="#059669" stroke-width="1" /><text x="198" y="35" text-anchor="middle" font-family="ui-monospace,monospace" font-size="6.0" font-weight="800" fill="#059669">DR</text></g>
+  <text x="185.5" y="52.8" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="6.6" font-weight="700" fill="#334155">Порог для DV</text>
+
+  <rect x="5" y="58.5" width="210" height="14.2" rx="3.8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8" />
+  <text x="110" y="68.5" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif" font-size="9.0" font-weight="800" fill="#0F172A">Верхний экспектиль tau=0.8 задаёт порог</text>
+</svg>

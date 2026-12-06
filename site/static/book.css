@@ -2298,7 +2298,6 @@ code {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 400px;
   object-fit: contain;
   margin: 0 auto;
 }
@@ -2410,6 +2409,15 @@ code {
   line-height: 1.55;
   color: var(--ink-primary);
   text-align: center;
+}
+
+.math-eq-notation {
+  margin: 8px 0 0;
+  padding: 6px 12px;
+  border-inline-start: 3px solid var(--accent-blue-ink);
+  color: var(--ink-primary);
+  font-size: 0.9rem;
+  line-height: 1.55;
 }
 
 .math-eq-explanation {

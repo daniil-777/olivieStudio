@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 526" width="960" height="526" role="img" lang="ru">
+  <title>Карточка 43. Статический вариант адаптивного селектора методов v2</title>
+  <desc>Модели проходят отбор при разных бюджетах, отсев MCS по стационарному бутстрэпу и объединение похожих моделей с парными эмпирическими байесовскими весами. После 2023-01-30 все параметры зафиксированы.</desc>
+  <defs>
+    <style>
+      text { font-family: 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#475569" /></marker><marker id="arr-blue" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1A73E8" /></marker><marker id="arr-purple" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#9334E6" /></marker><marker id="arr-green" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1E8E3E" /></marker><marker id="arr-amber" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#E37400" /></marker><marker id="arr-red" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#C5221F" /></marker><marker id="arr-navy" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#174EA6" /></marker>
+  </defs>
+  <rect x="2" y="2" width="956" height="356" rx="16" fill="#F8FAFD" stroke="#DCE3EE" stroke-width="1.5" />
+  <line x1="18" y1="44" x2="942" y2="44" stroke="#E2E8F0" stroke-width="1.2" />
+  <text x="20" y="27.5" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Карточка 43 · Статический селектор v2: MCS, парные байесовские веса и постоянная калибровка</text>
+  <rect x="686.0" y="11" width="256.0" height="24" rx="12" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2" />
+  <text x="814.0" y="26.5" font-size="10.0" font-weight="700" fill="#174EA6" text-anchor="middle" textLength="252.00" lengthAdjust="spacingAndGlyphs">Статический вариант · 1 февраля: +1.91 BTC (4 из 4 &gt; 0)</text>
+  <rect x="18.0" y="56.0" width="548.0" height="256.0" rx="12" fill="#E8F0FE" fill-opacity="0.42" stroke="#1A73E8" stroke-width="1.2" stroke-dasharray="5,4" />
+  <text x="30.0" y="72.0" font-size="10.5" font-weight="700" fill="#174EA6" text-anchor="start">Этап A: только день обучения (2023-01-30, блоки с разрывом 450 с)</text>
+  <rect x="32.0" y="92.0" width="156.0" height="118.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6" />
+  <circle cx="45.0" cy="105.0" r="9.5" fill="#1A73E8" />
+  <text x="45.0" y="108.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="110.0" y="128.8" font-size="11.0" font-weight="700" fill="#174EA6" text-anchor="middle">Ступень 0 → ступень 1</text>
+  <text x="110.0" y="141.8" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">Последовательный отсев</text>
+  <text x="110.0" y="154.8" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">≥1 от каждого направления</text>
+  <text x="110.0" y="167.8" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle" textLength="152.00" lengthAdjust="spacingAndGlyphs">6 отложенных блоков и ограничение</text>
+  <text x="110.0" y="180.8" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">[q_0.001, q_0.999]</text>
+  <path d="M 188 151 L 216 151" fill="none" stroke="#1E8E3E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)" />
+  <rect x="218.0" y="92.0" width="158.0" height="118.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.6" />
+  <circle cx="231.0" cy="105.0" r="9.5" fill="#1E8E3E" />
+  <text x="231.0" y="108.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="297.0" y="128.8" font-size="11.0" font-weight="700" fill="#0D652D" text-anchor="middle">MCS по сценарию</text>
+  <text x="297.0" y="141.8" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">Бутстрэп T_max</text>
+  <text x="297.0" y="154.8" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">Отсев при alpha = 0.20</text>
+  <text x="297.0" y="167.8" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">Задержка 5 или 50 мс</text>
+  <text x="297.0" y="180.8" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">Порог 1.15 или 3.65</text>
+  <path d="M 376 151 L 404 151" fill="none" stroke="#9334E6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)" />
+  <rect x="406.0" y="92.0" width="146.0" height="118.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6" />
+  <circle cx="419.0" cy="105.0" r="9.5" fill="#9334E6" />
+  <text x="419.0" y="108.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="479.0" y="128.8" font-size="10.8" font-weight="700" fill="#681DA8" text-anchor="middle">Парные веса EB</text>
+  <text x="479.0" y="141.8" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">Копии при rho &gt;= 0.95</text>
+  <text x="479.0" y="154.8" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle" textLength="142.00" lengthAdjust="spacingAndGlyphs">Центровка по блоку, Джеймс–Стейн</text>
+  <text x="479.0" y="167.8" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle" textLength="142.00" lengthAdjust="spacingAndGlyphs">6-частная линейная калибровка</text>
+  <text x="479.0" y="180.8" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">Сохранены w_EB, s_0</text>
+  <rect x="52.0" y="236.0" width="480.0" height="20.0" rx="10" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.1" />
+  <text x="292.0" y="249.6" font-size="9.8" font-weight="600" fill="#681DA8" text-anchor="middle" textLength="476.00" lengthAdjust="spacingAndGlyphs">Парная центровка s_tilde_{m,b} = s_{m,b} - sum_k pi_k s_{k,b} устраняет общий десятикратный скачок волатильности</text>
+  <rect x="52.0" y="270.0" width="480.0" height="20.0" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.1" />
+  <text x="292.0" y="283.6" font-size="9.8" font-weight="600" fill="#1E293B" text-anchor="middle">Safetensors без pickle и selection_report.json (PBO и скорректированный Шарп)</text>
+  <line x1="586.0" y1="58.0" x2="586.0" y2="312.0" stroke="#E37400" stroke-width="1.5" stroke-dasharray="4,4" />
+  <rect x="539.0" y="141.0" width="94.0" height="20.0" rx="10" fill="#FEF7E0" stroke="#E37400" stroke-width="1.1" />
+  <text x="586.0" y="154.6" font-size="9.8" font-weight="600" fill="#B06000" text-anchor="middle">ФИКСАЦИЯ</text>
+  <path d="M 552 182 L 620 182" fill="none" stroke="#E37400" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-amber)" />
+  <rect x="608.0" y="56.0" width="334.0" height="256.0" rx="12" fill="#E6F4EA" fill-opacity="0.42" stroke="#1E8E3E" stroke-width="1.2" stroke-dasharray="5,4" />
+  <text x="620.0" y="72.0" font-size="10.5" font-weight="700" fill="#0D652D" text-anchor="start">Этап B: повтор торгов с неизменными параметрами</text>
+  <rect x="622.0" y="92.0" width="148.0" height="118.0" rx="12.0" fill="#F1F5F9" stroke="#64748B" stroke-width="1.6" />
+  <circle cx="635.0" cy="105.0" r="9.5" fill="#64748B" />
+  <text x="635.0" y="108.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="696.0" y="128.8" font-size="11.0" font-weight="700" fill="#1E293B" text-anchor="middle">Без онлайн-состояния</text>
+  <text x="696.0" y="141.8" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">recal_mode = 'none'</text>
+  <text x="696.0" y="154.8" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">Без BOA и MOC</text>
+  <text x="696.0" y="167.8" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">Не зависит от порядка</text>
+  <text x="696.0" y="180.8" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">2.10 мс на событие</text>
+  <path d="M 770 151 L 794 151" fill="none" stroke="#174EA6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-navy)" />
+  <rect x="796.0" y="92.0" width="132.0" height="118.0" rx="12.0" fill="#174EA6" stroke="#0D3B82" stroke-width="1.6" />
+  <circle cx="809.0" cy="105.0" r="9.5" fill="#FFFFFF" />
+  <text x="809.0" y="108.5" font-size="10.5" font-weight="700" fill="#0D3B82" text-anchor="middle">5</text>
+  <text x="862.0" y="128.8" font-size="11.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">4 сценария</text>
+  <text x="862.0" y="141.8" font-size="9.8" font-weight="500" fill="#FFFFFF" text-anchor="middle">1 февраля: +1.91</text>
+  <text x="862.0" y="154.8" font-size="9.6" font-weight="500" fill="#FFFFFF" text-anchor="middle">(все 4 &gt; 0)</text>
+  <text x="862.0" y="167.8" font-size="9.8" font-weight="500" fill="#FFFFFF" text-anchor="middle">За 2 дня: +8.54</text>
+  <text x="862.0" y="180.8" font-size="9.8" font-weight="500" fill="#FFFFFF" text-anchor="middle">L26: +16.96</text>
+  <rect x="622.0" y="228.0" width="306.0" height="70.0" rx="12.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.6" />
+  <text x="775.0" y="252.3" font-size="10.4" font-weight="700" fill="#B06000" text-anchor="middle">Сравнение со схемой v2 онлайн</text>
+  <text x="775.0" y="266.8" font-size="9.3" font-weight="500" fill="#334155" text-anchor="middle">Разница +4.38 BTC на L26 (+16.96 → +21.34)</text>
+  <text x="775.0" y="281.3" font-size="9.3" font-weight="500" fill="#334155" text-anchor="middle">связана с причинной онлайн-адаптацией MOC</text>
+  <rect x="22.0" y="334" width="12" height="12" rx="3" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2" />
+  <text x="40.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Многоэтапный поиск с разрывами</text>
+  <rect x="252.0" y="334" width="12" height="12" rx="3" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.2" />
+  <text x="270.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Доверительное множество MCS</text>
+  <rect x="482.0" y="334" width="12" height="12" rx="3" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.2" />
+  <text x="500.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Парное сжатие Джеймса–Стейна</text>
+  <rect x="712.0" y="334" width="12" height="12" rx="3" fill="#FEF7E0" stroke="#E37400" stroke-width="1.2" />
+  <text x="730.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Фиксация выделяет эффект адаптации</text>
+<g id="notation-key" role="group" aria-labelledby="notation-heading" font-family="Arial, Helvetica, sans-serif" font-size="13">
+<rect x="0" y="360" width="960" height="166" fill="#F8FAFD"/>
+<path d="M16 360H944" stroke="#CBD8EB"/>
+<text id="notation-heading" x="24" y="382" fill="#263750" font-weight="700">Обозначения</text>
+<text x="24" y="405" fill="#174EA6" font-weight="600">q, T_max, α, ρ</text>
+<text fill="#263750"><tspan x="244" y="405">Квантили прогноза, максимальная бутстреп-статистика, уровень значимости и корреляция для </tspan><tspan x="244" y="422">группировки близких моделей.</tspan></text>
+<text x="24" y="443" fill="#174EA6" font-weight="600">sₘ,ᵦ, πₖ, s̃</text>
+<text fill="#263750"><tspan x="244" y="443">Оценка модели m в блоке b, вес модели k и оценка после вычитания общего среднего по блоку.</tspan></text>
+<text x="24" y="464" fill="#174EA6" font-weight="600">w_EB, s₀, JS</text>
+<text fill="#263750"><tspan x="244" y="464">Эмпирические байесовские веса, фиксированный наклон калибровки и усадка Джеймса — Стейна.</tspan></text>
+<text x="24" y="485" fill="#174EA6" font-weight="600">OOB, MCS, PBO, DSR</text>
+<text fill="#263750"><tspan x="244" y="485">Наблюдения вне обучающей подвыборки, доверительное множество моделей, вероятность </tspan><tspan x="244" y="502">переобучения и скорректированный коэффициент Шарпа.</tspan></text>
+</g>
+</svg>

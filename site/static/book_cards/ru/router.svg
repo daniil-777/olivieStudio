@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 522" width="960" height="522" role="img" aria-labelledby="title-router desc-router" lang="ru">
+  <title id="title-router">Карточка 23. Причинное смешивание по зрелым исходам: Хубер за 5 минут и RefillGuard</title>
+  <desc id="desc-router">Вес двух экспертов w_t обновляется каждые 10 с после созревания 30-секундной доходности средней цены. Роутер сравнивает потери Хубера с delta=2.0 и полураспадом 5 мин. RefillGuard учитывает истощение очереди.</desc>
+  <defs>
+    <style type="text/css">
+      .f-sans { font-family: "Google Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      .f-mono { font-family: "Roboto Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#5F6368" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1A73E8" />
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#9334E6" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1E8E3E" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#E37400" />
+    </marker>
+  </defs>
+  <rect x="4" y="4" width="952" height="352" rx="14" fill="#F8FAFD" stroke="#D2E3FC" stroke-width="1.5" />
+  <rect x="14" y="12" width="932" height="32" rx="8" fill="#FFFFFF" stroke="#E0E6ED" stroke-width="1" />
+  <rect x="22" y="17" width="136" height="22" rx="6" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1" />
+  <text x="90" y="32" text-anchor="middle" font-size="10.5" font-weight="700" fill="#174EA6" class="f-sans" textLength="132.00" lengthAdjust="spacingAndGlyphs">КАРТОЧКА 23 · СЕМЕЙСТВО 4</text>
+  <text x="170" y="32" text-anchor="start" font-size="13" font-weight="700" fill="#202124" class="f-sans">Смешивание по Хуберу за 5 минут с защитой RefillGuard</text>
+  <rect x="736" y="17" width="202" height="22" rx="6" fill="#F1F3F4" stroke="#DADCE0" stroke-width="1" />
+  <text x="837" y="31.5" text-anchor="middle" font-size="10" font-weight="600" fill="#3C4043" class="f-mono">w_0 = 0.75 · tau_1/2 = 300 с</text>
+  <rect x="22.0" y="62.0" width="206.0" height="78.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6" />
+  <circle cx="35.5" cy="75.5" r="8.0" fill="#9334E6" />
+  <text x="35.5" y="78.8" text-anchor="middle" font-size="9.2" font-weight="700" fill="#FFFFFF" class="f-sans">1</text>
+  <text x="125.0" y="98.3" text-anchor="middle" font-size="11.0" font-weight="700" fill="#681DA8" class="f-sans">Новости без банковской темы</text>
+  <text x="125.0" y="113.5" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">drop_banks_credit (9 тем)</text>
+  <text x="125.0" y="128.7" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">Сигнал касания за 30 с: s_bank</text>
+  <rect x="22.0" y="156.0" width="206.0" height="78.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6" />
+  <circle cx="35.5" cy="169.5" r="8.0" fill="#1A73E8" />
+  <text x="35.5" y="172.8" text-anchor="middle" font-size="9.2" font-weight="700" fill="#FFFFFF" class="f-sans">2</text>
+  <text x="125.0" y="192.3" text-anchor="middle" font-size="11.0" font-weight="700" fill="#174EA6" class="f-sans">Эксперт только по стакану</text>
+  <text x="125.0" y="207.5" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">market_only (без новостных тем)</text>
+  <text x="125.0" y="222.7" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">Сигнал касания за 30 с: s_mkt</text>
+  <rect x="22.0" y="248.0" width="286.0" height="66.0" rx="12.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.6" />
+  <circle cx="35.5" cy="261.5" r="8.0" fill="#E37400" />
+  <text x="35.5" y="264.8" text-anchor="middle" font-size="9.2" font-weight="700" fill="#FFFFFF" class="f-sans">3</text>
+  <text x="165.0" y="286.4" text-anchor="middle" font-size="10.0" font-weight="700" fill="#B06000" class="f-sans">Шаг 10 с UTC и зрелая доходность за 30 с</text>
+  <text x="165.0" y="300.6" text-anchor="middle" font-size="8.8" font-weight="500" fill="#3C4043" class="f-mono">При t &gt;= g_j + 30s: r_j = 10^4 ln(m(g_j+30s)/m(g_j))</text>
+  <rect x="336.0" y="248.0" width="250.0" height="66.0" rx="12.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.6" />
+  <circle cx="349.5" cy="261.5" r="8.0" fill="#E37400" />
+  <text x="349.5" y="264.8" text-anchor="middle" font-size="9.2" font-weight="700" fill="#FFFFFF" class="f-sans">4</text>
+  <text x="461.0" y="279.5" text-anchor="middle" font-size="9.8" font-weight="700" fill="#B06000" class="f-sans">Разность потерь Хубера за 5 мин</text>
+  <text x="461.0" y="293.5" text-anchor="middle" font-size="8.6" font-weight="500" fill="#3C4043" class="f-mono">Delta_j = clip(H_2(r-s_mkt) - H_2(r-s_bank), +-2)</text>
+  <text x="461.0" y="307.5" text-anchor="middle" font-size="8.8" font-weight="500" fill="#3C4043" class="f-mono">EWMA за 300 с: E_t -&gt; w_t = clip(sig(ln3 + 4E_t))</text>
+  <circle cx="424.0" cy="101.0" r="13.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.7" />
+  <text x="424.0" y="105.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B06000" class="f-sans">⊗</text>
+  <text x="424.0" y="83.0" text-anchor="middle" font-size="9.2" font-weight="600" fill="#B06000" class="f-sans">w_t в [0.10, 0.95]</text>
+  <circle cx="424.0" cy="195.0" r="13.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.7" />
+  <text x="424.0" y="199.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B06000" class="f-sans">⊗</text>
+  <text x="424.0" y="219.0" text-anchor="middle" font-size="9.2" font-weight="600" fill="#B06000" class="f-sans">1 - w_t (начальный вес 0.75)</text>
+  <circle cx="526.0" cy="148.0" r="13.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.7" />
+  <text x="526.0" y="152.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#681DA8" class="f-sans">⊕</text>
+  <text x="526.0" y="130.0" text-anchor="middle" font-size="9.2" font-weight="600" fill="#681DA8" class="f-sans">Смесь прогнозов</text>
+  <rect x="614.0" y="90.0" width="152.0" height="126.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.6" />
+  <circle cx="627.5" cy="103.5" r="8.0" fill="#1E8E3E" />
+  <text x="627.5" y="106.8" text-anchor="middle" font-size="9.2" font-weight="700" fill="#FFFFFF" class="f-sans">5</text>
+  <text x="690.0" y="142.7" text-anchor="middle" font-size="11.0" font-weight="700" fill="#0D652D" class="f-sans">RefillGuard</text>
+  <text x="690.0" y="157.9" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">Учитывает свои сделки</text>
+  <text x="690.0" y="173.1" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">на прежних уровнях</text>
+  <text x="690.0" y="188.3" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">Выход всегда доступен</text>
+  <rect x="792.0" y="98.0" width="148.0" height="112.0" rx="12.0" fill="#174EA6" stroke="#0D3B82" stroke-width="1.6" />
+  <text x="866.0" y="127.1" text-anchor="middle" font-size="11.0" font-weight="700" fill="#FFFFFF" class="f-sans">Две очереди</text>
+  <text x="866.0" y="142.3" text-anchor="middle" font-size="9.8" font-weight="500" fill="#E8F0FE" class="f-sans">Адаптация за 5 мин</text>
+  <text x="866.0" y="157.5" text-anchor="middle" font-size="9.8" font-weight="500" fill="#E8F0FE" class="f-sans">Очереди A и B</text>
+  <text x="866.0" y="172.7" text-anchor="middle" font-size="9.8" font-weight="500" fill="#E8F0FE" class="f-sans">Нарушений времени: 0</text>
+  <text x="866.0" y="187.9" text-anchor="middle" font-size="9.8" font-weight="500" fill="#E8F0FE" class="f-sans">Без позиции к 23:50</text>
+  <path d="M 228 101 L 409 101" fill="none" stroke="#9334E6" stroke-width="1.7" marker-end="url(#arr-purple)" />
+  <path d="M 228 195 L 409 195" fill="none" stroke="#1A73E8" stroke-width="1.7" marker-end="url(#arr-blue)" />
+  <path d="M 308 281 L 334 281" fill="none" stroke="#E37400" stroke-width="1.7" marker-end="url(#arr-amber)" />
+  <path d="M 461 248 L 461 148 L 424 148 L 424 116" fill="none" stroke="#E37400" stroke-width="1.7" marker-end="url(#arr-amber)" />
+  <path d="M 461 148 L 424 148 L 424 180" fill="none" stroke="#E37400" stroke-width="1.7" marker-end="url(#arr-amber)" />
+  <path d="M 438 101 L 514 140" fill="none" stroke="#9334E6" stroke-width="1.7" marker-end="url(#arr-purple)" />
+  <path d="M 438 195 L 514 156" fill="none" stroke="#1A73E8" stroke-width="1.7" marker-end="url(#arr-blue)" />
+  <path d="M 540 148 L 612 148" fill="none" stroke="#9334E6" stroke-width="1.7" marker-end="url(#arr-purple)" />
+  <path d="M 766 148 L 790 148" fill="none" stroke="#1E8E3E" stroke-width="1.7" marker-end="url(#arr-green)" />
+  <path d="M 125 234 L 125 246" fill="none" stroke="#E37400" stroke-width="1.7" marker-end="url(#arr-amber)" stroke-dasharray="5,3" />
+  <line x1="20" y1="328" x2="940" y2="328" stroke="#E0E6ED" stroke-width="1" />
+  <rect x="24" y="335" width="10" height="10" rx="2" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2" />
+  <text x="40" y="344" text-anchor="start" font-size="9.5" fill="#3C4043" class="f-sans">Входы и очереди</text>
+  <rect x="155" y="335" width="10" height="10" rx="2" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.2" />
+  <text x="171" y="344" text-anchor="start" font-size="9.5" fill="#3C4043" class="f-sans">Нейросети / внимание / деревья / RL</text>
+  <rect x="355" y="335" width="10" height="10" rx="2" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.2" />
+  <text x="371" y="344" text-anchor="start" font-size="9.5" fill="#3C4043" class="f-sans">ДП Беллмана / HJB / фильтр Калмана</text>
+  <rect x="545" y="335" width="10" height="10" rx="2" fill="#FEF7E0" stroke="#E37400" stroke-width="1.2" />
+  <text x="561" y="344" text-anchor="start" font-size="9.5" fill="#3C4043" class="f-sans">Маршрутизация / допуск / защита</text>
+  <rect x="710" y="335" width="10" height="10" rx="2" fill="#174EA6" stroke="#0D3B82" stroke-width="1.2" />
+  <text x="726" y="344" text-anchor="start" font-size="9.5" fill="#3C4043" class="f-sans">Управляющее действие</text>
+<g id="notation-key" role="group" aria-labelledby="notation-heading" font-family="Arial, Helvetica, sans-serif" font-size="13">
+<rect x="0" y="360" width="960" height="162" fill="#F8FAFD"/>
+<path d="M16 360H944" stroke="#CBD8EB"/>
+<text id="notation-heading" x="24" y="382" fill="#263750" font-weight="700">Обозначения</text>
+<text x="24" y="405" fill="#174EA6" font-weight="600">gⱼ, m, rⱼ, t</text>
+<text fill="#263750"><tspan x="244" y="405">Время узла сетки j, средняя цена, фактическая 30-секундная логарифмическая доходность в б. </tspan><tspan x="244" y="422">п. и текущее время решения.</tspan></text>
+<text x="24" y="443" fill="#174EA6" font-weight="600">s_bank, s_mkt, H₂, Δⱼ</text>
+<text fill="#263750"><tspan x="244" y="443">Прогнозы двух моделей, потери Хьюбера с порогом 2 б. п. и ограниченная разность потерь, </tspan><tspan x="244" y="460">показывающая пользу новостей.</tspan></text>
+<text x="24" y="481" fill="#174EA6" font-weight="600">Eₜ, wₜ, τ½</text>
+<text fill="#263750"><tspan x="244" y="481">Экспоненциально усреднённый выигрыш, вес новостной модели и период полураспада в 300 </tspan><tspan x="244" y="498">секунд. Второй вес равен 1 − wₜ.</tspan></text>
+</g>
+</svg>

@@ -82,5 +82,7 @@ function followLink() {
   if (item) { query.value = ""; filter(); item.scrollIntoView(); }
 }
 query.addEventListener("input", filter);
+document.addEventListener("olivie:localechange", filter);
+document.addEventListener("olivie:localeready", filter);
 window.addEventListener("hashchange", followLink);
 filter(); followLink();

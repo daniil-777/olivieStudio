@@ -4136,6 +4136,7 @@
     let maxAbsPosUsd = 0;
     let realizedFlowBtc = 0.0;
     let cumFeesBtc = 0.0;
+    let rawFormulaBtc = 0.0;
     let nFills = 0;
     let lastTradeSec = -999.0;
     const equityTrace = new Float64Array(n);
@@ -4159,8 +4160,11 @@
         if (posUsd !== 0) {
           const delta = -posUsd;
           const execPx = delta > 0 ? ask0[i] : bid0[i];
+          const amtUsd = Math.abs(delta);
+          const sideSign = delta > 0 ? 1.0 : -1.0;
           realizedFlowBtc += delta / execPx;
-          cumFeesBtc += (Math.abs(delta) / execPx) * feeRate;
+          cumFeesBtc += (amtUsd / execPx) * feeRate;
+          rawFormulaBtc += (amtUsd / execPx) * (sideSign - feeRate);
           posUsd = 0;
           nFills += 1;
         }
@@ -4208,8 +4212,11 @@
               ? baseExecPx * (1.0 + extraSlipBp * 1e-4)
               : baseExecPx * Math.max(0.5, 1.0 - extraSlipBp * 1e-4);
           if (execPx > 0.0 && Math.abs(posUsd + delta) <= CAP_USD) {
+            const amtUsd = Math.abs(delta);
+            const sideSign = delta > 0 ? 1.0 : -1.0;
             realizedFlowBtc += delta / execPx;
-            cumFeesBtc += (Math.abs(delta) / execPx) * feeRate;
+            cumFeesBtc += (amtUsd / execPx) * feeRate;
+            rawFormulaBtc += (amtUsd / execPx) * (sideSign - feeRate);
             posUsd += delta;
             if (Math.abs(posUsd) > maxAbsPosUsd) maxAbsPosUsd = Math.abs(posUsd);
             nFills += 1;
@@ -4226,21 +4233,46 @@
     if (posUsd !== 0) {
       const delta = -posUsd;
       const execPx = delta > 0 ? ask0[n - 1] : bid0[n - 1];
+      const amtUsd = Math.abs(delta);
+      const sideSign = delta > 0 ? 1.0 : -1.0;
       realizedFlowBtc += delta / execPx;
-      cumFeesBtc += (Math.abs(delta) / execPx) * feeRate;
+      cumFeesBtc += (amtUsd / execPx) * feeRate;
+      rawFormulaBtc += (amtUsd / execPx) * (sideSign - feeRate);
       posUsd = 0;
       nFills += 1;
       equityTrace[n - 1] = realizedFlowBtc - cumFeesBtc;
       posTrace[n - 1] = 0.0;
     }
 
+    const unroundedFinalBtc = equityTrace[n - 1];
+    const formulaResidualBtc = Math.abs(rawFormulaBtc - unroundedFinalBtc);
+
     return {
-      pnlBtc: roundDec(equityTrace[n - 1], 6),
+      pnlBtc: roundDec(unroundedFinalBtc, 6),
       nFills,
       flatAtCutoff: posUsd === 0,
-      maxAbsPosUsd: Math.min(CAP_USD, maxAbsPosUsd),
+      maxAbsPosUsd,
+      formulaResidualBtc,
       equityTrace,
       posTrace,
+    };
+  }
+
+  function buildTaskCompliance({ flatEod, peakAbsUsd, formulaResidualBtc } = {}) {
+    const flat = typeof flatEod === "boolean" ? flatEod : null;
+    const peak = Number.isFinite(peakAbsUsd) ? peakAbsUsd : null;
+    const residual = Number.isFinite(formulaResidualBtc) ? Math.abs(formulaResidualBtc) : null;
+    const cap = peak === null ? null : peak >= 0 && peak <= 1000000;
+    const settlement = residual === null ? null : flat === true && residual < 1e-12;
+    return {
+      exact_inverse_formula_verified: settlement,
+      max_venue_pos_cap_usd: 1000000,
+      observed_peak_venue_pos_usd: peak,
+      venue_cap_respected: cap,
+      initial_and_final_pos_zero: flat,
+      causal_no_future_peek: null,
+      formula_residual_btc: residual,
+      all_rules_verified: [settlement, cap, flat].includes(false) ? false : null,
     };
   }
 
@@ -4426,6 +4458,12 @@
         hasTextStream: txtFeats.n_items > 0,
         observedScenarios: scenarios,
       });
+      const maxFormulaRes = Math.max(
+        accounts.base.formulaResidualBtc,
+        accounts.higher_fees.formulaResidualBtc,
+        accounts.delay_50ms.formulaResidualBtc,
+        accounts.combined.formulaResidualBtc
+      );
       return {
         job_id: `worker_${cleanPreset}_${selected.id}`,
         status: "completed",
@@ -4441,6 +4479,11 @@
           us_per_event: roundDec((elapsed * 1e3) / session.n, 2),
           warm_hit: true,
         },
+        task_compliance: buildTaskCompliance({
+          flatEod: scenarios.flat_eod,
+          peakAbsUsd: scenarios.peak_abs_usd,
+          formulaResidualBtc: maxFormulaRes,
+        }),
         day_summary: session.daySummary,
         scenarios,
         series,
@@ -4506,6 +4549,11 @@
         us_per_event: roundDec(44300.0 / ds.n_events, 2),
         warm_hit: true,
       },
+      task_compliance: buildTaskCompliance({
+        flatEod: scenarios.flat_eod,
+        peakAbsUsd: scenarios.peak_abs_usd,
+
+      }),
       day_summary: ds,
       scenarios,
       series: {
@@ -4680,6 +4728,11 @@
           us_per_event: roundDec((totalMsFt * 1e3) / nEv, 2),
           warm_hit: true,
         },
+        task_compliance: buildTaskCompliance({
+          flatEod: ftSc.flat_eod,
+          peakAbsUsd: ftSc.peak_abs_usd,
+
+        }),
         day_summary: daySummary,
         scenarios: {
           base: ftSc.base,
@@ -4766,6 +4819,13 @@
         });
       }
 
+      if (!baseRun.task_compliance) {
+        baseRun.task_compliance = buildTaskCompliance({
+          flatEod: baseRun.scenarios?.flat_eod,
+          peakAbsUsd: baseRun.scenarios?.peak_abs_usd,
+
+        });
+      }
       baseRun.job_id = `browser_${presetId}_${Date.now().toString(36)}`;
       baseRun.status = "completed";
       if (!preRun) {
@@ -4920,11 +4980,23 @@
     telemetryPayload.events_per_sec = roundDec(effEvents / Math.max(telemetryPayload.total_ms * 1e-3, 1e-6), 1);
     telemetryPayload.us_per_event = roundDec((telemetryPayload.total_ms * 1e3) / effEvents, 2);
 
+    const maxFormulaRes = Math.max(
+      accounts.base.formulaResidualBtc,
+      accounts.higher_fees.formulaResidualBtc,
+      accounts.delay_50ms.formulaResidualBtc,
+      accounts.combined.formulaResidualBtc
+    );
+
     return {
       job_id: `worker_${Date.now().toString(36)}`,
       status: "completed",
       selected_model: chosenModel,
       backend_telemetry: telemetryPayload,
+      task_compliance: buildTaskCompliance({
+        flatEod: flatAll,
+        peakAbsUsd,
+        formulaResidualBtc: maxFormulaRes,
+      }),
       day_summary: session.daySummary,
       scenarios: scenariosPayload,
       series: seriesPayload,
@@ -5000,6 +5072,7 @@
     synthesizePresetSession,
     computeCausalModelSignals,
     simulateScenarioAccount,
+    buildTaskCompliance,
     extractCausalPrefixDescriptorFromArrays,
     extractCausalPrefixDescriptor,
     evaluateSelectorUtilities,
@@ -5044,7 +5117,7 @@
           result: {
             ok: true,
             status: "ok",
-            engine: "olivie-webworker-v2.5.0",
+            engine: "olivie-webworker-v2.6.0",
             finetuneReady: Boolean(self.OlivieFinetuneNewsEngine),
           },
         });

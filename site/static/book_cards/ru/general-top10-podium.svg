@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" lang="ru">
+  <title>Десять методов и выбор по сценарию</title>
+  <desc>Методы tradingOlivie сгруппированы по допустимому объёму обучения: один день или несколько сессий до отсечения. Отдельно показан выбор под конкретные условия.</desc>
+  <defs>
+    <style>
+      text { font-family: 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#475569" /></marker><marker id="arr-blue" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1A73E8" /></marker><marker id="arr-purple" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#9334E6" /></marker><marker id="arr-green" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1E8E3E" /></marker><marker id="arr-amber" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#E37400" /></marker><marker id="arr-red" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#C5221F" /></marker><marker id="arr-navy" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#174EA6" /></marker>
+  </defs>
+  <rect x="2" y="2" width="956" height="356" rx="16" fill="#F8FAFD" stroke="#DCE3EE" stroke-width="1.5" />
+  <line x1="18" y1="44" x2="942" y2="44" stroke="#E2E8F0" stroke-width="1.2" />
+  <text x="20" y="27.5" font-size="12.6" font-weight="700" fill="#0F172A" text-anchor="start">Глава G4 · Десять методов по условиям обучения и выбор по сценарию</text>
+  <rect x="796.1" y="11" width="145.9" height="24" rx="12" fill="#FEF7E0" stroke="#E37400" stroke-width="1.2" />
+  <text x="869.1" y="26.5" font-size="10.0" font-weight="700" fill="#B06000" text-anchor="middle">Десять методов · Гл. G4</text>
+  <rect x="18.0" y="54.0" width="354.0" height="266.0" rx="12" fill="#FEF7E0" fill-opacity="0.42" stroke="#E37400" stroke-width="1.2" stroke-dasharray="5,4" />
+  <text x="30.0" y="70.5" font-size="10.4" font-weight="700" fill="#B06000" text-anchor="start">① Однодневное обучение (только 2023-01-30, в зачёте)</text>
+  <rect x="28.0" y="78.0" width="334.0" height="44.0" rx="12.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.6" />
+  <text x="195.0" y="96.5" font-size="10.4" font-weight="700" fill="#B06000" text-anchor="middle">№1 Autodrive XL (#xl · карточка 35) · +21.67 BTC L26</text>
+  <text x="195.0" y="111.0" font-size="9.1" font-weight="500" fill="#334155" text-anchor="middle">3 с: +20.24 | HF2: +5.89 | Equal10 + MOC + FTL из 5 копий</text>
+  <rect x="28.0" y="128.0" width="334.0" height="44.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.6" />
+  <text x="195.0" y="146.6" font-size="10.3" font-weight="700" fill="#0D652D" text-anchor="middle">№2 Онлайн-селектор v2 (#selector-online · №42) · +21.34</text>
+  <text x="195.0" y="161.1" font-size="9.1" font-weight="500" fill="#334155" text-anchor="middle">t = 2.83 | Выше базы в 4/4 сценариях | MCS + EB + BOA + хвостовая MOC</text>
+  <rect x="28.0" y="178.0" width="163.0" height="64.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6" />
+  <text x="109.5" y="199.3" font-size="10.3" font-weight="700" fill="#174EA6" text-anchor="middle">№4 Уровень L (#l · №36)</text>
+  <text x="109.5" y="213.8" font-size="9.1" font-weight="500" fill="#334155" text-anchor="middle">+20.41 BTC · 2.07 мс</text>
+  <text x="109.5" y="228.3" font-size="8.9" font-weight="500" fill="#334155" text-anchor="middle">Быстрая онлайн-калибровка MOC</text>
+  <rect x="199.0" y="178.0" width="163.0" height="64.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6" />
+  <text x="280.5" y="199.3" font-size="10.3" font-weight="700" fill="#681DA8" text-anchor="middle">#5 N6 DV (#n6-dv · #13)</text>
+  <text x="280.5" y="213.8" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle" textLength="159.00" lengthAdjust="spacingAndGlyphs">+21.21 Manifest · новости за 1 день</text>
+  <text x="280.5" y="228.3" font-size="8.9" font-weight="500" fill="#334155" text-anchor="middle">Нулевая FiLM и 2 площадки</text>
+  <rect x="28.0" y="248.0" width="163.0" height="62.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6" />
+  <text x="109.5" y="268.3" font-size="10.2" font-weight="700" fill="#174EA6" text-anchor="middle" textLength="159.00" lengthAdjust="spacingAndGlyphs">№7 Базовая модель и дерево (#ref-tree)</text>
+  <text x="109.5" y="282.8" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">+18.65 на L26 · +3.42 на Cap25</text>
+  <text x="109.5" y="297.3" font-size="8.9" font-weight="500" fill="#334155" text-anchor="middle">3:1 · гладкие модели и лес ℤ₂</text>
+  <rect x="199.0" y="248.0" width="163.0" height="62.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.6" />
+  <text x="280.5" y="268.3" font-size="10.2" font-weight="700" fill="#0D652D" text-anchor="middle">№10 Уровень M (#m · №37)</text>
+  <text x="280.5" y="282.8" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle" textLength="159.00" lengthAdjust="spacingAndGlyphs">+17.99 · 2-е место на Cap25 (+3.91)</text>
+  <text x="280.5" y="297.3" font-size="8.9" font-weight="500" fill="#334155" text-anchor="middle">0.67 мс · без нейросетей</text>
+  <rect x="384.0" y="54.0" width="294.0" height="266.0" rx="12" fill="#F3E8FD" fill-opacity="0.42" stroke="#9334E6" stroke-width="1.2" stroke-dasharray="5,4" />
+  <text x="396.0" y="70.5" font-size="10.4" font-weight="700" fill="#681DA8" text-anchor="start" textLength="278.00" lengthAdjust="spacingAndGlyphs">② Многодневное обучение (по 2023-01-30 включительно)</text>
+  <rect x="396.0" y="78.0" width="270.0" height="54.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6" />
+  <text x="531.0" y="94.3" font-size="10.3" font-weight="700" fill="#681DA8" text-anchor="middle">№3 MM96 и однородные ДУ (#mm96-de-dv · №18)</text>
+  <text x="531.0" y="108.8" font-size="9.1" font-weight="500" fill="#334155" text-anchor="middle">Фикс. шаг: +27.30 | По манифесту: +30.12 BTC</text>
+  <text x="531.0" y="123.3" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">10 тем новостей и поэтапный выход на 2 площадках</text>
+  <rect x="396.0" y="138.0" width="270.0" height="54.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6" />
+  <text x="531.0" y="154.3" font-size="10.3" font-weight="700" fill="#174EA6" text-anchor="middle">№6 Многодневный ResAttn (#resattn-multi-dv)</text>
+  <text x="531.0" y="168.8" font-size="9.1" font-weight="500" fill="#334155" text-anchor="middle">№1 по высокой комиссии в Fixed (HF2 +5.22 BTC)</text>
+  <text x="531.0" y="183.3" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">+24.66 Fixed Sum4 · симметричное внимание</text>
+  <rect x="396.0" y="198.0" width="270.0" height="54.0" rx="12.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.6" />
+  <text x="531.0" y="214.3" font-size="10.3" font-weight="700" fill="#B06000" text-anchor="middle">#8 MoodTrajectoryHJB (#mood-hjb · #25)</text>
+  <text x="531.0" y="228.8" font-size="9.1" font-weight="500" fill="#334155" text-anchor="middle">+30.59 (v1+T-2) · +46.11 по 4 сценариям D12</text>
+  <text x="531.0" y="243.3" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">Смена границ по режиму на 30/60/180 с</text>
+  <rect x="396.0" y="258.0" width="270.0" height="52.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.6" />
+  <text x="531.0" y="273.3" font-size="10.3" font-weight="700" fill="#0D652D" text-anchor="middle">№9 SCPI-QR-V2 RL (#scpi · карточка 28)</text>
+  <text x="531.0" y="287.8" font-size="9.1" font-weight="500" fill="#334155" text-anchor="middle">№1 D12 Base (+23.44) · совм. стресс +2.73</text>
+  <text x="531.0" y="302.3" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">Пробный вход и повторное решение через 1.05 с</text>
+  <rect x="690.0" y="54.0" width="252.0" height="266.0" rx="12" fill="#F1F5F9" fill-opacity="0.42" stroke="#64748B" stroke-width="1.2" stroke-dasharray="5,4" />
+  <text x="702.0" y="70.5" font-size="10.4" font-weight="700" fill="#1E293B" text-anchor="start">③ Выбор по условиям</text>
+  <rect x="702.0" y="78.0" width="228.0" height="54.0" rx="12.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.6" />
+  <text x="816.0" y="94.3" font-size="10.2" font-weight="700" fill="#B06000" text-anchor="middle">Один день, все сценарии</text>
+  <text x="816.0" y="108.8" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">→ №1 #xl или №2 #selector-online</text>
+  <text x="816.0" y="123.3" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">Со связанными новостями → №5 #n6-dv</text>
+  <rect x="702.0" y="138.0" width="228.0" height="54.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6" />
+  <text x="816.0" y="154.3" font-size="10.2" font-weight="700" fill="#681DA8" text-anchor="middle">Несколько дней, 2 площадки и новости</text>
+  <text x="816.0" y="168.8" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">→ №3 #mm96-de-dv (+30.12 Manifest)</text>
+  <text x="816.0" y="183.3" font-size="8.9" font-weight="500" fill="#334155" text-anchor="middle">Высокая комиссия → №6 #resattn-multi-dv</text>
+  <rect x="702.0" y="198.0" width="228.0" height="54.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.6" />
+  <text x="816.0" y="214.3" font-size="10.2" font-weight="700" fill="#0D652D" text-anchor="middle">Лимит объёма ≤25% или CPU без НС</text>
+  <text x="816.0" y="228.8" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">→ №10 #m (+3.91, 0.67 мс, 2.2 МБ)</text>
+  <text x="816.0" y="243.3" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">Дерево при Cap25 → #tree (+4.36)</text>
+  <rect x="702.0" y="258.0" width="228.0" height="52.0" rx="12.0" fill="#174EA6" stroke="#0D3B82" stroke-width="1.6" />
+  <text x="816.0" y="273.3" font-size="10.2" font-weight="700" fill="#FFFFFF" text-anchor="middle">Задержка &lt;1 мс / C++20</text>
+  <text x="816.0" y="287.8" font-size="9.0" font-weight="500" fill="#FFFFFF" text-anchor="middle">От 20 мкс → уровень S (#s, 30 КБ)</text>
+  <text x="816.0" y="302.3" font-size="9.0" font-weight="500" fill="#FFFFFF" text-anchor="middle">3.7 мкс ONNX (#runtime · карточка 30)</text>
+  <rect x="22.0" y="334" width="12" height="12" rx="3" fill="#FEF7E0" stroke="#E37400" stroke-width="1.2" />
+  <text x="40.0" y="344.0" font-size="9.8" font-weight="600" fill="#334155" text-anchor="start">Однодневные методы</text>
+  <rect x="252.0" y="334" width="12" height="12" rx="3" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.2" />
+  <text x="270.0" y="344.0" font-size="9.8" font-weight="600" fill="#334155" text-anchor="start">Многодневные методы</text>
+  <rect x="482.0" y="334" width="12" height="12" rx="3" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.2" />
+  <text x="500.0" y="344.0" font-size="9.8" font-weight="600" fill="#334155" text-anchor="start">Дистилляция и лимиты</text>
+  <rect x="712.0" y="334" width="12" height="12" rx="3" fill="#174EA6" stroke="#0D3B82" stroke-width="1.2" />
+  <text x="730.0" y="344.0" font-size="9.8" font-weight="600" fill="#334155" text-anchor="start">Микросекунды, C++20/ONNX</text>
+<g id="notation-key" role="group" aria-labelledby="notation-heading" font-family="Arial, Helvetica, sans-serif" font-size="13">
+<rect x="0" y="360" width="960" height="200" fill="#F8FAFD"/>
+<path d="M16 360H944" stroke="#CBD8EB"/>
+<text id="notation-heading" x="24" y="382" fill="#263750" font-weight="700">Обозначения</text>
+<text x="24" y="405" fill="#174EA6" font-weight="600">L26, Man., Fixed</text>
+<text fill="#263750"><tspan x="244" y="405">26 ежемесячных сессий. В режиме Manifest берётся записанный шаг цены, в режиме Fixed — </tspan><tspan x="244" y="422">постоянный шаг $0.50.</tspan></text>
+<text x="24" y="443" fill="#174EA6" font-weight="600">Sum4, HF2, Cap25</text>
+<text fill="#263750"><tspan x="244" y="443">Сумма чистого результата четырёх счетов в BTC, сумма двух счетов с высокой комиссией и счёт </tspan><tspan x="244" y="460">Base с лимитом 25% скользящего объёма.</tspan></text>
+<text x="24" y="481" fill="#174EA6" font-weight="600">t, bp, ms</text>
+<text fill="#263750"><tspan x="244" y="481">Здесь t — статистика парного сравнения. Изменение цены измеряется в базисных пунктах (1 б. </tspan><tspan x="244" y="498">п. = 0,01%), задержка — в миллисекундах.</tspan></text>
+<text x="24" y="519" fill="#174EA6" font-weight="600">MOC, FTL, MCS, EB, BOA</text>
+<text fill="#263750"><tspan x="244" y="519">Монотонная онлайн-калибровка, «следуй за лидером», доверительное множество моделей, </tspan><tspan x="244" y="536">эмпирический Байес и агрегирование Бернштейна.</tspan></text>
+</g>
+</svg>

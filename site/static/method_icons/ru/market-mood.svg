@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="76" viewBox="0 0 220 76" role="img" aria-labelledby="title desc" lang="ru">
+  <title id="title">Вероятности рыночных режимов и обученная поправка поступают в HJB</title>
+  <desc id="desc">Фильтр со штрафом за смену состояния различает тишину, тренд, всплеск и токсичность. Временная модель уточняет вероятность сохранения режима перед решением HJB.</desc>
+  <rect x="0.75" y="0.75" width="218.5" height="74.5" rx="7.5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" />
+  <path d="M1.4 8 Q1.4 1.4 8 1.4 H212 Q218.6 1.4 218.6 8 V17.5 H1.4 Z" fill="#7C3AED" fill-opacity="0.09" />
+  <line x1="1.4" y1="17.5" x2="218.6" y2="17.5" stroke="#E2E8F0" stroke-width="0.9" />
+  <rect x="5" y="3.2" width="68" height="11.8" rx="3.2" fill="#EDE9FE" stroke="#7C3AED" stroke-width="0.8" />
+  <text x="39" y="11.3" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="6.6" font-weight="800" fill="#7C3AED">НЕСК. ДНЕЙ</text>
+  <text x="111" y="11.5" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif" font-size="7.4" font-weight="800" fill="#0F172A">РЕЖИМ v2</text>
+  <rect x="149" y="3.2" width="66" height="11.8" rx="3.2" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.8" />
+  <text x="182" y="11.3" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="6.4" font-weight="700" fill="#334155">BM+DR · $0.10</text>
+
+  <rect x="5" y="20" width="57" height="36" rx="4.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.95" />
+  <g id="stage1"><rect x="12.0" y="25.0" width="6.8" height="6.8" rx="1.4" fill="#2563EB" fill-opacity="0.88" /><rect x="20.8" y="25.0" width="6.8" height="6.8" rx="1.4" fill="#0284C7" fill-opacity="0.88" /><rect x="29.6" y="25.0" width="6.8" height="6.8" rx="1.4" fill="#0D9488" fill-opacity="0.88" /><rect x="38.4" y="25.0" width="6.8" height="6.8" rx="1.4" fill="#059669" fill-opacity="0.88" /><rect x="47.2" y="25.0" width="6.8" height="6.8" rx="1.4" fill="#7C3AED" fill-opacity="0.88" /><rect x="12.0" y="34.0" width="6.8" height="6.8" rx="1.4" fill="#D97706" fill-opacity="0.88" /><rect x="20.8" y="34.0" width="6.8" height="6.8" rx="1.4" fill="#DC2626" fill-opacity="0.88" /><rect x="29.6" y="34.0" width="6.8" height="6.8" rx="1.4" fill="#4F46E5" fill-opacity="0.88" /><rect x="38.4" y="34.0" width="6.8" height="6.8" rx="1.4" fill="#0891B2" fill-opacity="0.88" /><rect x="47.2" y="34.0" width="6.8" height="6.8" rx="1.4" fill="#65A30D" fill-opacity="0.88" /></g>
+  <text x="33.5" y="52.8" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="6.6" font-weight="700" fill="#334155">LOB + MM96</text>
+  <line x1="63" y1="36.5" x2="69.5" y2="36.5" stroke="#7C3AED" stroke-width="1.5" stroke-linecap="round" />
+  <polyline points="67.2,34.0 70.0,36.5 67.2,39.0" fill="none" stroke="#7C3AED" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+
+  <rect x="71" y="20" width="76" height="36" rx="4.5" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.1" />
+  <g id="stage2"><rect x="79" y="25" width="13" height="17" rx="2" fill="#DCFCE7" stroke="#059669" stroke-width="0.9" /><rect x="94" y="28" width="13" height="14" rx="2" fill="#E0F2FE" stroke="#0284C7" stroke-width="0.9" /><rect x="109" y="24" width="13" height="18" rx="2" fill="#FEF3C7" stroke="#D97706" stroke-width="0.9" /><rect x="124" y="30" width="13" height="12" rx="2" fill="#FFE4E6" stroke="#E11D48" stroke-width="0.9" /><path d="M82 35 L99 31 L115 27 L132 34" fill="none" stroke="#7C3AED" stroke-width="1.6" stroke-linecap="round" /></g>
+  <text x="109" y="52.8" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="6.8" font-weight="800" fill="#0F172A">SJS и остаток</text>
+  <line x1="148" y1="36.5" x2="154.5" y2="36.5" stroke="#7C3AED" stroke-width="1.5" stroke-linecap="round" />
+  <polyline points="152.2,34.0 155.0,36.5 152.2,39.0" fill="none" stroke="#7C3AED" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+
+  <rect x="156" y="20" width="59" height="36" rx="4.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.95" />
+  <g id="stage3"><path d="M163 26 Q185 23 208 28" fill="none" stroke="#7C3AED" stroke-width="1.5" /><path d="M163 40 Q185 37 208 42" fill="none" stroke="#7C3AED" stroke-width="1.5" /><path d="M163 33.5 L178 31 L193 35 L208 33" fill="none" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round" /></g>
+  <text x="185.5" y="52.8" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="6.6" font-weight="700" fill="#334155">HJB по режиму</text>
+
+  <rect x="5" y="58.5" width="210" height="14.2" rx="3.8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8" />
+  <text x="110" y="68.5" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif" font-size="9.0" font-weight="800" fill="#0F172A">Четыре режима SJS и прогноз для HJB</text>
+</svg>

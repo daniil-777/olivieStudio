@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 505" width="960" height="505" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
   <title>1-Day Queue + 7-Model Differential-Equation Bank (rung1)</title>
   <desc>Architecture diagram for Rung 1 SV: 139-dim queue and velocity features feed a 3-branch bank of 7 physics/sequence models blended across fast, medium, and meso horizons into Rational HJB control.</desc>
   <defs>
@@ -75,4 +75,15 @@
   <line x1="22" y1="331" x2="938" y2="331" stroke="#E0E6ED" stroke-width="1"/>
   <text x="24" y="347" text-anchor="start" font-size="9.8" font-weight="600" fill="#5F6368">Modules: models/de_physics.py · models/ensembles.py · controllers/rational_hjb.py</text>
   <text x="936" y="347" text-anchor="end" font-size="9.8" font-weight="600" fill="#174EA6">Fitted on 1 day (2023-01-30) · Baseline Rung 1</text>
+<g id="notation-key" role="group" aria-labelledby="notation-heading" font-family="Arial, Helvetica, sans-serif" font-size="13">
+<rect x="0" y="360" width="960" height="145" fill="#F8FAFD"/>
+<path d="M16 360H944" stroke="#CBD8EB"/>
+<text id="notation-heading" x="24" y="382" fill="#263750" font-weight="700">Notation</text>
+<text x="24" y="405" fill="#174EA6" font-weight="600">T, Δt, wᵢ</text>
+<text fill="#263750"><tspan x="244" y="405">Number of events, elapsed seconds between events, and member i’s weight. Weights sum to one </tspan><tspan x="244" y="422">per band.</tspan></text>
+<text x="24" y="443" fill="#174EA6" font-weight="600">7 × 74 · σ_ens</text>
+<text fill="#263750"><tspan x="244" y="443">Seven members each supply 74 outputs. σ_ens measures their weighted forecast disagreement.</tspan></text>
+<text x="24" y="464" fill="#174EA6" font-weight="600">QP, HJB, bp</text>
+<text fill="#263750"><tspan x="244" y="464">A quadratic program fits weights. Hamilton–Jacobi–Bellman control uses edges in basis </tspan><tspan x="244" y="481">points (1 bp = 0.01%).</tspan></text>
+</g>
 </svg>

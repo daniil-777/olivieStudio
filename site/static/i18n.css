@@ -1,0 +1,15 @@
+/* A native language menu retains the platform keyboard and screen-reader behavior. */
+[data-olivie-language-picker] { display: inline-flex; align-items: center; flex: 0 0 auto; }
+.ol-language { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .28rem; min-height: 40px; min-width: 51px; padding: 0 .45rem; box-sizing: border-box; border: 1px solid var(--md-sys-color-outline-variant, #88988d); border-radius: 1.6rem; background: transparent; color: inherit; font: 650 .72rem/1 system-ui, sans-serif; letter-spacing: .035em; cursor: pointer; }
+.ol-language select { appearance: none; position: absolute; inset: 0; height: 100%; width: 100%; opacity: 0; cursor: pointer; }
+.ol-language:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+.ol-language:focus-within { outline: 2px solid var(--md-sys-color-primary, #18784e); outline-offset: 2px; }
+.ol-language svg { flex: none; }
+html[lang="ru"] .top-bar-actions, html[lang="ru"] .topbar-actions { min-width: 0; }
+@media (pointer: coarse) { .ol-language { min-height: 44px; } }
+@media (max-width: 550px) {
+  html[lang="ru"] .mobile-bottom-nav .mobile-nav-label { white-space: normal; overflow-wrap: anywhere; overflow: visible; text-align: center; font-size: .64rem; }
+  .ol-language { min-width: 42px; padding: 0 .35rem; gap: .2rem; }
+  .ol-language svg { width: 15px; }
+  .ol-language-code { font-size: .62rem; }
+}

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 505" width="960" height="505" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" lang="ru">
+  <title>Аналитическая ridge с зеркальными наблюдениями и весами по объёму в долларах (ridge)</title>
+  <desc>Строки стороны покупки X и зеркальной продажи X_m объединяются в матрицу из 2N строк. Вес W_$ равен доступному для исполнения объёму в долларах. Регуляризованные нормальные уравнения решаются разложением Холецкого.</desc>
+  <defs>
+    <filter id="soft-shadow" x="-4%" y="-6%" width="108%" height="114%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.8" flood-color="#174EA6" flood-opacity="0.07" />
+    </filter>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#3C4043" /></marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#1A73E8" /></marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#9334E6" /></marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#1E8E3E" /></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#E37400" /></marker>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#174EA6" /></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#C5221F" /></marker>
+  </defs>
+  <rect x="4" y="4" width="952" height="352" rx="14" fill="#F8FAFD" stroke="#D2E3FC" stroke-width="1.5" />
+  <rect x="4" y="4" width="952" height="46" rx="14" fill="#FFFFFF" />
+  <rect x="4" y="34" width="952" height="16" fill="#FFFFFF" />
+  <line x1="4" y1="50" x2="956" y2="50" stroke="#E0E6ED" stroke-width="1.2" />
+  <rect x="20" y="14" width="135.0" height="24" rx="12" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2" />
+  <text x="87.5" y="30" text-anchor="middle" font-size="10.5" font-weight="700" fill="#174EA6" textLength="131.00" lengthAdjust="spacingAndGlyphs">КАРТОЧКА 06 · СЕМЕЙСТВО 1</text>
+  <text x="171.0" y="26" text-anchor="start" font-size="13.5" font-weight="700" fill="#202124">Аналитическая ridge с зеркальными наблюдениями и весами по объёму в долларах (ridge)</text>
+  <text x="171.0" y="42" text-anchor="start" font-size="10.2" font-weight="500" fill="#5F6368">Линейная модель Ланжевена вычисляется аналитически в float64 по паре (X, X_mirror)</text>
+  <rect x="22.0" y="74.0" width="146.0" height="78.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.8" filter="url(#soft-shadow)" />
+  <circle cx="40.0" cy="74.0" r="10.5" fill="#1A73E8" stroke="#FFFFFF" stroke-width="1.8" /><text x="40.0" y="77.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="95.0" y="95.8" text-anchor="middle" font-size="11.5" font-weight="700" fill="#174EA6">Сторона покупки (+X)</text>
+  <text x="95.0" y="110.2" text-anchor="middle" font-size="10" font-weight="500" fill="#1967D2">Очередь в момент t</text>
+  <text x="95.0" y="124.8" text-anchor="middle" font-size="10" font-weight="500" fill="#1967D2">Цель покупки Y_buy</text>
+  <rect x="62.5" y="130.8" width="65.1" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1" /><text x="95.0" y="140.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#174EA6">[N x 191]</text>
+  <rect x="22.0" y="198.0" width="146.0" height="78.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.8" filter="url(#soft-shadow)" />
+  <text x="95.0" y="219.8" text-anchor="middle" font-size="11.5" font-weight="700" fill="#174EA6">Зеркало продажи (X_m)</text>
+  <text x="95.0" y="234.2" text-anchor="middle" font-size="10" font-weight="500" fill="#1967D2">Покупка ↔ продажа</text>
+  <text x="95.0" y="248.8" text-anchor="middle" font-size="10" font-weight="500" fill="#1967D2">Цель продажи Y_sell</text>
+  <rect x="62.5" y="254.8" width="65.1" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1" /><text x="95.0" y="264.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#174EA6">[N x 191]</text>
+  <text x="95.0" y="177.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#174EA6">Точная зеркальная пара Z2</text>
+  <rect x="198.0" y="110.0" width="160.0" height="132.0" rx="12.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.8" filter="url(#soft-shadow)" />
+  <circle cx="216.0" cy="110.0" r="10.5" fill="#E37400" stroke="#FFFFFF" stroke-width="1.8" /><text x="216.0" y="113.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="278.0" y="151.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B06000">Матрица из 2N строк</text>
+  <text x="278.0" y="166.0" text-anchor="middle" font-size="10" font-weight="500" fill="#A65100">A = [[X, 1], [X_m, 1]]</text>
+  <text x="278.0" y="180.5" text-anchor="middle" font-size="10" font-weight="500" fill="#A65100">Нечётное смещение равно 0</text>
+  <text x="278.0" y="195.0" text-anchor="middle" font-size="10" font-weight="500" fill="#A65100">Свободный член: lambda=1e-3</text>
+  <rect x="242.5" y="201.0" width="71.0" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#E37400" stroke-width="1" /><text x="278.0" y="210.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#B06000">[2N x 192]</text>
+  <path d="M 168 113 L 183 113 L 183 158 L 196 158" fill="none" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#arrow-blue)" />
+  <path d="M 168 237 L 183 237 L 183 194 L 196 194" fill="none" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#arrow-blue)" />
+  <rect x="349.0" y="67.0" width="238.0" height="22.0" rx="11.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.3" /><text x="468.0" y="81.4" text-anchor="middle" font-size="9.8" font-weight="600" fill="#B06000">Веса W_$ по доступному объёму в долларах</text>
+  <rect x="388.0" y="114.0" width="178.0" height="128.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.8" filter="url(#soft-shadow)" />
+  <circle cx="406.0" cy="114.0" r="10.5" fill="#1E8E3E" stroke="#FFFFFF" stroke-width="1.8" /><text x="406.0" y="117.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="477.0" y="146.2" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0D652D">Разложение Холецкого</text>
+  <text x="477.0" y="160.8" text-anchor="middle" font-size="10" font-weight="500" fill="#137333">(A^T W_$ A + diag(alpha))</text>
+  <text x="477.0" y="175.2" text-anchor="middle" font-size="10" font-weight="500" fill="#137333">* Theta = A^T W_$ Y</text>
+  <text x="477.0" y="189.8" text-anchor="middle" font-size="10" font-weight="500" fill="#137333">alpha = 250 (float64)</text>
+  <text x="477.0" y="204.2" text-anchor="middle" font-size="10" font-weight="500" fill="#137333">Кросс-проверка матрицы Грама</text>
+  <rect x="412.0" y="210.2" width="130.0" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#1E8E3E" stroke-width="1" /><text x="477.0" y="219.8" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#0D652D">Без эпох SGD (0.51 с)</text>
+  <line x1="358.0" y1="176.0" x2="386.0" y2="176.0" stroke="#E37400" stroke-width="1.8" marker-end="url(#arrow-amber)" />
+  <path d="M 468 89 L 468 112" fill="none" stroke="#E37400" stroke-width="1.8" marker-end="url(#arrow-amber)" />
+  <rect x="596.0" y="114.0" width="158.0" height="128.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.8" filter="url(#soft-shadow)" />
+  <circle cx="614.0" cy="114.0" r="10.5" fill="#9334E6" stroke="#FFFFFF" stroke-width="1.8" /><text x="614.0" y="117.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">4</text>
+  <text x="675.0" y="153.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#681DA8" textLength="154.00" lengthAdjust="spacingAndGlyphs">Линейная модель Ланжевена</text>
+  <text x="675.0" y="168.0" text-anchor="middle" font-size="10" font-weight="500" fill="#7627BB">y_hat = X @ W + b</text>
+  <text x="675.0" y="182.5" text-anchor="middle" font-size="10" font-weight="500" fill="#7627BB">W: чувствительность к дрейфу</text>
+  <text x="675.0" y="197.0" text-anchor="middle" font-size="10" font-weight="500" fill="#7627BB" textLength="154.00" lengthAdjust="spacingAndGlyphs">b: издержки пассивного исполнения</text>
+  <rect x="618.9" y="203.0" width="112.3" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#9334E6" stroke-width="1" /><text x="675.0" y="212.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#681DA8">Буфер [191 x 74]</text>
+  <line x1="566.0" y1="176.0" x2="594.0" y2="176.0" stroke="#1E8E3E" stroke-width="1.8" marker-end="url(#arrow-green)" />
+  <rect x="782.0" y="114.0" width="158.0" height="128.0" rx="12.0" fill="#174EA6" stroke="#0B2E6B" stroke-width="1.8" filter="url(#soft-shadow)" />
+  <circle cx="800.0" cy="114.0" r="10.5" fill="#FFFFFF" stroke="#0B2E6B" stroke-width="1.8" /><text x="800.0" y="117.5" text-anchor="middle" font-size="10" font-weight="700" fill="#174EA6">5</text>
+  <text x="861.0" y="153.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">Симметричный ориентир</text>
+  <text x="861.0" y="168.0" text-anchor="middle" font-size="10" font-weight="500" fill="#D2E3FC">Ошибка зеркала Z2 = 0.0</text>
+  <text x="861.0" y="182.5" text-anchor="middle" font-size="10" font-weight="500" fill="#D2E3FC">Умножение ONNX Opset-17</text>
+  <text x="861.0" y="197.0" text-anchor="middle" font-size="10" font-weight="500" fill="#D2E3FC">QVI для 4 сценариев</text>
+  <rect x="813.7" y="203.0" width="94.6" height="13.5" rx="6.5" fill="#0F3B82" stroke="#8AB4F8" stroke-width="1" /><text x="861.0" y="212.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#E8F0FE">ridge_langevin</text>
+  <line x1="754.0" y1="176.0" x2="780.0" y2="176.0" stroke="#174EA6" stroke-width="1.8" marker-end="url(#arrow-navy)" />
+  <line x1="22" y1="331" x2="938" y2="331" stroke="#E0E6ED" stroke-width="1" />
+  <text x="24" y="347" text-anchor="start" font-size="9.8" font-weight="600" fill="#5F6368">Модули: models/timeseries.py (RidgeLangevinModel) · models/scale_free_ridge.py</text>
+  <text x="936" y="347" text-anchor="end" font-size="9.8" font-weight="600" fill="#174EA6">Аналитическое решение не зависит от начального зерна</text>
+<g id="notation-key" role="group" aria-labelledby="notation-heading" font-family="Arial, Helvetica, sans-serif" font-size="13">
+<rect x="0" y="360" width="960" height="145" fill="#F8FAFD"/>
+<path d="M16 360H944" stroke="#CBD8EB"/>
+<text id="notation-heading" x="24" y="382" fill="#263750" font-weight="700">Обозначения</text>
+<text x="24" y="405" fill="#174EA6" font-weight="600">X, Xₘ, A, Y, W_$</text>
+<text fill="#263750"><tspan x="244" y="405">Признаки покупателя и зеркальные признаки продавца, матрица со свободным членом, целевые </tspan><tspan x="244" y="422">значения и диагональные веса по исполнимому объёму в USD.</tspan></text>
+<text x="24" y="443" fill="#174EA6" font-weight="600">N, t, Θ, W, b</text>
+<text fill="#263750"><tspan x="244" y="443">N строк с индексом времени t. Матрица Θ объединяет веса признаков W и свободные члены b.</tspan></text>
+<text x="24" y="464" fill="#174EA6" font-weight="600">α, λ, Aᵀ, diag</text>
+<text fill="#263750"><tspan x="244" y="464">α и λ штрафуют веса признаков и свободный член по отдельности. Aᵀ — транспонированная A, </tspan><tspan x="244" y="481">diag строит диагональную матрицу.</tspan></text>
+</g>
+</svg>

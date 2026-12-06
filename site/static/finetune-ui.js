@@ -1,5 +1,5 @@
 /**
- * Olivie Quantitative Studio v2.5.4 — Online Fine-Tuning & Multimodal News Lab Controller
+ * Olivie Quantitative Studio v2.6.0 — Online Fine-Tuning & Multimodal News Lab Controller
  *
  * Coordinates all 4 synchronous online adaptation modes (`#panel-finetune`):
  *   1. `1_single_day`:      Single-day warm-started LOB fine-tuning (70/10/20 chronological split + EB shrinkage)
@@ -709,6 +709,7 @@
       const sumEl = document.getElementById("finetune-train-selected-summary");
       const bytesEl = document.getElementById("finetune-train-selected-bytes");
       if (sumEl) {
+        sumEl.translate = ftState.trainFiles.length !== 1;
         sumEl.textContent =
           ftState.trainFiles.length === 1
             ? ftState.trainFiles[0].filename
@@ -754,7 +755,7 @@
             <span class="ft-day-chip-idx">Day ${idx + 1}</span>
             <div class="ft-day-chip-meta">
               <span class="ft-day-chip-date">${esc(d.day_utc || "Date from tape")}</span>
-              <span class="ft-day-chip-name" title="${esc(d.filename)}">${esc(isUploaded ? d.filename : "Generated sample")}${isUploaded ? " · " + fmtBytes(d.size_bytes) : ""}</span>
+              <span class="ft-day-chip-name" translate="${isUploaded ? "no" : "yes"}" title="${esc(d.filename)}">${esc(isUploaded ? d.filename : "Generated sample")}${isUploaded ? " · " + fmtBytes(d.size_bytes) : ""}</span>
             </div>
             ${removeBtn}
           </div>
@@ -990,13 +991,13 @@
                     rel="noopener noreferrer"
                     class="news-article-link"
                   >
-                    <span>${esc(a.title || "Market News Item")}</span>
+                    <span data-news-headline>${esc(a.title || "Market News Item")}</span>
                     <span class="news-ext-icon" aria-hidden="true">↗</span>
                   </a>
                   <div class="news-meta-line">
-                    <span class="news-domain-pill">${esc(domain)}</span>
+                    <span class="news-domain-pill" translate="no">${esc(domain)}</span>
                     <span class="news-cat-pill">${esc(a.category || "Macro / Crypto")}</span>
-                    <span class="ft-small-muted">${esc(a.publisher || "")}</span>
+                    <span class="ft-small-muted" translate="no">${esc(a.publisher || "")}</span>
                   </div>
                 </div>
               </td>

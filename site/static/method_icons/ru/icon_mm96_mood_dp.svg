@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" role="img" lang="ru" aria-label="Десять областей новостей MM96, оценка настроений и динамическое программирование Беллмана">
+  <defs>
+    <linearGradient id="mm96dp-rim" x1="2" y1="2" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FB923C" />
+      <stop offset="1" stop-color="#0EA5E9" />
+    </linearGradient>
+    <radialGradient id="mm96dp-well" cx="14" cy="11" r="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1E293B" />
+      <stop offset="0.62" stop-color="#111827" />
+      <stop offset="1" stop-color="#0B1120" />
+    </radialGradient>
+  </defs>
+  <rect x="1" y="1" width="38" height="38" rx="9" fill="url(#mm96dp-well)" stroke="url(#mm96dp-rim)" stroke-width="1.6" />
+  <rect x="2.6" y="2.6" width="34.8" height="34.8" rx="7.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="0.8" />
+  <!-- Top-Left 2x5 10-Domain MM96 News Mosaic -->
+  <rect x="5.5" y="7.2" width="2.6" height="2.6" rx="0.6" fill="#38BDF8" />
+  <rect x="8.8" y="7.2" width="2.6" height="2.6" rx="0.6" fill="#FBBF24" />
+  <rect x="12.1" y="7.2" width="2.6" height="2.6" rx="0.6" fill="#34D399" />
+  <rect x="15.4" y="7.2" width="2.6" height="2.6" rx="0.6" fill="#F472B6" />
+  <rect x="18.7" y="7.2" width="2.6" height="2.6" rx="0.6" fill="#A78BFA" />
+  <rect x="5.5" y="10.6" width="2.6" height="2.6" rx="0.6" fill="#FB923C" />
+  <rect x="8.8" y="10.6" width="2.6" height="2.6" rx="0.6" fill="#2DD4BF" />
+  <rect x="12.1" y="10.6" width="2.6" height="2.6" rx="0.6" fill="#60A5FA" />
+  <rect x="15.4" y="10.6" width="2.6" height="2.6" rx="0.6" fill="#F87171" />
+  <rect x="18.7" y="10.6" width="2.6" height="2.6" rx="0.6" fill="#FACC15" />
+  <!-- Bottom-Left Semicircular Market Mood Gauge -->
+  <path d="M6.5 29.5 A6.5 6.5 0 0 1 19.5 29.5" fill="none" stroke="#334155" stroke-width="2.6" stroke-linecap="round" />
+  <path d="M6.5 29.5 A6.5 6.5 0 0 1 15.8 23.6" fill="none" stroke="#34D399" stroke-width="2.4" stroke-linecap="round" />
+  <path d="M15.8 23.6 A6.5 6.5 0 0 1 19.5 29.5" fill="none" stroke="#FB923C" stroke-width="2.4" stroke-linecap="round" />
+  <line x1="13.0" y1="29.5" x2="16.2" y2="24.6" stroke="#F8FAFC" stroke-width="1.6" stroke-linecap="round" />
+  <circle cx="13.0" cy="29.5" r="1.7" fill="#FBBF24" />
+  <!-- Right Bellman Dynamic Programming Value Staircase -->
+  <path d="M22.2 31.0 H25.6 V25.8 H29.0 V20.4 H32.4 V14.6 H35.0" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="34.2" cy="11.2" r="2.1" fill="#FBBF24" stroke="#FEF3C7" stroke-width="0.9" />
+</svg>

@@ -609,6 +609,7 @@
       if (pingBtn) pingBtn.textContent = "Measure Live HTTP RTT";
     }
     window.OlivieFinetuneUI?.onRuntimeModeChanged?.(state.runtimeMode, state.apiBase);
+    window.OlivieOptimizerUI?.runtimeChanged();
   }
 
   // ---------------------------------------------------------------------------
@@ -717,14 +718,14 @@
 
   function formatVersionChip(rawVer) {
     const cleaned = cleanText(rawVer).trim().replace(/^v/i, "");
-    if (!cleaned) return "v2.5.4";
+    if (!cleaned) return "v2.6.0";
     const m = cleaned.match(/^(\d+)\.(\d+)(?:\.(\d+))?/);
     if (!m) return `v${cleaned}`;
     const maj = Number(m[1]);
     const min = Number(m[2]);
     const pat = Number(m[3] ?? "0");
-    if (maj < 2 || (maj === 2 && min < 5) || (maj === 2 && min === 5 && pat < 1)) {
-      return "v2.5.4";
+    if (maj < 2 || (maj === 2 && min < 6)) {
+      return "v2.6.0";
     }
     return `v${maj}.${min}.${pat}`;
   }
@@ -944,6 +945,7 @@
       : payload ?? {};
     const sm = raw.selected_model ?? {};
     const bt = raw.backend_telemetry ?? {};
+    const tc = raw.task_compliance ?? {};
     const ds = raw.day_summary ?? {};
     const sc = raw.scenarios ?? {};
     const sr = raw.series ?? {};
@@ -997,6 +999,7 @@
         us_per_event: numOrNull(bt.us_per_event),
         warm_hit: bt.warm_hit ?? null,
       },
+      task_compliance: tc,
       day_summary: {
         day_label: formatObservedDayLabel(ds.day_label ?? state.selectedPreset, state.selectedPreset),
         source_kind: cleanText(ds.source_kind ?? "preset"),
@@ -1076,7 +1079,7 @@
   }
 
   function switchTab(tabId, { focusTab = false } = {}) {
-    const validTabs = ["studio", "finetune", "benchmarks", "forecast", "architecture"];
+    const validTabs = ["studio", "finetune", "benchmarks", "forecast", "architecture", "optimizer"];
     const next = validTabs.includes(tabId) ? tabId : "studio";
     state.activeTab = next;
 
@@ -1114,6 +1117,7 @@
     if (next === "finetune") {
       window.OlivieFinetuneUI?.onTabActivated?.();
     }
+    if (next === "optimizer") window.OlivieOptimizerUI?.activate();
     // Redraw high-DPI canvases & scroll shadows on next animation frame once layout is visible
     window.requestAnimationFrame(() => {
       if (next === "benchmarks") {
@@ -1122,6 +1126,24 @@
       redrawVisibleCharts();
     });
   }
+
+  function chartLabel(value) {
+    return window.OlivieI18n?.t(value) ?? String(value);
+  }
+
+  function searchFields(...values) {
+    return window.OlivieI18n?.searchText(...values) ?? values.join(" ").toLowerCase();
+  }
+
+  function refreshLanguageLayout() {
+    window.requestAnimationFrame(() => {
+      updateTabIndicator();
+      redrawVisibleCharts();
+    });
+  }
+
+  document.addEventListener("olivie:localechange", refreshLanguageLayout);
+  document.addEventListener("olivie:localeready", refreshLanguageLayout);
 
   function redrawVisibleCharts() {
     if (state.activeTab === "studio" && state.lastRunResult) {
@@ -1324,6 +1346,7 @@
     const auxInd = document.getElementById("aux-file-indicator");
     const auxName = document.getElementById("aux-file-name");
     const clearAuxBtn = document.getElementById("clear-aux-file-btn");
+    if (auxName) auxName.translate = !state.auxFile;
     if (state.auxFile) {
       if (auxInd) auxInd.textContent = "Attached";
       if (auxName) auxName.textContent = `${state.auxFile.name} (${fmtBytes(state.auxFile.size)})`;
@@ -1733,6 +1756,24 @@
     setKpi("kpi-delay-50ms", sc.delay_50ms);
     setKpi("kpi-combined", sc.combined);
 
+    const tc = res.task_compliance || {};
+    const taskPill = document.getElementById("audit-task-rules-pill");
+    if (taskPill) {
+      const checks = [
+        ["Inverse settlement", tc.exact_inverse_formula_verified],
+        ["Position cap", tc.venue_cap_respected],
+        ["Flat at close", tc.initial_and_final_pos_zero],
+        ["Prefix replay", tc.causal_no_future_peek],
+      ];
+      const failed = checks.some(([, value]) => value === false);
+      const passed = checks.filter(([, value]) => value === true).length;
+      taskPill.className = `audit-chip${failed ? " is-warn" : passed === checks.length ? " is-pass" : ""}`;
+      taskPill.textContent = failed ? "Task checks need review" : `Task checks passed: ${passed} of ${checks.length}`;
+      taskPill.title = checks.map(([label, value]) =>
+        `${label}: ${value === true ? "passed" : value === false ? "failed" : "not tested"}`
+      ).join(" · ");
+    }
+
     const flatChip = document.getElementById("audit-flat-eod");
     if (flatChip) {
       flatChip.textContent = `Flat EOD [0, 0]: ${sc.flat_eod ? "True" : "Check"}`;
@@ -2006,7 +2047,7 @@
       ctx.stroke();
 
       ctx.fillStyle = tc.inkSecondary;
-      ctx.fillText(`${val >= 0 ? "+" : ""}${val.toFixed(2)}`, pad.left - 7, y);
+      ctx.fillText(chartLabel(`${val >= 0 ? "+" : ""}${val.toFixed(2)}`), pad.left - 7, y);
     }
 
     // Zero reference hairline
@@ -2068,7 +2109,7 @@
       const idx = Math.round((k / Math.max(1, xSteps)) * (n - 1));
       const label = String(sr.timestamps_utc[idx] ?? "").replace(/(\d)T(\d)/, "$1 $2").slice(-13);
       ctx.textAlign = k === 0 ? "left" : k === xSteps ? "right" : "center";
-      ctx.fillText(label, xAt(idx), height - pad.bottom + 7);
+      ctx.fillText(chartLabel(label), xAt(idx), height - pad.bottom + 7);
     }
 
     // Crosshair & Dots
@@ -2151,9 +2192,9 @@
     ctx.fillStyle = tc.inkSecondary;
     ctx.textAlign = "right";
     ctx.textBaseline = "top";
-    ctx.fillText(`$${maxMid.toFixed(0)}`, pad.left - 6, pad.top);
+    ctx.fillText(chartLabel(`$${maxMid.toFixed(0)}`), pad.left - 6, pad.top);
     ctx.textBaseline = "bottom";
-    ctx.fillText(`$${minMid.toFixed(0)}`, pad.left - 6, pad.top + midH);
+    ctx.fillText(chartLabel(`$${minMid.toFixed(0)}`), pad.left - 6, pad.top + midH);
 
     // Bottom sub-panel: Inventory ($M, bounded by ±$1.0M)
     const capUsd = 1050000;
@@ -2206,11 +2247,11 @@
     ctx.fillStyle = tc.inkSecondary;
     ctx.textAlign = "left";
     ctx.textBaseline = "top";
-    ctx.fillText("+$1.0M", pad.left + plotW + 5, invTop);
+    ctx.fillText(chartLabel("+$1.0M"), pad.left + plotW + 5, invTop);
     ctx.textBaseline = "middle";
-    ctx.fillText("$0", pad.left + plotW + 5, yInv0);
+    ctx.fillText(chartLabel("$0"), pad.left + plotW + 5, yInv0);
     ctx.textBaseline = "bottom";
-    ctx.fillText("-$1.0M", pad.left + plotW + 5, invTop + invH);
+    ctx.fillText(chartLabel("-$1.0M"), pad.left + plotW + 5, invTop + invH);
 
     // X labels (adaptive tick count prevents overlap on narrow viewports)
     ctx.textBaseline = "top";
@@ -2220,7 +2261,7 @@
       const idx = Math.round((k / Math.max(1, xSteps)) * (n - 1));
       const label = String(sr.timestamps_utc[idx] ?? "").replace(/(\d)T(\d)/, "$1 $2").slice(-13);
       ctx.textAlign = k === 0 ? "left" : k === xSteps ? "right" : "center";
-      ctx.fillText(label, xAt(idx), height - pad.bottom + 6);
+      ctx.fillText(chartLabel(label), xAt(idx), height - pad.bottom + 6);
     }
 
     if (state.hoverIndex !== null && state.hoverIndex >= 0 && state.hoverIndex < n) {
@@ -2448,7 +2489,7 @@
       if (filters.has("shipped_only") && !row.shipped_in_main) return false;
 
       if (q) {
-        const hay = `${row.name} ${row.id} ${row.family} ${row.version} ${row.notes} ${row.caveat}`.toLowerCase();
+        const hay = searchFields(row.name, row.id, row.family, row.version, row.notes, row.caveat);
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -3148,7 +3189,7 @@
       ctx.lineTo(width - pad.right, y);
       ctx.stroke();
       ctx.fillStyle = tc.inkSecondary;
-      ctx.fillText(val.toFixed(1), pad.left - 6, y);
+      ctx.fillText(chartLabel(val.toFixed(1)), pad.left - 6, y);
     }
 
     const groupW = plotW / groups.length;
@@ -3167,7 +3208,7 @@
       ctx.fillStyle = tc.inkSecondary;
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
-      ctx.fillText(g.label, pad.left + (gi + 0.5) * groupW, height - pad.bottom + 7);
+      ctx.fillText(chartLabel(g.label), pad.left + (gi + 0.5) * groupW, height - pad.bottom + 7);
     });
   }
 
@@ -3736,7 +3777,7 @@
       ctx.lineTo(width - pad.right, y);
       ctx.stroke();
       ctx.fillStyle = tc.inkSecondary;
-      ctx.fillText(`${val >= 0 ? "+" : ""}${val.toFixed(2)}`, pad.left - 6, y);
+      ctx.fillText(chartLabel(`${val >= 0 ? "+" : ""}${val.toFixed(2)}`), pad.left - 6, y);
     }
 
     // Zero break-even line
@@ -3802,7 +3843,7 @@
       ctx.fillStyle = tc.inkPrimary;
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
-      ctx.fillText(it.label, cx, height - pad.bottom + 8);
+      ctx.fillText(chartLabel(it.label), cx, height - pad.bottom + 8);
     });
   }
 
@@ -3959,7 +4000,7 @@
           : us >= 1000
             ? `${(us / 1000).toFixed(0)} ms`
             : `${us} µs`;
-      ctx.fillText(lbl, x, height - pad.bottom + 7);
+      ctx.fillText(chartLabel(lbl), x, height - pad.bottom + 7);
     }
 
     const maxChars = Math.max(12, Math.floor((leftW - 14) / (6.8 * cs)));
@@ -3981,13 +4022,13 @@
       ctx.textAlign = "right";
       ctx.textBaseline = "middle";
       const shortName = r.tier.length > maxChars + 1 ? `${r.tier.slice(0, maxChars)}…` : r.tier;
-      ctx.fillText(shortName, pad.left - 10, yCenter);
+      ctx.fillText(chartLabel(shortName), pad.left - 10, yCenter);
 
       ctx.font = `${(11 * cs).toFixed(1)}px "Roboto Mono", monospace`;
       ctx.fillStyle = tc.inkPrimary;
       ctx.textAlign = "left";
       const valTxt = p50 >= 1000 ? `${(p50 / 1000).toFixed(2)} ms` : `${fmtNum(p50, 2)} µs`;
-      ctx.fillText(valTxt, pad.left + barW + 7, yCenter);
+      ctx.fillText(chartLabel(valTxt), pad.left + barW + 7, yCenter);
     });
   }
 
@@ -4011,7 +4052,7 @@
     } else if (state.runtimeMode === "browser") {
       state.health = {
         status: "ok",
-        version: detectedVer || "2.5.4",
+        version: detectedVer || "2.6.0",
         server_engine: "olivie-browser-webworker-simd",
         warm_models: [
           "autodrive_xl_v40",
@@ -4435,6 +4476,7 @@
         { title: "Go to All-Methods Benchmark", meta: "Tab 3", run: () => switchTab("benchmarks") },
         { title: "Go to Next-Day Probabilistic Forecast", meta: "Tab 4", run: () => switchTab("forecast") },
         { title: "Go to Fast Server Architecture", meta: "Tab 5", run: () => switchTab("architecture") },
+        { title: "Model optimizer", meta: "Tab 6", run: () => switchTab("optimizer") },
         ...state.allBenchmarks.slice(0, 40).flatMap((m) => {
           const arch = resolveMethodArchitecture(m);
           return [
@@ -4458,7 +4500,7 @@
             },
           ];
         }),
-      ].filter((a) => `${a.title} ${a.meta}`.toLowerCase().includes(q)).slice(0, 8);
+      ].filter((a) => searchFields(a.title, a.meta).includes(q)).slice(0, 8);
 
       if (!actions.length) {
         dropdown.hidden = true;
@@ -5072,6 +5114,15 @@
     renderStudioOverallTable();
     renderArchitectureTab();
     initEventListeners();
+    window.OlivieOptimizerUI?.configure({
+      serverMode: () => state.runtimeMode === "server",
+      endpoint: resolveApiEndpoint,
+      connect: () => switchTab("architecture", { focusTab: true }),
+    });
+    if (location.hash === "#optimizer") switchTab("optimizer");
+    window.addEventListener("hashchange", () => {
+      if (location.hash === "#optimizer") switchTab("optimizer");
+    });
     bindChartHoverInteractions();
     bindOmnibox();
     updateTabIndicator();

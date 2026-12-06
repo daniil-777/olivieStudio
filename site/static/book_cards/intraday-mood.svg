@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 488" width="960" height="488" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
   <title>10-Topic Hawkes Mosaic + Sticky-DP Market Mood Control (intraday-mood)</title>
   <desc>Architecture diagram for 1-Day Intraday MM96 + DP + Mood: combines ADI-Prony queue trunk, a 2x5 10-domain news mosaic with zero-init group sparsity gates, and a 4-detector Sticky-DP Market Mood filter modulating Bellman QVI entry hurdles.</desc>
   <defs>
@@ -78,4 +78,15 @@
   <line x1="22" y1="331" x2="938" y2="331" stroke="#E0E6ED" stroke-width="1"/>
   <text x="24" y="347" text-anchor="start" font-size="9.8" font-weight="600" fill="#5F6368">Modules: processors/news_domains.py · models/multimodal.py · models/market_mood.py</text>
   <text x="936" y="347" text-anchor="end" font-size="9.8" font-weight="600" fill="#174EA6">Fitted on 1 day (2023-01-30) · Alias: olivie/oneday-multimodal-single-venue</text>
+<g id="notation-key" role="group" aria-labelledby="notation-heading" font-family="Arial, Helvetica, sans-serif" font-size="13">
+<rect x="0" y="360" width="960" height="128" fill="#F8FAFD"/>
+<path d="M16 360H944" stroke="#CBD8EB"/>
+<text id="notation-heading" x="24" y="382" fill="#263750" font-weight="700">Notation</text>
+<text x="24" y="405" fill="#174EA6" font-weight="600">g_d, t, x</text>
+<text fill="#263750"><tspan x="244" y="405">Gate for news domain d, the current event time, and the queue input.</tspan></text>
+<text x="24" y="426" fill="#174EA6" font-weight="600">p_tox, c_scen, c_eff, k</text>
+<text fill="#263750"><tspan x="244" y="426">Toxic-regime probability, baseline scenario cost, effective cost and toxicity sensitivity.</tspan></text>
+<text x="24" y="447" fill="#174EA6" font-weight="600">MM96, T, bp</text>
+<text fill="#263750"><tspan x="244" y="447">A 96-channel news vector at each of T queue events. Costs and forecast edges use basis </tspan><tspan x="244" y="464">points (1 bp = 0.01%).</tspan></text>
+</g>
 </svg>

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 522" width="960" height="522" role="img" lang="ru">
+  <title>Четыре этапа торгового решения и шесть проверок Researcher Test</title>
+  <desc>Пример проходит от парных признаков стакана до исполнения сделки. Проверяются даты обучения, причинность по началу записи, лимит позиции, закрытие, расчёт в BTC и результат относительно main.</desc>
+  <defs>
+    <style>
+      text { font-family: 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#475569" /></marker><marker id="arr-blue" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1A73E8" /></marker><marker id="arr-purple" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#9334E6" /></marker><marker id="arr-green" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1E8E3E" /></marker><marker id="arr-amber" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#E37400" /></marker><marker id="arr-red" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#C5221F" /></marker><marker id="arr-navy" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#174EA6" /></marker>
+  </defs>
+  <rect x="2" y="2" width="956" height="356" rx="16" fill="#F8FAFD" stroke="#DCE3EE" stroke-width="1.5" />
+  <line x1="18" y1="44" x2="942" y2="44" stroke="#E2E8F0" stroke-width="1.2" />
+  <text x="20" y="27.5" font-size="12.6" font-weight="700" fill="#0F172A" text-anchor="start">Глава G5 · От прогноза до расчёта счёта в BTC</text>
+  <rect x="800.0" y="11" width="142.0" height="24" rx="12" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.2" />
+  <text x="871.0" y="26.5" font-size="10.0" font-weight="700" fill="#0D652D" text-anchor="middle">Обзор · Гл. G5</text>
+  <rect x="18.0" y="52.0" width="924.0" height="172.0" rx="12" fill="#F1F5F9" fill-opacity="0.42" stroke="#64748B" stroke-width="1.2" stroke-dasharray="5,4" />
+  <text x="30.0" y="68.5" font-size="10.4" font-weight="700" fill="#1E293B" text-anchor="start">Пример торгового решения в четыре этапа</text>
+  <rect x="30.0" y="76.0" width="214.0" height="136.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6" />
+  <circle cx="43.0" cy="89.0" r="9.0" fill="#1A73E8" />
+  <text x="43.0" y="92.4" font-size="10.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="137.0" y="121.4" font-size="10.7" font-weight="700" fill="#174EA6" text-anchor="middle">Сопоставить две стороны</text>
+  <text x="137.0" y="134.6" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">Нечётная часть = (buy − sell) / (2s)</text>
+  <text x="137.0" y="147.8" font-size="9.1" font-weight="500" fill="#334155" text-anchor="middle">Чётная часть = (buy + sell) / (2s)</text>
+  <text x="137.0" y="161.0" font-size="9.1" font-weight="500" fill="#334155" text-anchor="middle">Один масштаб s для обеих сторон</text>
+  <text x="137.0" y="174.2" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">При смене сторон нечётная часть меняет знак</text>
+  <rect x="258.0" y="76.0" width="214.0" height="136.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6" />
+  <circle cx="271.0" cy="89.0" r="9.0" fill="#9334E6" />
+  <text x="271.0" y="92.4" font-size="10.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="365.0" y="121.4" font-size="10.7" font-weight="700" fill="#681DA8" text-anchor="middle">Получить прогноз</text>
+  <text x="365.0" y="134.6" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">Память = exp(−ΓΔt) × прежнее состояние</text>
+  <text x="365.0" y="147.8" font-size="9.3" font-weight="500" fill="#334155" text-anchor="middle">Поток заявок обновляет сигнал</text>
+  <text x="365.0" y="161.0" font-size="9.1" font-weight="500" fill="#334155" text-anchor="middle">N6 также использует новости</text>
+  <text x="365.0" y="174.2" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">Новостные затворы открываются с нуля</text>
+  <rect x="486.0" y="76.0" width="214.0" height="136.0" rx="12.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.6" />
+  <circle cx="499.0" cy="89.0" r="9.0" fill="#E37400" />
+  <text x="499.0" y="92.4" font-size="10.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="593.0" y="121.4" font-size="10.7" font-weight="700" fill="#B06000" text-anchor="middle">Откалибровать прогноз</text>
+  <text x="593.0" y="134.6" font-size="9.3" font-weight="500" fill="#334155" text-anchor="middle">Смешать прогнозы экспертов</text>
+  <text x="593.0" y="147.8" font-size="9.1" font-weight="500" fill="#334155" text-anchor="middle">Дождаться наблюдаемого исхода</text>
+  <text x="593.0" y="161.0" font-size="9.1" font-weight="500" fill="#334155" text-anchor="middle">Подобрать неубывающее отображение</text>
+  <text x="593.0" y="174.2" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">Порядок прогнозов сохраняется</text>
+  <rect x="714.0" y="76.0" width="214.0" height="136.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.6" />
+  <circle cx="727.0" cy="89.0" r="9.0" fill="#1E8E3E" />
+  <text x="727.0" y="92.4" font-size="10.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="821.0" y="121.4" font-size="10.7" font-weight="700" fill="#0D652D" text-anchor="middle">Торговать и провести расчёт</text>
+  <text x="821.0" y="134.6" font-size="9.3" font-weight="500" fill="#334155" text-anchor="middle">Заявка = цель − текущая позиция</text>
+  <text x="821.0" y="147.8" font-size="9.1" font-weight="500" fill="#334155" text-anchor="middle">Учесть комиссию и спред</text>
+  <text x="821.0" y="161.0" font-size="9.2" font-weight="500" fill="#334155" text-anchor="middle">Сложить потоки BTC по исполнениям</text>
+  <text x="821.0" y="174.2" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">Закрыть позиции на обеих площадках</text>
+  <path d="M 245 144 L 256 144" fill="none" stroke="#1A73E8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-blue)" />
+  <path d="M 473 144 L 484 144" fill="none" stroke="#9334E6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)" />
+  <path d="M 701 144 L 712 144" fill="none" stroke="#E37400" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-amber)" />
+  <rect x="18.0" y="232.0" width="924.0" height="94.0" rx="12" fill="#E6F4EA" fill-opacity="0.42" stroke="#1E8E3E" stroke-width="1.2" stroke-dasharray="5,4" />
+  <text x="30.0" y="248.5" font-size="10.4" font-weight="700" fill="#0D652D" text-anchor="start">Шесть проверок Researcher Test</text>
+  <rect x="30.0" y="256.0" width="143.0" height="60.0" rx="10.0" fill="#174EA6" stroke="#0D3B82" stroke-width="1.6" />
+  <text x="101.5" y="275.3" font-size="9.9" font-weight="700" fill="#FFFFFF" text-anchor="middle">① Дата обучения</text>
+  <text x="101.5" y="289.8" font-size="8.8" font-weight="500" fill="#FFFFFF" text-anchor="middle">Задача на один день</text>
+  <text x="101.5" y="304.3" font-size="8.7" font-weight="500" fill="#FFFFFF" text-anchor="middle">Только 30 января</text>
+  <rect x="181.4" y="256.0" width="143.0" height="60.0" rx="10.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6" />
+  <text x="252.9" y="275.3" font-size="9.9" font-weight="700" fill="#174EA6" text-anchor="middle">② Начало записи</text>
+  <text x="252.9" y="289.8" font-size="8.8" font-weight="500" fill="#334155" text-anchor="middle">Ошибка прогноза ≤ 1e−6</text>
+  <text x="252.9" y="304.3" font-size="8.7" font-weight="500" fill="#334155" text-anchor="middle">Исполнения совпадают</text>
+  <rect x="332.8" y="256.0" width="143.0" height="60.0" rx="10.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6" />
+  <text x="404.3" y="275.3" font-size="9.9" font-weight="700" fill="#681DA8" text-anchor="middle">③ Лимит позиции</text>
+  <text x="404.3" y="289.8" font-size="8.8" font-weight="500" fill="#334155" text-anchor="middle">1 млн USD</text>
+  <text x="404.3" y="304.3" font-size="8.7" font-weight="500" fill="#334155" text-anchor="middle">на площадку</text>
+  <rect x="484.2" y="256.0" width="143.0" height="60.0" rx="10.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.6" />
+  <text x="555.7" y="275.3" font-size="9.9" font-weight="700" fill="#B06000" text-anchor="middle">④ Выход в ноль</text>
+  <text x="555.7" y="289.8" font-size="8.8" font-weight="500" fill="#334155" text-anchor="middle">На обеих площадках</text>
+  <text x="555.7" y="304.3" font-size="8.7" font-weight="500" fill="#334155" text-anchor="middle">К 23:50 UTC</text>
+  <rect x="635.6" y="256.0" width="143.0" height="60.0" rx="10.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.6" />
+  <text x="707.1" y="275.3" font-size="9.9" font-weight="700" fill="#0D652D" text-anchor="middle">⑤ Расчёт в BTC</text>
+  <text x="707.1" y="289.8" font-size="8.8" font-weight="500" fill="#334155" text-anchor="middle">Сверка исполнений</text>
+  <text x="707.1" y="304.3" font-size="8.7" font-weight="500" fill="#334155" text-anchor="middle">с точным расчётом</text>
+  <rect x="787.0" y="256.0" width="143.0" height="60.0" rx="10.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.6" />
+  <text x="858.5" y="275.3" font-size="9.9" font-weight="700" fill="#0D652D" text-anchor="middle">⑥ Четыре сценария</text>
+  <text x="858.5" y="289.8" font-size="8.8" font-weight="500" fill="#334155" text-anchor="middle">Сверка чистого BTC</text>
+  <text x="858.5" y="304.3" font-size="8.7" font-weight="500" fill="#334155" text-anchor="middle">с main по каждому</text>
+  <rect x="22.0" y="334" width="12" height="12" rx="3" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2" />
+  <text x="40.0" y="344.0" font-size="9.8" font-weight="600" fill="#334155" text-anchor="start">Этап 1 · Признаки и симметрия ℤ₂</text>
+  <rect x="252.0" y="334" width="12" height="12" rx="3" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.2" />
+  <text x="270.0" y="344.0" font-size="9.8" font-weight="600" fill="#334155" text-anchor="start">Этап 2 · ДУ и затвор для новостей</text>
+  <rect x="482.0" y="334" width="12" height="12" rx="3" fill="#FEF7E0" stroke="#E37400" stroke-width="1.2" />
+  <text x="500.0" y="344.0" font-size="9.8" font-weight="600" fill="#334155" text-anchor="start">Этап 3 · PAVA после 31 с и веса</text>
+  <rect x="712.0" y="334" width="12" height="12" rx="3" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.2" />
+  <text x="730.0" y="344.0" font-size="9.8" font-weight="600" fill="#334155" text-anchor="start">Этап 4 · Исполнение и расчёты</text>
+<g id="notation-key" role="group" aria-labelledby="notation-heading" font-family="Arial, Helvetica, sans-serif" font-size="13">
+<rect x="0" y="360" width="960" height="162" fill="#F8FAFD"/>
+<path d="M16 360H944" stroke="#CBD8EB"/>
+<text id="notation-heading" x="24" y="382" fill="#263750" font-weight="700">Обозначения</text>
+<text x="24" y="405" fill="#174EA6" font-weight="600">buy, sell, s</text>
+<text fill="#263750"><tspan x="244" y="405">Представления покупателя и продавца используют один положительный масштаб s. Нечётная часть </tspan><tspan x="244" y="422">берётся из разности, чётная — из суммы.</tspan></text>
+<text x="24" y="443" fill="#174EA6" font-weight="600">Γ, Δt, exp</text>
+<text fill="#263750"><tspan x="244" y="443">Γ — скорость затухания памяти, Δt — прошедшее время в согласованных единицах, exp — </tspan><tspan x="244" y="460">экспонента.</tspan></text>
+<text x="24" y="481" fill="#174EA6" font-weight="600">N6, BTC, UTC</text>
+<text fill="#263750"><tspan x="244" y="481">N6 сочетает новости и сигналы стакана. BTC — биткойн, UTC — всемирное координированное </tspan><tspan x="244" y="498">время расчётов.</tspan></text>
+</g>
+</svg>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 505" width="960" height="505" role="img">
   <title>What Did Not Work and Why: Eight Tempting Ideas That Failed Rigorous Testing</title>
   <desc>Diagnostic two-by-four matrix of Google Red and Amber post-mortem cards detailing eight failed or unpromoted hypotheses, real benchmark impacts, and Green/Navy surviving fixes.</desc>
   <defs>
@@ -86,4 +86,15 @@
   <text x="500.0" y="344.0" font-size="9.8" font-weight="600" fill="#334155" text-anchor="start">Surviving Architectural Fix</text>
   <rect x="712.0" y="334" width="12" height="12" rx="3" fill="#174EA6" stroke="#0D3B82" stroke-width="1.2"/>
   <text x="730.0" y="344.0" font-size="9.8" font-weight="600" fill="#334155" text-anchor="start">Pre-Registered Honest Exit</text>
+<g id="notation-key" role="group" aria-labelledby="notation-heading" font-family="Arial, Helvetica, sans-serif" font-size="13">
+<rect x="0" y="360" width="960" height="145" fill="#F8FAFD"/>
+<path d="M16 360H944" stroke="#CBD8EB"/>
+<text id="notation-heading" x="24" y="382" fill="#263750" font-weight="700">Notation</text>
+<text x="24" y="405" fill="#174EA6" font-weight="600">b, σ, z</text>
+<text fill="#263750"><tspan x="244" y="405">b is a model intercept. The clipping panel uses signal scale σ. The gate subtracts z </tspan><tspan x="244" y="422">standard errors.</tspan></text>
+<text x="24" y="443" fill="#174EA6" font-weight="600">LCB, RLS, IRLS</text>
+<text fill="#263750"><tspan x="244" y="443">Lower confidence bound, recursive least squares, and iteratively reweighted least squares.</tspan></text>
+<text x="24" y="464" fill="#174EA6" font-weight="600">L26, HF2, bp, p</text>
+<text fill="#263750"><tspan x="244" y="464">26 monthly sessions, the two high-fee accounts, 0.01% price units, and a statistical test’s </tspan><tspan x="244" y="481">p-value.</tspan></text>
+</g>
 </svg>

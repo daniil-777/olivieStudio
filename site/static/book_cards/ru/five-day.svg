@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 505" width="960" height="505" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif" lang="ru">
+  <title>Контроль по объёму данных · пять дней стакана и дифференциальные уравнения (five-day)</title>
+  <desc>Пять сессий разделены ночными зазорами ≥900 с. Каждую по очереди откладывают для проверки. Используется та же модель со 139 признаками, что на ступени 1, без TS28 и новостей.</desc>
+  <defs>
+    <filter id="soft-shadow" x="-4%" y="-6%" width="108%" height="114%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.8" flood-color="#174EA6" flood-opacity="0.07" />
+    </filter>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#3C4043" /></marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#1A73E8" /></marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#9334E6" /></marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#1E8E3E" /></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#E37400" /></marker>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#174EA6" /></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#C5221F" /></marker>
+  </defs>
+  <rect x="4" y="4" width="952" height="352" rx="14" fill="#F8FAFD" stroke="#D2E3FC" stroke-width="1.5" />
+  <rect x="4" y="4" width="952" height="46" rx="14" fill="#FFFFFF" />
+  <rect x="4" y="34" width="952" height="16" fill="#FFFFFF" />
+  <line x1="4" y1="50" x2="956" y2="50" stroke="#E0E6ED" stroke-width="1.2" />
+  <rect x="20" y="14" width="135.0" height="24" rx="12" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2" />
+  <text x="87.5" y="30" text-anchor="middle" font-size="10.5" font-weight="700" fill="#174EA6" textLength="131.00" lengthAdjust="spacingAndGlyphs">КАРТОЧКА 11 · СЕМЕЙСТВО 2</text>
+  <text x="171.0" y="26" text-anchor="start" font-size="13.5" font-weight="700" fill="#202124">Контроль по объёму данных · пять дней стакана и дифференциальные уравнения (five-day)</text>
+  <text x="171.0" y="42" text-anchor="start" font-size="10.2" font-weight="500" fill="#5F6368">Изолируем эффект увеличения выборки с 1 до 5 дней до добавления TS28 и новостей</text>
+  <rect x="20.0" y="64.0" width="168.0" height="228.0" rx="12.0" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.3" />
+  <text x="32.0" y="80.0" font-size="10" font-weight="700" fill="#5F6368" letter-spacing="0.3">① 5 ДНЕЙ ДО 30 ЯНВ. ВКЛ.</text>
+  <rect x="31.0" y="85.0" width="146.0" height="26.0" rx="13.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.3" /><text x="104.0" y="101.4" text-anchor="middle" font-size="9.8" font-weight="600" fill="#174EA6">Сессия d=1 (обучение)</text>
+  <rect x="31.0" y="121.0" width="146.0" height="26.0" rx="13.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.3" /><text x="104.0" y="137.4" text-anchor="middle" font-size="9.8" font-weight="600" fill="#174EA6">Сессия d=2 (обучение)</text>
+  <rect x="31.0" y="157.0" width="146.0" height="26.0" rx="13.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.3" /><text x="104.0" y="173.4" text-anchor="middle" font-size="9.8" font-weight="600" fill="#174EA6">Сессия d=3 (обучение)</text>
+  <rect x="31.0" y="193.0" width="146.0" height="26.0" rx="13.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.3" /><text x="104.0" y="209.4" text-anchor="middle" font-size="9.8" font-weight="600" fill="#174EA6">Сессия d=4 (обучение)</text>
+  <rect x="31.0" y="229.0" width="146.0" height="26.0" rx="13.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.3" /><text x="104.0" y="245.4" text-anchor="middle" font-size="9.8" font-weight="600" fill="#B06000">Сессия d=5 (проверка)</text>
+  <text x="104.0" y="280.0" text-anchor="middle" font-size="9.2" font-weight="600" fill="#0D652D">Ночной зазор ≥900 с</text>
+  <rect x="216.0" y="110.0" width="160.0" height="136.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.8" filter="url(#soft-shadow)" />
+  <circle cx="234.0" cy="110.0" r="10.5" fill="#1A73E8" stroke="#FFFFFF" stroke-width="1.8" /><text x="234.0" y="113.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="296.0" y="146.2" text-anchor="middle" font-size="11.5" font-weight="700" fill="#174EA6">Только быстрый стакан</text>
+  <text x="296.0" y="160.8" text-anchor="middle" font-size="10" font-weight="500" fill="#1967D2">Те же 139 признаков,</text>
+  <text x="296.0" y="175.2" text-anchor="middle" font-size="10" font-weight="500" fill="#1967D2">что на 1-й ступени</text>
+  <text x="296.0" y="189.8" text-anchor="middle" font-size="10" font-weight="500" fill="#1967D2">Без медленных TS28</text>
+  <text x="296.0" y="204.2" text-anchor="middle" font-size="10" font-weight="500" fill="#1967D2">Без новостей и текста</text>
+  <rect x="236.9" y="210.2" width="118.2" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1" /><text x="296.0" y="219.8" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#174EA6">[5 дней × T × 139]</text>
+  <line x1="188.0" y1="178.0" x2="214.0" y2="178.0" stroke="#1A73E8" stroke-width="1.8" marker-end="url(#arrow-blue)" />
+  <rect x="404.0" y="110.0" width="172.0" height="136.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.8" filter="url(#soft-shadow)" />
+  <circle cx="422.0" cy="110.0" r="10.5" fill="#9334E6" stroke="#FFFFFF" stroke-width="1.8" /><text x="422.0" y="113.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="490.0" y="146.2" text-anchor="middle" font-size="11.5" font-weight="700" fill="#681DA8">Хьюбер и ДУ по 5 дням</text>
+  <text x="490.0" y="160.8" text-anchor="middle" font-size="10" font-weight="500" fill="#7627BB">min 1/5 sum_d L_Huber(d)</text>
+  <text x="490.0" y="175.2" text-anchor="middle" font-size="10" font-weight="500" fill="#7627BB">+ lambda ||theta||_2^2</text>
+  <text x="490.0" y="189.8" text-anchor="middle" font-size="10" font-weight="500" fill="#7627BB">Тот же банк ДУ/СДУ,</text>
+  <text x="490.0" y="204.2" text-anchor="middle" font-size="10" font-weight="500" fill="#7627BB">что в карточке 02</text>
+  <rect x="427.9" y="210.2" width="124.1" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#9334E6" stroke-width="1" /><text x="490.0" y="219.8" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#681DA8">Контроль условий</text>
+  <line x1="376.0" y1="178.0" x2="402.0" y2="178.0" stroke="#9334E6" stroke-width="1.8" marker-end="url(#arrow-purple)" />
+  <rect x="604.0" y="110.0" width="158.0" height="136.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.8" filter="url(#soft-shadow)" />
+  <circle cx="622.0" cy="110.0" r="10.5" fill="#1E8E3E" stroke="#FFFFFF" stroke-width="1.8" /><text x="622.0" y="113.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">4</text>
+  <text x="683.0" y="153.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0D652D">Калибровка по 5 дням</text>
+  <text x="683.0" y="168.0" text-anchor="middle" font-size="10" font-weight="500" fill="#137333">train_days cap val_day = 0</text>
+  <text x="683.0" y="182.5" text-anchor="middle" font-size="10" font-weight="500" fill="#137333">Междневная калибровка</text>
+  <text x="683.0" y="197.0" text-anchor="middle" font-size="10" font-weight="500" fill="#137333">Фикс. порог волатильности</text>
+  <rect x="638.6" y="203.0" width="88.7" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#1E8E3E" stroke-width="1" /><text x="683.0" y="212.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#0D652D">5 блоков по дням</text>
+  <line x1="576.0" y1="178.0" x2="602.0" y2="178.0" stroke="#1E8E3E" stroke-width="1.8" marker-end="url(#arrow-green)" />
+  <rect x="790.0" y="96.0" width="150.0" height="164.0" rx="12.0" fill="#174EA6" stroke="#0B2E6B" stroke-width="1.8" filter="url(#soft-shadow)" />
+  <circle cx="808.0" cy="96.0" r="10.5" fill="#FFFFFF" stroke="#0B2E6B" stroke-width="1.8" /><text x="808.0" y="99.5" text-anchor="middle" font-size="10" font-weight="700" fill="#174EA6">5</text>
+  <text x="865.0" y="146.2" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">QVI Беллмана · вывод</text>
+  <text x="865.0" y="160.8" text-anchor="middle" font-size="10" font-weight="500" fill="#D2E3FC">Перенос на тихие дни</text>
+  <text x="865.0" y="175.2" text-anchor="middle" font-size="10" font-weight="500" fill="#D2E3FC">Переобучение на узком</text>
+  <text x="865.0" y="189.8" text-anchor="middle" font-size="10" font-weight="500" fill="#D2E3FC">спреде в дни шоков</text>
+  <text x="865.0" y="204.2" text-anchor="middle" font-size="10" font-weight="500" fill="#D2E3FC">без памяти TS28</text>
+  <rect x="811.8" y="210.2" width="106.4" height="13.5" rx="6.5" fill="#0F3B82" stroke="#8AB4F8" stroke-width="1" /><text x="865.0" y="219.8" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#E8F0FE">fewdays-champion</text>
+  <line x1="762.0" y1="178.0" x2="788.0" y2="178.0" stroke="#174EA6" stroke-width="1.8" marker-end="url(#arrow-navy)" />
+  <line x1="22" y1="331" x2="938" y2="331" stroke="#E0E6ED" stroke-width="1" />
+  <text x="24" y="347" text-anchor="start" font-size="9.8" font-weight="600" fill="#5F6368">Модули: data/splits.py (make_multiday_lodo_folds) · models/de_physics.py</text>
+  <text x="936" y="347" text-anchor="end" font-size="9.8" font-weight="600" fill="#174EA6">5 дней по 2023-01-30 включительно · вне однодневного зачёта</text>
+<g id="notation-key" role="group" aria-labelledby="notation-heading" font-family="Arial, Helvetica, sans-serif" font-size="13">
+<rect x="0" y="360" width="960" height="145" fill="#F8FAFD"/>
+<path d="M16 360H944" stroke="#CBD8EB"/>
+<text id="notation-heading" x="24" y="382" fill="#263750" font-weight="700">Обозначения</text>
+<text x="24" y="405" fill="#174EA6" font-weight="600">d, k, D, t</text>
+<text fill="#263750"><tspan x="244" y="405">d — номер сессии, k — отложенная сессия, D — набор строк, t — время события.</tspan></text>
+<text x="24" y="426" fill="#174EA6" font-weight="600">θ, λ, L_Huber</text>
+<text fill="#263750"><tspan x="244" y="426">Параметры модели, сила регуляризации и функция потерь Хьюбера, ограничивающая влияние </tspan><tspan x="244" y="443">больших ошибок.</tspan></text>
+<text x="24" y="464" fill="#174EA6" font-weight="600">ℤ₂, 450 s</text>
+<text fill="#263750"><tspan x="244" y="464">Смена сторон дополняет обучающую выборку. Временной зазор разделяет обучение и проверку на </tspan><tspan x="244" y="481">450 секунд.</tspan></text>
+</g>
+</svg>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 522" width="960" height="522" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
   <title>Fast Queue Microstructure + 28-State Slow Memory Bank (lob-ts28)</title>
   <desc>Architecture diagram for Rung 3 Multi-Day LOB + DE + TS28: separates fast sub-second 163-dim queue features from slow 28-dim TS28 multi-hour volatility/spread/wake memory, fusing them inside SSM/KAN/DE models and Bellman QVI DP.</desc>
   <defs>
@@ -74,4 +74,15 @@
   <line x1="22" y1="331" x2="938" y2="331" stroke="#E0E6ED" stroke-width="1"/>
   <text x="24" y="347" text-anchor="start" font-size="9.8" font-weight="600" fill="#5F6368">Modules: models/ssm_kan.py · models/timeseries.py · processors/raw_financial.py</text>
   <text x="936" y="347" text-anchor="end" font-size="9.8" font-weight="600" fill="#174EA6">Data up to 2023-01-30 (Multi-Day, Not 1-Day Task-Eligible)</text>
+<g id="notation-key" role="group" aria-labelledby="notation-heading" font-family="Arial, Helvetica, sans-serif" font-size="13">
+<rect x="0" y="360" width="960" height="162" fill="#F8FAFD"/>
+<path d="M16 360H944" stroke="#CBD8EB"/>
+<text id="notation-heading" x="24" y="382" fill="#263750" font-weight="700">Notation</text>
+<text x="24" y="405" fill="#174EA6" font-weight="600">T, 163 + 28, TS28</text>
+<text fill="#263750"><tspan x="244" y="405">T counts event rows. The input joins 163 fast queue features to 28 slower time-series </tspan><tspan x="244" y="422">features.</tspan></text>
+<text x="24" y="443" fill="#174EA6" font-weight="600">ZOH, CDE, SSM</text>
+<text fill="#263750"><tspan x="244" y="443">Zero-order hold keeps the last observed input. A controlled differential equation updates </tspan><tspan x="244" y="460">the state-space model.</tspan></text>
+<text x="24" y="481" fill="#174EA6" font-weight="600">RV, EMA, s</text>
+<text fill="#263750"><tspan x="244" y="481">Realized volatility summarizes recent returns. EMA is an exponential moving average. Time </tspan><tspan x="244" y="498">windows are in seconds.</tspan></text>
+</g>
 </svg>

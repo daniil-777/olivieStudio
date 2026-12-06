@@ -3,6 +3,8 @@ import {conditions, generate, policies, regimes, simulate} from "./market.mjs";
 const get = (id) => document.getElementById(id);
 let run;
 const decimal = (value) => value.toFixed(3);
+const seriesNames = {price: "Market price", equity: "Net equity", positions: "Position"};
+const local = (text, args = []) => window.OlivieI18n?.t(text, args) ?? text.replace(/\{(\d+)\}/g, (_, i) => args[i]);
 for (const [id, name] of Object.entries(regimes)) get("regime").add(new Option(name, id));
 for (const [id, [name]] of Object.entries(policies)) get("policy").add(new Option(name, id));
 
@@ -27,7 +29,7 @@ function plot() {
   for (let i = 0; i < 5; i++) {
     const v = low + i * (high - low) / 4;
     ctx.fillStyle = "#4f625c";
-    ctx.fillText(v.toFixed(2), left - 9, y(v) + 4);
+    ctx.fillText(local(v.toFixed(2)), left - 9, y(v) + 4);
     ctx.strokeStyle = "#dfe7e1";
     ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(left, y(v)); ctx.lineTo(right, y(v)); ctx.stroke();
@@ -44,9 +46,8 @@ function plot() {
     }
   });
   ctx.stroke();
-  const metric = get("series").selectedOptions[0].textContent;
-  const text = metric + " ranges from " + lo.toFixed(2) + " to " + hi.toFixed(2) + ".";
-  canvas.setAttribute("aria-label", text + " The run CSV contains every plotted value.");
+  const text = local("{0} ranges from {1} to {2}.", [seriesNames[kind], lo.toFixed(2), hi.toFixed(2)]);
+  canvas.setAttribute("aria-label", text + " " + local("The run CSV contains every plotted value."));
   get("chart-summary").textContent = text;
 }
 
@@ -75,6 +76,8 @@ function refresh() {
 
 get("settings").addEventListener("submit", (event) => { event.preventDefault(); refresh(); });
 get("series").addEventListener("change", plot);
+document.addEventListener("olivie:localechange", plot);
+document.addEventListener("olivie:localeready", plot);
 new ResizeObserver(plot).observe(get("chart"));
 get("download").addEventListener("click", () => {
   const fields = ["tick", "price", ...run.accounts.flatMap(a => [a.title + " position", a.title + " net equity"])];

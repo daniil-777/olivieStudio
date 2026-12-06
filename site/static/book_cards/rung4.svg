@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-labelledby="title-rung4 desc-rung4">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 505" width="960" height="505" role="img" aria-labelledby="title-rung4 desc-rung4">
   <title id="title-rung4">Card 21: Rung 4: Single-Queue 10-Topic MM96 + Sticky-DP Mood Ablation</title>
   <desc id="desc-rung4">Controlled single-queue rung adding 10-topic MM96 news and Sticky-DP mood onto Rung 3 TS28 while keeping secondary queue execution locked at zero.</desc>
   <defs>
@@ -95,4 +95,15 @@
   <text x="561" y="344" text-anchor="start" font-size="9.5" fill="#3C4043" class="f-sans">Router / Gate / Safety</text>
   <rect x="710" y="335" width="10" height="10" rx="2" fill="#174EA6" stroke="#0D3B82" stroke-width="1.2"/>
   <text x="726" y="344" text-anchor="start" font-size="9.5" fill="#3C4043" class="f-sans">Output Control Action</text>
+<g id="notation-key" role="group" aria-labelledby="notation-heading" font-family="Arial, Helvetica, sans-serif" font-size="13">
+<rect x="0" y="360" width="960" height="145" fill="#F8FAFD"/>
+<path d="M16 360H944" stroke="#CBD8EB"/>
+<text id="notation-heading" x="24" y="382" fill="#263750" font-weight="700">Notation</text>
+<text x="24" y="405" fill="#174EA6" font-weight="600">mₜ, e_LOB_DE, e_MM96</text>
+<text fill="#263750"><tspan x="244" y="405">Market regime at event t, queue-only forecast and news-enhanced forecast.</tspan></text>
+<text x="24" y="426" fill="#174EA6" font-weight="600">w_fast, w_meso</text>
+<text fill="#263750"><tspan x="244" y="426">Short- and longer-horizon blend weights depend on the inferred regime. Their sum in each </tspan><tspan x="244" y="443">fitted band is one.</tspan></text>
+<text x="24" y="464" fill="#174EA6" font-weight="600">DP, QVI, EOD</text>
+<text fill="#263750"><tspan x="244" y="464">Dynamic programming and the quasi-variational inequality value holding or trading. EOD is </tspan><tspan x="244" y="481">end of day.</tspan></text>
+</g>
 </svg>

@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 522" width="960" height="522" role="img" aria-labelledby="title-rung5 desc-rung5" lang="ru">
+  <title id="title-rung5">Карточка 20. Ступень 5: многодневная MM96, режим Sticky-DP и ДП по двум очередям</title>
+  <desc id="desc-rung5">Три смеси на симплексе разделяют быструю микроструктуру, средний контекст TS28 и долгие новости десяти тем MM96. Режим Sticky-DP и отбор по знаку результата управляют двумя очередями.</desc>
+  <defs>
+    <style type="text/css">
+      .f-sans { font-family: "Google Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      .f-mono { font-family: "Roboto Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#5F6368" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1A73E8" />
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#9334E6" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1E8E3E" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#E37400" />
+    </marker>
+  </defs>
+  <rect x="4" y="4" width="952" height="352" rx="14" fill="#F8FAFD" stroke="#D2E3FC" stroke-width="1.5" />
+  <rect x="14" y="12" width="932" height="32" rx="8" fill="#FFFFFF" stroke="#E0E6ED" stroke-width="1" />
+  <rect x="22" y="17" width="136" height="22" rx="6" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1" />
+  <text x="90" y="32" text-anchor="middle" font-size="10.5" font-weight="700" fill="#174EA6" class="f-sans" textLength="132.00" lengthAdjust="spacingAndGlyphs">КАРТОЧКА 20 · СЕМЕЙСТВО 4</text>
+  <text x="170" y="32" text-anchor="start" font-size="13" font-weight="700" fill="#202124" class="f-sans">Ступень 5: многодневная MM96, режим Sticky-DP и ДП по двум очередям</text>
+  <rect x="736" y="17" width="202" height="22" rx="6" fill="#F1F3F4" stroke="#DADCE0" stroke-width="1" />
+  <text x="837" y="31.5" text-anchor="middle" font-size="10" font-weight="600" fill="#3C4043" class="f-mono">Три симплекса [74]</text>
+  <rect x="20.0" y="62.0" width="184.0" height="74.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6" />
+  <circle cx="33.5" cy="75.5" r="8.0" fill="#1A73E8" />
+  <text x="33.5" y="78.8" text-anchor="middle" font-size="9.2" font-weight="700" fill="#FFFFFF" class="f-sans">1</text>
+  <rect x="152.0" y="66.5" width="46.0" height="15.5" rx="5" fill="#FFFFFF" stroke="#1A73E8" stroke-width="0.9" />
+  <text x="175.0" y="77.5" text-anchor="middle" font-size="8.8" font-weight="600" fill="#1A73E8" class="f-mono">0–3 с</text>
+  <text x="112.0" y="104.4" text-anchor="middle" font-size="11.0" font-weight="700" fill="#174EA6" class="f-sans">Две очереди по 10 уровней</text>
+  <text x="112.0" y="119.6" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">Быстрая микроструктура</text>
+  <rect x="20.0" y="148.0" width="184.0" height="74.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6" />
+  <rect x="147.4" y="152.5" width="50.6" height="15.5" rx="5" fill="#FFFFFF" stroke="#1A73E8" stroke-width="0.9" />
+  <text x="172.7" y="163.5" text-anchor="middle" font-size="8.8" font-weight="600" fill="#1A73E8" class="f-mono">3–30 с</text>
+  <text x="112.0" y="190.4" text-anchor="middle" font-size="11.0" font-weight="700" fill="#174EA6" class="f-sans">Медленная траектория TS28</text>
+  <text x="112.0" y="205.6" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">28 многочасовых признаков режима</text>
+  <rect x="20.0" y="234.0" width="184.0" height="74.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6" />
+  <circle cx="33.5" cy="247.5" r="8.0" fill="#1A73E8" />
+  <text x="33.5" y="250.8" text-anchor="middle" font-size="9.2" font-weight="700" fill="#FFFFFF" class="f-sans">2</text>
+  <rect x="135.8" y="238.5" width="62.2" height="15.5" rx="5" fill="#FFFFFF" stroke="#1A73E8" stroke-width="0.9" />
+  <text x="166.9" y="249.5" text-anchor="middle" font-size="8.8" font-weight="600" fill="#1A73E8" class="f-mono">30–300 с</text>
+  <text x="112.0" y="276.4" text-anchor="middle" font-size="11.0" font-weight="700" fill="#174EA6" class="f-sans">10 тем MM96 и режим</text>
+  <text x="112.0" y="291.6" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">Мировые новости и MOOD36</text>
+  <rect x="236" y="58" width="232" height="252" rx="12" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6" />
+  <circle cx="250" cy="72" r="8.5" fill="#9334E6" />
+  <text x="250" y="75.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF" class="f-sans">3</text>
+  <text x="358" y="76" text-anchor="middle" font-size="10.8" font-weight="700" fill="#681DA8" class="f-sans">HorizonDecoupledEnsemble</text>
+  <rect x="250.0" y="90.0" width="204.0" height="58.0" rx="8.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6" />
+  <text x="352.0" y="115.3" text-anchor="middle" font-size="10.2" font-weight="700" fill="#681DA8" class="f-sans">Быстрые веса w_fast</text>
+  <text x="352.0" y="129.7" text-anchor="middle" font-size="9.0" font-weight="500" fill="#3C4043" class="f-sans">Столбцы [0:24, 48:66] · SSM/DE</text>
+  <rect x="250.0" y="158.0" width="204.0" height="58.0" rx="8.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6" />
+  <text x="352.0" y="183.3" text-anchor="middle" font-size="10.2" font-weight="700" fill="#681DA8" class="f-sans">Средние веса w_med</text>
+  <text x="352.0" y="197.7" text-anchor="middle" font-size="9.0" font-weight="500" fill="#3C4043" class="f-sans">Столбцы [24:48, 66:70] · Прони/TS28</text>
+  <rect x="250.0" y="226.0" width="204.0" height="68.0" rx="8.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6" />
+  <text x="352.0" y="249.1" text-anchor="middle" font-size="10.2" font-weight="700" fill="#681DA8" class="f-sans">Долгие веса w_meso</text>
+  <text x="352.0" y="263.5" text-anchor="middle" font-size="9.0" font-weight="500" fill="#3C4043" class="f-sans">Столбцы [70:74] · 10 тем MM96</text>
+  <text x="352.0" y="277.9" text-anchor="middle" font-size="9.0" font-weight="500" fill="#3C4043" class="f-mono">Задача с привязкой: w_j &lt;= 0.38</text>
+  <rect x="502.0" y="66.0" width="214.0" height="112.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.6" />
+  <circle cx="515.5" cy="79.5" r="8.0" fill="#1E8E3E" />
+  <text x="515.5" y="82.8" text-anchor="middle" font-size="9.2" font-weight="700" fill="#FFFFFF" class="f-sans">4</text>
+  <text x="609.0" y="119.3" text-anchor="middle" font-size="11.0" font-weight="700" fill="#0D652D" class="f-sans">Режим рынка Sticky-DP</text>
+  <text x="609.0" y="134.5" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-mono">Штраф за смену kappa * I[m!=m']</text>
+  <text x="609.0" y="149.7" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">4 режима и причинная TCN</text>
+  <rect x="502.0" y="196.0" width="214.0" height="112.0" rx="12.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.6" />
+  <rect x="630.4" y="200.5" width="79.6" height="15.5" rx="5" fill="#FFFFFF" stroke="#E37400" stroke-width="0.9" />
+  <text x="670.2" y="211.5" text-anchor="middle" font-size="8.8" font-weight="600" fill="#E37400" class="f-mono" textLength="75.60" lengthAdjust="spacingAndGlyphs">Прошёл отбор на D12</text>
+  <text x="609.0" y="249.8" text-anchor="middle" font-size="11.0" font-weight="700" fill="#B06000" class="f-sans">RolloutPolicySelector</text>
+  <text x="609.0" y="265.0" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">Повтор торгов на D12 до отсечки</text>
+  <text x="609.0" y="280.2" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">Допуск: побед больше поражений</text>
+  <rect x="750.0" y="108.0" width="190.0" height="152.0" rx="12.0" fill="#174EA6" stroke="#0D3B82" stroke-width="1.6" />
+  <circle cx="763.5" cy="121.5" r="8.0" fill="#FFFFFF" />
+  <text x="763.5" y="124.8" text-anchor="middle" font-size="9.2" font-weight="700" fill="#174EA6" class="f-sans">5</text>
+  <text x="845.0" y="166.1" text-anchor="middle" font-size="11.0" font-weight="700" fill="#FFFFFF" class="f-sans">Ступень 5, две очереди</text>
+  <text x="845.0" y="181.3" text-anchor="middle" font-size="9.8" font-weight="500" fill="#E8F0FE" class="f-sans">Контроллер QVI по режиму</text>
+  <text x="845.0" y="196.5" text-anchor="middle" font-size="9.8" font-weight="500" fill="#E8F0FE" class="f-sans">Очередь A и очередь B</text>
+  <text x="845.0" y="211.7" text-anchor="middle" font-size="9.8" font-weight="500" fill="#E8F0FE" class="f-sans">4 стресс-счёта</text>
+  <text x="845.0" y="226.9" text-anchor="middle" font-size="9.8" font-weight="500" fill="#E8F0FE" class="f-sans" textLength="186.00" lengthAdjust="spacingAndGlyphs">Лимит ±$1 млн на очередь · закрытие к концу дня</text>
+  <path d="M 204 99 L 248 116" fill="none" stroke="#1A73E8" stroke-width="1.7" marker-end="url(#arr-blue)" />
+  <path d="M 204 185 L 248 185" fill="none" stroke="#1A73E8" stroke-width="1.7" marker-end="url(#arr-blue)" />
+  <path d="M 204 271 L 248 258" fill="none" stroke="#1A73E8" stroke-width="1.7" marker-end="url(#arr-blue)" />
+  <path d="M 204 285 L 490 285 L 490 122 L 500 122" fill="none" stroke="#1A73E8" stroke-width="1.7" marker-end="url(#arr-blue)" stroke-dasharray="5,3" />
+  <path d="M 468 185 L 500 245" fill="none" stroke="#9334E6" stroke-width="1.7" marker-end="url(#arr-purple)" />
+  <path d="M 609 178 L 609 194" fill="none" stroke="#1E8E3E" stroke-width="1.7" marker-end="url(#arr-green)" />
+  <path d="M 716 122 L 748 156" fill="none" stroke="#1E8E3E" stroke-width="1.7" marker-end="url(#arr-green)" />
+  <path d="M 716 252 L 748 210" fill="none" stroke="#E37400" stroke-width="1.7" marker-end="url(#arr-amber)" />
+  <line x1="20" y1="328" x2="940" y2="328" stroke="#E0E6ED" stroke-width="1" />
+  <rect x="24" y="335" width="10" height="10" rx="2" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2" />
+  <text x="40" y="344" text-anchor="start" font-size="9.5" fill="#3C4043" class="f-sans">Входы и очереди</text>
+  <rect x="155" y="335" width="10" height="10" rx="2" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.2" />
+  <text x="171" y="344" text-anchor="start" font-size="9.5" fill="#3C4043" class="f-sans">Нейросети / внимание / деревья / RL</text>
+  <rect x="355" y="335" width="10" height="10" rx="2" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.2" />
+  <text x="371" y="344" text-anchor="start" font-size="9.5" fill="#3C4043" class="f-sans">ДП Беллмана / HJB / фильтр Калмана</text>
+  <rect x="545" y="335" width="10" height="10" rx="2" fill="#FEF7E0" stroke="#E37400" stroke-width="1.2" />
+  <text x="561" y="344" text-anchor="start" font-size="9.5" fill="#3C4043" class="f-sans">Маршрутизация / допуск / защита</text>
+  <rect x="710" y="335" width="10" height="10" rx="2" fill="#174EA6" stroke="#0D3B82" stroke-width="1.2" />
+  <text x="726" y="344" text-anchor="start" font-size="9.5" fill="#3C4043" class="f-sans">Управляющее действие</text>
+<g id="notation-key" role="group" aria-labelledby="notation-heading" font-family="Arial, Helvetica, sans-serif" font-size="13">
+<rect x="0" y="360" width="960" height="162" fill="#F8FAFD"/>
+<path d="M16 360H944" stroke="#CBD8EB"/>
+<text id="notation-heading" x="24" y="382" fill="#263750" font-weight="700">Обозначения</text>
+<text x="24" y="405" fill="#174EA6" font-weight="600">w_fast, w_med, w_meso</text>
+<text fill="#263750"><tspan x="244" y="405">Веса моделей на коротких, средних и длинных горизонтах. В каждом диапазоне они </tspan><tspan x="244" y="422">неотрицательны и в сумме равны единице.</tspan></text>
+<text x="24" y="443" fill="#174EA6" font-weight="600">j, κ, I[m ≠ m′]</text>
+<text fill="#263750"><tspan x="244" y="443">j — индекс модели, κ — штраф за смену режима. Индикатор равен единице при переходе от </tspan><tspan x="244" y="460">режима m′ к m.</tspan></text>
+<text x="24" y="481" fill="#174EA6" font-weight="600">[0:24], D12, EOD</text>
+<text fill="#263750"><tspan x="244" y="481">Срезы колонок начинаются с нуля и не включают верхнюю границу. D12 — 12 сессий для отбора. </tspan><tspan x="244" y="498">EOD — конец сессии.</tspan></text>
+</g>
+</svg>

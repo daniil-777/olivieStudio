@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="76" viewBox="0 0 220 76" role="img" aria-labelledby="title desc" lang="ru">
+  <title id="title">Смешивание прогнозов по новостям и рынку по прошлым ошибкам</title>
+  <desc id="desc">Ошибки становятся известны через 30 с. Экспоненциально взвешенная за пять минут разность потерь Хубера определяет вклад двух фиксированных экспертов.</desc>
+  <rect x="0.75" y="0.75" width="218.5" height="74.5" rx="7.5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" />
+  <path d="M1.4 8 Q1.4 1.4 8 1.4 H212 Q218.6 1.4 218.6 8 V17.5 H1.4 Z" fill="#B45309" fill-opacity="0.09" />
+  <line x1="1.4" y1="17.5" x2="218.6" y2="17.5" stroke="#E2E8F0" stroke-width="0.9" />
+  <rect x="5" y="3.2" width="68" height="11.8" rx="3.2" fill="#FEF3C7" stroke="#B45309" stroke-width="0.8" />
+  <text x="39" y="11.3" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="6.6" font-weight="800" fill="#B45309">ОНЛАЙН-РОУТЕР</text>
+  <text x="111" y="11.5" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif" font-size="7.4" font-weight="800" fill="#0F172A">ХУБЕР · 5 МИН</text>
+  <rect x="149" y="3.2" width="66" height="11.8" rx="3.2" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.8" />
+  <text x="182" y="11.3" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="6.4" font-weight="700" fill="#334155">BM · $0.10</text>
+
+  <rect x="5" y="20" width="57" height="36" rx="4.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.95" />
+  <g id="stage1"><circle cx="23" cy="33" r="9" fill="#FFFBEB" stroke="#B45309" stroke-width="1.3" /><path d="M23 27 V33 L27.5 35.5" fill="none" stroke="#B45309" stroke-width="1.4" stroke-linecap="round" /><rect x="37" y="25" width="17" height="7" rx="2" fill="#DBEAFE" stroke="#2563EB" stroke-width="0.9" /><text x="45.5" y="30.2" text-anchor="middle" font-family="ui-monospace,monospace" font-size="5.6" font-weight="800" fill="#1D4ED8">N6</text><rect x="37" y="34.5" width="17" height="7" rx="2" fill="#E0F2FE" stroke="#0284C7" stroke-width="0.9" /><text x="45.5" y="39.7" text-anchor="middle" font-family="ui-monospace,monospace" font-size="5.6" font-weight="800" fill="#0369A1">N0</text></g>
+  <text x="33.5" y="52.8" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="6.6" font-weight="700" fill="#334155">N6 и рынок</text>
+  <line x1="63" y1="36.5" x2="69.5" y2="36.5" stroke="#B45309" stroke-width="1.5" stroke-linecap="round" />
+  <polyline points="67.2,34.0 70.0,36.5 67.2,39.0" fill="none" stroke="#B45309" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+
+  <rect x="71" y="20" width="76" height="36" rx="4.5" fill="#FFFFFF" stroke="#B45309" stroke-width="1.1" />
+  <g id="stage2"><rect x="81" y="25" width="38" height="6.8" rx="1.8" fill="#B45309" /><rect x="81" y="34.5" width="22" height="6.8" rx="1.8" fill="#0284C7" /><text x="130" y="30.5" text-anchor="middle" font-family="ui-monospace,monospace" font-size="5.8" font-weight="800" fill="#B45309">w1</text><text x="130" y="40.0" text-anchor="middle" font-family="ui-monospace,monospace" font-size="5.8" font-weight="800" fill="#0284C7">w2</text></g>
+  <text x="109" y="52.8" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="6.8" font-weight="800" fill="#0F172A">Хубер, 5 мин</text>
+  <line x1="148" y1="36.5" x2="154.5" y2="36.5" stroke="#B45309" stroke-width="1.5" stroke-linecap="round" />
+  <polyline points="152.2,34.0 155.0,36.5 152.2,39.0" fill="none" stroke="#B45309" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+
+  <rect x="156" y="20" width="59" height="36" rx="4.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.95" />
+  <g id="stage3"><path d="M185.5 23.5 L198 27.5 V34 C198 38.8 192.5 41.8 185.5 43.2 C178.5 41.8 173 38.8 173 34 V27.5 Z" fill="#ECFDF5" stroke="#B45309" stroke-width="1.2" /><path d="M181 33.5 L184.2 36.5 L190.5 30.2" fill="none" stroke="#059669" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></g>
+  <text x="185.5" y="52.8" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="6.6" font-weight="700" fill="#334155">RefillGuard</text>
+
+  <rect x="5" y="58.5" width="210" height="14.2" rx="3.8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8" />
+  <text x="110" y="68.5" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif" font-size="9.0" font-weight="800" fill="#0F172A">Выбор эксперта по зрелым ошибкам Хубера</text>
+</svg>

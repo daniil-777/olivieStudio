@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 522" width="960" height="522" role="img" lang="ru">
+  <title>Части III и IV. Уровни автономного управления, выбор модели в Studio и контрольные эксперименты</title>
+  <desc>Выбор по началу сессии, четыре уровня автономного управления S–M–L–XL, адаптивный онлайн-отбор и отрицательные контроли.</desc>
+  <defs>
+    <style>
+      text { font-family: 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#475569" /></marker><marker id="arr-blue" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1A73E8" /></marker><marker id="arr-purple" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#9334E6" /></marker><marker id="arr-green" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1E8E3E" /></marker><marker id="arr-amber" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#E37400" /></marker><marker id="arr-red" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#C5221F" /></marker><marker id="arr-navy" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#174EA6" /></marker>
+  </defs>
+  <rect x="2" y="2" width="956" height="356" rx="16" fill="#F8FAFD" stroke="#DCE3EE" stroke-width="1.5" />
+  <line x1="18" y1="44" x2="942" y2="44" stroke="#E2E8F0" stroke-width="1.2" />
+  <text x="20" y="27.5" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Уровни автономного управления S → M → L → XL, выбор auto_best и контрольные эксперименты</text>
+  <rect x="768.6" y="11" width="173.4" height="24" rx="12" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2" />
+  <text x="855.3" y="26.5" font-size="10.0" font-weight="700" fill="#174EA6" text-anchor="middle">Итоговая схема · Карточки 34–50</text>
+  <rect x="18.0" y="54.0" width="206.0" height="268.0" rx="12" fill="#E8F0FE" fill-opacity="0.42" stroke="#1A73E8" stroke-width="1.2" stroke-dasharray="5,4" />
+  <text x="30.0" y="70.0" font-size="10.5" font-weight="700" fill="#174EA6" text-anchor="start">① Выбор auto_best в Studio</text>
+  <rect x="30.0" y="80.0" width="182.0" height="52.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6" />
+  <text x="121.0" y="95.3" font-size="11.2" font-weight="700" fill="#174EA6" text-anchor="middle">Первые 15% событий</text>
+  <text x="121.0" y="109.8" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">2 прохода фильтра выбросов</text>
+  <text x="121.0" y="124.3" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">6 признаков · данные до решения</text>
+  <path d="M 121 132 L 121 150" fill="none" stroke="#1A73E8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-blue)" />
+  <rect x="30.0" y="152.0" width="182.0" height="54.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.6" />
+  <text x="121.0" y="168.3" font-size="11.2" font-weight="700" fill="#0D652D" text-anchor="middle">DomainGate и полезность EB</text>
+  <text x="121.0" y="182.8" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">tanh z in (-2.5, 2.5) · вес новизны w</text>
+  <text x="121.0" y="197.3" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle" textLength="178.00" lengthAdjust="spacingAndGlyphs">Приор − риск − лог. задержки + поправка</text>
+  <path d="M 121 206 L 121 224" fill="none" stroke="#E37400" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-amber)" />
+  <rect x="30.0" y="226.0" width="182.0" height="52.0" rx="12.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.6" />
+  <text x="121.0" y="241.3" font-size="11.0" font-weight="700" fill="#B06000" text-anchor="middle">B = 32 · парные точки Халтона</text>
+  <text x="121.0" y="255.8" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">Устойчивость выбора ≥ 65%</text>
+  <text x="121.0" y="270.3" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">Гистерезис и возврат к приору</text>
+  <rect x="34.0" y="290.0" width="174.0" height="20.0" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.1" />
+  <text x="121.0" y="303.6" font-size="9.8" font-weight="600" fill="#1E293B" text-anchor="middle" textLength="170.00" lengthAdjust="spacingAndGlyphs">0.34 мс · Python == браузерный JS</text>
+  <rect x="242.0" y="54.0" width="444.0" height="268.0" rx="12" fill="#F3E8FD" fill-opacity="0.42" stroke="#9334E6" stroke-width="1.2" stroke-dasharray="5,4" />
+  <text x="254.0" y="70.0" font-size="10.5" font-weight="700" fill="#681DA8" text-anchor="start">② Уровни автономного управления и онлайн-отбор · обучение на 2023-01-30</text>
+  <rect x="256.0" y="80.0" width="416.0" height="42.0" rx="12.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.6" />
+  <text x="464.0" y="97.5" font-size="10.4" font-weight="700" fill="#B06000" text-anchor="middle">Уровень XL (основной · 42 МБ · 2.17 мс) · Equal10 + MOC + FTL из 5 копий</text>
+  <text x="464.0" y="112.0" font-size="9.4" font-weight="500" fill="#334155" text-anchor="middle">L26 Sum4, 1 с: +21.67 BTC | 3 с: +20.24 | HF2: +5.89 | Cap25: +2.71</text>
+  <rect x="256.0" y="130.0" width="416.0" height="42.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.6" />
+  <text x="464.0" y="147.6" font-size="10.4" font-weight="700" fill="#0D652D" text-anchor="middle">Онлайн-отбор v2 (2.19 мс) · MCS + парный EB + BOA + MOC с хвостом</text>
+  <text x="464.0" y="162.1" font-size="9.4" font-weight="500" fill="#334155" text-anchor="middle">L26 Sum4, 1 с: +21.34 BTC | Выше базовых 9 семейств во всех 4 сценариях</text>
+  <rect x="256.0" y="180.0" width="416.0" height="42.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6" />
+  <text x="464.0" y="197.6" font-size="10.4" font-weight="700" fill="#681DA8" text-anchor="middle">Уровень L (быстрый · 42 МБ · 2.07 мс) · Equal10 + причинная MOC (+0.5 б. п.)</text>
+  <text x="464.0" y="212.1" font-size="9.4" font-weight="500" fill="#334155" text-anchor="middle">L26 Sum4, 1 с: +20.41 BTC | Вклад MOC +2.30 BTC без FTL</text>
+  <rect x="256.0" y="230.0" width="202.0" height="42.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6" />
+  <text x="357.0" y="247.6" font-size="10.6" font-weight="700" fill="#174EA6" text-anchor="middle" textLength="198.00" lengthAdjust="spacingAndGlyphs">Уровень M (2.2 МБ · 0.67 мс · без нейросетей)</text>
+  <text x="357.0" y="262.1" font-size="9.3" font-weight="500" fill="#334155" text-anchor="middle" textLength="198.00" lengthAdjust="spacingAndGlyphs">Дистилляция ridge и деревьев + MOC · Cap25 +3.91</text>
+  <rect x="470.0" y="230.0" width="202.0" height="42.0" rx="12.0" fill="#F1F5F9" stroke="#64748B" stroke-width="1.6" />
+  <text x="571.0" y="247.6" font-size="10.6" font-weight="700" fill="#1E293B" text-anchor="middle">Уровень S (30 КБ · 0.02 мс · ONNX)</text>
+  <text x="571.0" y="262.1" font-size="9.3" font-weight="500" fill="#334155" text-anchor="middle" textLength="198.00" lengthAdjust="spacingAndGlyphs">Дистилляция ridge · фикс. калибровка · +7.34</text>
+  <rect x="259.0" y="288.0" width="410.0" height="20.0" rx="10" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.1" />
+  <text x="464.0" y="301.6" font-size="9.8" font-weight="600" fill="#0D652D" text-anchor="middle" textLength="406.00" lengthAdjust="spacingAndGlyphs">Парный бутстреп, 90%, к базовым 9 семействам (+17.47): XL +4.21 [−1.26..+9.48]; различие незначимо</text>
+  <path d="M 212 106 L 254 101" fill="none" stroke="#E37400" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-amber)" />
+  <path d="M 212 179 L 254 151" fill="none" stroke="#1E8E3E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)" />
+  <path d="M 212 252 L 254 201" fill="none" stroke="#9334E6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)" />
+  <rect x="704.0" y="54.0" width="238.0" height="268.0" rx="12" fill="#FCE8E6" fill-opacity="0.42" stroke="#C5221F" stroke-width="1.2" stroke-dasharray="5,4" />
+  <text x="716.0" y="70.0" font-size="10.5" font-weight="700" fill="#A50E0E" text-anchor="start">③ Отбор и отрицательные контроли</text>
+  <rect x="716.0" y="80.0" width="214.0" height="52.0" rx="12.0" fill="#FCE8E6" stroke="#C5221F" stroke-width="1.6" />
+  <text x="823.0" y="95.3" font-size="11.0" font-weight="700" fill="#A50E0E" text-anchor="middle">Отказ от замены XL (V43-A, V43-P)</text>
+  <text x="823.0" y="109.8" font-size="9.4" font-weight="500" fill="#7F1D1D" text-anchor="middle">IRLS Хьюбера: −0.05 к XL (p=1.00)</text>
+  <text x="823.0" y="124.3" font-size="9.4" font-weight="500" fill="#7F1D1D" text-anchor="middle">Регулятор H1a: −1.22 Cap25, оставлен XL</text>
+  <rect x="716.0" y="140.0" width="214.0" height="54.0" rx="12.0" fill="#FCE8E6" stroke="#C5221F" stroke-width="1.6" />
+  <text x="823.0" y="156.3" font-size="11.0" font-weight="700" fill="#A50E0E" text-anchor="middle">Переобучение за 1 день и фильтры</text>
+  <text x="823.0" y="170.8" font-size="9.4" font-weight="500" fill="#7F1D1D" text-anchor="middle">ProbNet M (+9.45) · порог 84% (+13.89)</text>
+  <text x="823.0" y="185.3" font-size="9.4" font-weight="500" fill="#7F1D1D" text-anchor="middle">Онлайн-RLS fam03q (+20.76, сопоставимо)</text>
+  <rect x="716.0" y="202.0" width="214.0" height="52.0" rx="12.0" fill="#FCE8E6" stroke="#C5221F" stroke-width="1.6" />
+  <text x="823.0" y="217.3" font-size="11.0" font-weight="700" fill="#A50E0E" text-anchor="middle">Проверка переноса и условий</text>
+  <text x="823.0" y="231.8" font-size="9.4" font-weight="500" fill="#7F1D1D" text-anchor="middle">T2+XL (1 февраля +2.97 → HF2 +1.35)</text>
+  <text x="823.0" y="246.3" font-size="9.4" font-weight="500" fill="#7F1D1D" text-anchor="middle">Fusion F (многодневный, вне зачёта)</text>
+  <rect x="716.0" y="262.0" width="214.0" height="48.0" rx="12.0" fill="#174EA6" stroke="#0D3B82" stroke-width="1.6" />
+  <text x="823.0" y="275.3" font-size="10.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">Точное воспроизведение 4 сценариев</text>
+  <text x="823.0" y="289.8" font-size="9.3" font-weight="500" fill="#FFFFFF" text-anchor="middle">Исполнения и 24 отсечения записи</text>
+  <text x="823.0" y="304.3" font-size="9.3" font-weight="500" fill="#FFFFFF" text-anchor="middle">9 отложенных дней 2025 г.: −1.14 BTC</text>
+  <path d="M 672 101 L 714 282" fill="none" stroke="#174EA6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-navy)" />
+  <rect x="22.0" y="334" width="12" height="12" rx="3" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2" />
+  <text x="40.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Данные и семейства моделей</text>
+  <rect x="206.0" y="334" width="12" height="12" rx="3" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.2" />
+  <text x="224.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Дистилляция и ансамбли</text>
+  <rect x="390.0" y="334" width="12" height="12" rx="3" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.2" />
+  <text x="408.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">MOC / MCS / BookClock</text>
+  <rect x="574.0" y="334" width="12" height="12" rx="3" fill="#FEF7E0" stroke="#E37400" stroke-width="1.2" />
+  <text x="592.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Надзор FTL и проверка QMC</text>
+  <rect x="758.0" y="334" width="12" height="12" rx="3" fill="#FCE8E6" stroke="#C5221F" stroke-width="1.2" />
+  <text x="776.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Отрицательные контроли</text>
+<g id="notation-key" role="group" aria-labelledby="notation-heading" font-family="Arial, Helvetica, sans-serif" font-size="13">
+<rect x="0" y="360" width="960" height="162" fill="#F8FAFD"/>
+<path d="M16 360H944" stroke="#CBD8EB"/>
+<text id="notation-heading" x="24" y="382" fill="#263750" font-weight="700">Обозначения</text>
+<text x="24" y="405" fill="#174EA6" font-weight="600">z, w, B, QMC</text>
+<text fill="#263750"><tspan x="244" y="405">Масштабированные признаки начала сессии, вес новизны, число возмущённых выборок и </tspan><tspan x="244" y="422">квазиметод Монте-Карло.</tspan></text>
+<text x="24" y="443" fill="#174EA6" font-weight="600">EB, MOC, FTL, MCS, BOA</text>
+<text fill="#263750"><tspan x="244" y="443">Эмпирический Байес, монотонная онлайн-калибровка, «следуй за лидером», доверительное </tspan><tspan x="244" y="460">множество моделей и агрегирование Бернштейна.</tspan></text>
+<text x="24" y="481" fill="#174EA6" font-weight="600">L26, Sum4, HF2, Cap25</text>
+<text fill="#263750"><tspan x="244" y="481">26 ежемесячных сессий, чистый результат четырёх счетов в BTC, сумма двух счетов с высокой </tspan><tspan x="244" y="498">комиссией и лимит 25% скользящего объёма в Base.</tspan></text>
+</g>
+</svg>

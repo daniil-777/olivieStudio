@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 471" width="960" height="471" role="img">
   <title>Card 38 Architecture: Autodrive Tier S 30 KB Ultra-Fast Floor</title>
   <desc>1,400x compression of the 42 MB 10-family teacher into one 30 KB volatility-deflated linear matrix with frozen calibration and 20-microsecond stateless execution.</desc>
   <defs>
@@ -64,4 +64,15 @@
   <text x="500.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">100-Pct Frozen Fit-Day Slope</text>
   <rect x="712.0" y="334" width="12" height="12" rx="3" fill="#FEF7E0" stroke="#E37400" stroke-width="1.2"/>
   <text x="730.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Needs MOC for Multi-Year High Fees</text>
+<g id="notation-key" role="group" aria-labelledby="notation-heading" font-family="Arial, Helvetica, sans-serif" font-size="13">
+<rect x="0" y="360" width="960" height="111" fill="#F8FAFD"/>
+<path d="M16 360H944" stroke="#CBD8EB"/>
+<text id="notation-heading" x="24" y="382" fill="#263750" font-weight="700">Notation</text>
+<text x="24" y="405" fill="#174EA6" font-weight="600">x, dl, u</text>
+<text fill="#263750"><tspan x="244" y="405">Queue row, log volatility scale, and the rescaled row clipped to the indicated interval.</tspan></text>
+<text x="24" y="426" fill="#174EA6" font-weight="600">W_distill, b, y, @</text>
+<text fill="#263750"><tspan x="244" y="426">Fitted student weights, intercept, output vector and row-by-matrix multiplication.</tspan></text>
+<text x="24" y="447" fill="#174EA6" font-weight="600">OOF, L26, Cap25</text>
+<text fill="#263750"><tspan x="244" y="447">Out-of-fold teacher forecasts, 26 monthly sessions, and Base with a 25% rolling volume cap.</tspan></text>
+</g>
 </svg>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 598" width="960" height="598" role="img">
   <title>Master Engineering Playbook: Winning Tricks Pipeline vs Common Failure Traps</title>
   <desc>Google-Research-style overview contrasting the six-domain winning tricks pipeline (Math and Symmetry, Physics and Differential Equations, Deep Learning and Multimodal News, ML Trees and Calibration, Online Learning and Ensembles, Optimal Control and Execution) against six recurring failure traps documented across tradingOlivie benchmarks.</desc>
   <defs>
@@ -89,4 +89,19 @@
   <text x="500.0" y="344.0" font-size="9.8" font-weight="600" fill="#334155" text-anchor="start">Filterable by Domain &amp; Keyword</text>
   <rect x="712.0" y="334" width="12" height="12" rx="3" fill="#FEF7E0" stroke="#E37400" stroke-width="1.2"/>
   <text x="730.0" y="344.0" font-size="9.8" font-weight="600" fill="#334155" text-anchor="start">Linked to All 50 Model Cards</text>
+<g id="notation-key" role="group" aria-labelledby="notation-heading" font-family="Arial, Helvetica, sans-serif" font-size="13">
+<rect x="0" y="360" width="960" height="238" fill="#F8FAFD"/>
+<path d="M16 360H944" stroke="#CBD8EB"/>
+<text id="notation-heading" x="24" y="382" fill="#263750" font-weight="700">Notation</text>
+<text x="24" y="405" fill="#174EA6" font-weight="600">x/s · −½s</text>
+<text fill="#263750"><tspan x="244" y="405">In x/s, s scales the feature x. In the cost panel, s is the full bid–ask spread and </tspan><tspan x="244" y="422">crossing costs half.</tspan></text>
+<text x="24" y="443" fill="#174EA6" font-weight="600">Γ, Δt · ℤ₂</text>
+<text fill="#263750"><tspan x="244" y="443">A decay rate per unit time and the elapsed interval determine memory. ℤ₂ exchanges the </tspan><tspan x="244" y="460">buyer and seller views.</tspan></text>
+<text x="24" y="481" fill="#174EA6" font-weight="600">FiLM, MOC, PAVA</text>
+<text fill="#263750"><tspan x="244" y="481">Feature-wise linear modulation gates news. Monotone online calibration pools adjacent </tspan><tspan x="244" y="498">violating bins.</tspan></text>
+<text x="24" y="519" fill="#174EA6" font-weight="600">MCS, UPGMA, BOA, EB</text>
+<text fill="#263750"><tspan x="244" y="519">Model confidence set, average-linkage clustering, Bernstein online aggregation and </tspan><tspan x="244" y="536">empirical Bayes.</tspan></text>
+<text x="24" y="557" fill="#174EA6" font-weight="600">DP, HJB, QVI</text>
+<text fill="#263750"><tspan x="244" y="557">Dynamic programming values actions using a Hamilton–Jacobi–Bellman quasi-variational </tspan><tspan x="244" y="574">inequality.</tspan></text>
+</g>
 </svg>

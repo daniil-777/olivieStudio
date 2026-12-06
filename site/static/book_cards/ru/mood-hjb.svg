@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 505" width="960" height="505" role="img" aria-labelledby="title-mood-hjb desc-mood-hjb" lang="ru">
+  <title id="title-mood-hjb">Карточка 25. MoodTrajectoryHJB: прогноз режимов на разных горизонтах и управление со свободной границей</title>
+  <desc id="desc-mood-hjb">Контроллер HJB расширяет зону ожидания перед токсичным боковиком и снижает порог при подтверждённом всплеске. Цель сдвигается по траектории Беллмана; выход из позиции всегда доступен.</desc>
+  <defs>
+    <style type="text/css">
+      .f-sans { font-family: "Google Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      .f-mono { font-family: "Roboto Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#5F6368" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1A73E8" />
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#9334E6" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1E8E3E" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#E37400" />
+    </marker>
+  </defs>
+  <rect x="4" y="4" width="952" height="352" rx="14" fill="#F8FAFD" stroke="#D2E3FC" stroke-width="1.5" />
+  <rect x="14" y="12" width="932" height="32" rx="8" fill="#FFFFFF" stroke="#E0E6ED" stroke-width="1" />
+  <rect x="22" y="17" width="136" height="22" rx="6" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1" />
+  <text x="90" y="32" text-anchor="middle" font-size="10.5" font-weight="700" fill="#174EA6" class="f-sans" textLength="132.00" lengthAdjust="spacingAndGlyphs">КАРТОЧКА 25 · СЕМЕЙСТВО 5</text>
+  <text x="170" y="32" text-anchor="start" font-size="13" font-weight="700" fill="#202124" class="f-sans">MoodTrajectoryHJB: прогноз режимов и управление со свободной границей</text>
+  <rect x="736" y="17" width="202" height="22" rx="6" fill="#F1F3F4" stroke="#DADCE0" stroke-width="1" />
+  <text x="837" y="31.5" text-anchor="middle" font-size="10" font-weight="600" fill="#3C4043" class="f-mono">4 независимых переключателя HJB</text>
+  <rect x="20.0" y="68.0" width="186.0" height="102.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6" />
+  <circle cx="33.5" cy="81.5" r="8.0" fill="#1A73E8" />
+  <text x="33.5" y="84.8" text-anchor="middle" font-size="9.2" font-weight="700" fill="#FFFFFF" class="f-sans">1</text>
+  <text x="113.0" y="116.3" text-anchor="middle" font-size="11.0" font-weight="700" fill="#174EA6" class="f-sans">Две очереди и прогноз HDE</text>
+  <text x="113.0" y="131.5" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">36 чётных признаков MOOD36</text>
+  <text x="113.0" y="146.7" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">Издержки исполнения и навык</text>
+  <rect x="20.0" y="194.0" width="186.0" height="106.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.6" />
+  <circle cx="33.5" cy="207.5" r="8.0" fill="#1E8E3E" />
+  <text x="33.5" y="210.8" text-anchor="middle" font-size="9.2" font-weight="700" fill="#FFFFFF" class="f-sans">2</text>
+  <rect x="149.4" y="198.5" width="50.6" height="15.5" rx="5" fill="#FFFFFF" stroke="#1E8E3E" stroke-width="0.9" />
+  <text x="174.7" y="209.5" text-anchor="middle" font-size="8.8" font-weight="600" fill="#1E8E3E" class="f-mono">state12</text>
+  <text x="113.0" y="244.8" text-anchor="middle" font-size="11.0" font-weight="700" fill="#0D652D" class="f-sans">Фильтр SJS, 4 режима</text>
+  <text x="113.0" y="260.0" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans" textLength="182.00" lengthAdjust="spacingAndGlyphs">тишина · тренд · всплеск · токсичность</text>
+  <text x="113.0" y="275.2" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">Оценка навыка по исходам</text>
+  <rect x="238.0" y="72.0" width="202.0" height="106.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6" />
+  <circle cx="251.5" cy="85.5" r="8.0" fill="#9334E6" />
+  <text x="251.5" y="88.8" text-anchor="middle" font-size="9.2" font-weight="700" fill="#FFFFFF" class="f-sans">3</text>
+  <rect x="388.0" y="76.5" width="46.0" height="15.5" rx="5" fill="#FFFFFF" stroke="#9334E6" stroke-width="0.9" />
+  <text x="411.0" y="87.5" text-anchor="middle" font-size="8.8" font-weight="600" fill="#9334E6" class="f-mono">fore8</text>
+  <text x="339.0" y="122.8" text-anchor="middle" font-size="11.0" font-weight="700" fill="#681DA8" class="f-sans">TCN для остатка прогноза</text>
+  <text x="339.0" y="138.0" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">Прогноз на 30 / 60 / 180 с</text>
+  <text x="339.0" y="153.2" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">Конформные границы Мондриана</text>
+  <rect x="238.0" y="198.0" width="202.0" height="102.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6" />
+  <rect x="388.0" y="202.5" width="46.0" height="15.5" rx="5" fill="#FFFFFF" stroke="#9334E6" stroke-width="0.9" />
+  <text x="411.0" y="213.5" text-anchor="middle" font-size="8.8" font-weight="600" fill="#9334E6" class="f-mono">aim4</text>
+  <text x="339.0" y="246.8" text-anchor="middle" font-size="11.0" font-weight="700" fill="#681DA8" class="f-sans">Дистилляция цели Беллмана</text>
+  <text x="339.0" y="262.0" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">Плавная цель для 4 сценариев</text>
+  <text x="339.0" y="277.2" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">q_aim в [-1, +1]^4</text>
+  <rect x="472" y="60" width="258" height="250" rx="12" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.6" />
+  <circle cx="486" cy="74" r="8.5" fill="#1E8E3E" />
+  <text x="486" y="77.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF" class="f-sans">4</text>
+  <text x="606" y="78" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0D652D" class="f-sans">Подвижные границы HJB</text>
+  <rect x="488" y="90" width="226" height="128" rx="8" fill="#FFFFFF" stroke="#A8DAB5" stroke-width="1" />
+  <path d="M 500 132 C 555 128, 605 104, 702 108 L 702 198 C 605 202, 555 176, 500 172 Z" fill="#FEF7E0" stroke="none" />
+  <path d="M 500 132 C 555 128, 605 104, 702 108" fill="none" stroke="#E37400" stroke-width="2" />
+  <path d="M 500 172 C 555 176, 605 202, 702 198" fill="none" stroke="#E37400" stroke-width="2" />
+  <path d="M 500 152 C 560 150, 620 140, 702 138" fill="none" stroke="#1A73E8" stroke-width="1.8" stroke-dasharray="4,3" />
+  <text x="602" y="122" text-anchor="middle" font-size="8.8" font-weight="700" fill="#B06000" class="f-mono">Верх U(q, t): шире при токсичности</text>
+  <text x="602" y="160" text-anchor="middle" font-size="8.8" font-weight="700" fill="#174EA6" class="f-mono">Зона ожидания со сдвигом цели</text>
+  <text x="602" y="191" text-anchor="middle" font-size="8.8" font-weight="700" fill="#B06000" class="f-mono">Низ L(q, t): мягче при всплеске</text>
+  <rect x="490.0" y="228.0" width="222.0" height="20" rx="6" fill="#FEF7E0" stroke="#E37400" stroke-width="1" />
+  <text x="601.0" y="241.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#B06000" class="f-mono">Фильтр только входа, выход свободен</text>
+  <rect x="490.0" y="256.0" width="222.0" height="20" rx="6" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1" />
+  <text x="601.0" y="269.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0D652D" class="f-mono">4 переключателя и выход за 1.05 с</text>
+  <rect x="762.0" y="108.0" width="178.0" height="148.0" rx="12.0" fill="#174EA6" stroke="#0D3B82" stroke-width="1.6" />
+  <circle cx="775.5" cy="121.5" r="8.0" fill="#FFFFFF" />
+  <text x="775.5" y="124.8" text-anchor="middle" font-size="9.2" font-weight="700" fill="#174EA6" class="f-sans">5</text>
+  <text x="851.0" y="164.1" text-anchor="middle" font-size="11.0" font-weight="700" fill="#FFFFFF" class="f-sans">MoodTrajectoryHJB</text>
+  <text x="851.0" y="179.3" text-anchor="middle" font-size="9.8" font-weight="500" fill="#E8F0FE" class="f-sans">Управление двумя очередями</text>
+  <text x="851.0" y="194.5" text-anchor="middle" font-size="9.8" font-weight="500" fill="#E8F0FE" class="f-sans">Подвижная зона ожидания</text>
+  <text x="851.0" y="209.7" text-anchor="middle" font-size="9.8" font-weight="500" fill="#E8F0FE" class="f-sans">Без частых переключений</text>
+  <text x="851.0" y="224.9" text-anchor="middle" font-size="9.8" font-weight="500" fill="#E8F0FE" class="f-sans">Без позиции в 23:50 UTC</text>
+  <path d="M 113 170 L 113 192" fill="none" stroke="#1A73E8" stroke-width="1.7" marker-end="url(#arr-blue)" />
+  <path d="M 206 118 L 236 118" fill="none" stroke="#1A73E8" stroke-width="1.7" marker-end="url(#arr-blue)" />
+  <path d="M 206 246 L 222 246 L 222 140 L 236 140" fill="none" stroke="#1E8E3E" stroke-width="1.7" marker-end="url(#arr-green)" />
+  <path d="M 206 256 L 236 256" fill="none" stroke="#1E8E3E" stroke-width="1.7" marker-end="url(#arr-green)" />
+  <path d="M 440 125 L 470 140" fill="none" stroke="#9334E6" stroke-width="1.7" marker-end="url(#arr-purple)" />
+  <path d="M 440 248 L 470 210" fill="none" stroke="#9334E6" stroke-width="1.7" marker-end="url(#arr-purple)" />
+  <path d="M 730 182 L 760 182" fill="none" stroke="#1E8E3E" stroke-width="1.7" marker-end="url(#arr-green)" />
+  <line x1="20" y1="328" x2="940" y2="328" stroke="#E0E6ED" stroke-width="1" />
+  <rect x="24" y="335" width="10" height="10" rx="2" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2" />
+  <text x="40" y="344" text-anchor="start" font-size="9.5" fill="#3C4043" class="f-sans">Входы и очереди</text>
+  <rect x="155" y="335" width="10" height="10" rx="2" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.2" />
+  <text x="171" y="344" text-anchor="start" font-size="9.5" fill="#3C4043" class="f-sans">Нейросети / внимание / деревья / RL</text>
+  <rect x="355" y="335" width="10" height="10" rx="2" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.2" />
+  <text x="371" y="344" text-anchor="start" font-size="9.5" fill="#3C4043" class="f-sans">ДП Беллмана / HJB / фильтр Калмана</text>
+  <rect x="545" y="335" width="10" height="10" rx="2" fill="#FEF7E0" stroke="#E37400" stroke-width="1.2" />
+  <text x="561" y="344" text-anchor="start" font-size="9.5" fill="#3C4043" class="f-sans">Маршрутизация / допуск / защита</text>
+  <rect x="710" y="335" width="10" height="10" rx="2" fill="#174EA6" stroke="#0D3B82" stroke-width="1.2" />
+  <text x="726" y="344" text-anchor="start" font-size="9.5" fill="#3C4043" class="f-sans">Управляющее действие</text>
+<g id="notation-key" role="group" aria-labelledby="notation-heading" font-family="Arial, Helvetica, sans-serif" font-size="13">
+<rect x="0" y="360" width="960" height="145" fill="#F8FAFD"/>
+<path d="M16 360H944" stroke="#CBD8EB"/>
+<text id="notation-heading" x="24" y="382" fill="#263750" font-weight="700">Обозначения</text>
+<text x="24" y="405" fill="#174EA6" font-weight="600">q_aim, q, t, L, U</text>
+<text fill="#263750"><tspan x="244" y="405">Четыре нормированные цели, текущая позиция, время и нижняя/верхняя границы зоны ожидания.</tspan></text>
+<text x="24" y="426" fill="#174EA6" font-weight="600">state12, fore8, aim4</text>
+<text fill="#263750"><tspan x="244" y="426">Двенадцать признаков режима, восемь признаков прогноза и целевая позиция для каждого из </tspan><tspan x="244" y="443">четырёх сочетаний комиссий и задержки.</tspan></text>
+<text x="24" y="464" fill="#174EA6" font-weight="600">HJB, TCN, s</text>
+<text fill="#263750"><tspan x="244" y="464">Управление по Гамильтону — Якоби — Беллману и временная свёрточная сеть. Горизонты выражены </tspan><tspan x="244" y="481">в секундах.</tspan></text>
+</g>
+</svg>

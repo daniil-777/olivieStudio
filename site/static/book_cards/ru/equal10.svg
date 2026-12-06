@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 488" width="960" height="488" role="img" lang="ru">
+  <title>Карточка 34. Equal10 — ансамбль десяти семейств с равными весами</title>
+  <desc>Десять однодневных семейств усредняются с весами 1/10 в float64. Затем применяется фиксированная линейная калибровка, обученная на шести блоках.</desc>
+  <defs>
+    <style>
+      text { font-family: 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#475569" /></marker><marker id="arr-blue" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1A73E8" /></marker><marker id="arr-purple" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#9334E6" /></marker><marker id="arr-green" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1E8E3E" /></marker><marker id="arr-amber" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#E37400" /></marker><marker id="arr-red" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#C5221F" /></marker><marker id="arr-navy" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#174EA6" /></marker>
+  </defs>
+  <rect x="2" y="2" width="956" height="356" rx="16" fill="#F8FAFD" stroke="#DCE3EE" stroke-width="1.5" />
+  <line x1="18" y1="44" x2="942" y2="44" stroke="#E2E8F0" stroke-width="1.2" />
+  <text x="20" y="27.5" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Карточка 34 · Equal10: 10 семейств с весами 1/10, калибровка по 6 блокам</text>
+  <rect x="680.1" y="11" width="261.9" height="24" rx="12" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2" />
+  <text x="811.0" y="26.5" font-size="10.0" font-weight="700" fill="#174EA6" text-anchor="middle">1 день (30 янв.) · L26, 1 с: +18.11 BTC</text>
+  <rect x="20.0" y="126.0" width="138.0" height="96.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6" />
+  <circle cx="33.0" cy="139.0" r="9.5" fill="#1A73E8" />
+  <text x="33.0" y="142.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="89.0" y="158.3" font-size="11.5" font-weight="700" fill="#174EA6" text-anchor="middle" textLength="134.00" lengthAdjust="spacingAndGlyphs">События и состояние стакана</text>
+  <text x="89.0" y="171.3" font-size="9.8" font-weight="500" fill="#334155" text-anchor="middle">core_de143 / core95</text>
+  <text x="89.0" y="184.3" font-size="9.8" font-weight="500" fill="#334155" text-anchor="middle">Нечётный сигнал (x, -x)</text>
+  <text x="89.0" y="197.3" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">[N x 143]</text>
+  <rect x="196.0" y="60.0" width="256.0" height="38.0" rx="9.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6" />
+  <text x="324.0" y="75.5" font-size="10.6" font-weight="700" fill="#174EA6" text-anchor="middle">F1–F2: MLP SwiGLU и уравнения ADI–Prony</text>
+  <text x="324.0" y="90.0" font-size="9.2" font-weight="500" fill="#334155" text-anchor="middle">w = 2/10 · гладкие и двумерные модели</text>
+  <path d="M 158 174 C 176 174, 176 79, 194 79" fill="none" stroke="#1A73E8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-blue)" />
+  <path d="M 452 79 C 482 79, 486 174, 508 174" fill="none" stroke="#9334E6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)" />
+  <rect x="196.0" y="106.0" width="256.0" height="38.0" rx="9.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6" />
+  <text x="324.0" y="121.5" font-size="10.6" font-weight="700" fill="#174EA6" text-anchor="middle">F3–F4: однородная Liquid SSM и WaveNet</text>
+  <text x="324.0" y="136.1" font-size="9.2" font-weight="500" fill="#334155" text-anchor="middle">w = 2/10 · пространство состояний и Хоукс</text>
+  <path d="M 158 174 C 176 174, 176 125, 194 125" fill="none" stroke="#1A73E8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-blue)" />
+  <path d="M 452 125 C 482 125, 486 174, 508 174" fill="none" stroke="#9334E6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)" />
+  <rect x="196.0" y="152.0" width="256.0" height="38.0" rx="9.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6" />
+  <text x="324.0" y="167.6" font-size="10.6" font-weight="700" fill="#174EA6" text-anchor="middle">F5–F6: Фоккер — Планк и UDDO PhysRes</text>
+  <text x="324.0" y="182.1" font-size="9.2" font-weight="500" fill="#334155" text-anchor="middle">w = 2/10 · дрейф, диффузия, затухание</text>
+  <path d="M 158 174 C 176 174, 176 171, 194 171" fill="none" stroke="#1A73E8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-blue)" />
+  <path d="M 452 171 C 482 171, 486 174, 508 174" fill="none" stroke="#9334E6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)" />
+  <rect x="196.0" y="198.0" width="256.0" height="38.0" rx="9.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6" />
+  <text x="324.0" y="213.6" font-size="10.6" font-weight="700" fill="#174EA6" text-anchor="middle">F7–F9: ridge, Крамерс и телеграфная модель</text>
+  <text x="324.0" y="228.1" font-size="9.2" font-weight="500" fill="#334155" text-anchor="middle">w = 3/10 · линейная и волновые модели</text>
+  <path d="M 158 174 C 176 174, 176 217, 194 217" fill="none" stroke="#1A73E8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-blue)" />
+  <path d="M 452 217 C 482 217, 486 174, 508 174" fill="none" stroke="#9334E6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)" />
+  <rect x="196.0" y="244.0" width="256.0" height="38.0" rx="9.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6" />
+  <text x="324.0" y="259.6" font-size="10.6" font-weight="700" fill="#681DA8" text-anchor="middle" textLength="252.00" lengthAdjust="spacingAndGlyphs">F10: tree_lin (6 выборок линейных деревьев Z2)</text>
+  <text x="324.0" y="274.1" font-size="9.2" font-weight="500" fill="#334155" text-anchor="middle">w = 1/10 · разбиения деревьев</text>
+  <path d="M 158 174 C 176 174, 176 263, 194 263" fill="none" stroke="#9334E6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)" />
+  <path d="M 452 263 C 482 263, 486 174, 508 174" fill="none" stroke="#9334E6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)" />
+  <circle cx="524.0" cy="174.0" r="16.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.8" />
+  <text x="524.0" y="178.5" font-size="13.5" font-weight="700" fill="#681DA8" text-anchor="middle">Σ</text>
+  <text x="524.0" y="146.0" font-size="10.0" font-weight="600" fill="#681DA8" text-anchor="middle">Среднее с весом 1/10</text>
+  <rect x="470.0" y="196.0" width="108.0" height="20.0" rx="10" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.1" />
+  <text x="524.0" y="209.6" font-size="9.8" font-weight="600" fill="#681DA8" text-anchor="middle">float64 -&gt; f32</text>
+  <rect x="465.0" y="222.0" width="118.0" height="20.0" rx="10" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.1" />
+  <text x="524.0" y="235.6" font-size="9.8" font-weight="600" fill="#0D652D" text-anchor="middle">Без подбора весов</text>
+  <path d="M 540 174 L 584 174" fill="none" stroke="#1E8E3E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)" />
+  <rect x="586.0" y="116.0" width="172.0" height="116.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.6" />
+  <circle cx="599.0" cy="129.0" r="9.5" fill="#1E8E3E" />
+  <text x="599.0" y="132.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="672.0" y="151.8" font-size="11.4" font-weight="700" fill="#0D652D" text-anchor="middle">Прямая по шести блокам</text>
+  <text x="672.0" y="164.8" font-size="10.0" font-weight="500" fill="#334155" text-anchor="middle">JointLeverageCalibrator</text>
+  <text x="672.0" y="177.8" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">Вне блока, зазор 450 с</text>
+  <text x="672.0" y="190.8" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">Без смещения: s_l * e1</text>
+  <text x="672.0" y="203.8" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">[N x 2 x 2 x 6] б. п.</text>
+  <path d="M 758 174 L 794 174" fill="none" stroke="#174EA6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-navy)" />
+  <rect x="796.0" y="116.0" width="144.0" height="116.0" rx="12.0" fill="#174EA6" stroke="#0D3B82" stroke-width="1.6" />
+  <circle cx="809.0" cy="129.0" r="9.5" fill="#FFFFFF" />
+  <text x="809.0" y="132.5" font-size="10.5" font-weight="700" fill="#0D3B82" text-anchor="middle">4</text>
+  <text x="868.0" y="151.8" font-size="11.4" font-weight="700" fill="#FFFFFF" text-anchor="middle">Одна фиксированная</text>
+  <text x="868.0" y="164.8" font-size="10.2" font-weight="500" fill="#FFFFFF" text-anchor="middle">политика HJB–QVI</text>
+  <text x="868.0" y="177.8" font-size="9.6" font-weight="500" fill="#FFFFFF" text-anchor="middle">4 стресс-счёта</text>
+  <text x="868.0" y="190.8" font-size="9.6" font-weight="500" fill="#FFFFFF" text-anchor="middle">Лимит ±$1M · выход в ноль</text>
+  <text x="868.0" y="203.8" font-size="9.5" font-weight="500" fill="#FFFFFF" text-anchor="middle" textLength="140.00" lengthAdjust="spacingAndGlyphs">+0.64 к базовым 9 семействам</text>
+  <rect x="199.0" y="294.0" width="250.0" height="20.0" rx="10" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.1" />
+  <text x="324.0" y="307.6" font-size="9.8" font-weight="600" fill="#174EA6" text-anchor="middle">9 семейств НС/ДУ + 1 семейство деревьев</text>
+  <rect x="599.0" y="256.0" width="330.0" height="20.0" rx="10" fill="#FEF7E0" stroke="#E37400" stroke-width="1.1" />
+  <text x="764.0" y="269.6" font-size="9.8" font-weight="600" fill="#B06000" text-anchor="middle" textLength="326.00" lengthAdjust="spacingAndGlyphs">Почему 1/10? За один день подбор весов на симплексе дал −2.46 BTC</text>
+  <rect x="22.0" y="334" width="12" height="12" rx="3" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2" />
+  <text x="40.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">9 гладких семейств DE, SSM, MLP, ridge</text>
+  <rect x="252.0" y="334" width="12" height="12" rx="3" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.2" />
+  <text x="270.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">10-е семейство: Z2-деревья</text>
+  <rect x="482.0" y="334" width="12" height="12" rx="3" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.2" />
+  <text x="500.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Фиксированный наклон</text>
+  <rect x="712.0" y="334" width="12" height="12" rx="3" fill="#174EA6" stroke="#0D3B82" stroke-width="1.2" />
+  <text x="730.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Исполнение в 4 сценариях</text>
+<g id="notation-key" role="group" aria-labelledby="notation-heading" font-family="Arial, Helvetica, sans-serif" font-size="13">
+<rect x="0" y="360" width="960" height="128" fill="#F8FAFD"/>
+<path d="M16 360H944" stroke="#CBD8EB"/>
+<text id="notation-heading" x="24" y="382" fill="#263750" font-weight="700">Обозначения</text>
+<text x="24" y="405" fill="#174EA6" font-weight="600">x, −x, N, w</text>
+<text fill="#263750"><tspan x="244" y="405">Строка стакана, зеркальные признаки направления, число событий и доля семейства в ансамбле.</tspan></text>
+<text x="24" y="426" fill="#174EA6" font-weight="600">sℓ, e₁, ℓ</text>
+<text fill="#263750"><tspan x="244" y="426">Калибровочный наклон для задержки ℓ умножается на исходное преимущество e₁. Один базисный </tspan><tspan x="244" y="443">пункт равен 0,01%.</tspan></text>
+<text x="24" y="464" fill="#174EA6" font-weight="600">N × 2 × 2 × 6, L26</text>
+<text fill="#263750"><tspan x="244" y="464">Событие, сторона сделки, задержка и ценовой уровень. L26 — панель из 26 сессий.</tspan></text>
+</g>
+</svg>

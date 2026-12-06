@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-labelledby="title-scpi desc-scpi">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 526" width="960" height="526" role="img" aria-labelledby="title-scpi desc-scpi">
   <title id="title-scpi">Card 28: SCPI-QR-V2: Two-Stage Stochastic Recourse &amp; Supported Policy Iteration</title>
   <desc id="desc-scpi">Two-stage stochastic recourse controller deploying a fractional probe at t=0s, then evaluating a Mahalanobis-supported semi-parametric counterfactual critic at t=1.05s to boost, replenish, hold, or trim.</desc>
   <defs>
@@ -63,7 +63,7 @@
   <text x="582.0" y="161.6" text-anchor="middle" font-size="11.0" font-weight="700" fill="#681DA8" class="f-sans">SCPI Semi-Parametric Critic</text>
   <text x="582.0" y="176.8" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">Basis [z, silu(z), tanh(0.5z)]</text>
   <text x="582.0" y="192.0" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">Mahalanobis Support Gate:</text>
-  <text x="582.0" y="207.2" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-mono">g_OOD = exp(-0.5*((d-q95)/s)^2)</text>
+  <text x="582.0" y="207.2" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-mono">g_OOD = exp(-½([d−q95]₊/s)²)</text>
   <text x="582.0" y="222.4" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-mono">d_RL = w_critic * g_OOD * A_hat</text>
   <rect x="724.0" y="62.0" width="216.0" height="74.0" rx="10.0" fill="#174EA6" stroke="#0D3B82" stroke-width="1.6"/>
   <circle cx="737.5" cy="75.5" r="8.0" fill="#FFFFFF"/>
@@ -98,4 +98,17 @@
   <text x="561" y="344" text-anchor="start" font-size="9.5" fill="#3C4043" class="f-sans">Router / Gate / Safety</text>
   <rect x="710" y="335" width="10" height="10" rx="2" fill="#174EA6" stroke="#0D3B82" stroke-width="1.2"/>
   <text x="726" y="344" text-anchor="start" font-size="9.5" fill="#3C4043" class="f-sans">Output Control Action</text>
+<g id="notation-key" role="group" aria-labelledby="notation-heading" font-family="Arial, Helvetica, sans-serif" font-size="13">
+<rect x="0" y="360" width="960" height="166" fill="#F8FAFD"/>
+<path d="M16 360H944" stroke="#CBD8EB"/>
+<text id="notation-heading" x="24" y="382" fill="#263750" font-weight="700">Notation</text>
+<text x="24" y="405" fill="#174EA6" font-weight="600">k, t, t_ep_end, z</text>
+<text fill="#263750"><tspan x="244" y="405">Execution depth rung, decision time, episode end time and standardized critic inputs.</tspan></text>
+<text x="24" y="426" fill="#174EA6" font-weight="600">d, q95, s, g_OOD</text>
+<text fill="#263750"><tspan x="244" y="426">Support distance, fit-day 95th percentile, tail width and support weight. [u]₊ means max(u, </tspan><tspan x="244" y="443">0).</tspan></text>
+<text x="24" y="464" fill="#174EA6" font-weight="600">w_critic, Â, d_RL</text>
+<text fill="#263750"><tspan x="244" y="464">Critic mixing weight, estimated advantage and support-weighted correction. The weight </tspan><tspan x="244" y="481">vanishes past q95 + 3s.</tspan></text>
+<text x="24" y="502" fill="#174EA6" font-weight="600">d_repl, ret, bp</text>
+<text fill="#263750"><tspan x="244" y="502">Replenishment score and price move since entry, in basis points (1 bp = 0.01%).</tspan></text>
+</g>
 </svg>

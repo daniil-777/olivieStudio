@@ -1124,10 +1124,10 @@
     const clean = String(rawSrc ?? "").trim();
     const baseName = clean.split("#")[0].split("?")[0].split("/").pop() || "";
     if (clean.includes("book_cards/") && baseName.endsWith(".svg")) {
-      return `./static/book_cards/${baseName}`;
+      return `./static/book_cards/${clean.includes("/ru/") ? "ru/" : ""}${baseName}`;
     }
     if ((clean.includes("method-icons/") || clean.includes("method_icons/")) && baseName.endsWith(".svg")) {
-      return `./static/method_icons/${baseName}`;
+      return `./static/method_icons/${clean.includes("/ru/") ? "ru/" : ""}${baseName}`;
     }
     return clean;
   }
@@ -1203,6 +1203,10 @@
     return cells;
   }
 
+  function questionBadge(number) {
+    return globalThis.OlivieI18n?.t("Q{0}", [number]) ?? `Q${number}`;
+  }
+
   function buildQaAccordionHtml(qNumLabel, questionRichHtml, answerBodyHtml, expanded) {
     const btnLabel = expanded ? "Hide Book Answer" : "Reveal Book Answer";
     const hiddenAttr = expanded ? "" : " hidden";
@@ -1214,7 +1218,7 @@
       .replace(/<\/?(?:summary|strong|b)\b[^>]*>/gi, "")
       .trim();
     s = htmlEntityDecodeBasic(s);
-    s = s.replace(/^(?:Student\s+Question|Question|Q)\s*#?\d+\s*[:.—\-]\s*/i, "").trim();
+    s = s.replace(/^(?:Student\s+Question|Question|Вопрос(?:\s+студента)?|Q|В)\s*#?\d+\s*[:.—\-]\s*/i, "").trim();
     return s;
   }
 
@@ -1289,13 +1293,13 @@
           bareBody: true,
         });
         htmlBlocks.push(
-          buildQaAccordionHtml(`Q${qaSeq}`, renderInlineRichText(rawQ), ansHtml, studyModeAllOpen)
+          buildQaAccordionHtml(questionBadge(qaSeq), renderInlineRichText(rawQ), ansHtml, studyModeAllOpen)
         );
         continue;
       }
 
       // Markdown `**Q1: ...**` followed by `**A1:** ...` Student Q&A pair
-      const boldQMatch = trimmed.match(/^\*\*(?:Student\s+Question\s+|Question\s+|Q)(\d+)\s*[:.—\-]\s*(.+?)\*\*$/i);
+      const boldQMatch = trimmed.match(/^\*\*(?:Student\s+Question\s+|Question\s+|Вопрос(?:\s+студента)?\s*|Q|В)(\d+)\s*[:.—\-]\s*(.+?)\*\*$/i);
       if (boldQMatch) {
         const qNum = boldQMatch[1];
         const qBody = boldQMatch[2].trim();
@@ -1307,7 +1311,7 @@
         while (i < lines.length) {
           const curTrim = lines[i].trim();
           if (
-            /^\*\*(?:Student\s+Question\s+|Question\s+|Q)\d+\s*[:.—\-]/i.test(curTrim) ||
+            /^\*\*(?:Student\s+Question\s+|Question\s+|Вопрос(?:\s+студента)?\s*|Q|В)\d+\s*[:.—\-]/i.test(curTrim) ||
             /^[ \t]{0,3}#{1,4}[ \t]+/.test(lines[i]) ||
             /^(?:---|\*\*\*|___)\s*$/.test(curTrim) ||
             /^<details(?:\s|>)/i.test(curTrim) ||
@@ -1321,15 +1325,15 @@
         const cleanedAnsMd = ansLines
           .join("\n")
           .trim()
-          .replace(/^\*\*(?:Answer\s*\d*|A\d*)\s*[:.—\-]?\*\*\s*/i, "")
-          .replace(/^\*\*(?:Answer\s*\d*|A\d*)\s*[:.—\-]\s*([\s\S]+?)\*\*/, "<strong>$1</strong>");
+          .replace(/^\*\*(?:Answer\s*\d*|Ответ\s*\d*|A\d*|О\d*)\s*[:.—\-]?\*\*\s*/i, "")
+          .replace(/^\*\*(?:Answer\s*\d*|Ответ\s*\d*|A\d*|О\d*)\s*[:.—\-]\s*([\s\S]+?)\*\*/, "<strong>$1</strong>");
         qaSeq = Number(qNum) || qaSeq + 1;
         const ansHtml = renderMarkdownChapter(cleanedAnsMd, {
           studyModeAllOpen,
           bareBody: true,
         });
         htmlBlocks.push(
-          buildQaAccordionHtml(`Q${qNum}`, renderInlineRichText(qBody), ansHtml, studyModeAllOpen)
+          buildQaAccordionHtml(questionBadge(qNum), renderInlineRichText(qBody), ansHtml, studyModeAllOpen)
         );
         continue;
       }
@@ -1393,8 +1397,10 @@
       const headingMatch = line.match(/^[ \t]{0,3}(#{1,4})[ \t]+(.+?)[ \t]*#*$/);
       if (headingMatch) {
         const level = headingMatch[1].length;
-        const rawHeading = headingMatch[2];
-        const slug = slugifyHeading(rawHeading);
+        // Translated headings carry the original anchor so shared links work in both editions.
+        const heading = headingMatch[2].match(/^(.*?)(?:\s+\{#([^{}]+)\})?$/);
+        const rawHeading = heading[1];
+        const slug = heading[2] || slugifyHeading(rawHeading);
         htmlBlocks.push(
           `<h${level} id="${escapeHtml(slug)}">${renderInlineRichText(rawHeading)}</h${level}>`
         );
@@ -1527,7 +1533,7 @@
         !/^[ \t]{0,3}(?:#{1,4}[ \t]|`{3,}|~{3,}|>|\$\$|<details(?:\s|>)|(?:---|\*\*\*|___)\s*$)/.test(
           lines[i]
         ) &&
-        !/^\*\*(?:Student\s+Question\s+|Question\s+|Q)\d+\s*[:.—\-]/i.test(lines[i].trim()) &&
+        !/^\*\*(?:Student\s+Question\s+|Question\s+|Вопрос(?:\s+студента)?\s*|Q|В)\d+\s*[:.—\-]/i.test(lines[i].trim()) &&
         !/^[ \t]*(?:[-*+]|\d+\.)[ \t]+/.test(lines[i]) &&
         !(
           lines[i].trim().startsWith("|") &&
@@ -1729,7 +1735,7 @@
     const mStaticTable = src.match(
       /^(?:---\s*\n+)?##\s+(?:G0\.2\b|Master\s+Table\s+1\b|Table\s+1\b)/im
     );
-    const mPipeTable = src.match(/^\|\s*Method\s*\|\s*Explanation\s*\|/im);
+    const mPipeTable = src.match(/^\|\s*(?:Method|Метод)\s*\|\s*(?:Explanation|Пояснение|Объяснение)\s*\|/im);
     const cutIdx =
       mStaticTable && typeof mStaticTable.index === "number"
         ? mStaticTable.index
@@ -1739,7 +1745,7 @@
     if (cutIdx !== -1) {
       const introMd = src.slice(0, cutIdx).trimEnd();
       const rest = src.slice(cutIdx);
-      const mQaTail = rest.match(/^(?:---\s*\n+)?#{2,3}\s+Check Your Understanding\b/im);
+      const mQaTail = rest.match(/^(?:---\s*\n+)?#{2,3}\s+(?:Check Your Understanding\b|Проверьте себя|Самопроверка|Вопросы для самопроверки)/im);
       const tailMd =
         mQaTail && typeof mQaTail.index === "number"
           ? rest
@@ -1749,7 +1755,7 @@
           : "";
       return { introMd, tailMd };
     }
-    const mQaDirect = src.match(/^(?:---\s*\n+)?#{2,3}\s+Check Your Understanding\b/im);
+    const mQaDirect = src.match(/^(?:---\s*\n+)?#{2,3}\s+(?:Check Your Understanding\b|Проверьте себя|Самопроверка|Вопросы для самопроверки)/im);
     if (mQaDirect && typeof mQaDirect.index === "number") {
       const introMd = src.slice(0, mQaDirect.index).trimEnd();
       const tailMd = src
@@ -1940,7 +1946,7 @@
     if (mStaticTop10 && typeof mStaticTop10.index === "number") {
       const introMd = src.slice(0, mStaticTop10.index).trimEnd();
       const restFromG42 = src.slice(mStaticTop10.index);
-      const mQaTail = restFromG42.match(/^(?:---\s*\n+)?#{2,3}\s+Check Your Understanding\b/im);
+      const mQaTail = restFromG42.match(/^(?:---\s*\n+)?#{2,3}\s+(?:Check Your Understanding\b|Проверьте себя|Самопроверка|Вопросы для самопроверки)/im);
       const tailMd =
         mQaTail && typeof mQaTail.index === "number"
           ? restFromG42
@@ -1950,7 +1956,7 @@
           : "";
       return { introMd, tailMd };
     }
-    const mQaDirect = src.match(/^(?:---\s*\n+)?#{2,3}\s+Check Your Understanding\b/im);
+    const mQaDirect = src.match(/^(?:---\s*\n+)?#{2,3}\s+(?:Check Your Understanding\b|Проверьте себя|Самопроверка|Вопросы для самопроверки)/im);
     if (mQaDirect && typeof mQaDirect.index === "number") {
       const introMd = src.slice(0, mQaDirect.index).trimEnd();
       const tailMd = src
@@ -2230,17 +2236,20 @@
       .join("");
 
     const equationCards = ((card.math_explained && card.math_explained.equations) || [])
-      .map(
-        (eq, idx) => `
+      .map((eq, idx) => {
+        const paragraphs = String(eq.explanation || "").split(/\n\s*\n/);
+        const notation = paragraphs.length > 1 ? paragraphs.shift() : "";
+        return `
         <div class="math-display-card">
           <div class="math-eq-header">
             <span class="math-eq-label">${renderInlineRichText(eq.label)}</span>
             <span class="math-eq-num">(Eq. ${card.card_number}.${idx + 1})</span>
           </div>
           <div class="math-eq-scroll">${renderLatexMath(eq.latex, true)}</div>
-          <p class="math-eq-explanation">${renderInlineRichText(eq.explanation)}</p>
-        </div>`
-      )
+          ${notation ? `<p class="math-eq-notation">${renderInlineRichText(notation)}</p>` : ""}
+          ${paragraphs.map((p) => `<p class="math-eq-explanation">${renderInlineRichText(p)}</p>`).join("")}
+        </div>`;
+      })
       .join("");
 
     const algoItems = (card.algorithm_steps || [])
@@ -2264,7 +2273,7 @@
         <div class="qa-card">
           <div class="qa-question-row">
             <div class="qa-question-text">
-              <span class="qa-q-badge">Q${idx + 1}</span>${renderInlineRichText(qa.question)}
+              <span class="qa-q-badge">${escapeHtml(questionBadge(idx + 1))}</span>${renderInlineRichText(qa.question)}
             </div>
             <button
               type="button"
@@ -2558,8 +2567,11 @@
     return;
   }
 
+  const readerScriptUrl = document.currentScript?.src || new URL("./static/book-app.js", document.baseURI).href;
+
   function initBookReaderApp() {
-    const bookData = globalThis.OLIVIE_METHODS_BOOK_DATA;
+    const englishBook = globalThis.OLIVIE_METHODS_BOOK_DATA;
+    let bookData = englishBook;
     const topbarEl = document.getElementById("book-topbar");
     const foundationsEl = document.getElementById("chapter-0-foundations");
     const partGContainerEl = document.getElementById("part-g");
@@ -2608,13 +2620,13 @@
       return;
     }
 
-    const allCards = bookData.cards;
+    let allCards = bookData.cards;
     const cardsBySlug = new Map(allCards.map((c) => [c.slug, c]));
-    const generalChapters = Array.isArray(bookData.general_chapters)
+    let generalChapters = Array.isArray(bookData.general_chapters)
       ? bookData.general_chapters
       : [];
-    const playbookTables = bookData.playbook_tables || bookData.playbookTables || null;
-    const top10Showcase = bookData.top10_showcase || null;
+    let playbookTables = bookData.playbook_tables || bookData.playbookTables || null;
+    let top10Showcase = bookData.top10_showcase || null;
     const top10Items = (top10Showcase && Array.isArray(top10Showcase.top10))
       ? top10Showcase.top10
       : [];
@@ -2784,12 +2796,20 @@
     }
 
     // Attach graceful SVG fallback (`./static/book_cards/x.svg` -> `./book_cards/x.svg`) if opened directly from static/
-    function wireSvgFallbacks(rootEl) {
+    function prepareBookImages(rootEl) {
       if (!rootEl) {
         return;
       }
       const imgs = rootEl.querySelectorAll("img");
       imgs.forEach((img) => {
+        // Reserve each edition’s actual figure space before a lazy SVG finishes loading.
+        const figure = /\/book_cards\/(?:ru\/)?([\w-]+\.svg)$/.exec(img.getAttribute("src") || "");
+        if (figure) {
+          const size = bookData.diagram_sizes?.[figure[1]];
+          if (Array.isArray(size) && size.length === 2 && size.every(n => Number.isInteger(n) && n > 0)) {
+            [img.width, img.height] = size;
+          }
+        }
         img.addEventListener(
           "error",
           () => {
@@ -2804,28 +2824,42 @@
       });
     }
 
-    // Render static Foundations, Part G General Synthesis Chapters, & Capstone chapters
-    if (foundationsEl && bookData.foundations) {
-      foundationsEl.innerHTML = renderMarkdownChapter(bookData.foundations.markdown, {
-        studyModeAllOpen: appState.studyModeAllOpen,
-        diagramTitle: bookData.foundations.diagram_title,
-        diagramDesc: bookData.foundations.diagram_desc,
-      });
-      wireSvgFallbacks(foundationsEl);
-    }
-
     const generalElsById = new Map();
-    for (const gCh of generalChapters) {
-      const gEl = document.getElementById(gCh.id);
-      if (gEl) {
-        gEl.innerHTML = renderGeneralChapterHtml(
-          gCh,
-          top10Showcase,
-          appState.studyModeAllOpen,
-          playbookTables
-        );
-        wireSvgFallbacks(gEl);
-        generalElsById.set(gCh.id, gEl);
+
+    function renderProseChapters() {
+      // Render static Foundations, Part G General Synthesis Chapters, & Capstone chapters
+      if (foundationsEl && bookData.foundations) {
+        foundationsEl.innerHTML = renderMarkdownChapter(bookData.foundations.markdown, {
+          studyModeAllOpen: appState.studyModeAllOpen,
+          diagramTitle: bookData.foundations.diagram_title,
+          diagramDesc: bookData.foundations.diagram_desc,
+        });
+        prepareBookImages(foundationsEl);
+      }
+
+      for (const gCh of generalChapters) {
+        const gEl = document.getElementById(gCh.id);
+        if (gEl) {
+          gEl.innerHTML = renderGeneralChapterHtml(
+            gCh,
+            top10Showcase,
+            appState.studyModeAllOpen,
+            playbookTables
+          );
+          prepareBookImages(gEl);
+          generalElsById.set(gCh.id, gEl);
+        }
+      }
+
+      wirePlaybookTableFilters();
+
+      if (capstoneEl && bookData.capstone) {
+        capstoneEl.innerHTML = renderMarkdownChapter(bookData.capstone.markdown, {
+          studyModeAllOpen: appState.studyModeAllOpen,
+          diagramTitle: bookData.capstone.diagram_title,
+          diagramDesc: bookData.capstone.diagram_desc,
+        });
+        prepareBookImages(capstoneEl);
       }
     }
 
@@ -2939,17 +2973,6 @@
           applyPlaybookFilter();
         });
       }
-    }
-
-    wirePlaybookTableFilters();
-
-    if (capstoneEl && bookData.capstone) {
-      capstoneEl.innerHTML = renderMarkdownChapter(bookData.capstone.markdown, {
-        studyModeAllOpen: appState.studyModeAllOpen,
-        diagramTitle: bookData.capstone.diagram_title,
-        diagramDesc: bookData.capstone.diagram_desc,
-      });
-      wireSvgFallbacks(capstoneEl);
     }
 
     // Build Family Filter Chips
@@ -3078,8 +3101,12 @@
           activeEl = lnk;
         }
       });
-      if (scrollIntoTocView && activeEl && typeof activeEl.scrollIntoView === "function") {
-        activeEl.scrollIntoView({ block: "nearest" });
+      if (scrollIntoTocView && activeEl) {
+        // Scrolling the link itself would also move the reading pane away from its target.
+        const bounds = tocNavEl.getBoundingClientRect();
+        const link = activeEl.getBoundingClientRect();
+        if (link.top < bounds.top) tocNavEl.scrollTop += link.top - bounds.top;
+        else if (link.bottom > bounds.bottom) tocNavEl.scrollTop += link.bottom - bounds.bottom;
       }
     }
 
@@ -3194,7 +3221,7 @@
                 ${visibleCards.map((c) => renderModelCardHtml(c, appState.studyModeAllOpen)).join("\n")}
               </div>
             </div>`;
-          wireSvgFallbacks(cardsStreamEl);
+          prepareBookImages(cardsStreamEl);
         } else {
           const sectionsHtml = [];
           for (const part of bookData.parts || []) {
@@ -3217,7 +3244,7 @@
               </div>`);
           }
           cardsStreamEl.innerHTML = sectionsHtml.join("\n");
-          wireSvgFallbacks(cardsStreamEl);
+          prepareBookImages(cardsStreamEl);
         }
       }
 
@@ -3313,6 +3340,15 @@
       });
     }
 
+    function setAnswerOpen(card, open) {
+      const button = card.querySelector(".js-qa-toggle");
+      const answer = card.querySelector(".js-qa-answer");
+      if (!button || !answer) return;
+      answer.hidden = !open;
+      button.setAttribute("aria-expanded", String(open));
+      button.textContent = open ? "Hide Book Answer" : "Reveal Book Answer";
+    }
+
     // Study Mode ("Show All Answers") Toggle — syncs Model Cards AND General Synthesis / Capstone Q&As
     if (studyToggleBtn) {
       studyToggleBtn.addEventListener("click", () => {
@@ -3323,17 +3359,7 @@
             ? "Hide All Answers"
             : "Show All Answers";
         }
-        document.querySelectorAll(".qa-card").forEach((qaCard) => {
-          const btn = qaCard.querySelector(".js-qa-toggle");
-          const panel = qaCard.querySelector(".js-qa-answer");
-          if (btn && panel) {
-            panel.hidden = !appState.studyModeAllOpen;
-            btn.setAttribute("aria-expanded", appState.studyModeAllOpen ? "true" : "false");
-            btn.textContent = appState.studyModeAllOpen
-              ? "Hide Book Answer"
-              : "Reveal Book Answer";
-          }
-        });
+        document.querySelectorAll(".qa-card").forEach((card) => setAnswerOpen(card, appState.studyModeAllOpen));
       });
     }
 
@@ -3352,7 +3378,7 @@
       lightboxImg.dataset.retriedLocal = "";
       lightboxImg.setAttribute("src", src);
       lightboxImg.setAttribute("alt", title || "Architecture diagram");
-      wireSvgFallbacks(lightboxStage);
+      prepareBookImages(lightboxStage);
       if (lightboxTitle) {
         lightboxTitle.textContent = title || "Architecture Diagram";
       }
@@ -3456,10 +3482,7 @@
         const qaCard = qaBtn.closest(".qa-card");
         const answerPanel = qaCard ? qaCard.querySelector(".js-qa-answer") : null;
         if (answerPanel) {
-          const nextOpen = answerPanel.hidden;
-          answerPanel.hidden = !nextOpen;
-          qaBtn.setAttribute("aria-expanded", nextOpen ? "true" : "false");
-          qaBtn.textContent = nextOpen ? "Hide Book Answer" : "Reveal Book Answer";
+          setAnswerOpen(qaCard, answerPanel.hidden);
         }
         return;
       }
@@ -3468,9 +3491,10 @@
       if (copySlugBtn) {
         const slug = copySlugBtn.getAttribute("data-slug") || "";
         if (slug) {
-          const url = `${window.location.origin}${window.location.pathname}#${slug}`;
+          const url = new URL(window.location.href);
+          url.hash = slug;
           window.history.replaceState(null, "", `#${slug}`);
-          await copyTextToClipboard(url);
+          await copyTextToClipboard(url.href);
           const orig = copySlugBtn.textContent;
           copySlugBtn.textContent = "✓ Link Copied";
           window.setTimeout(() => {
@@ -3575,10 +3599,11 @@
       }
 
       if (targetEl) {
-        if (updateHistory) {
-          window.history.replaceState(null, "", `#${cleanId}`);
+        if (updateHistory && window.location.hash !== `#${cleanId}`) {
+          window.history.pushState(window.history.state, "", `#${cleanId}`);
         }
-        targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        // A chapter can be hundreds of screens away. Jump like a native document link.
+        targetEl.scrollIntoView({ behavior: "instant", block: "start" });
         const cardArticle = targetEl.classList.contains("model-card")
           ? targetEl
           : targetEl.closest(".model-card");
@@ -3644,13 +3669,86 @@
       { passive: true }
     );
 
-    // Initial scale sync, render & initial hash jump
+    let russianBookPromise;
+    let languageRequest = 0;
+    let renderedLanguage;
+    function loadRussianBook() {
+      russianBookPromise ??= fetch(new URL("locales/ru/book.json", readerScriptUrl))
+        .then((response) => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.json();
+        })
+        .catch((error) => {
+          russianBookPromise = undefined;
+          throw error;
+        });
+      return russianBookPromise;
+    }
+
+    async function renderEdition(language) {
+      const request = ++languageRequest;
+      const initialRender = !renderedLanguage;
+      const anchor = initialRender ? window.location.hash : appState.activeSectionId;
+      const currentTarget = !initialRender && document.getElementById(anchor);
+      const offset = currentTarget ? currentTarget.getBoundingClientRect().top : null;
+      let nextBook = englishBook;
+      if (language === "ru") {
+        try {
+          // Dynamic reader labels use the UI catalog on the very first render, too.
+          [nextBook] = await Promise.all([loadRussianBook(), globalThis.OlivieI18n?.ready]);
+        } catch (_error) {
+          if (request !== languageRequest) return;
+          if (visibleSummaryEl) {
+            visibleSummaryEl.textContent = "Не удалось загрузить русское издание. Проверьте соединение и обновите страницу.";
+          }
+          return;
+        }
+      }
+      // A slow first request must never override a later language choice.
+      if (request !== languageRequest) return;
+      const answerStates = initialRender ? [] : Array.from(
+        document.querySelectorAll(".qa-card .js-qa-toggle"), (button) => button.getAttribute("aria-expanded") === "true"
+      );
+      const category = document.querySelector("#playbook-cat-pills [aria-pressed=true]")?.dataset.playbookCat;
+      const keyword = document.getElementById("playbook-keyword-input")?.value;
+      bookData = nextBook;
+      allCards = nextBook.cards;
+      generalChapters = nextBook.general_chapters || [];
+      playbookTables = nextBook.playbook_tables || nextBook.playbookTables;
+      top10Showcase = nextBook.top10_showcase;
+      renderProseChapters();
+      renderMainStream();
+      if (answerStates.length) {
+        document.querySelectorAll(".qa-card").forEach((card, index) => {
+          if (index < answerStates.length && answerStates[index] !== appState.studyModeAllOpen) {
+            setAnswerOpen(card, answerStates[index]);
+          }
+        });
+      }
+      if (category && category !== "all") {
+        document.querySelector(`#playbook-cat-pills [data-playbook-cat="${CSS.escape(category)}"]`)?.click();
+      }
+      if (keyword) {
+        const input = document.getElementById("playbook-keyword-input");
+        if (input) {
+          input.value = keyword;
+          input.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+      }
+      renderedLanguage = language;
+      document.documentElement.dataset.bookLanguage = language;
+      if (initialRender && anchor) {
+        window.setTimeout(() => navigateToHashTarget(anchor, false), 30);
+      } else if (offset !== null) {
+        const target = document.getElementById(anchor);
+        if (target) window.scrollBy(0, target.getBoundingClientRect().top - offset);
+      }
+    }
+
     applyTextScale(appState.textScale, false);
     syncTopbarHeightCssVar();
-    renderMainStream();
-    if (window.location.hash && window.location.hash.length > 1) {
-      window.setTimeout(() => navigateToHashTarget(window.location.hash, false), 30);
-    }
+    document.addEventListener("olivie:localechange", (event) => renderEdition(event.detail.locale));
+    renderEdition(globalThis.OlivieI18n?.locale || "en");
   }
 
   if (document.readyState === "loading") {

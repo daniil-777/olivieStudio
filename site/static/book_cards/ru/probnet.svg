@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 522" width="960" height="522" role="img" lang="ru">
+  <title>Карточка 47. ProbNet M: многовыходная распределительная сеть, отрицательный контроль</title>
+  <desc>Двухслойная сеть SiLU по 32 нейрона сочетает линейную прямую связь и три выхода: среднее с масштабом, пять упорядоченных квантилей и вероятности превышения четырёх уровней затрат. На одном дне обучения ухудшается порядок верхних прогнозов.</desc>
+  <defs>
+    <style>
+      text { font-family: 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#475569" /></marker><marker id="arr-blue" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1A73E8" /></marker><marker id="arr-purple" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#9334E6" /></marker><marker id="arr-green" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1E8E3E" /></marker><marker id="arr-amber" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#E37400" /></marker><marker id="arr-red" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#C5221F" /></marker><marker id="arr-navy" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#174EA6" /></marker>
+  </defs>
+  <rect x="2" y="2" width="956" height="356" rx="16" fill="#F8FAFD" stroke="#DCE3EE" stroke-width="1.5" />
+  <line x1="18" y1="44" x2="942" y2="44" stroke="#E2E8F0" stroke-width="1.2" />
+  <text x="20" y="27.5" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Карточка 47 · ProbNet M (mix:M@mu): многовыходная распределительная сеть, контроль</text>
+  <rect x="674.2" y="11" width="267.8" height="24" rx="12" fill="#FCE8E6" stroke="#C5221F" stroke-width="1.2" />
+  <text x="808.1" y="26.5" font-size="10.0" font-weight="700" fill="#A50E0E" text-anchor="middle">Контроль v41 · L26: +9.45 против +20.41 у L</text>
+  <rect x="18.0" y="98.0" width="158.0" height="120.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6" />
+  <circle cx="31.0" cy="111.0" r="9.5" fill="#1A73E8" />
+  <text x="31.0" y="114.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="97.0" y="142.3" font-size="11.0" font-weight="700" fill="#174EA6" text-anchor="middle">Прогнозы 10 семейств</text>
+  <text x="97.0" y="155.3" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">Медиана и отклонение MAD</text>
+  <text x="97.0" y="168.3" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">Ограничение z в [-8, +8]</text>
+  <text x="97.0" y="181.3" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">6 блоков с разрывом 450 с</text>
+  <path d="M 176 142 L 218 118" fill="none" stroke="#9334E6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)" />
+  <path d="M 176 178 L 218 208" fill="none" stroke="#1A73E8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,4" marker-end="url(#arr-blue)" />
+  <rect x="220.0" y="82.0" width="186.0" height="72.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6" />
+  <circle cx="233.0" cy="95.0" r="9.5" fill="#9334E6" />
+  <text x="233.0" y="98.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="313.0" y="107.3" font-size="10.8" font-weight="700" fill="#681DA8" text-anchor="middle">Сеть ProbNet M (2 × 32)</text>
+  <text x="313.0" y="121.8" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">SiLU, выходной слой с нуля</text>
+  <text x="313.0" y="136.3" font-size="9.5" font-weight="500" fill="#334155" text-anchor="middle">3720 параметров на модель блока</text>
+  <rect x="220.0" y="174.0" width="186.0" height="58.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6" />
+  <text x="313.0" y="199.6" font-size="10.6" font-weight="700" fill="#174EA6" text-anchor="middle">Прямая линейная связь</text>
+  <text x="313.0" y="214.1" font-size="9.4" font-weight="500" fill="#334155" text-anchor="middle">Начальный сдвиг по частотам дня</text>
+  <path d="M 406 118 L 438 148" fill="none" stroke="#9334E6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)" />
+  <path d="M 406 203 L 438 168" fill="none" stroke="#1A73E8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,4" marker-end="url(#arr-blue)" />
+  <circle cx="450.0" cy="158.0" r="13.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.8" />
+  <text x="450.0" y="162.5" font-size="13.5" font-weight="700" fill="#681DA8" text-anchor="middle">⊕</text>
+  <rect x="488.0" y="64.0" width="224.0" height="54.0" rx="9.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6" />
+  <text x="600.0" y="87.5" font-size="10.4" font-weight="700" fill="#681DA8" text-anchor="middle">Выход 1: среднее mu и log_sigma</text>
+  <text x="600.0" y="102.0" font-size="9.1" font-weight="500" fill="#334155" text-anchor="middle">beta-NLL (beta=0.5), прогноз mu</text>
+  <path d="M 463 158 L 486 91" fill="none" stroke="#9334E6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)" />
+  <rect x="488.0" y="134.0" width="224.0" height="54.0" rx="9.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.6" />
+  <text x="600.0" y="157.6" font-size="10.4" font-weight="700" fill="#0D652D" text-anchor="middle">Выход 2: 5 упорядоченных квантилей</text>
+  <text x="600.0" y="172.1" font-size="9.1" font-weight="500" fill="#334155" text-anchor="middle">q10…q90 через cumsum(softplus(step))</text>
+  <path d="M 463 158 L 486 161" fill="none" stroke="#9334E6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)" />
+  <rect x="488.0" y="204.0" width="224.0" height="54.0" rx="9.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.6" />
+  <text x="600.0" y="227.6" font-size="10.4" font-weight="700" fill="#B06000" text-anchor="middle">Выход 3: логиты для 4 уровней затрат</text>
+  <text x="600.0" y="242.1" font-size="9.1" font-weight="500" fill="#334155" text-anchor="middle">0, 1.15, 2.40, 3.65 б. п.; BCE и взвешенная BCE</text>
+  <path d="M 463 158 L 486 231" fill="none" stroke="#9334E6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)" />
+  <path d="M 712 91 L 748 91" fill="none" stroke="#174EA6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-navy)" />
+  <rect x="750.0" y="58.0" width="192.0" height="68.0" rx="12.0" fill="#174EA6" stroke="#0D3B82" stroke-width="1.6" />
+  <circle cx="763.0" cy="71.0" r="9.5" fill="#FFFFFF" />
+  <text x="763.0" y="74.5" font-size="10.5" font-weight="700" fill="#0D3B82" text-anchor="middle">3</text>
+  <text x="846.0" y="81.3" font-size="10.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">MOC и HJB по mu</text>
+  <text x="846.0" y="95.8" font-size="9.6" font-weight="500" fill="#FFFFFF" text-anchor="middle">L26, 1 с: +9.45 BTC</text>
+  <text x="846.0" y="110.3" font-size="9.2" font-weight="500" fill="#FFFFFF" text-anchor="middle">(Выходы L/XL: −5.29 / −0.65)</text>
+  <rect x="730.0" y="140.0" width="212.0" height="174.0" rx="12.0" fill="#FCE8E6" stroke="#C5221F" stroke-width="1.6" />
+  <circle cx="743.0" cy="153.0" r="9.5" fill="#C5221F" />
+  <text x="743.0" y="156.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="836.0" y="185.3" font-size="10.8" font-weight="700" fill="#A50E0E" text-anchor="middle" textLength="208.00" lengthAdjust="spacingAndGlyphs">Почему сложение моделей ухудшило результат</text>
+  <text x="836.0" y="198.3" font-size="9.3" font-weight="500" fill="#7F1D1D" text-anchor="middle">1. Около 3000 независимых</text>
+  <text x="836.0" y="211.3" font-size="9.3" font-weight="500" fill="#7F1D1D" text-anchor="middle">кластеров за один день</text>
+  <text x="836.0" y="224.3" font-size="9.3" font-weight="500" fill="#7F1D1D" text-anchor="middle">2. Ограничение ±8 MAD</text>
+  <text x="836.0" y="237.3" font-size="9.3" font-weight="500" fill="#7F1D1D" text-anchor="middle">и нелинейность меняют</text>
+  <text x="836.0" y="250.3" font-size="9.3" font-weight="500" fill="#7F1D1D" text-anchor="middle">порядок верхних 5%:</text>
+  <text x="836.0" y="263.3" font-size="9.3" font-weight="500" fill="#7F1D1D" text-anchor="middle">+1.99 против +2.26 б. п. (19/26 дней)</text>
+  <text x="836.0" y="276.3" font-size="9.4" font-weight="500" fill="#7F1D1D" text-anchor="middle">3. Большая модель хуже (−5.29 у L)</text>
+  <rect x="35.0" y="282.0" width="660.0" height="20.0" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.1" />
+  <text x="365.0" y="295.6" font-size="9.8" font-weight="600" fill="#1E293B" text-anchor="middle">Улучшение оценки Брайера (+0.040, разрыв 0.049) не обеспечило точный порядок верхних 5%</text>
+  <rect x="22.0" y="334" width="12" height="12" rx="3" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2" />
+  <text x="40.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Прогнозы семейств с ограничением MAD</text>
+  <rect x="252.0" y="334" width="12" height="12" rx="3" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.2" />
+  <text x="270.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Распределительная MLP с 3 выходами</text>
+  <rect x="482.0" y="334" width="12" height="12" rx="3" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.2" />
+  <text x="500.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Упорядоченные квантили softplus</text>
+  <rect x="712.0" y="334" width="12" height="12" rx="3" fill="#FCE8E6" stroke="#C5221F" stroke-width="1.2" />
+  <text x="730.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">На одном дне искажается верхний хвост</text>
+<g id="notation-key" role="group" aria-labelledby="notation-heading" font-family="Arial, Helvetica, sans-serif" font-size="13">
+<rect x="0" y="360" width="960" height="162" fill="#F8FAFD"/>
+<path d="M16 360H944" stroke="#CBD8EB"/>
+<text id="notation-heading" x="24" y="382" fill="#263750" font-weight="700">Обозначения</text>
+<text x="24" y="405" fill="#174EA6" font-weight="600">z, MAD, μ, σ, β</text>
+<text fill="#263750"><tspan x="244" y="405">Стандартизованные прогнозы семейств, медианное абсолютное отклонение, прогноз среднего и </tspan><tspan x="244" y="422">стандартного отклонения и показатель степени в функции потерь.</tspan></text>
+<text x="24" y="443" fill="#174EA6" font-weight="600">q10…q90, BCE, wBCE</text>
+<text fill="#263750"><tspan x="244" y="443">Квантили доходности и бинарная перекрёстная энтропия с равными весами либо с весами по </tspan><tspan x="244" y="460">размеру позиции.</tspan></text>
+<text x="24" y="481" fill="#174EA6" font-weight="600">bp, OOF, L26</text>
+<text fill="#263750"><tspan x="244" y="481">1 б. п. = 0,01%. Метамодель обучается на прогнозах вне обучающего блока. L26 обозначает </tspan><tspan x="244" y="498">панель из 26 сессий.</tspan></text>
+</g>
+</svg>

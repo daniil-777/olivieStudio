@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 526" width="960" height="526" role="img">
   <title>Card 48 Architecture: 84 Percent Probability Gate on Tier L Negative Control</title>
   <desc>Cluster-aware posterior bin belief and 6-segment intraday drift estimator computing p_worth = Phi((mu_k - c) / se_k) &gt;= 0.84 (1-sigma LCB), showing why conservative abstention starves positive-EV Base trades.</desc>
   <defs>
@@ -68,4 +68,17 @@
   <text x="500.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Phi^-1(0.84) = 1.0 Sigma LCB</text>
   <rect x="712.0" y="334" width="12" height="12" rx="3" fill="#FCE8E6" stroke="#C5221F" stroke-width="1.2"/>
   <text x="730.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Over-Pruning Starves Low-Fee EV</text>
+<g id="notation-key" role="group" aria-labelledby="notation-heading" font-family="Arial, Helvetica, sans-serif" font-size="13">
+<rect x="0" y="360" width="960" height="166" fill="#F8FAFD"/>
+<path d="M16 360H944" stroke="#CBD8EB"/>
+<text id="notation-heading" x="24" y="382" fill="#263750" font-weight="700">Notation</text>
+<text x="24" y="405" fill="#174EA6" font-weight="600">fₜ, k, μₖ, SEₖ</text>
+<text fill="#263750"><tspan x="244" y="405">Event forecast, its calibration bin, estimated mean and standard error in basis points.</tspan></text>
+<text x="24" y="426" fill="#174EA6" font-weight="600">sdₖ, aₖ, nₖ, dₖ</text>
+<text fill="#263750"><tspan x="244" y="426">Within-bin return spread, prior and current cluster counts, and estimated between-segment </tspan><tspan x="244" y="443">drift.</tspan></text>
+<text x="24" y="464" fill="#174EA6" font-weight="600">p_worth, Φ, z, c_scen</text>
+<text fill="#263750"><tspan x="244" y="464">Probability of covering costs, standard normal cumulative distribution, normal cutoff and </tspan><tspan x="244" y="481">scenario cost.</tspan></text>
+<text x="24" y="502" fill="#174EA6" font-weight="600">LCB, EV, CI</text>
+<text fill="#263750"><tspan x="244" y="502">Lower confidence bound, expected value and confidence interval.</tspan></text>
+</g>
 </svg>

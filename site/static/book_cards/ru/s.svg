@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 505" width="960" height="505" role="img" lang="ru">
+  <title>Карточка 38. Уровень S: быстрая базовая модель объёмом 30 КБ</title>
+  <desc>Ансамбль-учитель из 10 семейств (42 МБ) сжат в 1400 раз до одной матрицы на 30 КБ с поправкой на волатильность. Калибровка постоянна; исполнение без состояния занимает 20 мкс.</desc>
+  <defs>
+    <style>
+      text { font-family: 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#475569" /></marker><marker id="arr-blue" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1A73E8" /></marker><marker id="arr-purple" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#9334E6" /></marker><marker id="arr-green" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1E8E3E" /></marker><marker id="arr-amber" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#E37400" /></marker><marker id="arr-red" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#C5221F" /></marker><marker id="arr-navy" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#174EA6" /></marker>
+  </defs>
+  <rect x="2" y="2" width="956" height="356" rx="16" fill="#F8FAFD" stroke="#DCE3EE" stroke-width="1.5" />
+  <line x1="18" y1="44" x2="942" y2="44" stroke="#E2E8F0" stroke-width="1.2" />
+  <text x="20" y="27.5" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Карточка 38 · Уровень S: линейная модель на 30 КБ с фиксированной калибровкой</text>
+  <rect x="721.4" y="11" width="220.6" height="24" rx="12" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2" />
+  <text x="831.7" y="26.5" font-size="10.0" font-weight="700" fill="#174EA6" text-anchor="middle">30 КБ · 0.02 мс · Cap25: +2.69 BTC</text>
+  <rect x="190.0" y="56.0" width="360.0" height="48.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6" stroke-dasharray="5,4" />
+  <text x="370.0" y="76.5" font-size="10.6" font-weight="700" fill="#681DA8" text-anchor="middle" textLength="356.00" lengthAdjust="spacingAndGlyphs">Учитель Equal10, 42 МБ: отложенные прогнозы [N x 74] за 2023-01-30</text>
+  <text x="370.0" y="91.0" font-size="9.3" font-weight="500" fill="#334155" text-anchor="middle">Сжатие в 1400 раз: аналитическая ridge (+3.58 → +7.34 BTC)</text>
+  <path d="M 370 104 L 370 142" fill="none" stroke="#9334E6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,4" marker-end="url(#arr-purple)" />
+  <rect x="22.0" y="144.0" width="166.0" height="114.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6" />
+  <circle cx="35.0" cy="157.0" r="9.5" fill="#1A73E8" />
+  <text x="35.0" y="160.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="105.0" y="185.3" font-size="11.4" font-weight="700" fill="#174EA6" text-anchor="middle">Срез потока</text>
+  <text x="105.0" y="198.3" font-size="9.7" font-weight="500" fill="#334155" text-anchor="middle">Нечётная строка Z2 core95</text>
+  <text x="105.0" y="211.3" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle" textLength="162.00" lengthAdjust="spacingAndGlyphs">Поправка на волатильность exp(-dl)</text>
+  <text x="105.0" y="224.3" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">Ограничение u в [-4, +4]</text>
+  <path d="M 188 201 L 236 201" fill="none" stroke="#1A73E8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-blue)" />
+  <rect x="238.0" y="144.0" width="246.0" height="114.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6" />
+  <circle cx="251.0" cy="157.0" r="9.5" fill="#9334E6" />
+  <text x="251.0" y="160.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="361.0" y="185.3" font-size="11.4" font-weight="700" fill="#681DA8" text-anchor="middle">Матрица ученика ridge_d</text>
+  <text x="361.0" y="198.3" font-size="9.9" font-weight="500" fill="#334155" text-anchor="middle">y = u @ W_distill + b  (30 КБ)</text>
+  <text x="361.0" y="211.3" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">Веса float32, 95 × 74</text>
+  <text x="361.0" y="224.3" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">0.4 мкс на умножение · ONNX Opset-17</text>
+  <path d="M 484 201 L 532 201" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-slate)" />
+  <rect x="534.0" y="144.0" width="198.0" height="114.0" rx="12.0" fill="#F1F5F9" stroke="#64748B" stroke-width="1.6" />
+  <circle cx="547.0" cy="157.0" r="9.5" fill="#64748B" />
+  <text x="547.0" y="160.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="633.0" y="185.3" font-size="11.4" font-weight="700" fill="#1E293B" text-anchor="middle">Постоянный линейный масштаб</text>
+  <text x="633.0" y="198.3" font-size="9.8" font-weight="500" fill="#334155" text-anchor="middle">JointLeverageCalibrator</text>
+  <text x="633.0" y="211.3" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">recalibrate = False</text>
+  <text x="633.0" y="224.3" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">supervisor = False (0.0 б. п.)</text>
+  <path d="M 732 201 L 778 201" fill="none" stroke="#174EA6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-navy)" />
+  <rect x="780.0" y="136.0" width="160.0" height="130.0" rx="12.0" fill="#174EA6" stroke="#0D3B82" stroke-width="1.6" />
+  <circle cx="793.0" cy="149.0" r="9.5" fill="#FFFFFF" />
+  <text x="793.0" y="152.5" font-size="10.5" font-weight="700" fill="#0D3B82" text-anchor="middle">4</text>
+  <text x="860.0" y="172.3" font-size="11.4" font-weight="700" fill="#FFFFFF" text-anchor="middle">Шаг HJB без состояния</text>
+  <text x="860.0" y="185.3" font-size="9.7" font-weight="500" fill="#FFFFFF" text-anchor="middle">Python: 20 мкс /</text>
+  <text x="860.0" y="198.3" font-size="9.7" font-weight="500" fill="#FFFFFF" text-anchor="middle">C++: 0.79 мкс</text>
+  <text x="860.0" y="211.3" font-size="9.7" font-weight="500" fill="#FFFFFF" text-anchor="middle">За 2 дня: +8.77 BTC</text>
+  <text x="860.0" y="224.3" font-size="9.7" font-weight="500" fill="#FFFFFF" text-anchor="middle">L26, 1 с: +7.34 BTC</text>
+  <text x="860.0" y="237.3" font-size="9.5" font-weight="500" fill="#FFFFFF" text-anchor="middle">Cap25: +2.69 (32.6%)</text>
+  <rect x="566.0" y="56.0" width="374.0" height="52.0" rx="12.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.6" />
+  <text x="753.0" y="78.5" font-size="10.6" font-weight="700" fill="#B06000" text-anchor="middle">Эффект удаления деревьев и онлайн-MOC</text>
+  <text x="753.0" y="93.0" font-size="9.4" font-weight="500" fill="#334155" text-anchor="middle">При дрейфе 2024–25 комбинированный стресс даёт −2.27 BTC</text>
+  <rect x="231.0" y="284.0" width="260.0" height="20.0" rx="10" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.1" />
+  <text x="361.0" y="297.6" font-size="9.8" font-weight="600" fill="#0D652D" text-anchor="middle">Нет изменяемого состояния и дрейфа параметров</text>
+  <rect x="525.0" y="284.0" width="250.0" height="20.0" rx="10" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.1" />
+  <text x="650.0" y="297.6" font-size="9.8" font-weight="600" fill="#174EA6" text-anchor="middle">Пакет в ONNX Runtime: 16.9 мкс</text>
+  <rect x="22.0" y="334" width="12" height="12" rx="3" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2" />
+  <text x="40.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Нечётный вход / волатильность</text>
+  <rect x="252.0" y="334" width="12" height="12" rx="3" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.2" />
+  <text x="270.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Линейная модель, 30 КБ</text>
+  <rect x="482.0" y="334" width="12" height="12" rx="3" fill="#F1F5F9" stroke="#64748B" stroke-width="1.2" />
+  <text x="500.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Наклон зафиксирован в день обучения</text>
+  <rect x="712.0" y="334" width="12" height="12" rx="3" fill="#FEF7E0" stroke="#E37400" stroke-width="1.2" />
+  <text x="730.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start" textLength="224.00" lengthAdjust="spacingAndGlyphs">При высоких комиссиях на длинном периоде нужна MOC</text>
+<g id="notation-key" role="group" aria-labelledby="notation-heading" font-family="Arial, Helvetica, sans-serif" font-size="13">
+<rect x="0" y="360" width="960" height="145" fill="#F8FAFD"/>
+<path d="M16 360H944" stroke="#CBD8EB"/>
+<text id="notation-heading" x="24" y="382" fill="#263750" font-weight="700">Обозначения</text>
+<text x="24" y="405" fill="#174EA6" font-weight="600">x, dl, u</text>
+<text fill="#263750"><tspan x="244" y="405">Строка стакана, логарифмический масштаб волатильности и масштабированная строка с </tspan><tspan x="244" y="422">ограничением по указанному диапазону.</tspan></text>
+<text x="24" y="443" fill="#174EA6" font-weight="600">W_distill, b, y, @</text>
+<text fill="#263750"><tspan x="244" y="443">Веса ученика, свободный член, вектор прогноза и умножение вектора-строки на матрицу.</tspan></text>
+<text x="24" y="464" fill="#174EA6" font-weight="600">OOF, L26, Cap25</text>
+<text fill="#263750"><tspan x="244" y="464">Прогнозы учителя вне обучающего блока, 26 ежемесячных сессий и Base с лимитом 25% </tspan><tspan x="244" y="481">скользящего объёма.</tspan></text>
+</g>
+</svg>
