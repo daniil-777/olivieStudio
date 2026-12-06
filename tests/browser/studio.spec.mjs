@@ -262,6 +262,31 @@ test('forecast distribution and live engine latency', async ({ page }) => {
   await expect(page.locator('#arch-ping-readout')).toContainText(/WebWorker IPC RTT:\s*\d/);
 });
 
+test('the method ledger accepts its first selection while the results are loading', async ({ page }) => {
+  let loadApp;
+  let loadResults;
+  const app = new Promise(resolve => { loadApp = resolve; });
+  const results = new Promise(resolve => { loadResults = resolve; });
+  await page.route('**/static/app.js', async route => { await app; await route.continue(); });
+  await page.route('**/static/data/benchmarks.json', async route => { await results; await route.continue(); });
+  const group = page.locator('#studio-overall-scope-pills');
+  const all = group.locator('[data-studio-scope="all"]');
+  try {
+    await page.goto('./', { waitUntil: 'commit' });
+    await expect(all).toBeVisible();
+    await expect(group.locator('button:disabled')).toHaveCount(3);
+    loadApp();
+    await all.click();
+    await expect(all).toHaveAttribute('aria-pressed', 'true');
+    loadResults();
+    await expect(page.locator('#studio-overall-tbody tr[data-studio-row-id]')).toHaveCount(95);
+    await expect(group.locator('[aria-pressed="true"]')).toHaveCount(1);
+  } finally {
+    loadApp();
+    loadResults();
+  }
+});
+
 test('opening the Lab before engine discovery finishes still produces a real fit', async ({ page }) => {
   let releaseCatalog;
   const heldCatalog = new Promise(resolve => { releaseCatalog = resolve; });

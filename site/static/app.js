@@ -4574,15 +4574,18 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
-    // Tab 1 Inline Overall Methods & Scenarios Results Ledger Controls
-    document.querySelectorAll("#studio-overall-scope-pills [data-studio-scope]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.studioOverallScope = btn.dataset.studioScope || "top15";
-        document.querySelectorAll("#studio-overall-scope-pills [data-studio-scope]").forEach((b) => {
-          b.classList.toggle("is-active", b === btn);
+    // On a cold load the ledger is visible before this script arrives.
+    const scopeButtons = document.querySelectorAll("#studio-overall-scope-pills [data-studio-scope]");
+    scopeButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        state.studioOverallScope = button.dataset.studioScope || "top15";
+        scopeButtons.forEach((option) => {
+          option.classList.toggle("is-active", option === button);
+          option.setAttribute("aria-pressed", String(option === button));
         });
         renderStudioOverallTable();
       });
+      button.disabled = false;
     });
 
     document.querySelectorAll("#studio-overall-thead-row th.sortable-studio-th").forEach((th) => {
