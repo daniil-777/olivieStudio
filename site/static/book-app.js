@@ -2848,12 +2848,27 @@
       }
       // Render static Foundations, Part G General Synthesis Chapters, & Capstone chapters
       if (foundationsEl && bookData.foundations) {
+        const mapOpen = foundationsEl.querySelector(".book-library-map")?.open ?? false;
         foundationsEl.innerHTML = renderMarkdownChapter(bookData.foundations.markdown, {
           studyModeAllOpen: appState.studyModeAllOpen,
           diagramTitle: bookData.foundations.diagram_title,
           diagramDesc: bookData.foundations.diagram_desc,
         });
         prepareBookImages(foundationsEl);
+        const heading = foundationsEl.querySelector("h1, h2, h3");
+        if (heading) {
+          const map = document.createElement("details");
+          map.className = "book-library-map";
+          map.open = mapOpen;
+          const summary = document.createElement("summary");
+          summary.textContent = document.documentElement.lang === "ru"
+            ? "Как устроена библиотека Olivie"
+            : "How the Olivie library is organized";
+          const figure = document.createElement("olivie-overview-figure");
+          figure.setAttribute("kind", "sdk-architecture");
+          map.append(summary, figure);
+          heading.after(map);
+        }
       }
 
       for (const gCh of generalChapters) {

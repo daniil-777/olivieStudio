@@ -3212,3 +3212,11 @@ code {
     align-self: flex-start;
   }
 }
+.book-library-map { margin-block: 1rem; }
+.book-library-map > summary {
+  cursor: pointer;
+  width: fit-content;
+  color: var(--accent-blue-ink);
+  font-weight: 600;
+}
+.book-library-map[open] > summary { margin-block-end: .75rem; }

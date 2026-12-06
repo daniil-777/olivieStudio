@@ -41,11 +41,15 @@ test('the overview chart and architecture follow the locale, viewport and archiv
   await architecture.locator('img').scrollIntoViewIfNeeded();
   await expect.poll(() => architecture.locator('img').evaluate(img => img.currentSrc)).toMatch(imagePath('sdk-architecture', 'ru'));
   await expect(architecture.locator('img')).toHaveAttribute('alt', /калибр|ожидаемую доходность/);
-  await expect(architecture.locator('[data-source]')).toHaveAccessibleName('Разбор кода SDK');
+  await expect(architecture.locator('[data-source]')).toHaveAccessibleName('Исходный код SDK');
+  await expect(architecture.locator('[data-source]')).toHaveAttribute('href', /tree\/main\/src\/trading_olivie$/);
+  await expect(architecture.locator('[data-xl]')).toHaveAttribute('href', /book\.html\?lang=ru#xl$/);
+  await expect(architecture.locator('img')).toHaveAttribute('alt', /реестру моделей.*Обучение, подбор, экспорт/);
   await page.locator('[data-olivie-language-picker] select').first().selectOption('en');
   await expect.poll(() => architecture.locator('img').evaluate(img => img.currentSrc)).toMatch(imagePath('sdk-architecture', 'en'));
   const studioTab = page.locator('#tab-btn-studio');
   await (await studioTab.isVisible() ? studioTab : page.locator('[data-mobile-tab="studio"]')).click();
   await expect(xl.locator('td').nth(2)).toHaveText('-0.4192');
+  await expect(architecture.locator('[data-xl]')).toHaveAttribute('href', /book\.html\?lang=en#xl$/);
   await expect(figure.locator('details')).toHaveAttribute('open', '');
 });

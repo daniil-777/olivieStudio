@@ -7,9 +7,9 @@
   const scenarios = ["base", "higher_fees", "longer_delay", "combined_stress"];
   const copy = {
     en: {
-      architecture: "Autodrive XL reads BitMEX and Deribit, blends ten forecasts, calibrates their expected return, selects an entry margin and settles BitMEX fills in bitcoin.",
+      architecture: "Map of the Olivie Python library. Python, the command line and Studio expose market processors, the model registry, calibration, controllers and execution. Optional tools train and select models, export ONNX or C++ bundles and analyze results.",
       chart: "Net profit or loss in bitcoin for seven methods on 1 February 2023, each fitted on 30 January only. Four separate fee and delay scenarios share one scale.",
-      full: "Open full size", source: "View source ledger", guide: "Follow the SDK code",
+      full: "Open full size", source: "View source ledger", guide: "Explore the SDK source", drill: "Autodrive XL method card",
       download: "Download exact values (CSV)", table: "Read chart values",
       caption: "Net BTC per account on 1 February 2023. BitMEX fees are in basis points per fill. Delays are one-way.",
       method: "Method", headers: ["Base", "Higher fees", "Longer delay", "Combined stress"],
@@ -18,9 +18,9 @@
       error: "The account table could not load. Open the CSV to read the values.",
     },
     ru: {
-      architecture: "Autodrive XL читает данные BitMEX и Deribit, объединяет десять прогнозов, оценивает ожидаемую доходность, выбирает порог входа и рассчитывает результат сделок на BitMEX в биткоинах.",
+      architecture: "Карта библиотеки Olivie. Python, командная строка и Studio дают доступ к обработке данных, реестру моделей, калибровке, контроллерам и исполнению. Обучение, подбор, экспорт в ONNX или C++ и анализ результатов доступны отдельно.",
       chart: "Чистый результат в биткоинах для семи методов за 1 февраля 2023 года. Обучение только на данных 30 января. Четыре отдельных сценария комиссий и задержки даны в общей шкале.",
-      full: "Открыть в полном размере", source: "Исходные результаты", guide: "Разбор кода SDK",
+      full: "Открыть в полном размере", source: "Исходные результаты", guide: "Исходный код SDK", drill: "Карточка метода Autodrive XL",
       download: "Скачать точные значения (CSV)", table: "Показать значения",
       caption: "Чистый результат отдельного счёта в BTC за 1 февраля 2023 года. Комиссия за сделку на BitMEX указана в базисных пунктах. Задержка дана в одну сторону.",
       method: "Метод", headers: ["Базовый", "Высокие комиссии", "Увеличенная задержка", "Оба фактора"],
@@ -82,6 +82,10 @@
           details.innerHTML = '<summary></summary><div class="overview-values" aria-live="polite"></div>';
           details.addEventListener("toggle", () => { if (details.open) this.renderTable(); });
           this.querySelector("figure").append(details);
+        } else {
+          const card = document.createElement("a");
+          card.dataset.xl = "";
+          this.querySelector("figcaption").append(card);
         }
       }
       this.refresh = () => this.render();
@@ -105,9 +109,9 @@
       const source = this.querySelector("source");
       source.srcset = new URL(locale + "/" + this.kind + "-mobile.svg", assets).href;
       source.setAttribute("width", "394");
-      source.setAttribute("height", chart ? "1356" : "1256");
+      source.setAttribute("height", chart ? "1356" : "1746");
       const img = this.querySelector("img");
-      img.height = chart ? 573 : 530;
+      img.height = chart ? 573 : 879;
       img.alt = chart ? t.chart : t.architecture;
       img.src = imageUrl;
       const zoom = this.querySelector("[data-zoom]");
@@ -117,12 +121,20 @@
       full.href = imageUrl;
       full.textContent = t.full;
       const reference = this.querySelector("[data-source]");
-      reference.href = repository + (chart ? "benchmarks/results/autodrive_v39_v43_audited_summary.json" : "docs/REVIEWER_GUIDE.md");
+      reference.href = chart ? repository + "benchmarks/results/autodrive_v39_v43_audited_summary.json"
+        : "https://github.com/daniil-777/tradingOlivie/tree/main/src/trading_olivie";
       reference.textContent = chart ? t.source : t.guide;
       if (chart) {
         this.querySelector("[data-csv]").textContent = t.download;
         this.querySelector("summary").textContent = t.table;
         if (this.querySelector("details").open) this.renderTable();
+      } else {
+        const card = this.querySelector("[data-xl]");
+        const url = new URL("book.html", document.baseURI);
+        url.searchParams.set("lang", locale);
+        url.hash = "xl";
+        card.href = url;
+        card.textContent = t.drill;
       }
     }
 

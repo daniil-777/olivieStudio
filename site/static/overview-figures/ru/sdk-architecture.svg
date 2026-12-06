@@ -1,104 +1,214 @@
 <?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1032 530" width="1032" height="530" role="img" aria-labelledby="title description" lang="ru">
-  <title id="title">Как торгует Autodrive XL</title>
-  <desc id="description">Два стакана дают данные для торговли на BitMEX. В каждом сценарии ведётся отдельный счёт. Получить данные Считать цены, объёмы и сделки с BitMEX и Deribit. На момент решения доступны только уже полученные сообщения. Рассчитать признаки Рассчитать спред, дисбаланс очередей и поток заявок. Смена сторон стакана позволяет описать покупку и продажу одинаково. Объединить прогнозы Девять семейств моделей и ансамбль деревьев оценивают покупки и продажи. У каждого из десяти семейств одинаковый вес. Калибровать прогноз Для каждой задержки оценить доходность по своей кривой. Учесть результат за 30 с после получения, не ранее чем через 31 с от решения. Выбрать порог входа Пять виртуальных счетов проверяют разные пороги. После двух часов XL каждые 30 минут выбирает порог по уже известным результатам. Исполнить и учесть Исполнить на BitMEX по биржевому времени, вычесть комиссию каждой сделки и закрыть позицию. Остаток в биткоинах — прибыль или убыток.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1032 879" width="1032" height="879" role="img" aria-labelledby="title description" lang="ru">
+  <title id="title">Как устроена библиотека Olivie</title>
+  <desc id="description">Через эти интерфейсы можно работать с записями рынка, моделями и торговыми стратегиями. Рыночные данные и признаки. Из стаканов и сделок строятся признаки. Новости можно добавить с того момента, когда сообщение стало доступно. Реестр моделей и прогнозы. Реестр загружает сохранённую модель или создаёт её по конфигурации: гребневая регрессия, деревья, нейросети и дифференциальные модели. Калибровка и выбор заявки. Калибратор оценивает доходность. Контроллер выбирает сторону, цену и объём с учётом лимитов. Есть стратегии с динамическим программированием. Исполнение и учёт сделок. Заявки исполняются по доступной глубине с учётом задержки, комиссий и лимитов. Для каждого сценария получаем сделки, позицию в USD и результат в BTC. Обучить модель. OlivieTrainer обучает модель на истории. Временной зазор отделяет проверочный блок от обучения. Сохранённые веса можно применить позже. Подобрать модели и политику. Селектор сравнивает модели на проверочных блоках и объединяет прогнозы. Отдельный поиск по сетке подбирает параметры торговой политики. Экспорт для исполнения вне Python. Поддерживаемые модели экспортируются в ONNX. Стратегию можно собрать для C++, запустить и измерить время работы через интерфейс Python. Сравнить и объяснить результаты. Сравнить счета и дни, оценить неопределённость блочным бутстрэпом и построить графики позиции и результата в BTC.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 8 8" refX="6.8" refY="4" markerWidth="5" markerHeight="5" orient="auto">
-      <path d="M0,0 L8,4 L0,8 Z" fill="#54727d" />
+      <path d="M0,0 L8,4 L0,8 Z" fill="#42716e" />
     </marker>
   </defs>
-  <rect x="0.5" y="0.5" width="1031" height="529" rx="14" fill="#ffffff" stroke="#cdd9df" />
-  <text x="25" y="47" fill="#173643" font-size="32" font-weight="700" font-family="Inter, Arial, sans-serif">Как торгует Autodrive XL</text>
-  <text x="25" y="76" fill="#46616d" font-size="16.5" font-weight="400" font-family="Inter, Arial, sans-serif">Два стакана дают данные для торговли на BitMEX. В каждом сценарии ведётся отдельный счёт.</text>
-  <path d="M337 183.5 L357 183.5" fill="none" stroke="#54727d" stroke-width="2" marker-end="url(#arrow)" id="flow-1-2" />
-  <path d="M673 183.5 L693 183.5" fill="none" stroke="#54727d" stroke-width="2" marker-end="url(#arrow)" id="flow-2-3" />
-  <path d="M852 267 L852 297" fill="none" stroke="#54727d" stroke-width="2" marker-end="url(#arrow)" id="flow-3-4" />
-  <path d="M695 382.5 L675 382.5" fill="none" stroke="#54727d" stroke-width="2" marker-end="url(#arrow)" id="flow-4-5" />
-  <path d="M359 382.5 L339 382.5" fill="none" stroke="#54727d" stroke-width="2" marker-end="url(#arrow)" id="flow-5-6" />
-  <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autodrive/ingest.py" target="_blank" id="stage-1" data-source="src/trading_olivie/autodrive/ingest.py" data-function="read_task_day">
-    <title>Получить данные · trading_olivie.autodrive.ingest.read_task_day</title>
-    <rect x="25" y="102" width="310" height="163" rx="9" fill="#fafdfe" stroke="#bfcfd6" />
-    <rect x="38" y="114" width="36" height="33" rx="6" fill="#def0ef" />
-    <g transform="translate(45 119)" fill="none" stroke="#0e6771" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M3 4v16m0-14h6m-6 5h11m-11 5h8m8-12v16m-5-3h5m-8-5h8m-5-5h5" />
-    </g>
-    <text x="84" y="137" fill="#1c3848" font-size="19" font-weight="700" font-family="Inter, Arial, sans-serif">1. Получить данные</text>
-    <text x="40" y="168" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">Считать цены, объёмы и сделки</text>
-    <text x="40" y="187" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">с BitMEX и Deribit. На момент</text>
-    <text x="40" y="206" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">решения доступны только уже</text>
-    <text x="40" y="225" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">полученные сообщения.</text>
-    <text x="40" y="252" fill="#0e6771" font-size="13.2" font-weight="400" font-family="ui-monospace, Consolas, monospace">autodrive/ingest.py</text>
+  <rect x="0.5" y="0.5" width="1031" height="878" rx="14" fill="#fff" stroke="#cdd9df" />
+  <text x="25" y="46" fill="#193a48" font-size="32" font-weight="700" font-family="Inter, Arial, sans-serif">Как устроена библиотека Olivie</text>
+  <text x="25" y="76" fill="#46616d" font-size="16" font-weight="400" font-family="Inter, Arial, sans-serif">Через эти интерфейсы можно работать с записями рынка, моделями и торговыми стратегиями.</text>
+  <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/pipelines/tasks.py" target="_blank" data-source="src/trading_olivie/pipelines/tasks.py" data-symbol="pipeline" data-kind="interface">
+    <title>trading_olivie.pipelines.tasks.pipeline</title>
+    <rect x="25" y="96" width="316" height="62" rx="7" fill="#edf3f6" stroke="#cfdae0" />
+    <text x="39" y="120" fill="#254958" font-size="17" font-weight="700" font-family="Inter, Arial, sans-serif">Python API</text>
+    <text x="39" y="142" fill="#46616d" font-size="14.0" font-weight="400" font-family="Inter, Arial, sans-serif">Конвейеры задач и стратегии</text>
   </a>
-  <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autodrive/features.py" target="_blank" id="stage-2" data-source="src/trading_olivie/autodrive/features.py" data-function="build_features">
-    <title>Рассчитать признаки · trading_olivie.autodrive.features.build_features</title>
-    <rect x="361" y="102" width="310" height="163" rx="9" fill="#fafdfe" stroke="#bfcfd6" />
-    <rect x="374" y="114" width="36" height="33" rx="6" fill="#def0ef" />
-    <g transform="translate(381 119)" fill="none" stroke="#0e6771" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M11 3v18M3 8h6M2 12h7m-5 4h5m4-8h3m-3 4h7m-7 4h5" />
-    </g>
-    <text x="420" y="137" fill="#1c3848" font-size="19" font-weight="700" font-family="Inter, Arial, sans-serif">2. Рассчитать признаки</text>
-    <text x="376" y="168" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">Рассчитать спред, дисбаланс</text>
-    <text x="376" y="187" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">очередей и поток заявок. Смена</text>
-    <text x="376" y="206" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">сторон стакана позволяет описать</text>
-    <text x="376" y="225" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">покупку и продажу одинаково.</text>
-    <text x="376" y="252" fill="#0e6771" font-size="13.2" font-weight="400" font-family="ui-monospace, Consolas, monospace">autodrive/features.py</text>
+  <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/cli.py" target="_blank" data-source="src/trading_olivie/cli.py" data-symbol="main" data-kind="interface">
+    <title>trading_olivie.cli.main</title>
+    <rect x="358" y="96" width="316" height="62" rx="7" fill="#edf3f6" stroke="#cfdae0" />
+    <text x="372" y="120" fill="#254958" font-size="17" font-weight="700" font-family="Inter, Arial, sans-serif">Командная строка</text>
+    <text x="372" y="142" fill="#46616d" font-size="14.0" font-weight="400" font-family="Inter, Arial, sans-serif">trading-olivie</text>
   </a>
-  <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autodrive/forecasts.py" target="_blank" id="stage-3" data-source="src/trading_olivie/autodrive/forecasts.py" data-function="family_forecasts">
-    <title>Объединить прогнозы · trading_olivie.autodrive.forecasts.family_forecasts</title>
-    <rect x="697" y="102" width="310" height="163" rx="9" fill="#fafdfe" stroke="#bfcfd6" />
-    <rect x="710" y="114" width="36" height="33" rx="6" fill="#e9eafa" />
-    <g transform="translate(717 119)" fill="none" stroke="#4a527e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M3 3l9 7 8 2M3 8l9 3 8 1M3 12h17M3 16l9-3 8-1M3 21l9-7 8-2" />
-    </g>
-    <text x="756" y="137" fill="#1c3848" font-size="19" font-weight="700" font-family="Inter, Arial, sans-serif">3. Объединить прогнозы</text>
-    <text x="712" y="168" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">Девять семейств моделей и ансамбль</text>
-    <text x="712" y="187" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">деревьев оценивают покупки</text>
-    <text x="712" y="206" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">и продажи. У каждого из десяти</text>
-    <text x="712" y="225" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">семейств одинаковый вес.</text>
-    <text x="712" y="252" fill="#4a527e" font-size="13.2" font-weight="400" font-family="ui-monospace, Consolas, monospace">autodrive/forecasts.py</text>
+  <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/webapp/server.py" target="_blank" data-source="src/trading_olivie/webapp/server.py" data-symbol="run_server" data-kind="interface">
+    <title>trading_olivie.webapp.server.run_server</title>
+    <rect x="691" y="96" width="316" height="62" rx="7" fill="#edf3f6" stroke="#cfdae0" />
+    <text x="705" y="120" fill="#254958" font-size="17" font-weight="700" font-family="Inter, Arial, sans-serif">Studio</text>
+    <text x="705" y="142" fill="#46616d" font-size="14.0" font-weight="400" font-family="Inter, Arial, sans-serif">Лаборатория в браузере и локальный сервер</text>
   </a>
-  <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autodrive/scores.py" target="_blank" id="stage-4" data-source="src/trading_olivie/autodrive/scores.py" data-function="recalibrate_later_day">
-    <title>Калибровать прогноз · trading_olivie.autodrive.scores.recalibrate_later_day</title>
-    <rect x="697" y="301" width="310" height="163" rx="9" fill="#fafdfe" stroke="#bfcfd6" />
-    <rect x="710" y="313" width="36" height="33" rx="6" fill="#e9eafa" />
-    <g transform="translate(717 318)" fill="none" stroke="#4a527e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M3 3v17h18M6 16h4v-4h5V8h5V5" />
-    </g>
-    <text x="756" y="336" fill="#1c3848" font-size="19" font-weight="700" font-family="Inter, Arial, sans-serif">4. Калибровать прогноз</text>
-    <text x="712" y="367" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">Для каждой задержки оценить</text>
-    <text x="712" y="386" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">доходность по своей кривой. Учесть</text>
-    <text x="712" y="405" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">результат за 30 с после получения,</text>
-    <text x="712" y="424" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">не ранее чем через 31 с от решения.</text>
-    <text x="712" y="451" fill="#4a527e" font-size="13.2" font-weight="400" font-family="ui-monospace, Consolas, monospace">autodrive/scores.py</text>
+  <text x="25" y="198" fill="#076963" font-size="20" font-weight="700" font-family="Inter, Arial, sans-serif">Торговая сессия по записи</text>
+  <text x="549" y="198" fill="#485680" font-size="20" font-weight="700" font-family="Inter, Arial, sans-serif">Дополнительные возможности</text>
+  <g id="inputs" data-kind="trading">
+    <rect x="25" y="216" width="458" height="114" rx="9" fill="#f5faf9" stroke="#bbd4cf" />
+    <path d="M26 228v90" stroke="#096d68" stroke-width="3" />
+    <text x="40" y="245" fill="#1d3748" font-size="19.3" font-weight="700" font-family="Inter, Arial, sans-serif">Рыночные данные и признаки</text>
+    <text x="40" y="270" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">Из стаканов и сделок строятся признаки. Новости можно</text>
+    <text x="40" y="288" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">добавить с того момента, когда сообщение стало</text>
+    <text x="40" y="306" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">доступно.</text>
+    <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/data/raw_loader.py" target="_blank" data-source="src/trading_olivie/data/raw_loader.py" data-symbol="parse_raw_text_file">
+      <title>trading_olivie.data.raw_loader.parse_raw_text_file</title>
+      <text x="40" y="319" fill="#096d68" font-size="12.5" font-weight="400" font-family="ui-monospace, Consolas, monospace">raw_loader</text>
+    </a>
+    <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/processors/orderbook.py" target="_blank" data-source="src/trading_olivie/processors/orderbook.py" data-symbol="OrderBookFeatureExtractor">
+      <title>trading_olivie.processors.orderbook.OrderBookFeatureExtractor</title>
+      <text x="129" y="319" fill="#096d68" font-size="12.5" font-weight="400" font-family="ui-monospace, Consolas, monospace">orderbook</text>
+    </a>
+    <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/processors/multimodal_sync.py" target="_blank" data-source="src/trading_olivie/processors/multimodal_sync.py" data-symbol="align_news_events_to_lob_timestamps">
+      <title>trading_olivie.processors.multimodal_sync.align_news_events_to_lob_timestamps</title>
+      <text x="210" y="319" fill="#096d68" font-size="12.5" font-weight="400" font-family="ui-monospace, Consolas, monospace">multimodal_sync</text>
+    </a>
+  </g>
+  <g id="train" data-kind="optional">
+    <rect x="549" y="216" width="458" height="114" rx="9" fill="#f8f9fe" stroke="#c5cddd" />
+    <path d="M550 228v90" stroke="#465782" stroke-width="3" />
+    <text x="564" y="245" fill="#1d3748" font-size="19.3" font-weight="700" font-family="Inter, Arial, sans-serif">Обучить модель</text>
+    <text x="564" y="270" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">OlivieTrainer обучает модель на истории. Временной</text>
+    <text x="564" y="288" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">зазор отделяет проверочный блок от обучения.</text>
+    <text x="564" y="306" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">Сохранённые веса можно применить позже.</text>
+    <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/trainer/trainer.py" target="_blank" data-source="src/trading_olivie/trainer/trainer.py" data-symbol="OlivieTrainer">
+      <title>trading_olivie.trainer.trainer.OlivieTrainer</title>
+      <text x="564" y="319" fill="#465782" font-size="12.5" font-weight="400" font-family="ui-monospace, Consolas, monospace">OlivieTrainer</text>
+    </a>
+    <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/data/splits.py" target="_blank" data-source="src/trading_olivie/data/splits.py" data-symbol="make_oneday_purged_blocks">
+      <title>trading_olivie.data.splits.make_oneday_purged_blocks</title>
+      <text x="676" y="319" fill="#465782" font-size="12.5" font-weight="400" font-family="ui-monospace, Consolas, monospace">data.splits</text>
+    </a>
+  </g>
+  <path id="flow-inputs-models" d="M254 332 V349" fill="none" stroke="#42716e" stroke-width="1.7" marker-end="url(#arrow)" />
+  <path id="related-inputs-train" d="M486 273 H546" fill="none" stroke="#929fba" stroke-dasharray="4 4" stroke-width="1.3" />
+  <g id="models" data-kind="trading">
+    <rect x="25" y="353" width="458" height="114" rx="9" fill="#f5faf9" stroke="#bbd4cf" />
+    <path d="M26 365v90" stroke="#096d68" stroke-width="3" />
+    <text x="40" y="382" fill="#1d3748" font-size="19.3" font-weight="700" font-family="Inter, Arial, sans-serif">Реестр моделей и прогнозы</text>
+    <text x="40" y="407" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">Реестр загружает сохранённую модель или создаёт её по</text>
+    <text x="40" y="425" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">конфигурации: гребневая регрессия, деревья, нейросети</text>
+    <text x="40" y="443" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">и дифференциальные модели.</text>
+    <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/auto.py" target="_blank" data-source="src/trading_olivie/models/auto.py" data-symbol="AutoConfig">
+      <title>trading_olivie.models.auto.AutoConfig</title>
+      <text x="40" y="456" fill="#096d68" font-size="12.5" font-weight="400" font-family="ui-monospace, Consolas, monospace">AutoConfig</text>
+    </a>
+    <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/auto.py" target="_blank" data-source="src/trading_olivie/models/auto.py" data-symbol="AutoModel">
+      <title>trading_olivie.models.auto.AutoModel</title>
+      <text x="129" y="456" fill="#096d68" font-size="12.5" font-weight="400" font-family="ui-monospace, Consolas, monospace">AutoModel</text>
+    </a>
+    <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/tree_ensembles.py" target="_blank" data-source="src/trading_olivie/models/tree_ensembles.py" data-symbol="Z2BaggedTreeModel">
+      <title>trading_olivie.models.tree_ensembles.Z2BaggedTreeModel</title>
+      <text x="210" y="456" fill="#096d68" font-size="12.5" font-weight="400" font-family="ui-monospace, Consolas, monospace">tree_ensembles</text>
+    </a>
+  </g>
+  <g id="select" data-kind="optional">
+    <rect x="549" y="353" width="458" height="114" rx="9" fill="#f8f9fe" stroke="#c5cddd" />
+    <path d="M550 365v90" stroke="#465782" stroke-width="3" />
+    <text x="564" y="382" fill="#1d3748" font-size="19.3" font-weight="700" font-family="Inter, Arial, sans-serif">Подобрать модели и политику</text>
+    <text x="564" y="407" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">Селектор сравнивает модели на проверочных блоках и</text>
+    <text x="564" y="425" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">объединяет прогнозы. Отдельный поиск по сетке</text>
+    <text x="564" y="443" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">подбирает параметры торговой политики.</text>
+    <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/selection/selector.py" target="_blank" data-source="src/trading_olivie/selection/selector.py" data-symbol="AdaptiveMethodSelector">
+      <title>trading_olivie.selection.selector.AdaptiveMethodSelector</title>
+      <text x="564" y="456" fill="#465782" font-size="12.5" font-weight="400" font-family="ui-monospace, Consolas, monospace">AdaptiveMethodSelector</text>
+    </a>
+    <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/trainer/controller_optim.py" target="_blank" data-source="src/trading_olivie/trainer/controller_optim.py" data-symbol="optimize_hjb_controller">
+      <title>trading_olivie.trainer.controller_optim.optimize_hjb_controller</title>
+      <text x="744" y="456" fill="#465782" font-size="12.5" font-weight="400" font-family="ui-monospace, Consolas, monospace">controller_optim</text>
+    </a>
+  </g>
+  <path id="flow-models-policy" d="M254 469 V486" fill="none" stroke="#42716e" stroke-width="1.7" marker-end="url(#arrow)" />
+  <path id="related-models-select" d="M486 410 H546" fill="none" stroke="#929fba" stroke-dasharray="4 4" stroke-width="1.3" />
+  <g id="policy" data-kind="trading">
+    <rect x="25" y="490" width="458" height="114" rx="9" fill="#f5faf9" stroke="#bbd4cf" />
+    <path d="M26 502v90" stroke="#096d68" stroke-width="3" />
+    <text x="40" y="519" fill="#1d3748" font-size="19.3" font-weight="700" font-family="Inter, Arial, sans-serif">Калибровка и выбор заявки</text>
+    <text x="40" y="544" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">Калибратор оценивает доходность. Контроллер выбирает</text>
+    <text x="40" y="562" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">сторону, цену и объём с учётом лимитов. Есть</text>
+    <text x="40" y="580" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">стратегии с динамическим программированием.</text>
+    <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/calibration/calibrator.py" target="_blank" data-source="src/trading_olivie/calibration/calibrator.py" data-symbol="JointLeverageCalibrator">
+      <title>trading_olivie.calibration.calibrator.JointLeverageCalibrator</title>
+      <text x="40" y="593" fill="#096d68" font-size="12.5" font-weight="400" font-family="ui-monospace, Consolas, monospace">calibrator</text>
+    </a>
+    <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/auto.py" target="_blank" data-source="src/trading_olivie/controllers/auto.py" data-symbol="AutoController">
+      <title>trading_olivie.controllers.auto.AutoController</title>
+      <text x="129" y="593" fill="#096d68" font-size="12.5" font-weight="400" font-family="ui-monospace, Consolas, monospace">AutoController</text>
+    </a>
+    <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/dp/bellman_solvers.py" target="_blank" data-source="src/trading_olivie/dp/bellman_solvers.py" data-symbol="ExactBellmanTrajectorySolver">
+      <title>trading_olivie.dp.bellman_solvers.ExactBellmanTrajectorySolver</title>
+      <text x="248" y="593" fill="#096d68" font-size="12.5" font-weight="400" font-family="ui-monospace, Consolas, monospace">bellman_solvers</text>
+    </a>
+  </g>
+  <g id="deploy" data-kind="optional">
+    <rect x="549" y="490" width="458" height="114" rx="9" fill="#f8f9fe" stroke="#c5cddd" />
+    <path d="M550 502v90" stroke="#465782" stroke-width="3" />
+    <text x="564" y="519" fill="#1d3748" font-size="19.3" font-weight="700" font-family="Inter, Arial, sans-serif">Экспорт для исполнения вне Python</text>
+    <text x="564" y="544" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">Поддерживаемые модели экспортируются в ONNX.</text>
+    <text x="564" y="562" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">Стратегию можно собрать для C++, запустить и измерить</text>
+    <text x="564" y="580" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">время работы через интерфейс Python.</text>
+    <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/export/onnx_exporter.py" target="_blank" data-source="src/trading_olivie/export/onnx_exporter.py" data-symbol="export_model_to_onnx">
+      <title>trading_olivie.export.onnx_exporter.export_model_to_onnx</title>
+      <text x="564" y="593" fill="#465782" font-size="12.5" font-weight="400" font-family="ui-monospace, Consolas, monospace">ONNX</text>
+    </a>
+    <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/export/onnx_exporter.py" target="_blank" data-source="src/trading_olivie/export/onnx_exporter.py" data-symbol="export_strategy_cpp_bundle">
+      <title>trading_olivie.export.onnx_exporter.export_strategy_cpp_bundle</title>
+      <text x="607" y="593" fill="#465782" font-size="12.5" font-weight="400" font-family="ui-monospace, Consolas, monospace">C++</text>
+    </a>
+    <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/export/cpp_bridge.py" target="_blank" data-source="src/trading_olivie/export/cpp_bridge.py" data-symbol="benchmark_python_vs_cpp">
+      <title>trading_olivie.export.cpp_bridge.benchmark_python_vs_cpp</title>
+      <text x="643" y="593" fill="#465782" font-size="12.5" font-weight="400" font-family="ui-monospace, Consolas, monospace">cpp_bridge</text>
+    </a>
+  </g>
+  <path id="flow-policy-replay" d="M254 606 V623" fill="none" stroke="#42716e" stroke-width="1.7" marker-end="url(#arrow)" />
+  <path id="related-policy-deploy" d="M486 547 H546" fill="none" stroke="#929fba" stroke-dasharray="4 4" stroke-width="1.3" />
+  <g id="replay" data-kind="trading">
+    <rect x="25" y="627" width="458" height="114" rx="9" fill="#f5faf9" stroke="#bbd4cf" />
+    <path d="M26 639v90" stroke="#096d68" stroke-width="3" />
+    <text x="40" y="656" fill="#1d3748" font-size="19.3" font-weight="700" font-family="Inter, Arial, sans-serif">Исполнение и учёт сделок</text>
+    <text x="40" y="681" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">Заявки исполняются по доступной глубине с учётом</text>
+    <text x="40" y="699" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">задержки, комиссий и лимитов. Для каждого сценария</text>
+    <text x="40" y="717" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">получаем сделки, позицию в USD и результат в BTC.</text>
+    <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/engine/session.py" target="_blank" data-source="src/trading_olivie/engine/session.py" data-symbol="Session">
+      <title>trading_olivie.engine.session.Session</title>
+      <text x="40" y="730" fill="#096d68" font-size="12.5" font-weight="400" font-family="ui-monospace, Consolas, monospace">Session</text>
+    </a>
+    <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/engine/ledger.py" target="_blank" data-source="src/trading_olivie/engine/ledger.py" data-symbol="fill_cash">
+      <title>trading_olivie.engine.ledger.fill_cash</title>
+      <text x="106" y="730" fill="#096d68" font-size="12.5" font-weight="400" font-family="ui-monospace, Consolas, monospace">fill_cash</text>
+    </a>
+    <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/engine/session.py" target="_blank" data-source="src/trading_olivie/engine/session.py" data-symbol="verify_session_execution">
+      <title>trading_olivie.engine.session.verify_session_execution</title>
+      <text x="187" y="730" fill="#096d68" font-size="12.5" font-weight="400" font-family="ui-monospace, Consolas, monospace">verify_session_execution</text>
+    </a>
+  </g>
+  <g id="report" data-kind="optional">
+    <rect x="549" y="627" width="458" height="114" rx="9" fill="#f8f9fe" stroke="#c5cddd" />
+    <path d="M550 639v90" stroke="#465782" stroke-width="3" />
+    <text x="564" y="656" fill="#1d3748" font-size="19.3" font-weight="700" font-family="Inter, Arial, sans-serif">Сравнить и объяснить результаты</text>
+    <text x="564" y="681" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">Сравнить счета и дни, оценить неопределённость</text>
+    <text x="564" y="699" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">блочным бутстрэпом и построить графики позиции и</text>
+    <text x="564" y="717" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">результата в BTC.</text>
+    <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/metrics/bootstrap.py" target="_blank" data-source="src/trading_olivie/metrics/bootstrap.py" data-symbol="stationary_block_bootstrap_sums">
+      <title>trading_olivie.metrics.bootstrap.stationary_block_bootstrap_sums</title>
+      <text x="564" y="730" fill="#465782" font-size="12.5" font-weight="400" font-family="ui-monospace, Consolas, monospace">metrics</text>
+    </a>
+    <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/leaderboard.py" target="_blank" data-source="src/trading_olivie/leaderboard.py" data-symbol="compare_methods">
+      <title>trading_olivie.leaderboard.compare_methods</title>
+      <text x="630" y="730" fill="#465782" font-size="12.5" font-weight="400" font-family="ui-monospace, Consolas, monospace">leaderboard</text>
+    </a>
+    <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/visualization/plots.py" target="_blank" data-source="src/trading_olivie/visualization/plots.py" data-symbol="plot_session_pnl_and_position">
+      <title>trading_olivie.visualization.plots.plot_session_pnl_and_position</title>
+      <text x="727" y="730" fill="#465782" font-size="12.5" font-weight="400" font-family="ui-monospace, Consolas, monospace">plots</text>
+    </a>
+  </g>
+  <path id="related-replay-report" d="M486 684 H546" fill="none" stroke="#929fba" stroke-dasharray="4 4" stroke-width="1.3" />
+  <text x="25" y="776" fill="#254958" font-size="17.5" font-weight="700" font-family="Inter, Arial, sans-serif">Специализированные модули</text>
+  <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autodrive/pipeline.py" target="_blank" data-source="src/trading_olivie/autodrive/pipeline.py" data-symbol="AutodrivePipeline" data-kind="specialized">
+    <title>trading_olivie.autodrive.pipeline.AutodrivePipeline</title>
+    <text x="25" y="802" fill="#344f61" font-size="15.0" font-weight="400" font-family="Inter, Arial, sans-serif">Готовая стратегия Autodrive</text>
+    <text x="25" y="823" fill="#39627c" font-size="12.8" font-weight="400" font-family="ui-monospace, Consolas, monospace">autodrive</text>
   </a>
-  <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autonomy/tiers.py" target="_blank" id="stage-5" data-source="src/trading_olivie/autonomy/tiers.py" data-function="run_tier">
-    <title>Выбрать порог входа · trading_olivie.autonomy.tiers.run_tier</title>
-    <rect x="361" y="301" width="310" height="163" rx="9" fill="#fafdfe" stroke="#bfcfd6" />
-    <rect x="374" y="313" width="36" height="33" rx="6" fill="#faedda" />
-    <g transform="translate(381 318)" fill="none" stroke="#855217" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M3 5h17M3 11h17M3 17h17M7 3v4m9 2v4m-7 2v4" />
-    </g>
-    <text x="420" y="336" fill="#1c3848" font-size="19" font-weight="700" font-family="Inter, Arial, sans-serif">5. Выбрать порог входа</text>
-    <text x="376" y="367" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">Пять виртуальных счетов проверяют</text>
-    <text x="376" y="386" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">разные пороги. После двух часов</text>
-    <text x="376" y="405" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">XL каждые 30 минут выбирает порог</text>
-    <text x="376" y="424" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">по уже известным результатам.</text>
-    <text x="376" y="451" fill="#855217" font-size="13.2" font-weight="400" font-family="ui-monospace, Consolas, monospace">autonomy/tiers.py</text>
+  <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/adaptive/router.py" target="_blank" data-source="src/trading_olivie/adaptive/router.py" data-symbol="route_expert_scores" data-kind="specialized">
+    <title>trading_olivie.adaptive.router.route_expert_scores</title>
+    <text x="276" y="802" fill="#344f61" font-size="15.0" font-weight="400" font-family="Inter, Arial, sans-serif">Адаптивный выбор прогнозов</text>
+    <text x="276" y="823" fill="#39627c" font-size="12.8" font-weight="400" font-family="ui-monospace, Consolas, monospace">adaptive</text>
   </a>
-  <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/engine/ledger.py" target="_blank" id="stage-6" data-source="src/trading_olivie/engine/ledger.py" data-function="fill_cash">
-    <title>Исполнить и учесть · trading_olivie.engine.ledger.fill_cash</title>
-    <rect x="25" y="301" width="310" height="163" rx="9" fill="#fafdfe" stroke="#bfcfd6" />
-    <rect x="38" y="313" width="36" height="33" rx="6" fill="#faedda" />
-    <g transform="translate(45 318)" fill="none" stroke="#855217" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M4 3v17h16M7 14l4-4 3 2 6-7m-4 0h4v4" />
-    </g>
-    <text x="84" y="336" fill="#1c3848" font-size="19" font-weight="700" font-family="Inter, Arial, sans-serif">6. Исполнить и учесть</text>
-    <text x="40" y="367" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">Исполнить на BitMEX по биржевому</text>
-    <text x="40" y="386" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">времени, вычесть комиссию каждой</text>
-    <text x="40" y="405" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">сделки и закрыть позицию. Остаток</text>
-    <text x="40" y="424" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">в биткоинах — прибыль или убыток.</text>
-    <text x="40" y="451" fill="#855217" font-size="13.2" font-weight="400" font-family="ui-monospace, Consolas, monospace">engine/ledger.py</text>
+  <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/probabilistic/next_day.py" target="_blank" data-source="src/trading_olivie/probabilistic/next_day.py" data-symbol="NextDayProbabilisticForecaster" data-kind="specialized">
+    <title>trading_olivie.probabilistic.next_day.NextDayProbabilisticForecaster</title>
+    <text x="527" y="802" fill="#344f61" font-size="15.0" font-weight="400" font-family="Inter, Arial, sans-serif">Прогноз на следующий день</text>
+    <text x="527" y="823" fill="#39627c" font-size="12.8" font-weight="400" font-family="ui-monospace, Consolas, monospace">probabilistic</text>
   </a>
-  <text x="25" y="502" fill="#293e50" font-size="15.5" font-weight="600" font-family="Inter, Arial, sans-serif">Точка входа в SDK</text>
-  <text x="194" y="502" fill="#293e50" font-size="15.2" font-weight="400" font-family="ui-monospace, Consolas, monospace">trading_olivie.autodrive.AutodrivePipeline.run_day()</text>
+  <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/queue_physics/model.py" target="_blank" data-source="src/trading_olivie/queue_physics/model.py" data-symbol="first_passage_probabilities" data-kind="specialized">
+    <title>trading_olivie.queue_physics.model.first_passage_probabilities</title>
+    <text x="778" y="802" fill="#344f61" font-size="15.0" font-weight="400" font-family="Inter, Arial, sans-serif">Динамика очередей заявок</text>
+    <text x="778" y="823" fill="#39627c" font-size="12.8" font-weight="400" font-family="ui-monospace, Consolas, monospace">queue_physics</text>
+  </a>
+  <text x="25" y="857" fill="#46616d" font-size="14.5" font-weight="400" font-family="Inter, Arial, sans-serif">Стрелки показывают ход сессии. Пунктир связывает основные и дополнительные модули.</text>
 </svg>
