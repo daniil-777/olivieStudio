@@ -102,12 +102,18 @@ test('Russian general chapters, question controls and evidence filters follow re
 test('the Foundations package map stays open when readers switch editions', async ({ page }) => {
   await page.goto('book.html?lang=en#chapter-0-foundations');
   const map = page.locator('#chapter-0-foundations .book-library-map');
-  await map.locator('summary').click();
+  await map.locator(':scope > summary').click();
+  const pipeline = map.locator('olivie-library-pipeline');
+  await pipeline.locator('[data-stage="policy"]').click();
+  await expect(pipeline.locator('[data-stage="policy"]')).toHaveAttribute('aria-selected', 'true');
+  await pipeline.locator('.pipeline-full > summary').click();
   const figure = map.locator('olivie-overview-figure[kind="sdk-architecture"] img');
   await figure.scrollIntoViewIfNeeded();
   await expect.poll(() => figure.evaluate(img => img.currentSrc)).toMatch(/\/en\/sdk-architecture(?:-mobile)?\.svg$/);
   await page.locator('[data-olivie-language-picker] select').selectOption('ru');
-  await expect(map.locator('summary')).toHaveText('Как устроена библиотека Olivie');
+  await expect(map.locator(':scope > summary')).toHaveText('Как устроена библиотека Olivie');
+  await expect(pipeline.locator('[data-stage="policy"]')).toHaveAttribute('aria-selected', 'true');
+  await expect(pipeline.locator('.pipeline-full')).toHaveAttribute('open', '');
   await expect(map).toHaveAttribute('open', '');
   await expect.poll(() => figure.evaluate(img => img.currentSrc)).toMatch(/\/ru\/sdk-architecture(?:-mobile)?\.svg$/);
 });

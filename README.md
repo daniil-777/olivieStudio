@@ -10,6 +10,8 @@
 
 <p align="center">
   <a href="https://daniil-777.github.io/olivieStudio/"><strong>Open Studio</strong></a> ·
+  <a href="https://daniil-777.github.io/olivieStudio/index.html#architecture">Library pipeline</a> ·
+  <a href="https://daniil-777.github.io/olivieStudio/index.html#benchmarks">Compare methods</a> ·
   <a href="https://daniil-777.github.io/olivieStudio/index.html#optimizer">Model optimizer</a> ·
   <a href="https://daniil-777.github.io/olivieStudio/book.html?lang=en">Methods book</a> ·
   <a href="https://daniil-777.github.io/olivieStudio/book.html?lang=ru" lang="ru">Книга на русском</a> ·
@@ -21,12 +23,12 @@
 
 | Tab | What you can do |
 | --- | --- |
-| Run Day Studio | Choose one of three sample days or upload a tape. Select a model, run the replay and inspect four separate PnL curves. A figure above the results ledger compares seven methods on the same date. Select a method name to open its book explanation. |
+| Run Day Studio | Choose a sample day or upload a tape to see its four PnL curves. Above the published results table, compare net BTC for all 95 catalog entries, switch execution scenarios, and read which recordings each result covers. Select a method name to open its book explanation. |
 | Online Fine-Tune & News Lab | Choose a training approach, upload dated prices, select a model and fit it. News modes display the time-stamped feed. Open a later target day to compare the four execution accounts and their net PnL. |
 | Model optimizer | Rank published models under matching execution assumptions, search measured temporal-model settings, or fit and evaluate the SDK selector on dated recordings through a connected server. |
-| All-Methods Benchmark | Search, sort, compare and export the catalog. Open any of the eight README tables, inspect one method across dates or compare methods on one date. |
+| All-Methods Benchmark | Search and sort the catalog. The PnL chart above the table follows the same methods and order. Forecast-only entries show when trading PnL is unavailable. Browse the eight source tables or export the results. |
 | Next-Day Probabilistic Forecast | Choose a session, optionally add market text and examine the forecast quantiles and regime probabilities. |
-| Fast Server Architecture | Inspect the serving pipeline and stored backend timings. Measure the live round-trip time of the active engine. |
+| Library Pipeline | Select a stage to see what it receives, what it produces and where to read more. The same diagram is available in the book’s Foundations chapter. The tab also shows backend timings. |
 
 The three sample tapes are synthetic. Run Day shows the four accounts for the recording you selected. The ranking below lists the published benchmark results and sorts them by the column you choose. [Browse the 50 method cards](https://daniil-777.github.io/olivieStudio/book.html) · [Open the Top 10 chapter](https://daniil-777.github.io/olivieStudio/book.html#chapter-g4-top-10-methods)
 

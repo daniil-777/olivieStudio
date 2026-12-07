@@ -58,7 +58,7 @@
     },
     {
       model_id: "autodrive_xl_v40",
-      title: "Autodrive Tier XL (v40)",
+      title: "Adaptive Execution XL (v40)",
       family: "autodrive_ftl",
       supports_news: true,
       supports_multiday: true,
@@ -108,7 +108,7 @@
     },
     {
       model_id: "autodrive_l_v40",
-      title: "Autodrive Tier L (v40 Fast)",
+      title: "Adaptive Execution L (v40 Fast)",
       family: "autodrive_ftl",
       supports_news: true,
       supports_multiday: true,

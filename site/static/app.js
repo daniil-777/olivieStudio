@@ -41,7 +41,7 @@
     },
     {
       id: "autodrive_xl_v40",
-      name: "Autodrive Tier XL",
+      name: "Adaptive Execution XL",
       tier: "XL · Incumbent",
       family: "autodrive",
       eligibility: "1-day",
@@ -54,7 +54,7 @@
     },
     {
       id: "autodrive_l_v40",
-      name: "Autodrive Tier L",
+      name: "Adaptive Execution L",
       tier: "L · Fast Tier",
       family: "autodrive",
       eligibility: "1-day",
@@ -106,219 +106,6 @@
     },
   ];
 
-  const FALLBACK_BENCHMARKS = [
-    {
-      id: "autodrive_xl_v40",
-      name: "Autodrive Tier XL (equal10 + moc + 5-copy FTL)",
-      version: "v40",
-      family: "Autodrive 1-Day",
-      view_tags: ["all", "executive", "autodrive", "leaderboard"],
-      eligibility: "1-day",
-      tick_regime: "recorded",
-      inputs: "market_only",
-      shipped_in_main: true,
-      base: 10.2863,
-      higher_fees: 3.5947,
-      delay_50ms: 5.5005,
-      combined: 2.2909,
-      sum4: 21.6724,
-      hf2: 5.8857,
-      d_20230130_sum4: 4.9725,
-      d_20230201_sum4: 2.3631,
-      pair_2day_sum4: 7.3356,
-      vault1_d12_sum4: null,
-      l26_1s_sum4: 21.6724,
-      l26_3s_sum4: 20.2434,
-      cap25_sum4: 2.7112,
-      vol_share_pct: 56.3,
-      losing_days_l26: 10,
-      t_stat_vs_xl: 0.0,
-      latency_ms: 2.17,
-      notes: "Fitted on 2023-01-30 alone; 1-Day incumbent on Manifest $0.10 Exch-AsOf.",
-      caveat: "Paired +4.21 [-1.26 .. +9.48] BTC (level) vs matched reference; 9-day 2025 blind read -1.140 BTC (no evidence of an edge).",
-    },
-    {
-      id: "selector_v2_online",
-      name: "AdaptiveMethodSelector v2 Online (scenario_online)",
-      version: "v41",
-      family: "Selection 1-Day",
-      view_tags: ["all", "executive", "autodrive", "leaderboard"],
-      eligibility: "1-day",
-      tick_regime: "recorded",
-      inputs: "market_only",
-      shipped_in_main: true,
-      base: 10.665,
-      higher_fees: 3.6733,
-      delay_50ms: 5.0549,
-      combined: 1.9444,
-      sum4: 21.3376,
-      hf2: 5.6177,
-      d_20230130_sum4: 5.7255,
-      d_20230201_sum4: 2.2732,
-      pair_2day_sum4: 7.9987,
-      vault1_d12_sum4: null,
-      l26_1s_sum4: 21.3376,
-      l26_3s_sum4: 18.8993,
-      cap25_sum4: 2.5145,
-      vol_share_pct: 55.2,
-      losing_days_l26: 9,
-      t_stat_vs_xl: -0.21,
-      latency_ms: 1.85,
-      notes: "Fitted on 2023-01-30 alone; MCS + Paired-EB + causal moc.",
-      caveat: "Paired +3.87 [-0.16 .. +7.95] BTC (level) vs matched reference; White RC p = 0.0812.",
-    },
-    {
-      id: "autodrive_l_v40",
-      name: "Autodrive Tier L (equal10 + causal moc)",
-      version: "v40",
-      family: "Autodrive 1-Day",
-      view_tags: ["all", "executive", "autodrive", "leaderboard"],
-      eligibility: "1-day",
-      tick_regime: "recorded",
-      inputs: "market_only",
-      shipped_in_main: true,
-      base: 10.5373,
-      higher_fees: 3.0944,
-      delay_50ms: 5.273,
-      combined: 1.5065,
-      sum4: 20.4112,
-      hf2: 4.601,
-      d_20230130_sum4: 4.911,
-      d_20230201_sum4: 1.1757,
-      pair_2day_sum4: 6.0868,
-      vault1_d12_sum4: null,
-      l26_1s_sum4: 20.4112,
-      l26_3s_sum4: 17.873,
-      cap25_sum4: 2.1283,
-      vol_share_pct: 53.8,
-      losing_days_l26: 10,
-      t_stat_vs_xl: -0.84,
-      latency_ms: 2.07,
-      notes: "Fitted on 2023-01-30 alone; no FTL supervisor.",
-      caveat: "Historical L26 panel examined across campaigns.",
-    },
-    {
-      id: "published_1day_ref",
-      name: "Published 1-Day Reference (9 fam, Recorded-Tick)",
-      version: "v39 ref",
-      family: "1-Day LOB+DE",
-      view_tags: ["all", "executive", "autodrive", "leaderboard"],
-      eligibility: "1-day",
-      tick_regime: "recorded",
-      inputs: "market_only",
-      shipped_in_main: true,
-      base: 10.0146,
-      higher_fees: 3.047,
-      delay_50ms: 4.388,
-      combined: 0.0168,
-      sum4: 17.4664,
-      hf2: 3.0638,
-      d_20230130_sum4: 6.8153,
-      d_20230201_sum4: 1.8617,
-      pair_2day_sum4: 8.677,
-      vault1_d12_sum4: 30.6596,
-      l26_1s_sum4: 17.4664,
-      l26_3s_sum4: 15.3201,
-      cap25_sum4: 1.7149,
-      vol_share_pct: 48.5,
-      losing_days_l26: 12,
-      t_stat_vs_xl: -1.25,
-      latency_ms: 1.42,
-      notes: "Matched recorded-tick 9-family 1-Day baseline fitted on 2023-01-30 alone.",
-      caveat: "Baseline comparator for paired bootstrap differences.",
-    },
-    {
-      id: "autodrive_m_v40",
-      name: "Autodrive Tier M (Distilled Linear + Trees + moc)",
-      version: "v40",
-      family: "Autodrive 1-Day",
-      view_tags: ["all", "executive", "autodrive"],
-      eligibility: "1-day",
-      tick_regime: "recorded",
-      inputs: "market_only",
-      shipped_in_main: false,
-      base: 9.7397,
-      higher_fees: 2.3506,
-      delay_50ms: 4.9324,
-      combined: 0.9675,
-      sum4: 17.9903,
-      hf2: 3.3181,
-      d_20230130_sum4: 8.2311,
-      d_20230201_sum4: 1.3668,
-      pair_2day_sum4: 9.5979,
-      vault1_d12_sum4: null,
-      l26_1s_sum4: 17.9903,
-      l26_3s_sum4: 15.9667,
-      cap25_sum4: 3.9148,
-      vol_share_pct: 43.6,
-      losing_days_l26: 11,
-      t_stat_vs_xl: -0.92,
-      latency_ms: 0.67,
-      notes: "Neural-free distilled tier (2.2 MB, 0.67 ms); strong under 25% volume cap.",
-      caveat: "Fitted on 2023-01-30 alone.",
-    },
-    {
-      id: "tree_lin_v38",
-      name: "tree_lin Standalone (Z2BaggedTreeModel, Zero NN)",
-      version: "v38",
-      family: "Trees 1-Day",
-      view_tags: ["all", "executive", "autodrive"],
-      eligibility: "1-day",
-      tick_regime: "recorded",
-      inputs: "market_only",
-      shipped_in_main: true,
-      base: 10.719,
-      higher_fees: 1.5793,
-      delay_50ms: 1.6737,
-      combined: 0.0656,
-      sum4: 14.0376,
-      hf2: 1.645,
-      d_20230130_sum4: 4.2832,
-      d_20230201_sum4: 3.663,
-      pair_2day_sum4: 7.9462,
-      vault1_d12_sum4: null,
-      l26_1s_sum4: 14.0376,
-      l26_3s_sum4: 13.1027,
-      cap25_sum4: 4.356,
-      vol_share_pct: 52.4,
-      losing_days_l26: 11,
-      t_stat_vs_xl: -1.68,
-      latency_ms: 0.45,
-      notes: "Leads Cap25 (+4.3560 BTC) with zero neural network layers.",
-      caveat: "Fitted on 2023-01-30 alone.",
-    },
-    {
-      id: "multiday_mm96_homog_de_dv",
-      name: "Multi-Day MM96 + Homog DE + Bellman DP (DV)",
-      version: "v2.2",
-      family: "Multi-Day Multimodal",
-      view_tags: ["all", "executive", "systems26", "leaderboard"],
-      eligibility: "multi-day",
-      tick_regime: "recorded",
-      inputs: "market_plus_news",
-      shipped_in_main: true,
-      base: 18.2766,
-      higher_fees: 3.1248,
-      delay_50ms: 6.0674,
-      combined: 2.6488,
-      sum4: 30.1176,
-      hf2: 5.7736,
-      d_20230130_sum4: 6.3296,
-      d_20230201_sum4: 0.7752,
-      pair_2day_sum4: 7.1048,
-      vault1_d12_sum4: 45.4369,
-      l26_1s_sum4: 30.1176,
-      l26_3s_sum4: 27.9174,
-      cap25_sum4: null,
-      vol_share_pct: null,
-      losing_days_l26: 6,
-      t_stat_vs_xl: null,
-      latency_ms: 5.66,
-      notes: "Data up to 2023-01-30, not 1-day eligible; dual-venue BitMEX + Deribit.",
-      caveat: "Multi-day training cohort (<= 2023-01-30); historical L26 portability panel.",
-    },
-  ];
-
   const FALLBACK_SERVER_BENCHMARKS = [
     {
       tier: "Native C++20 Flow / KF / SCPI Kernel",
@@ -361,7 +148,7 @@
       notes: "Zero cold-load tax per HTTP job; tuned intra_op_num_threads",
     },
     {
-      tier: "Resident Warm Pool · Autodrive XL (torch.inference_mode)",
+      tier: "Resident Warm Pool · Adaptive Execution XL (torch.inference_mode)",
       cold_start_ms: 0.0,
       p50_us: 195.0,
       p95_us: 248.0,
@@ -420,12 +207,13 @@
     hoverIndex: null,
 
     // Studio inline overall results ledger state
-    studioOverallScope: "top15",
+    studioOverallScope: "all",
     studioOverallSortBy: "sum4",
     studioOverallOrder: "desc",
 
     // Benchmarks state
-    allBenchmarks: [...FALLBACK_BENCHMARKS],
+    allBenchmarks: [],
+    benchmarkCatalogStatus: "loading",
     benchmarkView: "all",
     benchmarkSortBy: "sum4",
     benchmarkOrder: "desc",
@@ -656,7 +444,8 @@
   }
 
   function cleanText(raw) {
-    return String(raw ?? "").replace(/`+/g, "");
+    const text = String(raw ?? "").replace(/`+/g, "");
+    return globalThis.OlivieMethodDisplayText?.(text) ?? text;
   }
 
   function escapeHtml(raw) {
@@ -676,6 +465,8 @@
 
   function humanizeKey(key) {
     if (!key) return "—";
+    if (key === "autodrive") return "Adaptive Execution";
+    if (key === "autodrive_ftl") return "Adaptive Execution FTL";
     return cleanText(key)
       .replace(/:/g, " · ")
       .replace(/_/g, " ")
@@ -761,10 +552,10 @@
     const comb = numOrNull(r.combined ?? r.combined_stress);
     const l26_1s = numOrNull(r.l26_1s_sum4 ?? r.u26_sum4_score);
     const sum4 = numOrNull(
-      r.sum4 ?? l26_1s ?? r.pair_2day_sum4 ?? r.four_scenario_score
+      Object.hasOwn(r, "sum4") ? r.sum4 : (r.four_scenario_score ?? l26_1s ?? r.pair_2day_sum4)
     );
     const hf2 = numOrNull(
-      r.hf2 ?? (hf !== null && comb !== null ? hf + comb : null)
+      Object.hasOwn(r, "hf2") ? r.hf2 : (hf !== null && comb !== null ? hf + comb : null)
     );
     const rawTags = Array.isArray(r.view_tags) ? r.view_tags.map(String) : ["all"];
     if (!rawTags.includes("all")) rawTags.unshift("all");
@@ -775,6 +566,7 @@
       version: cleanText(r.version ?? r.campaign ?? ""),
       family: cleanText(r.family ?? r.regime ?? "Quantitative"),
       view_tags: rawTags,
+      pnl_periods: r.pnl_periods,
       eligibility: String(r.eligibility ?? (r.eligible_1day === false ? "multi-day" : "1-day")),
       tick_regime: String(r.tick_regime ?? "recorded"),
       inputs: String(r.inputs ?? "market_only"),
@@ -903,7 +695,7 @@
       })),
       recommendation: {
         model_id: String(rec.model_id ?? "autodrive_xl_v40"),
-        display_name: cleanText(rec.display_name ?? "Autodrive Tier XL"),
+        display_name: cleanText(rec.display_name ?? "Adaptive Execution XL"),
         recommended_margin_scale: numOrNull(rec.recommended_margin_scale) ?? 0.85,
         quote_stance: cleanText(rec.quote_stance ?? "normal_two_sided"),
         rationale: cleanText(
@@ -1126,6 +918,13 @@
       }
       redrawVisibleCharts();
     });
+  }
+
+  function openServerTelemetry() {
+    switchTab("architecture");
+    const bridge = document.getElementById("arch-mode-bridge-card");
+    bridge?.scrollIntoView({block: "start", behavior: "instant"});
+    bridge?.focus({preventScroll: true});
   }
 
   function chartLabel(value) {
@@ -2433,7 +2232,7 @@
         "Maintains causal Bernstein Online Aggregation weights across top 1-day experts using strictly matured 30-second outcomes to adapt smoothly during jump bursts.";
     } else if (hay.includes("autodrive_l") || hay.includes("tier l") || hay.includes("tier m") || hay.includes("tier s") || hay.includes("tree_lin")) {
       fallbackGlyph = "ADL";
-      fallbackBadge = "Streamlined Autodrive / Tree-Lin";
+      fallbackBadge = "Streamlined Adaptive Execution / Tree-Lin";
       fallbackEq = "ŷ_t = moc_t( wᵀ f_fast(x_t) )";
       fallbackIntuition =
         "Low-latency distilled multi-family or Z2-symmetric bagged-tree + linear ensemble with causal monotone recalibration and minimal compute overhead.";
@@ -2537,7 +2336,7 @@
     const countPill = document.getElementById("studio-overall-count-pill");
     if (!tbody) return;
 
-    const scope = state.studioOverallScope || "top15";
+    const scope = state.studioOverallScope || "all";
     const sortKey = state.studioOverallSortBy || "sum4";
     const dir = state.studioOverallOrder === "asc" ? 1 : -1;
 
@@ -2557,15 +2356,13 @@
       return (va - vb) * dir;
     });
 
-    const rows =
-      scope === "all"
-        ? pool
-        : scope === "1day"
-          ? pool.slice(0, 20)
-          : pool.slice(0, 15);
+    const rows = scope === "top15" ? pool.slice(0, 15) : pool;
+    document.getElementById("studio-method-pnl")?.update?.(
+      rows, sortKey, state.studioOverallOrder, state.benchmarkCatalogStatus
+    );
 
     if (scrollBox) {
-      scrollBox.classList.toggle("is-all-95-scroll", scope === "all");
+      scrollBox.classList.toggle("is-all-95-scroll", scope !== "top15");
     }
     if (countPill) {
       const scopeDesc =
@@ -2662,6 +2459,9 @@
 
   function renderBenchmarksTable() {
     const rows = getFilteredAndSortedBenchmarks();
+    document.getElementById("benchmark-method-pnl")?.update?.(
+      rows, state.benchmarkSortBy, state.benchmarkOrder, state.benchmarkCatalogStatus
+    );
     const tbody = document.getElementById("benchmarks-tbody");
     const showingLabel = document.getElementById("benchmark-showing-label");
     const tabCount = document.getElementById("benchmark-tab-count");
@@ -2722,6 +2522,10 @@
 
     if (!tbody) return;
 
+    if (rows.length === 0 && state.benchmarkCatalogStatus !== "ready") {
+      tbody.replaceChildren();
+      return;
+    }
     if (rows.length === 0) {
       tbody.innerHTML = `
         <tr>
@@ -2862,20 +2666,15 @@
     drawer.hidden = false;
     if (countPill) countPill.textContent = `${selected.length} Selected`;
 
-    const xlRef =
-      state.allBenchmarks.find((r) => r.id.includes("autodrive_xl") || r.name.includes("Autodrive Tier XL")) ??
-      selected[0];
-    const xlSum4 = numOrNull(xlRef?.sum4) ?? 21.6724;
-
-    if (subtitle) {
-      subtitle.textContent = `Comparing ${selected.length} methods side-by-side · Deltas computed against ${xlRef?.name ?? "Autodrive Tier XL"}`;
-    }
+    const xlRef = state.allBenchmarks.find((row) => row.id === "autodrive_xl_v40");
+    if (subtitle) subtitle.textContent = "Δ vs XL uses the same dates and price-tick convention.";
 
     const palette = ["#1a73e8", "#1e8e3e", "#e37400", "#8430ce"];
     cardsBox.innerHTML = selected
       .map((m, idx) => {
-        const deltaXl = numOrNull(m.sum4) !== null ? m.sum4 - xlSum4 : null;
-        const isSelfXl = xlRef && m.id === xlRef.id;
+        const deltaXl = window.OlivieMethodPnl?.referenceDelta(m, xlRef) ?? null;
+        const period = Number.isFinite(m.sum4) ? window.OlivieMethodPnl?.periodLabel(m, "sum4") : null;
+        const isSelfXl = deltaXl === 0 && m.id === xlRef?.id;
         const deltaCls =
           deltaXl === null || isSelfXl ? "" : deltaXl > 0 ? "cell-pos" : deltaXl < 0 ? "cell-neg" : "";
         const deltaTxt = isSelfXl
@@ -2899,6 +2698,7 @@
               >×</button>
             </div>
             <div class="cmp-kv"><span>Sum4 (BTC)</span><strong>${fmtSignedBtc(m.sum4, 4)}</strong></div>
+            <div class="cmp-kv"><span>Reporting period</span><strong>${escapeHtml(period || "—")}</strong></div>
             <div class="cmp-kv"><span>Δ vs XL</span><strong class="${deltaCls}">${deltaTxt}</strong></div>
             <div class="cmp-kv"><span>HF2 Stress</span><strong>${fmtSignedBtc(m.hf2, 4)}</strong></div>
             <div class="cmp-kv"><span>2023-02-01</span><strong>${fmtSignedBtc(m.d_20230201_sum4, 4)}</strong></div>
@@ -2991,7 +2791,8 @@
     groups.forEach((g, gi) => {
       const gx = pad.left + gi * groupW + (groupW - barW * selected.length) / 2;
       selected.forEach((m, mi) => {
-        const v = numOrNull(m[g.key]) ?? 0;
+        const v = numOrNull(m[g.key]);
+        if (v === null) return;
         const yVal = yAt(v);
         const top = Math.min(y0, yVal);
         const h = Math.max(1.5, Math.abs(yVal - y0));
@@ -3894,11 +3695,10 @@
         benchJson?.benchmarks ??
         benchJson?.items ??
         null;
-    if (Array.isArray(rawRows) && rawRows.length > 0) {
-      state.allBenchmarks = rawRows.map(normalizeBenchmarkRow);
-      renderBenchmarksTable();
-      renderStudioOverallTable();
-    }
+    state.benchmarkCatalogStatus = Array.isArray(rawRows) ? "ready" : "unavailable";
+    state.allBenchmarks = Array.isArray(rawRows) ? rawRows.map(normalizeBenchmarkRow) : [];
+    renderBenchmarksTable();
+    renderStudioOverallTable();
 
     // Server Architecture Benchmarks
     if (srvBenchJson && typeof srvBenchJson === "object") {
@@ -4268,7 +4068,7 @@
         },
         { title: "Go to All-Methods Benchmark", meta: "Tab 3", run: () => switchTab("benchmarks") },
         { title: "Go to Next-Day Probabilistic Forecast", meta: "Tab 4", run: () => switchTab("forecast") },
-        { title: "Go to Fast Server Architecture", meta: "Tab 5", run: () => switchTab("architecture") },
+        { title: "Go to Library Pipeline", meta: "Tab 5", run: () => switchTab("architecture") },
         { title: "Model optimizer", meta: "Tab 6", run: () => switchTab("optimizer") },
         ...state.allBenchmarks.slice(0, 40).flatMap((m) => {
           const arch = resolveMethodArchitecture(m);
@@ -4399,9 +4199,7 @@
       ev.preventDefault();
       switchTab("studio");
     });
-    document.getElementById("engine-status-btn")?.addEventListener("click", () => {
-      switchTab("architecture");
-    });
+    document.getElementById("engine-status-btn")?.addEventListener("click", openServerTelemetry);
 
     // Primary M3 Tabs + WAI-ARIA Left/Right/Home/End Keyboard Navigation
     const primaryTabs = Array.from(document.querySelectorAll("#primary-tablist .m3-tab"));
@@ -4574,11 +4372,23 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
+    // Each chart and its table share the sorted rows, including absent cohort results.
+    document.getElementById("studio-method-pnl")?.addEventListener("olivie:pnlsort", ({ detail }) => {
+      state.studioOverallSortBy = detail.metric;
+      state.studioOverallOrder = detail.order;
+      renderStudioOverallTable();
+    });
+    document.getElementById("benchmark-method-pnl")?.addEventListener("olivie:pnlsort", ({ detail }) => {
+      state.benchmarkSortBy = detail.metric;
+      state.benchmarkOrder = detail.order;
+      renderBenchmarksTable();
+    });
+
     // On a cold load the ledger is visible before this script arrives.
     const scopeButtons = document.querySelectorAll("#studio-overall-scope-pills [data-studio-scope]");
     scopeButtons.forEach((button) => {
       button.addEventListener("click", () => {
-        state.studioOverallScope = button.dataset.studioScope || "top15";
+        state.studioOverallScope = button.dataset.studioScope || "all";
         scopeButtons.forEach((option) => {
           option.classList.toggle("is-active", option === button);
           option.setAttribute("aria-pressed", String(option === button));
@@ -4913,11 +4723,12 @@
     window.OlivieOptimizerUI?.configure({
       serverMode: () => state.runtimeMode === "server",
       endpoint: resolveApiEndpoint,
-      connect: () => switchTab("architecture", { focusTab: true }),
+      connect: openServerTelemetry,
     });
     function openLinkedTab() {
       const tab = location.hash.slice(1);
-      if (validTabs.includes(tab)) switchTab(tab);
+      if (tab === "arch-mode-bridge-card" || tab === "server-telemetry") openServerTelemetry();
+      else if (validTabs.includes(tab)) switchTab(tab);
     }
     openLinkedTab();
     window.addEventListener("hashchange", openLinkedTab);

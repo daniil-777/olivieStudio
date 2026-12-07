@@ -192,7 +192,7 @@
   <text x="25" y="776" fill="#254958" font-size="17.5" font-weight="700" font-family="Inter, Arial, sans-serif">Specialized modules</text>
   <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autodrive/pipeline.py" target="_blank" data-source="src/trading_olivie/autodrive/pipeline.py" data-symbol="AutodrivePipeline" data-kind="specialized">
     <title>trading_olivie.autodrive.pipeline.AutodrivePipeline</title>
-    <text x="25" y="802" fill="#344f61" font-size="15.0" font-weight="400" font-family="Inter, Arial, sans-serif">Frozen Autodrive strategy</text>
+    <text x="25" y="802" fill="#344f61" font-size="15.0" font-weight="400" font-family="Inter, Arial, sans-serif">Adaptive Execution XL</text>
     <text x="25" y="823" fill="#39627c" font-size="12.8" font-weight="400" font-family="ui-monospace, Consolas, monospace">autodrive</text>
   </a>
   <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/adaptive/router.py" target="_blank" data-source="src/trading_olivie/adaptive/router.py" data-symbol="route_expert_scores" data-kind="specialized">

@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 394 1356" width="394" height="1356" role="img" aria-labelledby="title description" lang="ru">
   <title id="title">Чистый результат в четырёх сценариях (BTC)</title>
-  <desc id="description">Чистая прибыль или убыток в BTC на ранее изученной записи за 1 февраля 2023 года. Все методы обучены только на 30 января. Каждое значение относится к отдельному счёту BitMEX. Ансамбль деревьев — Базовый +1,0245 BTC, Высокие комиссии +1,0920 BTC, Увеличенная задержка +0,3809 BTC, Оба фактора +1,1657 BTC. Equal10 — Базовый +1,0109 BTC, Высокие комиссии +0,1075 BTC, Увеличенная задержка +0,1225 BTC, Оба фактора +0,3272 BTC. Autodrive S — Базовый +0,6675 BTC, Высокие комиссии +0,6709 BTC, Увеличенная задержка −0,2624 BTC, Оба фактора −0,4968 BTC. Autodrive M — Базовый +1,1467 BTC, Высокие комиссии +0,2491 BTC, Увеличенная задержка −0,2788 BTC, Оба фактора +0,2498 BTC. Autodrive L — Базовый +1,2086 BTC, Высокие комиссии +0,1283 BTC, Увеличенная задержка −0,3882 BTC, Оба фактора +0,2270 BTC. Autodrive XL — Базовый +1,4663 BTC, Высокие комиссии +0,6738 BTC, Увеличенная задержка −0,4192 BTC, Оба фактора +0,6422 BTC. Онлайн-селектор — Базовый +1,2524 BTC, Высокие комиссии +0,5133 BTC, Увеличенная задержка −0,0869 BTC, Оба фактора +0,5945 BTC</desc>
+  <desc id="description">Чистая прибыль или убыток в BTC на ранее изученной записи за 1 февраля 2023 года. Все методы обучены только на 30 января. Каждое значение относится к отдельному счёту BitMEX. Ансамбль деревьев — Базовый +1,0245 BTC, Высокие комиссии +1,0920 BTC, Увеличенная задержка +0,3809 BTC, Оба фактора +1,1657 BTC. Equal10 — Базовый +1,0109 BTC, Высокие комиссии +0,1075 BTC, Увеличенная задержка +0,1225 BTC, Оба фактора +0,3272 BTC. Адаптивное исполнение S — Базовый +0,6675 BTC, Высокие комиссии +0,6709 BTC, Увеличенная задержка −0,2624 BTC, Оба фактора −0,4968 BTC. Адаптивное исполнение M — Базовый +1,1467 BTC, Высокие комиссии +0,2491 BTC, Увеличенная задержка −0,2788 BTC, Оба фактора +0,2498 BTC. Адаптивное исполнение L — Базовый +1,2086 BTC, Высокие комиссии +0,1283 BTC, Увеличенная задержка −0,3882 BTC, Оба фактора +0,2270 BTC. Адаптивное исполнение XL — Базовый +1,4663 BTC, Высокие комиссии +0,6738 BTC, Увеличенная задержка −0,4192 BTC, Оба фактора +0,6422 BTC. Онлайн-селектор — Базовый +1,2524 BTC, Высокие комиссии +0,5133 BTC, Увеличенная задержка −0,0869 BTC, Оба фактора +0,5945 BTC</desc>
   <metadata>{"ledger": "benchmarks/results/autodrive_v39_v43_audited_summary.json", "ledger_key": "d20230201", "receipts": "benchmarks/results/release_replay_receipts.zip!accounts.csv", "method_ids": ["tree_lin_v38", "equal10_v39", "autodrive_s_v40", "autodrive_m_v40", "autodrive_l_v40", "autodrive_xl_v40", "selector_v2_scenario_online_v41"], "fit_date": "2023-01-30", "replay_date": "2023-02-01", "venue": "BitMEX XBTUSD", "clock": "exchange_asof", "liquidity_memory_s": 1, "unit": "BTC"}</metadata>
   <rect x="0.5" y="0.5" width="393" height="1355" rx="14" fill="white" stroke="#cdd9df" />
   <text x="18" y="38" fill="#1c3848" font-size="26" font-weight="700" font-family="Inter, Arial, sans-serif">Чистый результат</text>
@@ -15,11 +15,15 @@
   <text x="18" y="229" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Ансамбль деревьев</text>
   <text x="18" y="256" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Equal10</text>
   <rect x="11" y="265" width="372" height="27" rx="3" fill="#f1f6f6" />
-  <text x="18" y="283" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Autodrive S</text>
-  <text x="18" y="310" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Autodrive M</text>
+  <text x="18" y="276" fill="#1c3848" font-size="12" font-weight="600" font-family="Inter, Arial, sans-serif">Адаптивное</text>
+  <text x="18" y="290" fill="#1c3848" font-size="12" font-weight="600" font-family="Inter, Arial, sans-serif">исполнение S</text>
+  <text x="18" y="303" fill="#1c3848" font-size="12" font-weight="600" font-family="Inter, Arial, sans-serif">Адаптивное</text>
+  <text x="18" y="317" fill="#1c3848" font-size="12" font-weight="600" font-family="Inter, Arial, sans-serif">исполнение M</text>
   <rect x="11" y="319" width="372" height="27" rx="3" fill="#f1f6f6" />
-  <text x="18" y="337" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Autodrive L</text>
-  <text x="18" y="364" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Autodrive XL</text>
+  <text x="18" y="330" fill="#1c3848" font-size="12" font-weight="600" font-family="Inter, Arial, sans-serif">Адаптивное</text>
+  <text x="18" y="344" fill="#1c3848" font-size="12" font-weight="600" font-family="Inter, Arial, sans-serif">исполнение L</text>
+  <text x="18" y="357" fill="#1c3848" font-size="12" font-weight="600" font-family="Inter, Arial, sans-serif">Адаптивное</text>
+  <text x="18" y="371" fill="#1c3848" font-size="12" font-weight="600" font-family="Inter, Arial, sans-serif">исполнение XL</text>
   <rect x="11" y="373" width="372" height="27" rx="3" fill="#f1f6f6" />
   <text x="18" y="391" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Онлайн-селектор</text>
   <line x1="186" x2="186" y1="211" y2="400" stroke="#d8e2e6" stroke-width="0.7" />
@@ -40,22 +44,22 @@
       <text x="374" y="256.5" fill="#086e68" font-size="15.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+1,0109</text>
     </g>
     <g id="bar-autodrive_s_v40-base" data-method="autodrive_s_v40" data-scenario="base" data-net-btc="0.6675264322667593">
-      <title>Autodrive S · Базовый · 0,6675264322667593 BTC</title>
+      <title>Адаптивное исполнение S · Базовый · 0,6675264322667593 BTC</title>
       <rect x="213.75" y="274.855" width="37.048" height="7.29" rx="1.5" fill="#086e68" />
       <text x="374" y="283.5" fill="#086e68" font-size="15.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+0,6675</text>
     </g>
     <g id="bar-autodrive_m_v40-base" data-method="autodrive_m_v40" data-scenario="base" data-net-btc="1.1466781355078948">
-      <title>Autodrive M · Базовый · 1,1466781355078948 BTC</title>
+      <title>Адаптивное исполнение M · Базовый · 1,1466781355078948 BTC</title>
       <rect x="213.75" y="301.855" width="63.641" height="7.29" rx="1.5" fill="#086e68" />
       <text x="374" y="310.5" fill="#086e68" font-size="15.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+1,1467</text>
     </g>
     <g id="bar-autodrive_l_v40-base" data-method="autodrive_l_v40" data-scenario="base" data-net-btc="1.2086085315697255">
-      <title>Autodrive L · Базовый · 1,2086085315697255 BTC</title>
+      <title>Адаптивное исполнение L · Базовый · 1,2086085315697255 BTC</title>
       <rect x="213.75" y="328.855" width="67.078" height="7.29" rx="1.5" fill="#086e68" />
       <text x="374" y="337.5" fill="#086e68" font-size="15.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+1,2086</text>
     </g>
     <g id="bar-autodrive_xl_v40-base" data-method="autodrive_xl_v40" data-scenario="base" data-net-btc="1.46634998304387">
-      <title>Autodrive XL · Базовый · 1,46634998304387 BTC</title>
+      <title>Адаптивное исполнение XL · Базовый · 1,46634998304387 BTC</title>
       <rect x="213.75" y="355.855" width="81.382" height="7.29" rx="1.5" fill="#086e68" />
       <text x="374" y="364.5" fill="#086e68" font-size="15.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+1,4663</text>
     </g>
@@ -71,11 +75,15 @@
   <text x="18" y="498" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Ансамбль деревьев</text>
   <text x="18" y="525" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Equal10</text>
   <rect x="11" y="534" width="372" height="27" rx="3" fill="#f1f6f6" />
-  <text x="18" y="552" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Autodrive S</text>
-  <text x="18" y="579" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Autodrive M</text>
+  <text x="18" y="545" fill="#1c3848" font-size="12" font-weight="600" font-family="Inter, Arial, sans-serif">Адаптивное</text>
+  <text x="18" y="559" fill="#1c3848" font-size="12" font-weight="600" font-family="Inter, Arial, sans-serif">исполнение S</text>
+  <text x="18" y="572" fill="#1c3848" font-size="12" font-weight="600" font-family="Inter, Arial, sans-serif">Адаптивное</text>
+  <text x="18" y="586" fill="#1c3848" font-size="12" font-weight="600" font-family="Inter, Arial, sans-serif">исполнение M</text>
   <rect x="11" y="588" width="372" height="27" rx="3" fill="#f1f6f6" />
-  <text x="18" y="606" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Autodrive L</text>
-  <text x="18" y="633" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Autodrive XL</text>
+  <text x="18" y="599" fill="#1c3848" font-size="12" font-weight="600" font-family="Inter, Arial, sans-serif">Адаптивное</text>
+  <text x="18" y="613" fill="#1c3848" font-size="12" font-weight="600" font-family="Inter, Arial, sans-serif">исполнение L</text>
+  <text x="18" y="626" fill="#1c3848" font-size="12" font-weight="600" font-family="Inter, Arial, sans-serif">Адаптивное</text>
+  <text x="18" y="640" fill="#1c3848" font-size="12" font-weight="600" font-family="Inter, Arial, sans-serif">исполнение XL</text>
   <rect x="11" y="642" width="372" height="27" rx="3" fill="#f1f6f6" />
   <text x="18" y="660" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Онлайн-селектор</text>
   <line x1="186" x2="186" y1="480" y2="669" stroke="#d8e2e6" stroke-width="0.7" />
@@ -96,22 +104,22 @@
       <text x="374" y="525.5" fill="#086e68" font-size="15.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+0,1075</text>
     </g>
     <g id="bar-autodrive_s_v40-higher_fees" data-method="autodrive_s_v40" data-scenario="higher_fees" data-net-btc="0.6708532201952333">
-      <title>Autodrive S · Высокие комиссии · 0,6708532201952333 BTC</title>
+      <title>Адаптивное исполнение S · Высокие комиссии · 0,6708532201952333 BTC</title>
       <rect x="213.75" y="543.855" width="37.232" height="7.29" rx="1.5" fill="#086e68" />
       <text x="374" y="552.5" fill="#086e68" font-size="15.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+0,6709</text>
     </g>
     <g id="bar-autodrive_m_v40-higher_fees" data-method="autodrive_m_v40" data-scenario="higher_fees" data-net-btc="0.24910406519211434">
-      <title>Autodrive M · Высокие комиссии · 0,24910406519211434 BTC</title>
+      <title>Адаптивное исполнение M · Высокие комиссии · 0,24910406519211434 BTC</title>
       <rect x="213.75" y="570.855" width="13.825" height="7.29" rx="1.5" fill="#086e68" />
       <text x="374" y="579.5" fill="#086e68" font-size="15.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+0,2491</text>
     </g>
     <g id="bar-autodrive_l_v40-higher_fees" data-method="autodrive_l_v40" data-scenario="higher_fees" data-net-btc="0.12834578088979023">
-      <title>Autodrive L · Высокие комиссии · 0,12834578088979023 BTC</title>
+      <title>Адаптивное исполнение L · Высокие комиссии · 0,12834578088979023 BTC</title>
       <rect x="213.75" y="597.855" width="7.123" height="7.29" rx="1.5" fill="#086e68" />
       <text x="374" y="606.5" fill="#086e68" font-size="15.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+0,1283</text>
     </g>
     <g id="bar-autodrive_xl_v40-higher_fees" data-method="autodrive_xl_v40" data-scenario="higher_fees" data-net-btc="0.6737592646589512">
-      <title>Autodrive XL · Высокие комиссии · 0,6737592646589512 BTC</title>
+      <title>Адаптивное исполнение XL · Высокие комиссии · 0,6737592646589512 BTC</title>
       <rect x="213.75" y="624.855" width="37.394" height="7.29" rx="1.5" fill="#086e68" />
       <text x="374" y="633.5" fill="#086e68" font-size="15.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+0,6738</text>
     </g>
@@ -127,11 +135,15 @@
   <text x="18" y="767" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Ансамбль деревьев</text>
   <text x="18" y="794" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Equal10</text>
   <rect x="11" y="803" width="372" height="27" rx="3" fill="#f1f6f6" />
-  <text x="18" y="821" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Autodrive S</text>
-  <text x="18" y="848" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Autodrive M</text>
+  <text x="18" y="814" fill="#1c3848" font-size="12" font-weight="600" font-family="Inter, Arial, sans-serif">Адаптивное</text>
+  <text x="18" y="828" fill="#1c3848" font-size="12" font-weight="600" font-family="Inter, Arial, sans-serif">исполнение S</text>
+  <text x="18" y="841" fill="#1c3848" font-size="12" font-weight="600" font-family="Inter, Arial, sans-serif">Адаптивное</text>
+  <text x="18" y="855" fill="#1c3848" font-size="12" font-weight="600" font-family="Inter, Arial, sans-serif">исполнение M</text>
   <rect x="11" y="857" width="372" height="27" rx="3" fill="#f1f6f6" />
-  <text x="18" y="875" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Autodrive L</text>
-  <text x="18" y="902" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Autodrive XL</text>
+  <text x="18" y="868" fill="#1c3848" font-size="12" font-weight="600" font-family="Inter, Arial, sans-serif">Адаптивное</text>
+  <text x="18" y="882" fill="#1c3848" font-size="12" font-weight="600" font-family="Inter, Arial, sans-serif">исполнение L</text>
+  <text x="18" y="895" fill="#1c3848" font-size="12" font-weight="600" font-family="Inter, Arial, sans-serif">Адаптивное</text>
+  <text x="18" y="909" fill="#1c3848" font-size="12" font-weight="600" font-family="Inter, Arial, sans-serif">исполнение XL</text>
   <rect x="11" y="911" width="372" height="27" rx="3" fill="#f1f6f6" />
   <text x="18" y="929" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Онлайн-селектор</text>
   <line x1="186" x2="186" y1="749" y2="938" stroke="#d8e2e6" stroke-width="0.7" />
@@ -152,22 +164,22 @@
       <text x="374" y="794.5" fill="#086e68" font-size="15.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+0,1225</text>
     </g>
     <g id="bar-autodrive_s_v40-longer_delay" data-method="autodrive_s_v40" data-scenario="longer_delay" data-net-btc="-0.26238244128354005">
-      <title>Autodrive S · Увеличенная задержка · -0,26238244128354005 BTC</title>
+      <title>Адаптивное исполнение S · Увеличенная задержка · -0,26238244128354005 BTC</title>
       <rect x="199.188" y="812.855" width="14.562" height="7.29" rx="1.5" fill="#a24634" />
       <text x="374" y="821.5" fill="#a24634" font-size="15.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">−0,2624</text>
     </g>
     <g id="bar-autodrive_m_v40-longer_delay" data-method="autodrive_m_v40" data-scenario="longer_delay" data-net-btc="-0.27879346406212985">
-      <title>Autodrive M · Увеличенная задержка · -0,27879346406212985 BTC</title>
+      <title>Адаптивное исполнение M · Увеличенная задержка · -0,27879346406212985 BTC</title>
       <rect x="198.277" y="839.855" width="15.473" height="7.29" rx="1.5" fill="#a24634" />
       <text x="374" y="848.5" fill="#a24634" font-size="15.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">−0,2788</text>
     </g>
     <g id="bar-autodrive_l_v40-longer_delay" data-method="autodrive_l_v40" data-scenario="longer_delay" data-net-btc="-0.38824377947935385">
-      <title>Autodrive L · Увеличенная задержка · -0,38824377947935385 BTC</title>
+      <title>Адаптивное исполнение L · Увеличенная задержка · -0,38824377947935385 BTC</title>
       <rect x="192.202" y="866.855" width="21.548" height="7.29" rx="1.5" fill="#a24634" />
       <text x="374" y="875.5" fill="#a24634" font-size="15.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">−0,3882</text>
     </g>
     <g id="bar-autodrive_xl_v40-longer_delay" data-method="autodrive_xl_v40" data-scenario="longer_delay" data-net-btc="-0.41918593503764934">
-      <title>Autodrive XL · Увеличенная задержка · -0,41918593503764934 BTC</title>
+      <title>Адаптивное исполнение XL · Увеличенная задержка · -0,41918593503764934 BTC</title>
       <rect x="190.485" y="893.855" width="23.265" height="7.29" rx="1.5" fill="#a24634" />
       <text x="374" y="902.5" fill="#a24634" font-size="15.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">−0,4192</text>
     </g>
@@ -183,11 +195,15 @@
   <text x="18" y="1036" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Ансамбль деревьев</text>
   <text x="18" y="1063" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Equal10</text>
   <rect x="11" y="1072" width="372" height="27" rx="3" fill="#f1f6f6" />
-  <text x="18" y="1090" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Autodrive S</text>
-  <text x="18" y="1117" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Autodrive M</text>
+  <text x="18" y="1083" fill="#1c3848" font-size="12" font-weight="600" font-family="Inter, Arial, sans-serif">Адаптивное</text>
+  <text x="18" y="1097" fill="#1c3848" font-size="12" font-weight="600" font-family="Inter, Arial, sans-serif">исполнение S</text>
+  <text x="18" y="1110" fill="#1c3848" font-size="12" font-weight="600" font-family="Inter, Arial, sans-serif">Адаптивное</text>
+  <text x="18" y="1124" fill="#1c3848" font-size="12" font-weight="600" font-family="Inter, Arial, sans-serif">исполнение M</text>
   <rect x="11" y="1126" width="372" height="27" rx="3" fill="#f1f6f6" />
-  <text x="18" y="1144" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Autodrive L</text>
-  <text x="18" y="1171" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Autodrive XL</text>
+  <text x="18" y="1137" fill="#1c3848" font-size="12" font-weight="600" font-family="Inter, Arial, sans-serif">Адаптивное</text>
+  <text x="18" y="1151" fill="#1c3848" font-size="12" font-weight="600" font-family="Inter, Arial, sans-serif">исполнение L</text>
+  <text x="18" y="1164" fill="#1c3848" font-size="12" font-weight="600" font-family="Inter, Arial, sans-serif">Адаптивное</text>
+  <text x="18" y="1178" fill="#1c3848" font-size="12" font-weight="600" font-family="Inter, Arial, sans-serif">исполнение XL</text>
   <rect x="11" y="1180" width="372" height="27" rx="3" fill="#f1f6f6" />
   <text x="18" y="1198" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Онлайн-селектор</text>
   <line x1="186" x2="186" y1="1018" y2="1207" stroke="#d8e2e6" stroke-width="0.7" />
@@ -208,22 +224,22 @@
       <text x="374" y="1063.5" fill="#086e68" font-size="15.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+0,3272</text>
     </g>
     <g id="bar-autodrive_s_v40-combined_stress" data-method="autodrive_s_v40" data-scenario="combined_stress" data-net-btc="-0.4968300376306795">
-      <title>Autodrive S · Оба фактора · -0,4968300376306795 BTC</title>
+      <title>Адаптивное исполнение S · Оба фактора · -0,4968300376306795 BTC</title>
       <rect x="186.176" y="1081.855" width="27.574" height="7.29" rx="1.5" fill="#a24634" />
       <text x="374" y="1090.5" fill="#a24634" font-size="15.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">−0,4968</text>
     </g>
     <g id="bar-autodrive_m_v40-combined_stress" data-method="autodrive_m_v40" data-scenario="combined_stress" data-net-btc="0.24982892132006868">
-      <title>Autodrive M · Оба фактора · 0,24982892132006868 BTC</title>
+      <title>Адаптивное исполнение M · Оба фактора · 0,24982892132006868 BTC</title>
       <rect x="213.75" y="1108.855" width="13.866" height="7.29" rx="1.5" fill="#086e68" />
       <text x="374" y="1117.5" fill="#086e68" font-size="15.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+0,2498</text>
     </g>
     <g id="bar-autodrive_l_v40-combined_stress" data-method="autodrive_l_v40" data-scenario="combined_stress" data-net-btc="0.22703869175124816">
-      <title>Autodrive L · Оба фактора · 0,22703869175124816 BTC</title>
+      <title>Адаптивное исполнение L · Оба фактора · 0,22703869175124816 BTC</title>
       <rect x="213.75" y="1135.855" width="12.601" height="7.29" rx="1.5" fill="#086e68" />
       <text x="374" y="1144.5" fill="#086e68" font-size="15.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+0,2270</text>
     </g>
     <g id="bar-autodrive_xl_v40-combined_stress" data-method="autodrive_xl_v40" data-scenario="combined_stress" data-net-btc="0.6421941024198115">
-      <title>Autodrive XL · Оба фактора · 0,6421941024198115 BTC</title>
+      <title>Адаптивное исполнение XL · Оба фактора · 0,6421941024198115 BTC</title>
       <rect x="213.75" y="1162.855" width="35.642" height="7.29" rx="1.5" fill="#086e68" />
       <text x="374" y="1171.5" fill="#086e68" font-size="15.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+0,6422</text>
     </g>

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 522" width="960" height="522" role="img">
-  <title>Part III and Part IV Capstone Map: Autonomous-Driving Ladder, Studio Router, and Negative Controls</title>
+  <title>Part III and Part IV Capstone Map: Adaptive Execution Ladder, Studio Router, and Negative Controls</title>
   <desc>Overview diagram connecting causal opening-prefix routing, the S-M-L-XL autonomy compression ladder, online adaptive selection, and scientific negative controls.</desc>
   <defs>
     <style>
@@ -9,7 +9,7 @@
   </defs>
   <rect x="2" y="2" width="956" height="356" rx="16" fill="#F8FAFD" stroke="#DCE3EE" stroke-width="1.5"/>
   <line x1="18" y1="44" x2="942" y2="44" stroke="#E2E8F0" stroke-width="1.2"/>
-  <text x="20" y="27.5" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Autonomous-Driving Ladder (S -&gt; M -&gt; L -&gt; XL), auto_best Router &amp; Negative Controls</text>
+  <text x="20" y="27.5" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Adaptive Execution Ladder (S -&gt; M -&gt; L -&gt; XL), auto_best Router &amp; Negative Controls</text>
   <rect x="768.6" y="11" width="173.4" height="24" rx="12" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2"/>
   <text x="855.3" y="26.5" font-size="10.0" font-weight="700" fill="#174EA6" text-anchor="middle">Capstone Map · Cards 34-50</text>
   <rect x="18.0" y="54.0" width="206.0" height="268.0" rx="12" fill="#E8F0FE" fill-opacity="0.42" stroke="#1A73E8" stroke-width="1.2" stroke-dasharray="5,4"/>
@@ -31,7 +31,7 @@
   <rect x="34.0" y="290.0" width="174.0" height="20.0" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.1"/>
   <text x="121.0" y="303.6" font-size="9.8" font-weight="600" fill="#1E293B" text-anchor="middle">0.34 ms · Python == Browser JS</text>
   <rect x="242.0" y="54.0" width="444.0" height="268.0" rx="12" fill="#F3E8FD" fill-opacity="0.42" stroke="#9334E6" stroke-width="1.2" stroke-dasharray="5,4"/>
-  <text x="254.0" y="70.0" font-size="10.5" font-weight="700" fill="#681DA8" text-anchor="start">② Autonomous-Driving Stack Ladder &amp; Online Selector (Fitted on 2023-01-30)</text>
+  <text x="254.0" y="70.0" font-size="10.5" font-weight="700" fill="#681DA8" text-anchor="start">② Adaptive Execution Stack Ladder &amp; Online Selector (Fitted on 2023-01-30)</text>
   <rect x="256.0" y="80.0" width="416.0" height="42.0" rx="12.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.6"/>
   <text x="464.0" y="97.5" font-size="10.4" font-weight="700" fill="#B06000" text-anchor="middle">Tier XL (Incumbent · 42 MB · 2.17 ms): Equal10 + MOC + 5-Copy FTL</text>
   <text x="464.0" y="112.0" font-size="9.4" font-weight="500" fill="#334155" text-anchor="middle">L26 1s Sum4: +21.67 BTC | 3s: +20.24 | HF2: +5.89 | Cap25: +2.71</text>

@@ -2,6 +2,7 @@
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
+  <script src="./static/method-labels.js"></script>
   <script src="./static/i18n.js"></script>
   <link rel="stylesheet" href="./static/i18n.css" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -39,6 +40,8 @@
   <link rel="apple-touch-icon" href="./static/olivie-icon.png" />
   <link rel="stylesheet" href="./static/styles.css" />
   <link rel="stylesheet" href="./static/overview-figures.css" />
+  <link rel="stylesheet" href="./static/library-pipeline.css" />
+  <link rel="stylesheet" href="./static/method-pnl.css" />
   <link rel="stylesheet" href="./static/optimizer.css" />
   <link rel="stylesheet" href="./static/finetune-lab.css" />
 </head>
@@ -404,8 +407,7 @@
             <circle cx="7" cy="7" r="1" fill="currentColor" />
             <circle cx="7" cy="17" r="1" fill="currentColor" />
           </svg>
-          <span>Fast Server Architecture</span>
-          <span class="tab-micro-badge">3.7 µs</span>
+          <span>Library Pipeline</span>
         </button>
 
         <button type="button" role="tab" id="tab-btn-optimizer" class="m3-tab" aria-selected="false"
@@ -899,7 +901,7 @@
           <div class="studio-overall-titles">
             <div class="studio-overall-title-row">
               <h2 class="card-title studio-overall-heading">Overall Methods &amp; Scenarios Results Ledger</h2>
-              <span class="tonal-badge badge-blue mono" id="studio-overall-count-pill">Top 15</span>
+              <span class="tonal-badge badge-blue mono" id="studio-overall-count-pill">All methods</span>
             </div>
             <p class="card-subtitle">
               Published benchmark results. Select a column to rank methods by that measure.
@@ -907,9 +909,9 @@
           </div>
           <div class="studio-overall-controls">
             <div class="segmented-pills" id="studio-overall-scope-pills" role="group" aria-label="Studio overall results scope">
-              <button type="button" class="seg-pill is-active" data-studio-scope="top15" aria-pressed="true" disabled>Top 15</button>
+              <button type="button" class="seg-pill" data-studio-scope="top15" aria-pressed="false" disabled>Top 15</button>
               <button type="button" class="seg-pill" data-studio-scope="1day" aria-pressed="false" disabled>1-Day Training</button>
-              <button type="button" class="seg-pill" data-studio-scope="all" aria-pressed="false" disabled>All 95</button>
+              <button type="button" class="seg-pill is-active" data-studio-scope="all" aria-pressed="true" disabled>All 95</button>
             </div>
             <button type="button" class="m3-tonal-btn" id="open-full-benchmarks-btn">
               <span>Open Full 95-Method &amp; 17-Scenario Table →</span>
@@ -917,6 +919,7 @@
           </div>
         </div>
 
+        <olivie-method-pnl id="studio-method-pnl" translate="no"></olivie-method-pnl>
         <div class="table-scroll-wrapper" id="studio-overall-scroll-wrapper">
           <div class="table-scroll-container studio-overall-scroll" id="studio-overall-table-scroll">
             <table class="m3-data-table studio-overall-table" id="studio-overall-table" aria-label="Overall methods and scenarios results ledger">
@@ -1143,12 +1146,12 @@
               >
                 <option value="auto" selected>Automatic · compare eligible priors</option>
                 <option value="n6_film_news_de">N6 FiLM News + Homog-DE Residual Fusion (n6_film_news_de)</option>
-                <option value="autodrive_xl_v40">Autodrive Tier XL · Equal-10 + MoC + 5-Copy FTL (autodrive_xl_v40)</option>
+                <option value="autodrive_xl_v40">Adaptive Execution XL · Equal-10 + MoC + 5-Copy FTL (autodrive_xl_v40)</option>
                 <option value="mm96_mood_dp_de">Macro-Mood-96 + Homog-DE + Bellman DP (mm96_mood_dp_de)</option>
                 <option value="resattn_mm_dp_de">ResAttn Multimodal + Homog-DE + Bellman DP (resattn_mm_dp_de)</option>
                 <option value="lob_homog_de_dv">Dual-Venue Deep LOB + Homogeneous DE (lob_homog_de_dv)</option>
                 <option value="multiday_lob_ts28">Multi-Day LOB Temporal State-28 (multiday_lob_ts28)</option>
-                <option value="autodrive_l_v40">Autodrive Tier L · Fast MoC Ensemble (autodrive_l_v40)</option>
+                <option value="autodrive_l_v40">Adaptive Execution L · Fast MoC Ensemble (autodrive_l_v40)</option>
               </select>
 
               <div class="ft-prior-selection">
@@ -1668,7 +1671,7 @@
             <div class="view-pills-group" id="benchmark-view-pills" role="tablist" aria-label="Benchmark catalog views">
               <button type="button" role="tab" aria-selected="true" tabindex="0" class="view-pill is-active" data-view="all">All Audited Methods</button>
               <button type="button" role="tab" aria-selected="false" tabindex="-1" class="view-pill" data-view="executive">Executive 5-Family</button>
-              <button type="button" role="tab" aria-selected="false" tabindex="-1" class="view-pill" data-view="autodrive">Autodrive v37–v43 (27 Methods)</button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" class="view-pill" data-view="autodrive">Adaptive Execution v37–v43 (27 Methods)</button>
               <button type="button" role="tab" aria-selected="false" tabindex="-1" class="view-pill" data-view="systems26">26-System Postfix Ledger</button>
               <button type="button" role="tab" aria-selected="false" tabindex="-1" class="view-pill" data-view="leaderboard">Full Leaderboard</button>
             </div>
@@ -1768,6 +1771,7 @@
               <button type="button" class="scroll-step-btn" id="scroll-table-right-btn" aria-label="Scroll benchmark columns right" title="Scroll columns right">›</button>
             </div>
           </div>
+          <olivie-method-pnl id="benchmark-method-pnl" translate="no"></olivie-method-pnl>
           <div class="table-scroll-wrapper" id="benchmarks-scroll-wrapper">
             <div class="table-scroll-container" id="benchmarks-table-scroll">
             <table class="m3-data-table" id="benchmarks-table" aria-label="All quantitative trading methods benchmark ledger">
@@ -1808,7 +1812,7 @@
           <div class="compare-drawer-header">
             <div class="compare-drawer-titles">
               <div class="compare-title-row">
-                <h3 class="card-title">Side-by-Side Scenario Comparison &amp; Delta vs Autodrive Tier XL</h3>
+                <h3 class="card-title">Side-by-Side Scenario Comparison &amp; Delta vs Adaptive Execution XL</h3>
                 <span class="tonal-badge badge-blue mono" id="compare-count-pill">3 Selected</span>
               </div>
               <p class="card-subtitle" id="compare-drawer-subtitle">Comparing selected methods across all 4 execution scenarios</p>
@@ -2089,10 +2093,10 @@
       aria-labelledby="tab-btn-architecture"
       hidden
     >
-      <olivie-overview-figure kind="sdk-architecture"></olivie-overview-figure>
+      <olivie-library-pipeline></olivie-library-pipeline>
       <div class="section-stack">
         <!-- Dual-Mode Runtime Switcher (In-Browser WebWorker <-> Resident Local Fast Server) -->
-        <div class="m3-card arch-mode-bridge-card" id="arch-mode-bridge-card">
+        <div class="m3-card arch-mode-bridge-card" id="arch-mode-bridge-card" role="region" aria-label="Server connection and telemetry" tabindex="-1">
           <div class="arch-bridge-copy">
             <div class="arch-bridge-title-row">
               <span class="tonal-badge badge-blue" id="arch-active-mode-badge">Dual-Mode Runtime</span>
@@ -2190,7 +2194,7 @@
               <!-- Stage Box 3 -->
               <rect x="12" y="116" width="536" height="74" rx="10" class="svg-box svg-box-blue" />
               <text x="26" y="140" font-size="12.5" class="svg-box-title svg-ink-blue">3. Resident Pre-Warmed Multi-Tier Model Pool (Zero Pickle)</text>
-              <text x="26" y="160" font-size="9.5" class="svg-box-sub">• Autodrive XL / L (safetensors + inference_mode)  • Selector v2 Router</text>
+              <text x="26" y="160" font-size="9.5" class="svg-box-sub">• Adaptive Execution XL / L (safetensors + inference_mode)  • Selector v2 Router</text>
               <text x="26" y="177" font-size="9.5" class="svg-box-sub">• ONNX Runtime Opset-17 Session (intra-op tuned)   • Native C++20 (3.7 µs)</text>
 
               <!-- Stage Box 4 -->
@@ -2337,7 +2341,7 @@
       type="button"
       class="mobile-nav-item"
       data-mobile-tab="architecture"
-      aria-label="Fast Server Architecture"
+      aria-label="Library Pipeline"
     >
       <span class="mobile-nav-pill" aria-hidden="true">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -2347,7 +2351,7 @@
           <circle cx="7" cy="17" r="1" fill="currentColor" />
         </svg>
       </span>
-      <span class="mobile-nav-label">Server</span>
+      <span class="mobile-nav-label">Pipeline</span>
     </button>
     <button type="button" class="mobile-nav-item" data-mobile-tab="optimizer" aria-label="Model optimizer">
       <span class="mobile-nav-pill" aria-hidden="true">
@@ -2477,6 +2481,8 @@
   </div>
 
   <script src="./static/overview-figures.js" defer></script>
+  <script src="./static/library-pipeline.js" defer></script>
+  <script src="./static/method-pnl.js" defer></script>
   <script src="./static/text-scale.js" defer></script>
   <script src="./static/method-architectures.js" defer></script>
   <script src="./static/finetune-ui.js" defer></script>

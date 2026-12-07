@@ -29,7 +29,9 @@
 (function (root, factory) {
   const optimizer = root.OlivieOptimizer ||
     (typeof require === "function" ? require("./optimizer.js") : null);
-  const api = factory(optimizer);
+  const methodDisplayText = root.OlivieMethodDisplayText ||
+    (typeof require === "function" ? require("./method-labels.js") : String);
+  const api = factory(optimizer, methodDisplayText);
   if (typeof module === "object" && module.exports) {
     module.exports = api;
   }
@@ -42,7 +44,7 @@
     : typeof self !== "undefined"
       ? self
       : this,
-  function (optimizer) {
+  function (optimizer, methodDisplayText) {
     "use strict";
 
     const MAX_UPLOAD_BYTES = 256 * 1024 * 1024;
@@ -367,7 +369,7 @@
       const specs = [
         {
           model_id: "autodrive_xl_v40",
-          title: "Autodrive Tier XL (v40)",
+          title: "Adaptive Execution XL (v40)",
           family: "autodrive_ftl",
           param_count: 148480,
           supports_news: true,
@@ -451,7 +453,7 @@
         },
         {
           model_id: "autodrive_l_v40",
-          title: "Autodrive Tier L (v40 Fast)",
+          title: "Adaptive Execution L (v40 Fast)",
           family: "autodrive_fast",
           param_count: 82944,
           supports_news: true,
@@ -4549,7 +4551,7 @@
         bundle_id: String(parsed.bundle_id || `imported_${baseId}_${computedSha.slice(0, 8)}`),
         created_utc: String(parsed.created_utc || new Date().toISOString().replace(/\.\d{3}Z$/, "Z")),
         base_model_id: baseId,
-        base_model_title: String(parsed.base_model_title || fallbackSpec.title),
+        base_model_title: methodDisplayText(parsed.base_model_title || fallbackSpec.title),
         mode,
         compute_target: String(parsed.compute_target || "external_import"),
         train_days_utc: cleanTrainDays,

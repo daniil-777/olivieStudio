@@ -26,6 +26,7 @@ test('signed-in ledger links open individual book explanations in both languages
   await page.locator('[data-studio-scope="all"]').click();
   const rows = page.locator('#studio-overall-tbody tr[data-studio-row-id]');
   await expect(rows).toHaveCount(95);
+  await expect(page.locator('#studio-method-pnl [data-pnl-id]')).toHaveCount(95);
   for (const row of await rows.evaluateAll(items => items.map(item => {
     const link = item.querySelector('a.method-book-link');
     const url = new URL(link.href);
@@ -47,4 +48,20 @@ test('signed-in ledger links open individual book explanations in both languages
   await page.reload();
   await expect(variant).toBeVisible();
   await expect(variant).toContainText(/[А-Яа-яЁё]/);
+});
+
+test('signed-in deep links load the interactive library pipeline and the comparison chart', async ({ page }) => {
+  await page.goto('index.html?lang=en#architecture');
+  await page.locator('#username').fill(process.env.STUDIO_ACCESS_USER || 'trading');
+  await page.locator('#password').fill(process.env.STUDIO_ACCESS_PASSWORD);
+  await page.locator('#submit').click();
+  const pipeline = page.locator('#panel-architecture olivie-library-pipeline');
+  await pipeline.locator('[data-stage="execution"]').click();
+  await expect(pipeline.locator('[data-stage="execution"]')).toHaveAttribute('aria-selected', 'true');
+  await expect(pipeline.getByRole('tabpanel').locator('dd')).toHaveCount(2);
+  await page.goto('index.html?lang=en#benchmarks');
+  const chart = page.locator('#benchmark-method-pnl');
+  await expect(chart.locator('[data-pnl-id]')).toHaveCount(95);
+  await page.locator('#benchmark-search-input').fill('Adaptive Execution XL');
+  await expect(chart.locator('[data-pnl-id]').first()).toContainText(/Adaptive Execution XL/i);
 });

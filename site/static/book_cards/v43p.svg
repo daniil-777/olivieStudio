@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 505" width="960" height="505" role="img">
   <title>Card 45 Architecture: V43-P Cap-Gated Dual-Price Participation Pacer + Honest Exit</title>
-  <desc>Exact integer 60-second rolling volume tracker and integral dual-price hurdle pacer H1a wrapped around Autodrive Tier XL, demonstrating bit-identical uncapped bypass and Cap25 burst over-throttling.</desc>
+  <desc>Exact integer 60-second rolling volume tracker and integral dual-price hurdle pacer H1a wrapped around Adaptive Execution XL, demonstrating bit-identical uncapped bypass and Cap25 burst over-throttling.</desc>
   <defs>
     <style>
       text { font-family: 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
@@ -9,7 +9,7 @@
   </defs>
   <rect x="2" y="2" width="956" height="356" rx="16" fill="#F8FAFD" stroke="#DCE3EE" stroke-width="1.5"/>
   <line x1="18" y1="44" x2="942" y2="44" stroke="#E2E8F0" stroke-width="1.2"/>
-  <text x="20" y="27.5" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Card 45 · V43-P — Autodrive Tier XL + H1a Dual-Price Participation Pacer (Honest Exit)</text>
+  <text x="20" y="27.5" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Card 45 · V43-P — Adaptive Execution XL + H1a Dual-Price Participation Pacer (Honest Exit)</text>
   <rect x="686.0" y="11" width="256.0" height="24" rx="12" fill="#FCE8E6" stroke="#C5221F" stroke-width="1.2"/>
   <text x="814.0" y="26.5" font-size="10.0" font-weight="700" fill="#A50E0E" text-anchor="middle">v43 Honest Exit · Uncap Diff: 0.0000 BTC</text>
   <rect x="18.0" y="96.0" width="170.0" height="122.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6"/>

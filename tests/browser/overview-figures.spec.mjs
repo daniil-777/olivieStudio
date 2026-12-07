@@ -15,7 +15,7 @@ test('the overview chart and architecture follow the locale, viewport and archiv
   const table = figure.locator('table');
   await expect(table.locator('tbody tr')).toHaveCount(7);
   await expect(table.locator('td')).toHaveCount(28);
-  const xl = table.locator('tr').filter({ has: page.getByRole('rowheader', { name: 'Autodrive XL', exact: true }) });
+  const xl = table.locator('tr').filter({ has: page.getByRole('rowheader', { name: /^(Adaptive Execution|Адаптивное исполнение) XL$/i }) });
   await expect(xl.locator('td').nth(2)).toHaveText('-0.4192');
   await expect(xl.locator('td').nth(2)).toHaveAttribute('title', '-0.41918593503764934 BTC');
   const download = await Promise.all([
@@ -37,6 +37,7 @@ test('the overview chart and architecture follow the locale, viewport and archiv
 
   const desktopTab = page.locator('#tab-btn-architecture');
   await (await desktopTab.isVisible() ? desktopTab : page.locator('[data-mobile-tab="architecture"]')).click();
+  await page.locator('#panel-architecture .pipeline-full > summary').click();
   const architecture = page.locator('olivie-overview-figure[kind="sdk-architecture"]');
   await architecture.locator('img').scrollIntoViewIfNeeded();
   await expect.poll(() => architecture.locator('img').evaluate(img => img.currentSrc)).toMatch(imagePath('sdk-architecture', 'ru'));

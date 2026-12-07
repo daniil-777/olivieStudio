@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 394 1356" width="394" height="1356" role="img" aria-labelledby="title description" lang="en">
   <title id="title">Net profit across four scenarios (BTC)</title>
-  <desc id="description">Net profit or loss in BTC for a previously studied 1 February 2023 recording. Each strategy was fitted only on 30 January 2023. Each value is one independent BitMEX account. Bagged trees — Base +1.0245 BTC, Higher fees +1.0920 BTC, Longer delay +0.3809 BTC, Combined stress +1.1657 BTC. Equal10 — Base +1.0109 BTC, Higher fees +0.1075 BTC, Longer delay +0.1225 BTC, Combined stress +0.3272 BTC. Autodrive S — Base +0.6675 BTC, Higher fees +0.6709 BTC, Longer delay −0.2624 BTC, Combined stress −0.4968 BTC. Autodrive M — Base +1.1467 BTC, Higher fees +0.2491 BTC, Longer delay −0.2788 BTC, Combined stress +0.2498 BTC. Autodrive L — Base +1.2086 BTC, Higher fees +0.1283 BTC, Longer delay −0.3882 BTC, Combined stress +0.2270 BTC. Autodrive XL — Base +1.4663 BTC, Higher fees +0.6738 BTC, Longer delay −0.4192 BTC, Combined stress +0.6422 BTC. Online selector — Base +1.2524 BTC, Higher fees +0.5133 BTC, Longer delay −0.0869 BTC, Combined stress +0.5945 BTC</desc>
+  <desc id="description">Net profit or loss in BTC for a previously studied 1 February 2023 recording. Each strategy was fitted only on 30 January 2023. Each value is one independent BitMEX account. Bagged trees — Base +1.0245 BTC, Higher fees +1.0920 BTC, Longer delay +0.3809 BTC, Combined stress +1.1657 BTC. Equal10 — Base +1.0109 BTC, Higher fees +0.1075 BTC, Longer delay +0.1225 BTC, Combined stress +0.3272 BTC. Adaptive Execution S — Base +0.6675 BTC, Higher fees +0.6709 BTC, Longer delay −0.2624 BTC, Combined stress −0.4968 BTC. Adaptive Execution M — Base +1.1467 BTC, Higher fees +0.2491 BTC, Longer delay −0.2788 BTC, Combined stress +0.2498 BTC. Adaptive Execution L — Base +1.2086 BTC, Higher fees +0.1283 BTC, Longer delay −0.3882 BTC, Combined stress +0.2270 BTC. Adaptive Execution XL — Base +1.4663 BTC, Higher fees +0.6738 BTC, Longer delay −0.4192 BTC, Combined stress +0.6422 BTC. Online selector — Base +1.2524 BTC, Higher fees +0.5133 BTC, Longer delay −0.0869 BTC, Combined stress +0.5945 BTC</desc>
   <metadata>{"ledger": "benchmarks/results/autodrive_v39_v43_audited_summary.json", "ledger_key": "d20230201", "receipts": "benchmarks/results/release_replay_receipts.zip!accounts.csv", "method_ids": ["tree_lin_v38", "equal10_v39", "autodrive_s_v40", "autodrive_m_v40", "autodrive_l_v40", "autodrive_xl_v40", "selector_v2_scenario_online_v41"], "fit_date": "2023-01-30", "replay_date": "2023-02-01", "venue": "BitMEX XBTUSD", "clock": "exchange_asof", "liquidity_memory_s": 1, "unit": "BTC"}</metadata>
   <rect x="0.5" y="0.5" width="393" height="1355" rx="14" fill="white" stroke="#cdd9df" />
   <text x="18" y="38" fill="#1c3848" font-size="26" font-weight="700" font-family="Inter, Arial, sans-serif">Net profit across</text>
@@ -15,11 +15,11 @@
   <text x="18" y="229" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Bagged trees</text>
   <text x="18" y="256" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Equal10</text>
   <rect x="11" y="265" width="372" height="27" rx="3" fill="#f1f6f6" />
-  <text x="18" y="283" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Autodrive S</text>
-  <text x="18" y="310" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Autodrive M</text>
+  <text x="18" y="283" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Adaptive Execution S</text>
+  <text x="18" y="310" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Adaptive Execution M</text>
   <rect x="11" y="319" width="372" height="27" rx="3" fill="#f1f6f6" />
-  <text x="18" y="337" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Autodrive L</text>
-  <text x="18" y="364" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Autodrive XL</text>
+  <text x="18" y="337" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Adaptive Execution L</text>
+  <text x="18" y="364" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Adaptive Execution XL</text>
   <rect x="11" y="373" width="372" height="27" rx="3" fill="#f1f6f6" />
   <text x="18" y="391" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Online selector</text>
   <line x1="186" x2="186" y1="211" y2="400" stroke="#d8e2e6" stroke-width="0.7" />
@@ -40,22 +40,22 @@
       <text x="374" y="256.5" fill="#086e68" font-size="15.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+1.0109</text>
     </g>
     <g id="bar-autodrive_s_v40-base" data-method="autodrive_s_v40" data-scenario="base" data-net-btc="0.6675264322667593">
-      <title>Autodrive S · Base · 0.6675264322667593 BTC</title>
+      <title>Adaptive Execution S · Base · 0.6675264322667593 BTC</title>
       <rect x="213.75" y="274.855" width="37.048" height="7.29" rx="1.5" fill="#086e68" />
       <text x="374" y="283.5" fill="#086e68" font-size="15.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+0.6675</text>
     </g>
     <g id="bar-autodrive_m_v40-base" data-method="autodrive_m_v40" data-scenario="base" data-net-btc="1.1466781355078948">
-      <title>Autodrive M · Base · 1.1466781355078948 BTC</title>
+      <title>Adaptive Execution M · Base · 1.1466781355078948 BTC</title>
       <rect x="213.75" y="301.855" width="63.641" height="7.29" rx="1.5" fill="#086e68" />
       <text x="374" y="310.5" fill="#086e68" font-size="15.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+1.1467</text>
     </g>
     <g id="bar-autodrive_l_v40-base" data-method="autodrive_l_v40" data-scenario="base" data-net-btc="1.2086085315697255">
-      <title>Autodrive L · Base · 1.2086085315697255 BTC</title>
+      <title>Adaptive Execution L · Base · 1.2086085315697255 BTC</title>
       <rect x="213.75" y="328.855" width="67.078" height="7.29" rx="1.5" fill="#086e68" />
       <text x="374" y="337.5" fill="#086e68" font-size="15.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+1.2086</text>
     </g>
     <g id="bar-autodrive_xl_v40-base" data-method="autodrive_xl_v40" data-scenario="base" data-net-btc="1.46634998304387">
-      <title>Autodrive XL · Base · 1.46634998304387 BTC</title>
+      <title>Adaptive Execution XL · Base · 1.46634998304387 BTC</title>
       <rect x="213.75" y="355.855" width="81.382" height="7.29" rx="1.5" fill="#086e68" />
       <text x="374" y="364.5" fill="#086e68" font-size="15.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+1.4663</text>
     </g>
@@ -71,11 +71,11 @@
   <text x="18" y="498" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Bagged trees</text>
   <text x="18" y="525" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Equal10</text>
   <rect x="11" y="534" width="372" height="27" rx="3" fill="#f1f6f6" />
-  <text x="18" y="552" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Autodrive S</text>
-  <text x="18" y="579" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Autodrive M</text>
+  <text x="18" y="552" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Adaptive Execution S</text>
+  <text x="18" y="579" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Adaptive Execution M</text>
   <rect x="11" y="588" width="372" height="27" rx="3" fill="#f1f6f6" />
-  <text x="18" y="606" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Autodrive L</text>
-  <text x="18" y="633" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Autodrive XL</text>
+  <text x="18" y="606" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Adaptive Execution L</text>
+  <text x="18" y="633" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Adaptive Execution XL</text>
   <rect x="11" y="642" width="372" height="27" rx="3" fill="#f1f6f6" />
   <text x="18" y="660" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Online selector</text>
   <line x1="186" x2="186" y1="480" y2="669" stroke="#d8e2e6" stroke-width="0.7" />
@@ -96,22 +96,22 @@
       <text x="374" y="525.5" fill="#086e68" font-size="15.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+0.1075</text>
     </g>
     <g id="bar-autodrive_s_v40-higher_fees" data-method="autodrive_s_v40" data-scenario="higher_fees" data-net-btc="0.6708532201952333">
-      <title>Autodrive S · Higher fees · 0.6708532201952333 BTC</title>
+      <title>Adaptive Execution S · Higher fees · 0.6708532201952333 BTC</title>
       <rect x="213.75" y="543.855" width="37.232" height="7.29" rx="1.5" fill="#086e68" />
       <text x="374" y="552.5" fill="#086e68" font-size="15.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+0.6709</text>
     </g>
     <g id="bar-autodrive_m_v40-higher_fees" data-method="autodrive_m_v40" data-scenario="higher_fees" data-net-btc="0.24910406519211434">
-      <title>Autodrive M · Higher fees · 0.24910406519211434 BTC</title>
+      <title>Adaptive Execution M · Higher fees · 0.24910406519211434 BTC</title>
       <rect x="213.75" y="570.855" width="13.825" height="7.29" rx="1.5" fill="#086e68" />
       <text x="374" y="579.5" fill="#086e68" font-size="15.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+0.2491</text>
     </g>
     <g id="bar-autodrive_l_v40-higher_fees" data-method="autodrive_l_v40" data-scenario="higher_fees" data-net-btc="0.12834578088979023">
-      <title>Autodrive L · Higher fees · 0.12834578088979023 BTC</title>
+      <title>Adaptive Execution L · Higher fees · 0.12834578088979023 BTC</title>
       <rect x="213.75" y="597.855" width="7.123" height="7.29" rx="1.5" fill="#086e68" />
       <text x="374" y="606.5" fill="#086e68" font-size="15.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+0.1283</text>
     </g>
     <g id="bar-autodrive_xl_v40-higher_fees" data-method="autodrive_xl_v40" data-scenario="higher_fees" data-net-btc="0.6737592646589512">
-      <title>Autodrive XL · Higher fees · 0.6737592646589512 BTC</title>
+      <title>Adaptive Execution XL · Higher fees · 0.6737592646589512 BTC</title>
       <rect x="213.75" y="624.855" width="37.394" height="7.29" rx="1.5" fill="#086e68" />
       <text x="374" y="633.5" fill="#086e68" font-size="15.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+0.6738</text>
     </g>
@@ -127,11 +127,11 @@
   <text x="18" y="767" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Bagged trees</text>
   <text x="18" y="794" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Equal10</text>
   <rect x="11" y="803" width="372" height="27" rx="3" fill="#f1f6f6" />
-  <text x="18" y="821" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Autodrive S</text>
-  <text x="18" y="848" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Autodrive M</text>
+  <text x="18" y="821" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Adaptive Execution S</text>
+  <text x="18" y="848" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Adaptive Execution M</text>
   <rect x="11" y="857" width="372" height="27" rx="3" fill="#f1f6f6" />
-  <text x="18" y="875" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Autodrive L</text>
-  <text x="18" y="902" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Autodrive XL</text>
+  <text x="18" y="875" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Adaptive Execution L</text>
+  <text x="18" y="902" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Adaptive Execution XL</text>
   <rect x="11" y="911" width="372" height="27" rx="3" fill="#f1f6f6" />
   <text x="18" y="929" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Online selector</text>
   <line x1="186" x2="186" y1="749" y2="938" stroke="#d8e2e6" stroke-width="0.7" />
@@ -152,22 +152,22 @@
       <text x="374" y="794.5" fill="#086e68" font-size="15.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+0.1225</text>
     </g>
     <g id="bar-autodrive_s_v40-longer_delay" data-method="autodrive_s_v40" data-scenario="longer_delay" data-net-btc="-0.26238244128354005">
-      <title>Autodrive S · Longer delay · -0.26238244128354005 BTC</title>
+      <title>Adaptive Execution S · Longer delay · -0.26238244128354005 BTC</title>
       <rect x="199.188" y="812.855" width="14.562" height="7.29" rx="1.5" fill="#a24634" />
       <text x="374" y="821.5" fill="#a24634" font-size="15.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">−0.2624</text>
     </g>
     <g id="bar-autodrive_m_v40-longer_delay" data-method="autodrive_m_v40" data-scenario="longer_delay" data-net-btc="-0.27879346406212985">
-      <title>Autodrive M · Longer delay · -0.27879346406212985 BTC</title>
+      <title>Adaptive Execution M · Longer delay · -0.27879346406212985 BTC</title>
       <rect x="198.277" y="839.855" width="15.473" height="7.29" rx="1.5" fill="#a24634" />
       <text x="374" y="848.5" fill="#a24634" font-size="15.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">−0.2788</text>
     </g>
     <g id="bar-autodrive_l_v40-longer_delay" data-method="autodrive_l_v40" data-scenario="longer_delay" data-net-btc="-0.38824377947935385">
-      <title>Autodrive L · Longer delay · -0.38824377947935385 BTC</title>
+      <title>Adaptive Execution L · Longer delay · -0.38824377947935385 BTC</title>
       <rect x="192.202" y="866.855" width="21.548" height="7.29" rx="1.5" fill="#a24634" />
       <text x="374" y="875.5" fill="#a24634" font-size="15.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">−0.3882</text>
     </g>
     <g id="bar-autodrive_xl_v40-longer_delay" data-method="autodrive_xl_v40" data-scenario="longer_delay" data-net-btc="-0.41918593503764934">
-      <title>Autodrive XL · Longer delay · -0.41918593503764934 BTC</title>
+      <title>Adaptive Execution XL · Longer delay · -0.41918593503764934 BTC</title>
       <rect x="190.485" y="893.855" width="23.265" height="7.29" rx="1.5" fill="#a24634" />
       <text x="374" y="902.5" fill="#a24634" font-size="15.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">−0.4192</text>
     </g>
@@ -183,11 +183,11 @@
   <text x="18" y="1036" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Bagged trees</text>
   <text x="18" y="1063" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Equal10</text>
   <rect x="11" y="1072" width="372" height="27" rx="3" fill="#f1f6f6" />
-  <text x="18" y="1090" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Autodrive S</text>
-  <text x="18" y="1117" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Autodrive M</text>
+  <text x="18" y="1090" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Adaptive Execution S</text>
+  <text x="18" y="1117" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Adaptive Execution M</text>
   <rect x="11" y="1126" width="372" height="27" rx="3" fill="#f1f6f6" />
-  <text x="18" y="1144" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Autodrive L</text>
-  <text x="18" y="1171" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Autodrive XL</text>
+  <text x="18" y="1144" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Adaptive Execution L</text>
+  <text x="18" y="1171" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Adaptive Execution XL</text>
   <rect x="11" y="1180" width="372" height="27" rx="3" fill="#f1f6f6" />
   <text x="18" y="1198" fill="#1c3848" font-size="14.6" font-weight="600" font-family="Inter, Arial, sans-serif">Online selector</text>
   <line x1="186" x2="186" y1="1018" y2="1207" stroke="#d8e2e6" stroke-width="0.7" />
@@ -208,22 +208,22 @@
       <text x="374" y="1063.5" fill="#086e68" font-size="15.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+0.3272</text>
     </g>
     <g id="bar-autodrive_s_v40-combined_stress" data-method="autodrive_s_v40" data-scenario="combined_stress" data-net-btc="-0.4968300376306795">
-      <title>Autodrive S · Combined stress · -0.4968300376306795 BTC</title>
+      <title>Adaptive Execution S · Combined stress · -0.4968300376306795 BTC</title>
       <rect x="186.176" y="1081.855" width="27.574" height="7.29" rx="1.5" fill="#a24634" />
       <text x="374" y="1090.5" fill="#a24634" font-size="15.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">−0.4968</text>
     </g>
     <g id="bar-autodrive_m_v40-combined_stress" data-method="autodrive_m_v40" data-scenario="combined_stress" data-net-btc="0.24982892132006868">
-      <title>Autodrive M · Combined stress · 0.24982892132006868 BTC</title>
+      <title>Adaptive Execution M · Combined stress · 0.24982892132006868 BTC</title>
       <rect x="213.75" y="1108.855" width="13.866" height="7.29" rx="1.5" fill="#086e68" />
       <text x="374" y="1117.5" fill="#086e68" font-size="15.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+0.2498</text>
     </g>
     <g id="bar-autodrive_l_v40-combined_stress" data-method="autodrive_l_v40" data-scenario="combined_stress" data-net-btc="0.22703869175124816">
-      <title>Autodrive L · Combined stress · 0.22703869175124816 BTC</title>
+      <title>Adaptive Execution L · Combined stress · 0.22703869175124816 BTC</title>
       <rect x="213.75" y="1135.855" width="12.601" height="7.29" rx="1.5" fill="#086e68" />
       <text x="374" y="1144.5" fill="#086e68" font-size="15.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+0.2270</text>
     </g>
     <g id="bar-autodrive_xl_v40-combined_stress" data-method="autodrive_xl_v40" data-scenario="combined_stress" data-net-btc="0.6421941024198115">
-      <title>Autodrive XL · Combined stress · 0.6421941024198115 BTC</title>
+      <title>Adaptive Execution XL · Combined stress · 0.6421941024198115 BTC</title>
       <rect x="213.75" y="1162.855" width="35.642" height="7.29" rx="1.5" fill="#086e68" />
       <text x="374" y="1171.5" fill="#086e68" font-size="15.5" text-anchor="end" font-family="Inter, Arial, sans-serif" font-weight="600" style="font-variant-numeric:tabular-nums">+0.6422</text>
     </g>

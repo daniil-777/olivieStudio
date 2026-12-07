@@ -58,13 +58,13 @@
 
   const MODEL_NAMES = {
     auto_best: "Auto-Select Best Model (Recommended)",
-    autodrive_xl_v40: "Autodrive Tier XL (v40)",
-    autodrive_l_v40: "Autodrive Tier L (v40 Fast)",
+    autodrive_xl_v40: "Adaptive Execution XL (v40)",
+    autodrive_l_v40: "Adaptive Execution L (v40 Fast)",
     selector_v2_online: "AdaptiveMethodSelector v2 Online",
     lob_homog_de_1d: "1-Day Deep LOB + Homogeneous DE",
     onnx_cpu_fast: "ONNX Runtime Graph-Optimized Fast Path",
-    autodrive_m_v40: "Autodrive Tier M (Zero-NN Trees + Linear + Causal MOC)",
-    autodrive_s_v40: "Autodrive Tier S (30 KB Distilled Linear + Rational HJB)",
+    autodrive_m_v40: "Adaptive Execution M (Zero-NN Trees + Linear + Causal MOC)",
+    autodrive_s_v40: "Adaptive Execution S (30 KB Distilled Linear + Rational HJB)",
     n6_film_news_1d: "1-Day LOB + Homog DE + Zero-Gate FiLM News (N6)",
     mm96_homog_dp_md: "Multi-Day 10-Domain MM96 + Homog DE + Bellman QVI DP",
     resattn_mm_dp: "ResAttnHomog Cross-Attention Multimodal + Bellman DP",
@@ -92,7 +92,7 @@
   function ensureFinetuneEngine() {
     if (!self.OlivieFinetuneNewsEngine && typeof importScripts === "function") {
       try {
-        importScripts("./optimizer.js", "./finetune-news-engine.js");
+        importScripts("./optimizer.js", "./method-labels.js", "./finetune-news-engine.js");
       } catch {
         // Fallback if loaded from a custom test harness path
       }
@@ -1572,7 +1572,7 @@
     } else if (sprDict.mean < 0.045 && volDict.mean < 175.0) {
       rec = {
         model_id: "autodrive_l_v40",
-        display_name: "Autodrive Tier L (v40)",
+        display_name: "Adaptive Execution L (v40)",
         recommended_margin_scale: marginScale,
         quote_stance: "normal_two_sided",
         rationale: `Compressed spread regime (${sprDict.mean.toFixed(3)} bps) and moderate expected volatility (${volDict.mean.toFixed(1)} bps) favor low-latency causal recalibration at ${marginScale.toFixed(2)}x scale.`,
@@ -1580,10 +1580,10 @@
     } else {
       rec = {
         model_id: "autodrive_xl_v40",
-        display_name: "Autodrive Tier XL (v40)",
+        display_name: "Adaptive Execution XL (v40)",
         recommended_margin_scale: marginScale,
         quote_stance: marginScale >= 0.72 ? "active_capture" : "normal_two_sided",
-        rationale: `Expected volatility (${volDict.mean.toFixed(1)} bps) and positive Sum4 probability (${Math.round(pPosS4 * 100)}%) align with 5-copy FTL shadow arbitration on Autodrive Tier XL at ${marginScale.toFixed(2)}x scale.`,
+        rationale: `Expected volatility (${volDict.mean.toFixed(1)} bps) and positive Sum4 probability (${Math.round(pPosS4 * 100)}%) align with 5-copy FTL shadow arbitration on Adaptive Execution XL at ${marginScale.toFixed(2)}x scale.`,
       };
     }
 

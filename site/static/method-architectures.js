@@ -102,7 +102,7 @@
     "icon_autodrive_xl.svg": {
       "iconFile": "icon_autodrive_xl.svg",
       "iconPath": "./static/method_icons/icon_autodrive_xl.svg",
-      "title": "Autodrive Tier XL (10-Fam + Causal MOC + 5-Copy FTL)",
+      "title": "Adaptive Execution XL (10-Fam + Causal MOC + 5-Copy FTL)",
       "accent": "#1d4ed8",
       "visualCue": "10-family perception fan -> monotone MOC S-curve -> 5-copy paper-FTL supervisor crown",
       "meaning": "Ten diverse 1-day families recalibrated causally via isotonic MOC and supervised by a 5-copy paper-account FTL arbiter."
@@ -118,7 +118,7 @@
     "icon_autodrive_tiers.svg": {
       "iconFile": "icon_autodrive_tiers.svg",
       "iconPath": "./static/method_icons/icon_autodrive_tiers.svg",
-      "title": "Distilled Autodrive Tiers (L / M / S) & Z2 Tree-Linear",
+      "title": "Distilled Adaptive Execution Tiers (L / M / S) & Z2 Tree-Linear",
       "accent": "#0891b2",
       "visualCue": "Faceted crystal prism + sub-millisecond lightning bolt + Z2-antisymmetric tree split rays",
       "meaning": "Low-latency distilled linear/tree tiers (0.02-2.07 ms) and Z2-odd bagged trees preserving bid-ask parity without supervisor overhead."
@@ -1124,7 +1124,7 @@
       "iconFile": "icon_autodrive_xl.svg",
       "iconPath": "./static/method_icons/icon_autodrive_xl.svg",
       "badgeLabel": "9-Family Frozen Reference",
-      "familyTitle": "Section 5 \u00b7 Autodrive & Selection (v37-v43)",
+      "familyTitle": "Section 5 \u00b7 Adaptive Execution & Selection (v37-v43)",
       "archAnchor": "published-1-day-champion",
       "docsUrl": "https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#published-1-day-champion",
       "pipelineStages": [
@@ -1169,7 +1169,7 @@
       "iconFile": "icon_autodrive_xl.svg",
       "iconPath": "./static/method_icons/icon_autodrive_xl.svg",
       "badgeLabel": "10-Fam + Causal MOC + 5-Copy FTL",
-      "familyTitle": "Section 5 \u00b7 Autodrive & Selection (v37-v43)",
+      "familyTitle": "Section 5 \u00b7 Adaptive Execution & Selection (v37-v43)",
       "archAnchor": "autodrive-tier-xl",
       "docsUrl": "https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#autodrive-tier-xl",
       "pipelineStages": [
@@ -1215,7 +1215,7 @@
       "iconFile": "icon_selector_v2_boa.svg",
       "iconPath": "./static/method_icons/icon_selector_v2_boa.svg",
       "badgeLabel": "MCS + Paired-EB + Online BOA",
-      "familyTitle": "Section 5 \u00b7 Autodrive & Selection (v37-v43)",
+      "familyTitle": "Section 5 \u00b7 Adaptive Execution & Selection (v37-v43)",
       "archAnchor": "adaptivemethodselector-v2-online",
       "docsUrl": "https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#adaptivemethodselector-v2-online",
       "pipelineStages": [
@@ -1248,7 +1248,7 @@
       "equation": "w_{t+1,i} prop w_{t,i} * exp(-eta_{t,i} * r_{t,i} * (1 + eta_{t,i} * r_{t,i})),   r_{t,i} = loss_{t,i} - E_w[loss_t]",
       "intuition": "Prunes weak 1-day families via Model Confidence Set testing on 2023-01-30, shrinks weights via Paired Empirical Bayes, and routes live across three top experts using second-order Bernstein Online Aggregation.",
       "strengths": "Ahead of matched champion in all 4 scenarios (+10.6650 / +3.6733 / +5.0549 / +1.9444), 17/26 positive sessions, +7.9987 2-day Sum4.",
-      "tradeoffs": "55.2% uncapped BitMEX share (+2.5145 Cap25 Base); statistically level with Autodrive Tier XL (-0.33 BTC, t = -0.23).",
+      "tradeoffs": "55.2% uncapped BitMEX share (+2.5145 Cap25 Base); statistically level with Adaptive Execution XL (-0.33 BTC, t = -0.23).",
       "modules": [
         "src/trading_olivie/selection/selector.py",
         "src/trading_olivie/selection/online.py",
@@ -1260,7 +1260,7 @@
       "iconFile": "icon_selector_v2_boa.svg",
       "iconPath": "./static/method_icons/icon_selector_v2_boa.svg",
       "badgeLabel": "MCS + Paired-EB (Frozen Static)",
-      "familyTitle": "Section 5 \u00b7 Autodrive & Selection (v37-v43)",
+      "familyTitle": "Section 5 \u00b7 Adaptive Execution & Selection (v37-v43)",
       "archAnchor": "adaptivemethodselector-v2-static",
       "docsUrl": "https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#adaptivemethodselector-v2-static",
       "pipelineStages": [
@@ -1305,7 +1305,7 @@
       "iconFile": "icon_autodrive_tiers.svg",
       "iconPath": "./static/method_icons/icon_autodrive_tiers.svg",
       "badgeLabel": "Equal10 + Causal MOC (Fast L)",
-      "familyTitle": "Section 5 \u00b7 Autodrive & Selection (v37-v43)",
+      "familyTitle": "Section 5 \u00b7 Adaptive Execution & Selection (v37-v43)",
       "archAnchor": "autodrive-tier-l",
       "docsUrl": "https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#autodrive-tier-l",
       "pipelineStages": [
@@ -1350,7 +1350,7 @@
       "iconFile": "icon_autodrive_tiers.svg",
       "iconPath": "./static/method_icons/icon_autodrive_tiers.svg",
       "badgeLabel": "Zero-NN Trees+Linear + MOC",
-      "familyTitle": "Section 5 \u00b7 Autodrive & Selection (v37-v43)",
+      "familyTitle": "Section 5 \u00b7 Adaptive Execution & Selection (v37-v43)",
       "archAnchor": "autodrive-tier-m",
       "docsUrl": "https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#autodrive-tier-m",
       "pipelineStages": [
@@ -1395,7 +1395,7 @@
       "iconFile": "icon_autodrive_tiers.svg",
       "iconPath": "./static/method_icons/icon_autodrive_tiers.svg",
       "badgeLabel": "30 KB Distilled Linear / ONNX",
-      "familyTitle": "Section 5 \u00b7 Autodrive & Selection (v37-v43)",
+      "familyTitle": "Section 5 \u00b7 Adaptive Execution & Selection (v37-v43)",
       "archAnchor": "autodrive-tier-s",
       "docsUrl": "https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#autodrive-tier-s",
       "pipelineStages": [
@@ -1441,14 +1441,14 @@
       "iconFile": "icon_autodrive_xl.svg",
       "iconPath": "./static/method_icons/icon_autodrive_xl.svg",
       "badgeLabel": "Lower-Charge 5-Copy FTL",
-      "familyTitle": "Section 5 \u00b7 Autodrive & Selection (v37-v43)",
+      "familyTitle": "Section 5 \u00b7 Adaptive Execution & Selection (v37-v43)",
       "archAnchor": "shadow-lowcharge-v40",
       "docsUrl": "https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#shadow-lowcharge-v40",
       "pipelineStages": [
         {
           "stage": "1. Raw Inputs",
           "title": "Recorded-Tick Exch-AsOf",
-          "detail": "Identical raw BitMEX depth-10 tape as Autodrive Tier XL"
+          "detail": "Identical raw BitMEX depth-10 tape as Adaptive Execution XL"
         },
         {
           "stage": "2. Symmetry & Features",
@@ -1486,7 +1486,7 @@
       "iconFile": "icon_autodrive_tiers.svg",
       "iconPath": "./static/method_icons/icon_autodrive_tiers.svg",
       "badgeLabel": "4-Student Distilled + MOC",
-      "familyTitle": "Section 5 \u00b7 Autodrive & Selection (v37-v43)",
+      "familyTitle": "Section 5 \u00b7 Adaptive Execution & Selection (v37-v43)",
       "archAnchor": "tstus4-distilled-v41",
       "docsUrl": "https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#tstus4-distilled-v41",
       "pipelineStages": [
@@ -1531,7 +1531,7 @@
       "iconFile": "icon_autodrive_tiers.svg",
       "iconPath": "./static/method_icons/icon_autodrive_tiers.svg",
       "badgeLabel": "9-Fam + Z2 Bagged Trees",
-      "familyTitle": "Section 5 \u00b7 Autodrive & Selection (v37-v43)",
+      "familyTitle": "Section 5 \u00b7 Adaptive Execution & Selection (v37-v43)",
       "archAnchor": "champion-plus-tree-lin-v38",
       "docsUrl": "https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#champion-plus-tree-lin-v38",
       "pipelineStages": [
@@ -1576,7 +1576,7 @@
       "iconFile": "icon_autodrive_tiers.svg",
       "iconPath": "./static/method_icons/icon_autodrive_tiers.svg",
       "badgeLabel": "Standalone Z2 Bagged Trees",
-      "familyTitle": "Section 5 \u00b7 Autodrive & Selection (v37-v43)",
+      "familyTitle": "Section 5 \u00b7 Adaptive Execution & Selection (v37-v43)",
       "archAnchor": "tree-lin-standalone-v38",
       "docsUrl": "https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#tree-lin-standalone-v38",
       "pipelineStages": [
@@ -1620,7 +1620,7 @@
       "iconFile": "icon_autodrive_tiers.svg",
       "iconPath": "./static/method_icons/icon_autodrive_tiers.svg",
       "badgeLabel": "10-Family Equal Blend (Frozen)",
-      "familyTitle": "Section 5 \u00b7 Autodrive & Selection (v37-v43)",
+      "familyTitle": "Section 5 \u00b7 Adaptive Execution & Selection (v37-v43)",
       "archAnchor": "equal10-v39",
       "docsUrl": "https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#equal10-v39",
       "pipelineStages": [
@@ -1665,7 +1665,7 @@
       "iconFile": "icon_autodrive_xl.svg",
       "iconPath": "./static/method_icons/icon_autodrive_xl.svg",
       "badgeLabel": "IRLS Huber + MOC + FTL (v43)",
-      "familyTitle": "Section 5 \u00b7 Autodrive & Selection (v37-v43)",
+      "familyTitle": "Section 5 \u00b7 Adaptive Execution & Selection (v37-v43)",
       "archAnchor": "v43-a-honest-exit",
       "docsUrl": "https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#v43-a-honest-exit",
       "pipelineStages": [
@@ -1710,7 +1710,7 @@
       "iconFile": "icon_autodrive_xl.svg",
       "iconPath": "./static/method_icons/icon_autodrive_xl.svg",
       "badgeLabel": "XL + H1a Participation Pacer",
-      "familyTitle": "Section 5 \u00b7 Autodrive & Selection (v37-v43)",
+      "familyTitle": "Section 5 \u00b7 Adaptive Execution & Selection (v37-v43)",
       "archAnchor": "v43-p-honest-exit",
       "docsUrl": "https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#v43-p-honest-exit",
       "pipelineStages": [
@@ -1754,7 +1754,7 @@
       "iconFile": "icon_distributional_rl.svg",
       "iconPath": "./static/method_icons/icon_distributional_rl.svg",
       "badgeLabel": "Online Ridge Readout (v41 Ctrl)",
-      "familyTitle": "Section 5 \u00b7 Autodrive & Selection (v37-v43)",
+      "familyTitle": "Section 5 \u00b7 Adaptive Execution & Selection (v37-v43)",
       "archAnchor": "live-readout-fam03q-v41",
       "docsUrl": "https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#live-readout-fam03q-v41",
       "pipelineStages": [
@@ -1798,7 +1798,7 @@
       "iconFile": "icon_distributional_rl.svg",
       "iconPath": "./static/method_icons/icon_distributional_rl.svg",
       "badgeLabel": "16-Quantile ProbNet (Neg Ctrl)",
-      "familyTitle": "Section 5 \u00b7 Autodrive & Selection (v37-v43)",
+      "familyTitle": "Section 5 \u00b7 Adaptive Execution & Selection (v37-v43)",
       "archAnchor": "probnet-m-v41",
       "docsUrl": "https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#probnet-m-v41",
       "pipelineStages": [
@@ -1842,7 +1842,7 @@
       "iconFile": "icon_distributional_rl.svg",
       "iconPath": "./static/method_icons/icon_distributional_rl.svg",
       "badgeLabel": "84% Conformal/Prob Gate (Ctrl)",
-      "familyTitle": "Section 5 \u00b7 Autodrive & Selection (v37-v43)",
+      "familyTitle": "Section 5 \u00b7 Adaptive Execution & Selection (v37-v43)",
       "archAnchor": "prob-gate-84-on-l-v41",
       "docsUrl": "https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#prob-gate-84-on-l-v41",
       "pipelineStages": [
@@ -1886,7 +1886,7 @@
       "iconFile": "icon_rolling_router_5m.svg",
       "iconPath": "./static/method_icons/icon_rolling_router_5m.svg",
       "badgeLabel": "Per-Decision High-Fee Map (Ctrl)",
-      "familyTitle": "Section 5 \u00b7 Autodrive & Selection (v37-v43)",
+      "familyTitle": "Section 5 \u00b7 Adaptive Execution & Selection (v37-v43)",
       "archAnchor": "t2-plus-xl-v42",
       "docsUrl": "https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#t2-plus-xl-v42",
       "pipelineStages": [
@@ -1930,7 +1930,7 @@
       "iconFile": "icon_mm96_mood_dp.svg",
       "iconPath": "./static/method_icons/icon_mm96_mood_dp.svg",
       "badgeLabel": "Multi-Day + 1-Day Blend (v42)",
-      "familyTitle": "Section 5 \u00b7 Autodrive & Selection (v37-v43)",
+      "familyTitle": "Section 5 \u00b7 Adaptive Execution & Selection (v37-v43)",
       "archAnchor": "fusion-fork-f-v42",
       "docsUrl": "https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#fusion-fork-f-v42",
       "pipelineStages": [
@@ -1961,7 +1961,7 @@
         }
       ],
       "equation": "e_F(t) = MOC_t( (1 - alpha) * e_1day(t) + alpha * e_multiday_<=0130(t) )",
-      "intuition": "Tests naive linear blending of a multi-day signal into the 1-day autodrive controller; lowers losing days (8/26) and lifts Base (+11.1885), but sacrifices 1-day eligibility while trailing XL overall.",
+      "intuition": "Tests naive linear blending of a multi-day signal into the one-day adaptive execution controller; lowers losing days (8/26) and lifts Base (+11.1885), but sacrifices 1-day eligibility while trailing XL overall.",
       "strengths": "+11.1885 BTC L26 Base and 18/26 positive sessions.",
       "tradeoffs": "Not 1-day task-eligible and trails pure 1-day XL on L26 Sum4 (+19.3434 vs +21.6724, t = -0.98); not promoted.",
       "modules": [
@@ -2018,7 +2018,7 @@
       "iconFile": "icon_lob_de_sv.svg",
       "iconPath": "./static/method_icons/icon_lob_de_sv.svg",
       "badgeLabel": "Scale-Free Ridge + Online Gain",
-      "familyTitle": "Autonomous-Driving Suite \u00b7 v37 Foundation",
+      "familyTitle": "Adaptive Execution Suite \u00b7 v37 Foundation",
       "archAnchor": "scale-free-ridge-v37",
       "docsUrl": "https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#scale-free-ridge-v37",
       "pipelineStages": [
@@ -2049,7 +2049,7 @@
         }
       ],
       "equation": "e_t = g_t * (w_ridge^T x_odd(t)),   g_t = clip(cov_<=t(y_hat, y) / (var_<=t(y_hat) + lambda), g_min, g_max)",
-      "intuition": "First rung of the v37-v43 autodrive ladder, testing dimensionless linear ridge features paired with a 1-parameter online scalar gain tracker.",
+      "intuition": "First rung of the v37-v43 adaptive execution tiers, testing dimensionless linear ridge features paired with a 1-parameter online scalar gain tracker.",
       "strengths": "Transparent closed-form fit, 0.14 ms latency, and positive across all 4 scenarios on L26 (+8.7140 Sum4).",
       "tradeoffs": "Linear features miss nonlinear spread/queue interactions captured by v38 Z2BaggedTreeModel and v40 Equal10.",
       "modules": [

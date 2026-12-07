@@ -118,7 +118,8 @@ test('benchmark filters, exports, eight original tables and daily views', async 
     await expect(page.locator('#benchmarks-tbody tr[data-row-id]')).toHaveCount(benchmark[view].rows.length);
   }
   await page.locator('[data-view=all]').click();
-  await page.locator('#benchmark-search-input').fill('Autodrive');
+  await page.locator('#benchmark-search-input').fill('Adaptive Execution');
+  await expect(page.locator('#benchmarks-tbody tr[data-row-id]').first()).toContainText(/Adaptive Execution/i);
   await expect.poll(() => page.locator('#benchmarks-tbody tr[data-row-id]').count()).toBeLessThan(benchmark.rows.length);
   await page.locator('#benchmark-search-input').fill('');
   await page.locator('#benchmark-sort-select').selectOption('base');
@@ -270,16 +271,16 @@ test('the method ledger accepts its first selection while the results are loadin
   await page.route('**/static/app.js', async route => { await app; await route.continue(); });
   await page.route('**/static/data/benchmarks.json', async route => { await results; await route.continue(); });
   const group = page.locator('#studio-overall-scope-pills');
-  const all = group.locator('[data-studio-scope="all"]');
+  const top = group.locator('[data-studio-scope="top15"]');
   try {
     await page.goto('./', { waitUntil: 'commit' });
-    await expect(all).toBeVisible();
+    await expect(top).toBeVisible();
     await expect(group.locator('button:disabled')).toHaveCount(3);
     loadApp();
-    await all.click();
-    await expect(all).toHaveAttribute('aria-pressed', 'true');
+    await top.click();
+    await expect(top).toHaveAttribute('aria-pressed', 'true');
     loadResults();
-    await expect(page.locator('#studio-overall-tbody tr[data-studio-row-id]')).toHaveCount(95);
+    await expect(page.locator('#studio-overall-tbody tr[data-studio-row-id]')).toHaveCount(15);
     await expect(group.locator('[aria-pressed="true"]')).toHaveCount(1);
   } finally {
     loadApp();

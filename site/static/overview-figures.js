@@ -9,7 +9,7 @@
     en: {
       architecture: "Map of the Olivie Python library. Python, the command line and Studio expose market processors, the model registry, calibration, controllers and execution. Optional tools train and select models, export ONNX or C++ bundles and analyze results.",
       chart: "Net profit or loss in bitcoin for seven methods on 1 February 2023, each fitted on 30 January only. Four separate fee and delay scenarios share one scale.",
-      full: "Open full size", source: "View source ledger", guide: "Explore the SDK source", drill: "Autodrive XL method card",
+      tierPrefix: "Adaptive Execution ", full: "Open full size", source: "View source ledger", guide: "Explore the SDK source", drill: "Adaptive Execution XL method card",
       download: "Download exact values (CSV)", table: "Read chart values",
       caption: "Net BTC per account on 1 February 2023. BitMEX fees are in basis points per fill. Delays are one-way.",
       method: "Method", headers: ["Base", "Higher fees", "Longer delay", "Combined stress"],
@@ -20,7 +20,7 @@
     ru: {
       architecture: "Карта библиотеки Olivie. Python, командная строка и Studio дают доступ к обработке данных, реестру моделей, калибровке, контроллерам и исполнению. Обучение, подбор, экспорт в ONNX или C++ и анализ результатов доступны отдельно.",
       chart: "Чистый результат в биткоинах для семи методов за 1 февраля 2023 года. Обучение только на данных 30 января. Четыре отдельных сценария комиссий и задержки даны в общей шкале.",
-      full: "Открыть в полном размере", source: "Исходные результаты", guide: "Исходный код SDK", drill: "Карточка метода Autodrive XL",
+      tierPrefix: "Адаптивное исполнение ", full: "Открыть в полном размере", source: "Исходные результаты", guide: "Исходный код SDK", drill: "Карточка модели «Адаптивное исполнение XL»",
       download: "Скачать точные значения (CSV)", table: "Показать значения",
       caption: "Чистый результат отдельного счёта в BTC за 1 февраля 2023 года. Комиссия за сделку на BitMEX указана в базисных пунктах. Задержка дана в одну сторону.",
       method: "Метод", headers: ["Базовый", "Высокие комиссии", "Увеличенная задержка", "Оба фактора"],
@@ -162,7 +162,7 @@
       const body = table.createTBody();
       for (const [id, results] of accounts) {
         const row = body.insertRow();
-        const method = id === "tree_lin" ? t.trees : id === "v2_scenario_online" ? t.selector : id.replace("tier-", "Autodrive ").replace("equal10", "Equal10");
+        const method = id === "tree_lin" ? t.trees : id === "v2_scenario_online" ? t.selector : id.replace("tier-", t.tierPrefix).replace("equal10", "Equal10");
         cell(row, "th", method, "row");
         for (const scenario of scenarios) {
           const raw = results.get(scenario).net_btc;

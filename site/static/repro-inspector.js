@@ -21,7 +21,7 @@
   const EXTENDED_MODELS_FALLBACK = [
     {
       id: "autodrive_m_v40",
-      name: "Autodrive Tier M (Zero-NN Trees + Linear + Causal MOC)",
+      name: "Adaptive Execution M (Zero-NN Trees + Linear + Causal MOC)",
       tier: "Tier M",
       eligibility: "1-day",
       latency_class: "0.67 ms/wake",
@@ -31,7 +31,7 @@
     },
     {
       id: "autodrive_s_v40",
-      name: "Autodrive Tier S (30 KB Distilled Linear + Rational HJB)",
+      name: "Adaptive Execution S (30 KB Distilled Linear + Rational HJB)",
       tier: "Tier S",
       eligibility: "1-day",
       latency_class: "0.02 ms/wake",

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 471" width="960" height="471" role="img">
-  <title>Card 37 Architecture: Autodrive Tier M Zero-Neural Distilled Stack</title>
+  <title>Card 37 Architecture: Adaptive Execution M Zero-Neural Distilled Stack</title>
   <desc>Offline teacher distillation from Equal10 into Scale-Free Ridge and 6-Bag Z2 Linear-Leaf Trees, paired with online causal MOC recalibration and zero neural networks at runtime.</desc>
   <defs>
     <style>
@@ -9,7 +9,7 @@
   </defs>
   <rect x="2" y="2" width="956" height="356" rx="16" fill="#F8FAFD" stroke="#DCE3EE" stroke-width="1.5"/>
   <line x1="18" y1="44" x2="942" y2="44" stroke="#E2E8F0" stroke-width="1.2"/>
-  <text x="20" y="27.5" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Card 37 · Autodrive Tier M — Teacher-Distilled Ridge + Z2 Trees + Causal MOC (Zero Neural Nets)</text>
+  <text x="20" y="27.5" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Card 37 · Adaptive Execution M — Teacher-Distilled Ridge + Z2 Trees + Causal MOC (Zero Neural Nets)</text>
   <rect x="715.5" y="11" width="226.5" height="24" rx="12" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.2"/>
   <text x="828.8" y="26.5" font-size="10.0" font-weight="700" fill="#681DA8" text-anchor="middle">2.2 MB · 0.67 ms · Cap25: +3.91 BTC</text>
   <rect x="196.0" y="56.0" width="370.0" height="52.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6" stroke-dasharray="5,4"/>

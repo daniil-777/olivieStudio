@@ -50,8 +50,10 @@ test('the signed-in worker runs a replay and training choices, and sign-out clos
   await expect(page.locator('#exec-state-badge')).toHaveText('Complete');
   await expect(page.locator('#kpi-base')).toContainText('BTC');
   const ranks = page.locator('#studio-overall-tbody > tr');
-  await expect(ranks).toHaveCount(15);
+  await expect(ranks).toHaveCount(95);
   await expect(ranks.first().locator('td').first()).toHaveText('1');
+  await page.locator('[data-studio-scope="top15"]').click();
+  await expect(ranks).toHaveCount(15);
   await expect(page.locator('#studio-overall-count-pill')).toHaveText('Top 15');
   await page.locator('[data-studio-scope="all"]').click();
   await expect(ranks).toHaveCount(95);
