@@ -1,5 +1,19 @@
 import { expect, test } from '@playwright/test';
 
+test('signed-in readers can open a Russian taxonomy entry from a direct link', async ({ page }) => {
+  await page.goto('book.html?lang=ru#method-taxonomy');
+  await page.locator('#username').fill(process.env.STUDIO_ACCESS_USER || 'trading');
+  await page.locator('#password').fill(process.env.STUDIO_ACCESS_PASSWORD);
+  await page.locator('#submit').click();
+  const table = page.locator('#method-taxonomy');
+  await expect(table.getByRole('heading')).toHaveText('Классификация методов');
+  await table.getByRole('searchbox').fill('autodrive_xl_v40');
+  await table.getByRole('link', { name: 'autodrive_xl_v40', exact: true }).click();
+  await expect(page).toHaveURL(/method=autodrive_xl_v40.*#xl$/);
+  await expect(page.locator('article#xl')).toBeVisible();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
+});
+
 // The account button is injected by the sealed Pages build after sign-in.
 async function expectToolbar(page, themeId) {
   const controls = page.locator('.header-utilities');

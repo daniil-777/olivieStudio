@@ -3044,6 +3044,7 @@
           <div class="toc-group-label">Foundations</div>
           <ul class="toc-list">
             ${bookData.news_attribution ? `<li><a href="#news-attribution" class="toc-link${showFoundationsAndCapstone ? "" : " is-dimmed"}" data-toc-id="news-attribution"><span class="toc-title-text">${escapeHtml(bookData.news_attribution.title)}</span></a></li>` : ""}
+            <li><a href="#method-taxonomy" class="toc-link" data-toc-id="method-taxonomy" translate="no"><span class="toc-title-text">${document.documentElement.lang === "ru" ? "Классификация методов" : "Method taxonomy"}</span></a></li>
             <li>
               <a href="#chapter-0-foundations" class="toc-link${showFoundationsAndCapstone ? "" : " is-dimmed"}" data-toc-id="chapter-0-foundations">
                 <span class="toc-num">Ch.0</span>
@@ -3638,6 +3639,7 @@
       const isCardTarget = cardsBySlug.has(cleanId) || /^card-\d+$/.test(cleanId);
       const isProseTarget =
         cleanId === "news-attribution" ||
+        cleanId === "method-taxonomy" ||
         cleanId === "chapter-0-foundations" ||
         cleanId === "chapter-4-capstone" ||
         cleanId === "part-g" ||
@@ -3695,7 +3697,7 @@
         window.requestAnimationFrame(() => {
           scrollTicking = false;
           const candidates = document.querySelectorAll(
-            "#news-attribution:not([hidden]), #chapter-0-foundations:not([hidden]), .is-general-chapter:not([hidden]), .model-card, #chapter-4-capstone:not([hidden])"
+            "#news-attribution:not([hidden]), #method-taxonomy, #chapter-0-foundations:not([hidden]), .is-general-chapter:not([hidden]), .model-card, #chapter-4-capstone:not([hidden])"
           );
           let currentId = appState.activeSectionId;
           const spyThreshold = Math.min(200, (topbarEl ? topbarEl.offsetHeight : 60) + 90);

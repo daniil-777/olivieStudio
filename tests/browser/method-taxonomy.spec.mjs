@@ -1,0 +1,31 @@
+import { expect, test } from '@playwright/test';
+
+test('the method taxonomy resolves aliases, sources, pagination and both languages', async ({ page }) => {
+  await page.goto('book.html?lang=en#method-taxonomy');
+  const section = page.locator('#method-taxonomy');
+  const status = section.getByRole('status');
+  const type = section.getByRole('combobox');
+  const query = section.getByRole('searchbox');
+  await expect(section.getByRole('heading')).toHaveText('Method taxonomy');
+  await expect(status).toHaveText(/1–8 of \d+/);
+  await section.getByRole('button', { name: 'Next' }).click();
+  await expect(status).toHaveText(/9–16 of \d+/);
+  await query.fill('autodrive_xl_v40');
+  await expect(status).toHaveText('1–1 of 1');
+  const xl = section.getByRole('link', { name: 'autodrive_xl_v40', exact: true });
+  await expect(xl).toHaveAttribute('href', /method=autodrive_xl_v40.*#xl$/);
+  await type.selectOption('news');
+  await expect(status).toHaveText('No methods match these filters.');
+  await page.locator('[data-olivie-language-picker] select').selectOption('ru');
+  await expect(section.getByRole('heading')).toHaveText('Классификация методов');
+  await expect(query).toHaveValue('autodrive_xl_v40');
+  await expect(type).toHaveValue('news');
+  await expect(status).toHaveText('По этим условиям методы не найдены.');
+  await type.selectOption('');
+  await expect(xl).toHaveAttribute('href', /lang=ru.*#xl$/);
+  await query.fill('depth_vision');
+  await expect(section.getByRole('link', { name: 'depth_vision.py' }).first()).toHaveAttribute('href', /\/models\/depth_vision\.py$/);
+  const region = section.getByRole('region');
+  const fits = await region.evaluate(node => node.getBoundingClientRect().right <= document.documentElement.clientWidth + 1);
+  expect(fits).toBe(true);
+});

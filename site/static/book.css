@@ -3236,3 +3236,27 @@ olivie-book-atlas figcaption { justify-content: space-between; }
 olivie-book-atlas .diagram-canvas-btn { display: block; width: 100%; padding: 0; background: white; }
 olivie-book-atlas .diagram-canvas-btn img { display: block; width: 100%; max-width: none; height: auto; }
 .atlas-sources { font-size: .875rem; overflow-wrap: anywhere; }
+
+#method-taxonomy { min-width: 0; scroll-margin-top: calc(var(--book-topbar-height) + 12px); }
+olivie-method-taxonomy { display: block; max-width: 100%; }
+olivie-method-taxonomy p { color: var(--ink-secondary); }
+.taxonomy-controls { display: flex; flex-wrap: wrap; gap: 12px; }
+.taxonomy-controls label { flex: 1 1 14rem; min-width: 0; font-weight: 600; color: var(--ink-secondary); }
+.taxonomy-controls input, .taxonomy-controls select {
+  display: block; width: 100%; min-width: 0; margin-top: 5px; padding: 9px 12px; border-radius: 8px;
+  border: 1px solid var(--border-hairline); background: var(--bg-surface); color: var(--ink-primary); font: inherit;
+}
+.taxonomy-table { overflow: auto; border: 1px solid var(--border-hairline); border-radius: 12px; }
+.taxonomy-table table { width: 100%; min-width: 36rem; border-collapse: collapse; font-size: 0.91em; }
+.taxonomy-table :is(th, td) { padding: 9px 12px; vertical-align: top; text-align: start; border-bottom: 1px solid var(--border-subtle); }
+.taxonomy-table thead { background: var(--bg-tonal); color: var(--ink-secondary); }
+.taxonomy-table tbody tr:last-child > * { border-bottom: 0; }
+.taxonomy-table tbody th { font-weight: 400; width: 48%; }
+.taxonomy-type { display: inline-block; padding: 2px 7px; border-radius: 5px; background: var(--bg-blue-tonal); color: var(--accent-blue-ink); font-size: 0.9em; }
+.taxonomy-references { display: flex; flex-wrap: wrap; gap: 3px 9px; margin-top: 3px; }
+.taxonomy-references a, .taxonomy-source { overflow-wrap: anywhere; font: 0.83em/1.5 var(--font-mono); color: var(--accent-blue-ink); }
+.taxonomy-source { display: block; }
+.taxonomy-pagination { display: flex; align-items: center; gap: 8px; margin-top: 10px; color: var(--ink-secondary); }
+.taxonomy-pagination span { flex: 1; font-variant-numeric: tabular-nums; }
+olivie-method-taxonomy button { padding: 6px 12px; border: 1px solid var(--border-hairline); border-radius: 8px; background: var(--bg-tonal); color: var(--ink-primary); font: inherit; cursor: pointer; }
+olivie-method-taxonomy button:disabled { color: var(--ink-muted); cursor: default; }
