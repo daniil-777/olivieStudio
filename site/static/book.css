@@ -3251,7 +3251,8 @@ olivie-method-taxonomy p { color: var(--ink-secondary); }
 .taxonomy-table :is(th, td) { padding: 9px 12px; vertical-align: top; text-align: start; border-bottom: 1px solid var(--border-subtle); }
 .taxonomy-table thead { background: var(--bg-tonal); color: var(--ink-secondary); }
 .taxonomy-table tbody tr:last-child > * { border-bottom: 0; }
-.taxonomy-table tbody th { font-weight: 400; width: 48%; }
+.taxonomy-table tbody th { font-weight: 400; width: 43%; }
+.taxonomy-table td:last-child { min-width: 11rem; }
 .taxonomy-type { display: inline-block; padding: 2px 7px; border-radius: 5px; background: var(--bg-blue-tonal); color: var(--accent-blue-ink); font-size: 0.9em; }
 .taxonomy-references { display: flex; flex-wrap: wrap; gap: 3px 9px; margin-top: 3px; }
 .taxonomy-references a, .taxonomy-source { overflow-wrap: anywhere; font: 0.83em/1.5 var(--font-mono); color: var(--accent-blue-ink); }

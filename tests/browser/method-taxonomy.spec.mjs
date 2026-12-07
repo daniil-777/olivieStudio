@@ -10,6 +10,10 @@ test('the method taxonomy resolves aliases, sources, pagination and both languag
   await expect(status).toHaveText(/1–8 of \d+/);
   await section.getByRole('button', { name: 'Next' }).click();
   await expect(status).toHaveText(/9–16 of \d+/);
+  await query.fill('Prony');
+  const prony = section.getByRole('link', { name: 'adi_prony', exact: true });
+  await expect(prony).toHaveCount(1);
+  await expect(prony).toHaveAttribute('title', /SDK.*Optimizer/);
   await query.fill('autodrive_xl_v40');
   await expect(status).toHaveText('1–1 of 1');
   const xl = section.getByRole('link', { name: 'autodrive_xl_v40', exact: true });

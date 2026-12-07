@@ -145,13 +145,22 @@
         name.append(el("strong", record.name[this.index]));
         const references = el("div");
         references.className = "taxonomy-references";
+        const shown = new Map();
         for (const ref of record.links) {
+          // One architecture may be registered in both the SDK and optimizer under the same name.
+          const identity = JSON.stringify([ref.key, ref.href]);
+          const existing = shown.get(identity);
+          if (existing) {
+            existing.title += " · " + w.groups[ref.scope];
+            continue;
+          }
           // A card link must not inherit a previous method or architecture query.
           const url = new URL(location.pathname, location.href);
           const target = new URL(ref.href, url);
           target.searchParams.set("lang", this.language);
           const anchor = link(ref.key, target.href);
-          anchor.title = w.groups[ref.scope] + " · " + ref.key;
+          anchor.title = ref.key + " · " + w.groups[ref.scope];
+          shown.set(identity, anchor);
           references.append(anchor);
         }
         if (references.childElementCount) name.append(references);
