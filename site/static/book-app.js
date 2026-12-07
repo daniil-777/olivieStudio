@@ -2866,8 +2866,8 @@
             map.append(document.createElement("summary"), document.createElement("olivie-library-pipeline"));
           }
           map.firstElementChild.textContent = document.documentElement.lang === "ru"
-            ? "Как устроена библиотека Olivie"
-            : "How the Olivie library is organized";
+            ? "Как устроена библиотека tradingOlivie"
+            : "How the tradingOlivie library is organized";
           heading.after(map);
           const atlas = document.createElement("olivie-book-atlas");
           atlas.setAttribute("browse", "");

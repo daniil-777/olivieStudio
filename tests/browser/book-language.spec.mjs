@@ -112,7 +112,7 @@ test('the Foundations package map stays open when readers switch editions', asyn
   await figure.scrollIntoViewIfNeeded();
   await expect.poll(() => figure.evaluate(img => img.currentSrc)).toMatch(/\/en\/sdk-architecture(?:-mobile)?\.svg$/);
   await page.locator('[data-olivie-language-picker] select').selectOption('ru');
-  await expect(map.locator(':scope > summary')).toHaveText('Как устроена библиотека Olivie');
+  await expect(map.locator(':scope > summary')).toHaveText('Как устроена библиотека tradingOlivie');
   await expect(pipeline.locator('[data-stage="policy"]')).toHaveAttribute('aria-selected', 'true');
   await expect(pipeline.locator('.pipeline-full')).toHaveAttribute('open', '');
   await expect(map).toHaveAttribute('open', '');

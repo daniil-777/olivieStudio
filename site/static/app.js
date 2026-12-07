@@ -158,7 +158,7 @@
       notes: "Eliminates ~1.4s process & checkpoint cold start on every web run",
     },
     {
-      tier: "Cold CLI Process Spawn (python -m trading_olivie ...)",
+      tier: "Cold CLI Process Spawn (python -m tradingOlivie ...)",
       cold_start_ms: 1420.0,
       p50_us: 2850.0,
       p95_us: 3410.0,
@@ -180,7 +180,7 @@
   const state = {
     activeTab: "studio",
     theme: "light",
-    runtimeMode: "browser", // "browser" (WebWorker + static JSON) | "server" (trading-olivie serve)
+    runtimeMode: "browser", // "browser" (WebWorker + static JSON) | "server" (tradingOlivie serve)
     apiBase: "",
     worker: null,
     workerInitPromise: null,
@@ -354,7 +354,7 @@
       }
       if (bridgeDesc) {
         bridgeDesc.textContent =
-          "Executing day parsing, 4-scenario replay, and next-day conformal forecasting directly in your browser WebWorker with zero server required. Running trading-olivie serve locally? Connect in one click.";
+          "Executing day parsing, 4-scenario replay, and next-day conformal forecasting directly in your browser WebWorker with zero server required. Running tradingOlivie serve locally? Connect in one click.";
       }
       if (connectBtn) {
         const targetHost = (urlInput?.value?.trim() || "http://127.0.0.1:8080").replace(/^https?:\/\//i, "");
@@ -3878,7 +3878,7 @@
       // Proceed to ./api/health probe
     }
 
-    // 4. Probe local `trading-olivie serve` warm pool, falling back cleanly to Browser Mode
+    // 4. Probe local `tradingOlivie serve` warm pool, falling back cleanly to Browser Mode
     try {
       const hResp = await fetch("./api/health", { cache: "no-store" });
       if (hResp.ok) {
@@ -3936,7 +3936,7 @@
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
       showToast(
-        `Local server at ${cleanBase} is not running (${msg}). Start it with: trading-olivie serve`,
+        `Local server at ${cleanBase} is not running (${msg}). Start it with: tradingOlivie serve`,
         "error",
         5600
       );

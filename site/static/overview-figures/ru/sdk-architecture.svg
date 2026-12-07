@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1032 879" width="1032" height="879" role="img" aria-labelledby="title description" lang="ru">
-  <title id="title">Как устроена библиотека Olivie</title>
+  <title id="title">Как устроена библиотека tradingOlivie</title>
   <desc id="description">Через эти интерфейсы можно работать с записями рынка, моделями и торговыми стратегиями. Рыночные данные и признаки. Из стаканов и сделок строятся признаки. Новости можно добавить с того момента, когда сообщение стало доступно. Реестр моделей и прогнозы. Реестр загружает сохранённую модель или создаёт её по конфигурации: гребневая регрессия, деревья, нейросети и дифференциальные модели. Калибровка и выбор заявки. Калибратор оценивает доходность. Контроллер выбирает сторону, цену и объём с учётом лимитов. Есть стратегии с динамическим программированием. Исполнение и учёт сделок. Заявки исполняются по доступной глубине с учётом задержки, комиссий и лимитов. Для каждого сценария получаем сделки, позицию в USD и результат в BTC. Обучить модель. OlivieTrainer обучает модель на истории. Временной зазор отделяет проверочный блок от обучения. Сохранённые веса можно применить позже. Подобрать модели и политику. Селектор сравнивает модели на проверочных блоках и объединяет прогнозы. Отдельный поиск по сетке подбирает параметры торговой политики. Экспорт для исполнения вне Python. Поддерживаемые модели экспортируются в ONNX. Стратегию можно собрать для C++, запустить и измерить время работы через интерфейс Python. Сравнить и объяснить результаты. Сравнить счета и дни, оценить неопределённость блочным бутстрэпом и построить графики позиции и результата в BTC.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 8 8" refX="6.8" refY="4" markerWidth="5" markerHeight="5" orient="auto">
@@ -8,22 +8,22 @@
     </marker>
   </defs>
   <rect x="0.5" y="0.5" width="1031" height="878" rx="14" fill="#fff" stroke="#cdd9df" />
-  <text x="25" y="46" fill="#193a48" font-size="32" font-weight="700" font-family="Inter, Arial, sans-serif">Как устроена библиотека Olivie</text>
+  <text x="25" y="46" fill="#193a48" font-size="32" font-weight="700" font-family="Inter, Arial, sans-serif">Как устроена библиотека tradingOlivie</text>
   <text x="25" y="76" fill="#46616d" font-size="16" font-weight="400" font-family="Inter, Arial, sans-serif">Через эти интерфейсы можно работать с записями рынка, моделями и торговыми стратегиями.</text>
   <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/pipelines/tasks.py" target="_blank" data-source="src/trading_olivie/pipelines/tasks.py" data-symbol="pipeline" data-kind="interface">
-    <title>trading_olivie.pipelines.tasks.pipeline</title>
+    <title>tradingOlivie.pipelines.tasks.pipeline</title>
     <rect x="25" y="96" width="316" height="62" rx="7" fill="#edf3f6" stroke="#cfdae0" />
     <text x="39" y="120" fill="#254958" font-size="17" font-weight="700" font-family="Inter, Arial, sans-serif">Python API</text>
     <text x="39" y="142" fill="#46616d" font-size="14.0" font-weight="400" font-family="Inter, Arial, sans-serif">Конвейеры задач и стратегии</text>
   </a>
   <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/cli.py" target="_blank" data-source="src/trading_olivie/cli.py" data-symbol="main" data-kind="interface">
-    <title>trading_olivie.cli.main</title>
+    <title>tradingOlivie.cli.main</title>
     <rect x="358" y="96" width="316" height="62" rx="7" fill="#edf3f6" stroke="#cfdae0" />
     <text x="372" y="120" fill="#254958" font-size="17" font-weight="700" font-family="Inter, Arial, sans-serif">Командная строка</text>
-    <text x="372" y="142" fill="#46616d" font-size="14.0" font-weight="400" font-family="Inter, Arial, sans-serif">trading-olivie</text>
+    <text x="372" y="142" fill="#46616d" font-size="14.0" font-weight="400" font-family="Inter, Arial, sans-serif">tradingOlivie</text>
   </a>
   <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/webapp/server.py" target="_blank" data-source="src/trading_olivie/webapp/server.py" data-symbol="run_server" data-kind="interface">
-    <title>trading_olivie.webapp.server.run_server</title>
+    <title>tradingOlivie.webapp.server.run_server</title>
     <rect x="691" y="96" width="316" height="62" rx="7" fill="#edf3f6" stroke="#cfdae0" />
     <text x="705" y="120" fill="#254958" font-size="17" font-weight="700" font-family="Inter, Arial, sans-serif">Studio</text>
     <text x="705" y="142" fill="#46616d" font-size="14.0" font-weight="400" font-family="Inter, Arial, sans-serif">Лаборатория в браузере и локальный сервер</text>
@@ -38,15 +38,15 @@
     <text x="40" y="288" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">добавить с того момента, когда сообщение стало</text>
     <text x="40" y="306" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">доступно.</text>
     <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/data/raw_loader.py" target="_blank" data-source="src/trading_olivie/data/raw_loader.py" data-symbol="parse_raw_text_file">
-      <title>trading_olivie.data.raw_loader.parse_raw_text_file</title>
+      <title>tradingOlivie.data.raw_loader.parse_raw_text_file</title>
       <text x="40" y="319" fill="#096d68" font-size="12.5" font-weight="400" font-family="ui-monospace, Consolas, monospace">raw_loader</text>
     </a>
     <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/processors/orderbook.py" target="_blank" data-source="src/trading_olivie/processors/orderbook.py" data-symbol="OrderBookFeatureExtractor">
-      <title>trading_olivie.processors.orderbook.OrderBookFeatureExtractor</title>
+      <title>tradingOlivie.processors.orderbook.OrderBookFeatureExtractor</title>
       <text x="129" y="319" fill="#096d68" font-size="12.5" font-weight="400" font-family="ui-monospace, Consolas, monospace">orderbook</text>
     </a>
     <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/processors/multimodal_sync.py" target="_blank" data-source="src/trading_olivie/processors/multimodal_sync.py" data-symbol="align_news_events_to_lob_timestamps">
-      <title>trading_olivie.processors.multimodal_sync.align_news_events_to_lob_timestamps</title>
+      <title>tradingOlivie.processors.multimodal_sync.align_news_events_to_lob_timestamps</title>
       <text x="210" y="319" fill="#096d68" font-size="12.5" font-weight="400" font-family="ui-monospace, Consolas, monospace">multimodal_sync</text>
     </a>
   </g>
@@ -58,11 +58,11 @@
     <text x="564" y="288" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">зазор отделяет проверочный блок от обучения.</text>
     <text x="564" y="306" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">Сохранённые веса можно применить позже.</text>
     <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/trainer/trainer.py" target="_blank" data-source="src/trading_olivie/trainer/trainer.py" data-symbol="OlivieTrainer">
-      <title>trading_olivie.trainer.trainer.OlivieTrainer</title>
+      <title>tradingOlivie.trainer.trainer.OlivieTrainer</title>
       <text x="564" y="319" fill="#465782" font-size="12.5" font-weight="400" font-family="ui-monospace, Consolas, monospace">OlivieTrainer</text>
     </a>
     <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/data/splits.py" target="_blank" data-source="src/trading_olivie/data/splits.py" data-symbol="make_oneday_purged_blocks">
-      <title>trading_olivie.data.splits.make_oneday_purged_blocks</title>
+      <title>tradingOlivie.data.splits.make_oneday_purged_blocks</title>
       <text x="676" y="319" fill="#465782" font-size="12.5" font-weight="400" font-family="ui-monospace, Consolas, monospace">data.splits</text>
     </a>
   </g>
@@ -76,15 +76,15 @@
     <text x="40" y="425" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">конфигурации: гребневая регрессия, деревья, нейросети</text>
     <text x="40" y="443" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">и дифференциальные модели.</text>
     <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/auto.py" target="_blank" data-source="src/trading_olivie/models/auto.py" data-symbol="AutoConfig">
-      <title>trading_olivie.models.auto.AutoConfig</title>
+      <title>tradingOlivie.models.auto.AutoConfig</title>
       <text x="40" y="456" fill="#096d68" font-size="12.5" font-weight="400" font-family="ui-monospace, Consolas, monospace">AutoConfig</text>
     </a>
     <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/auto.py" target="_blank" data-source="src/trading_olivie/models/auto.py" data-symbol="AutoModel">
-      <title>trading_olivie.models.auto.AutoModel</title>
+      <title>tradingOlivie.models.auto.AutoModel</title>
       <text x="129" y="456" fill="#096d68" font-size="12.5" font-weight="400" font-family="ui-monospace, Consolas, monospace">AutoModel</text>
     </a>
     <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/tree_ensembles.py" target="_blank" data-source="src/trading_olivie/models/tree_ensembles.py" data-symbol="Z2BaggedTreeModel">
-      <title>trading_olivie.models.tree_ensembles.Z2BaggedTreeModel</title>
+      <title>tradingOlivie.models.tree_ensembles.Z2BaggedTreeModel</title>
       <text x="210" y="456" fill="#096d68" font-size="12.5" font-weight="400" font-family="ui-monospace, Consolas, monospace">tree_ensembles</text>
     </a>
   </g>
@@ -96,11 +96,11 @@
     <text x="564" y="425" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">объединяет прогнозы. Отдельный поиск по сетке</text>
     <text x="564" y="443" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">подбирает параметры торговой политики.</text>
     <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/selection/selector.py" target="_blank" data-source="src/trading_olivie/selection/selector.py" data-symbol="AdaptiveMethodSelector">
-      <title>trading_olivie.selection.selector.AdaptiveMethodSelector</title>
+      <title>tradingOlivie.selection.selector.AdaptiveMethodSelector</title>
       <text x="564" y="456" fill="#465782" font-size="12.5" font-weight="400" font-family="ui-monospace, Consolas, monospace">AdaptiveMethodSelector</text>
     </a>
     <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/trainer/controller_optim.py" target="_blank" data-source="src/trading_olivie/trainer/controller_optim.py" data-symbol="optimize_hjb_controller">
-      <title>trading_olivie.trainer.controller_optim.optimize_hjb_controller</title>
+      <title>tradingOlivie.trainer.controller_optim.optimize_hjb_controller</title>
       <text x="744" y="456" fill="#465782" font-size="12.5" font-weight="400" font-family="ui-monospace, Consolas, monospace">controller_optim</text>
     </a>
   </g>
@@ -114,15 +114,15 @@
     <text x="40" y="562" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">сторону, цену и объём с учётом лимитов. Есть</text>
     <text x="40" y="580" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">стратегии с динамическим программированием.</text>
     <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/calibration/calibrator.py" target="_blank" data-source="src/trading_olivie/calibration/calibrator.py" data-symbol="JointLeverageCalibrator">
-      <title>trading_olivie.calibration.calibrator.JointLeverageCalibrator</title>
+      <title>tradingOlivie.calibration.calibrator.JointLeverageCalibrator</title>
       <text x="40" y="593" fill="#096d68" font-size="12.5" font-weight="400" font-family="ui-monospace, Consolas, monospace">calibrator</text>
     </a>
     <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/auto.py" target="_blank" data-source="src/trading_olivie/controllers/auto.py" data-symbol="AutoController">
-      <title>trading_olivie.controllers.auto.AutoController</title>
+      <title>tradingOlivie.controllers.auto.AutoController</title>
       <text x="129" y="593" fill="#096d68" font-size="12.5" font-weight="400" font-family="ui-monospace, Consolas, monospace">AutoController</text>
     </a>
     <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/dp/bellman_solvers.py" target="_blank" data-source="src/trading_olivie/dp/bellman_solvers.py" data-symbol="ExactBellmanTrajectorySolver">
-      <title>trading_olivie.dp.bellman_solvers.ExactBellmanTrajectorySolver</title>
+      <title>tradingOlivie.dp.bellman_solvers.ExactBellmanTrajectorySolver</title>
       <text x="248" y="593" fill="#096d68" font-size="12.5" font-weight="400" font-family="ui-monospace, Consolas, monospace">bellman_solvers</text>
     </a>
   </g>
@@ -134,15 +134,15 @@
     <text x="564" y="562" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">Стратегию можно собрать для C++, запустить и измерить</text>
     <text x="564" y="580" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">время работы через интерфейс Python.</text>
     <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/export/onnx_exporter.py" target="_blank" data-source="src/trading_olivie/export/onnx_exporter.py" data-symbol="export_model_to_onnx">
-      <title>trading_olivie.export.onnx_exporter.export_model_to_onnx</title>
+      <title>tradingOlivie.export.onnx_exporter.export_model_to_onnx</title>
       <text x="564" y="593" fill="#465782" font-size="12.5" font-weight="400" font-family="ui-monospace, Consolas, monospace">ONNX</text>
     </a>
     <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/export/onnx_exporter.py" target="_blank" data-source="src/trading_olivie/export/onnx_exporter.py" data-symbol="export_strategy_cpp_bundle">
-      <title>trading_olivie.export.onnx_exporter.export_strategy_cpp_bundle</title>
+      <title>tradingOlivie.export.onnx_exporter.export_strategy_cpp_bundle</title>
       <text x="607" y="593" fill="#465782" font-size="12.5" font-weight="400" font-family="ui-monospace, Consolas, monospace">C++</text>
     </a>
     <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/export/cpp_bridge.py" target="_blank" data-source="src/trading_olivie/export/cpp_bridge.py" data-symbol="benchmark_python_vs_cpp">
-      <title>trading_olivie.export.cpp_bridge.benchmark_python_vs_cpp</title>
+      <title>tradingOlivie.export.cpp_bridge.benchmark_python_vs_cpp</title>
       <text x="643" y="593" fill="#465782" font-size="12.5" font-weight="400" font-family="ui-monospace, Consolas, monospace">cpp_bridge</text>
     </a>
   </g>
@@ -156,15 +156,15 @@
     <text x="40" y="699" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">задержки, комиссий и лимитов. Для каждого сценария</text>
     <text x="40" y="717" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">получаем сделки, позицию в USD и результат в BTC.</text>
     <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/engine/session.py" target="_blank" data-source="src/trading_olivie/engine/session.py" data-symbol="Session">
-      <title>trading_olivie.engine.session.Session</title>
+      <title>tradingOlivie.engine.session.Session</title>
       <text x="40" y="730" fill="#096d68" font-size="12.5" font-weight="400" font-family="ui-monospace, Consolas, monospace">Session</text>
     </a>
     <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/engine/ledger.py" target="_blank" data-source="src/trading_olivie/engine/ledger.py" data-symbol="fill_cash">
-      <title>trading_olivie.engine.ledger.fill_cash</title>
+      <title>tradingOlivie.engine.ledger.fill_cash</title>
       <text x="106" y="730" fill="#096d68" font-size="12.5" font-weight="400" font-family="ui-monospace, Consolas, monospace">fill_cash</text>
     </a>
     <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/engine/session.py" target="_blank" data-source="src/trading_olivie/engine/session.py" data-symbol="verify_session_execution">
-      <title>trading_olivie.engine.session.verify_session_execution</title>
+      <title>tradingOlivie.engine.session.verify_session_execution</title>
       <text x="187" y="730" fill="#096d68" font-size="12.5" font-weight="400" font-family="ui-monospace, Consolas, monospace">verify_session_execution</text>
     </a>
   </g>
@@ -176,37 +176,37 @@
     <text x="564" y="699" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">блочным бутстрэпом и построить графики позиции и</text>
     <text x="564" y="717" fill="#293e50" font-size="15.3" font-weight="400" font-family="Inter, Arial, sans-serif">результата в BTC.</text>
     <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/metrics/bootstrap.py" target="_blank" data-source="src/trading_olivie/metrics/bootstrap.py" data-symbol="stationary_block_bootstrap_sums">
-      <title>trading_olivie.metrics.bootstrap.stationary_block_bootstrap_sums</title>
+      <title>tradingOlivie.metrics.bootstrap.stationary_block_bootstrap_sums</title>
       <text x="564" y="730" fill="#465782" font-size="12.5" font-weight="400" font-family="ui-monospace, Consolas, monospace">metrics</text>
     </a>
     <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/leaderboard.py" target="_blank" data-source="src/trading_olivie/leaderboard.py" data-symbol="compare_methods">
-      <title>trading_olivie.leaderboard.compare_methods</title>
+      <title>tradingOlivie.leaderboard.compare_methods</title>
       <text x="630" y="730" fill="#465782" font-size="12.5" font-weight="400" font-family="ui-monospace, Consolas, monospace">leaderboard</text>
     </a>
     <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/visualization/plots.py" target="_blank" data-source="src/trading_olivie/visualization/plots.py" data-symbol="plot_session_pnl_and_position">
-      <title>trading_olivie.visualization.plots.plot_session_pnl_and_position</title>
+      <title>tradingOlivie.visualization.plots.plot_session_pnl_and_position</title>
       <text x="727" y="730" fill="#465782" font-size="12.5" font-weight="400" font-family="ui-monospace, Consolas, monospace">plots</text>
     </a>
   </g>
   <path id="related-replay-report" d="M486 684 H546" fill="none" stroke="#929fba" stroke-dasharray="4 4" stroke-width="1.3" />
   <text x="25" y="776" fill="#254958" font-size="17.5" font-weight="700" font-family="Inter, Arial, sans-serif">Специализированные модули</text>
   <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autodrive/pipeline.py" target="_blank" data-source="src/trading_olivie/autodrive/pipeline.py" data-symbol="AutodrivePipeline" data-kind="specialized">
-    <title>trading_olivie.autodrive.pipeline.AutodrivePipeline</title>
+    <title>tradingOlivie.autodrive.pipeline.AutodrivePipeline</title>
     <text x="25" y="802" fill="#344f61" font-size="15.0" font-weight="400" font-family="Inter, Arial, sans-serif">Адаптивное исполнение XL</text>
     <text x="25" y="823" fill="#39627c" font-size="12.8" font-weight="400" font-family="ui-monospace, Consolas, monospace">autodrive</text>
   </a>
   <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/adaptive/router.py" target="_blank" data-source="src/trading_olivie/adaptive/router.py" data-symbol="route_expert_scores" data-kind="specialized">
-    <title>trading_olivie.adaptive.router.route_expert_scores</title>
+    <title>tradingOlivie.adaptive.router.route_expert_scores</title>
     <text x="276" y="802" fill="#344f61" font-size="15.0" font-weight="400" font-family="Inter, Arial, sans-serif">Адаптивный выбор прогнозов</text>
     <text x="276" y="823" fill="#39627c" font-size="12.8" font-weight="400" font-family="ui-monospace, Consolas, monospace">adaptive</text>
   </a>
   <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/probabilistic/next_day.py" target="_blank" data-source="src/trading_olivie/probabilistic/next_day.py" data-symbol="NextDayProbabilisticForecaster" data-kind="specialized">
-    <title>trading_olivie.probabilistic.next_day.NextDayProbabilisticForecaster</title>
+    <title>tradingOlivie.probabilistic.next_day.NextDayProbabilisticForecaster</title>
     <text x="527" y="802" fill="#344f61" font-size="15.0" font-weight="400" font-family="Inter, Arial, sans-serif">Прогноз на следующий день</text>
     <text x="527" y="823" fill="#39627c" font-size="12.8" font-weight="400" font-family="ui-monospace, Consolas, monospace">probabilistic</text>
   </a>
   <a href="https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/queue_physics/model.py" target="_blank" data-source="src/trading_olivie/queue_physics/model.py" data-symbol="first_passage_probabilities" data-kind="specialized">
-    <title>trading_olivie.queue_physics.model.first_passage_probabilities</title>
+    <title>tradingOlivie.queue_physics.model.first_passage_probabilities</title>
     <text x="778" y="802" fill="#344f61" font-size="15.0" font-weight="400" font-family="Inter, Arial, sans-serif">Динамика очередей заявок</text>
     <text x="778" y="823" fill="#39627c" font-size="12.8" font-weight="400" font-family="ui-monospace, Consolas, monospace">queue_physics</text>
   </a>

@@ -244,7 +244,7 @@
     const local = node("div"); local.id = "opt-local-instructions"; root.append(local);
     paragraph(local, "Start your local SDK server, connect it in the Server tab, then return here.",
       "Запустите локальный сервер SDK, подключите его на вкладке сервера и вернитесь сюда.");
-    local.append(node("code", "trading-olivie serve --host 127.0.0.1 --port 8080"));
+    local.append(node("code", "tradingOlivie serve --host 127.0.0.1 --port 8080"));
   }
   function rankTable(root, result, forecast) {
     const headers = forecast

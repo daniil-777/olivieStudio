@@ -8,7 +8,7 @@
  *   4. `4_multi_day_news`:  Multi-day LOB + multi-day news gathering, Hawkes narrative carry & Macro-Mood-96
  *
  * Transports:
- *   - Connected Local Server (`trading-olivie serve`): `/api/finetune/{base-models,news-extract,run-sync,predict-sync,colab-notebook}`
+ *   - Connected Local Server (`tradingOlivie serve`): `/api/finetune/{base-models,news-extract,run-sync,predict-sync,colab-notebook}`
  *   - Zero-Install Browser Engine (`engine-worker.js`): `{list_finetune_bases,extract_news_sync,finetune_sync,predict_finetuned_sync,export_colab_notebook,import_ready_model}`
  */
 

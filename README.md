@@ -20,45 +20,50 @@
 
 ## Install and run a model
 
-With Python 3.11 or later and access to the tradingOlivie library repository:
+Use Python 3.11 or later and an account with access to the library repository.
 
 ```bash
 git clone https://github.com/daniil-777/tradingOlivie.git
 cd tradingOlivie
-python -m pip install .
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install '.[fast]'
+python -c "import tradingOlivie; print(tradingOlivie.__name__, tradingOlivie.__version__)"
 ```
 
-This CPU example trains on one synthetic session, reloads the saved weights, fine-tunes on a second session, and reports forecasts and net BTC on a third.
+**Output (last line)**
+
+```text
+tradingOlivie 2.6.0
+```
+
+Set `OLIVIE_RAW_S3_BASE_URL` to the download directory from your task’s **Market data** section, or set `OLIVIE_RAW_TAPES_DIR` to a folder containing its two daily recording pairs. This CPU example opens the original text, fits and fine-tunes on two chronological portions of January 30, then predicts February 1. [Full recorded-data quickstart](https://github.com/daniil-777/tradingOlivie#quickstart)
 
 ```python
-from tempfile import TemporaryDirectory
-import torch
-import trading_olivie as to
+import os
+from pathlib import Path
+import tradingOlivie
 
-torch.manual_seed(7)
-def sample(day, seed):
-    return to.generate_synthetic_market_dataset(
-        days=(day,), n_snapshots=240, seed=seed, include_multimodal=False
-    )
+root = Path(os.environ.get("OLIVIE_RAW_TAPES_DIR", "recordings"))
+cache = Path(os.environ.get("OLIVIE_README_CACHE", "recording-cache"))
 
-train, _ = sample("20230127", 7)
-adapt, _ = sample("20230130", 8)
-test, tapes = sample("20230201", 9)
+def recorded(day, *, labels):
+    folder = tradingOlivie.fetch_task_recordings(day, root)
+    tape = tradingOlivie.read_task_day(folder, day, work_dir=cache)
+    return tradingOlivie.MarketDataset.from_tapes(tape, include_labels=labels, include_multimodal=False)[0]
 
-config = to.AutoConfig.from_pretrained("olivie/kramers-langevin-de", width=24, state_dim=16)
-model = to.AutoModel.from_config(config)
-model.fit(train, epochs=2, learning_rate=0.001, cv_mode="none")
-with TemporaryDirectory() as checkpoint:
-    model.save_pretrained(checkpoint)
-    tuned = to.AutoModel.from_pretrained(checkpoint)
-    tuned.fit(adapt, epochs=1, learning_rate=0.0001, cv_mode="none")
-
-print(f"Fine-tuning loss: {tuned.last_train_result_.training_loss:.4f}")
-print("Forecast shape:", tuned.predict(test).edge_bp.shape)
-print(tuned.backtest(tapes["20230201"]).summary_table())
+train = recorded("20230130", labels=True)
+test = recorded("20230201", labels=False)
+earlier, later = next(tradingOlivie.PurgedHoldoutSplit(val_fraction=0.35, embargo_s=450).split(train))
+forecast = tradingOlivie.select_finetune_predict(train.slice_rows(earlier), train.slice_rows(later), test)
+print(test.day, forecast.edge_bp.shape)
 ```
 
-`Output:` On the seeded synthetic example the fine-tuning loss was **0.3792**, the forecast shape was **(236, 2, 2, 6)** (events, sides, latencies, horizons), and the base account closed at **−0.042884 BTC** after fees. The report also prints fills, turnover and net BTC for each stress scenario.
+**Output**
+
+```text
+20230201 (4003, 2, 2, 6)
+```
 
 <!-- architecture-directory -->
 <details>
@@ -153,6 +158,12 @@ npm run test:browser
 python3 -m http.server 8000 --bind 127.0.0.1 --directory build
 ```
 
+**Output (server startup)**
+
+```text
+Serving HTTP on 127.0.0.1 port 8000 (http://127.0.0.1:8000/) ...
+```
+
 Open `http://127.0.0.1:8000/olivieStudio/` to use the development build. [Studio source](site/) · [Browser tests](tests/browser/)
 
 </details>
@@ -171,6 +182,12 @@ npm run build
 npm run seal
 npm run test:access
 python3 -m http.server 8000 --bind 127.0.0.1 --directory build/protected
+```
+
+**Output (server startup)**
+
+```text
+Serving HTTP on 127.0.0.1 port 8000 (http://127.0.0.1:8000/) ...
 ```
 
 </details>

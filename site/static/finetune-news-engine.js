@@ -2152,7 +2152,7 @@
     }
 
     // -------------------------------------------------------------------------
-    // 3. Curated Historical Financial / BTC News Catalog & 4 Olivie Encoders
+    // 3. Curated Historical Financial / BTC News Catalog & 4 tradingOlivie encoders
     // -------------------------------------------------------------------------
     const HISTORICAL_NEWS_CATALOG = {
       "2023-01-30": [
@@ -4199,8 +4199,8 @@
 
       const filesArg = sessions.map((s) => `"${s.filename}"`).join(" ");
       const nativeCliCommands = scratchWork ? null : {
-        linux: `OMP_NUM_THREADS=1 trading-olivie finetune --files ${filesArg} --mode ${mode} --base-model ${baseModelId} --shrinkage-lambda ${lambda.toFixed(2)} --output model_finetuned.olivie.json --compute-target linux`,
-        macos: `VECLIB_MAXIMUM_THREADS=1 trading-olivie finetune --files ${filesArg} --mode ${mode} --base-model ${baseModelId} --shrinkage-lambda ${lambda.toFixed(2)} --output model_finetuned.olivie.json --compute-target macos`,
+        linux: `OMP_NUM_THREADS=1 tradingOlivie finetune --files ${filesArg} --mode ${mode} --base-model ${baseModelId} --shrinkage-lambda ${lambda.toFixed(2)} --output model_finetuned.olivie.json --compute-target linux`,
+        macos: `VECLIB_MAXIMUM_THREADS=1 tradingOlivie finetune --files ${filesArg} --mode ${mode} --base-model ${baseModelId} --shrinkage-lambda ${lambda.toFixed(2)} --output model_finetuned.olivie.json --compute-target macos`,
         colab_summary: `Download olivie_finetune_${baseModelId}.ipynb, open in Google Colab (Runtime -> T4/A100 GPU), run all cells, and import model_finetuned.olivie.json in Olivie Studio.`,
       };
 

@@ -5,7 +5,7 @@
   const source = "https://github.com/daniil-777/tradingOlivie/tree/main/src/trading_olivie";
   const copy = {
     en: {
-      alt: "Map of the Olivie Python library. Python, the command line and Studio expose market processors, the model registry, calibration, controllers and execution. Optional tools train and select models, export ONNX or C++ bundles and analyze results.",
+      alt: "Map of the tradingOlivie Python library. Python, the command line and Studio expose market processors, the model registry, calibration, controllers and execution. Optional tools train and select models, export ONNX or C++ bundles and analyze results.",
       full: "Open full size", guide: "Explore the SDK source", card: "Adaptive Execution XL method card",
     },
     ru: {

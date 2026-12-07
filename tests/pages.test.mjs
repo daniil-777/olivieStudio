@@ -8,6 +8,17 @@ import { fileURLToPath } from 'node:url';
 const root = new URL('../build/olivieStudio/', import.meta.url);
 const data = async name => JSON.parse(await readFile(new URL('static/data/' + name, root), 'utf8'));
 
+test('each runnable README example has its output directly below the code', async () => {
+  const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
+  const fences = readme.matchAll(/^```([^\n`]*)\n[\s\S]*?^```[ \t]*$/gm);
+  const blocks = [...fences].filter(match => match[1].trim() !== 'text');
+  assert.ok(blocks.length > 0);
+  for (const block of blocks) {
+    const following = readme.slice(block.index + block[0].length);
+    assert.match(following, /^\s*\*\*Output[^\n]*\*\*\s*\n+```text\n[^\n]/);
+  }
+});
+
 test('Pages preserves every file from the Studio and the separate market lab', async () => {
   for (const [source, target] of [['site/', ''], ['public-demo/', 'lab/']]) {
     const directory = new URL('../' + source, import.meta.url);
