@@ -3013,6 +3013,10 @@ code {
   max-width: none;
 }
 
+.svg-lightbox-stage.is-atlas.is-zoomed img {
+  width: max(100%, 1200px);
+}
+
 .svg-lightbox-caption {
   margin: 0;
   padding: 10px 16px;
@@ -3220,3 +3224,15 @@ code {
   font-weight: 600;
 }
 .book-library-map[open] > summary { margin-block-end: .75rem; }
+
+/* Implementation diagrams retain their intrinsic proportions in both editions. */
+olivie-book-atlas { display: block; margin-block: 1rem; min-width: 0; }
+olivie-book-atlas[browse] { padding: 1rem; border: 1px solid var(--border-default, #cbd4de); border-radius: 12px; }
+olivie-book-atlas label { display: grid; gap: .35rem; font-weight: 600; }
+olivie-book-atlas select { width: 100%; max-width: 38rem; min-height: 44px; font: inherit; color: inherit; background: var(--bg-surface); border: 1px solid var(--ink-muted); border-radius: 6px; padding: .4rem .65rem; }
+olivie-book-atlas figure { margin: .75rem 0; border: 1px solid var(--border-default, #cbd4de); border-radius: 9px; overflow: hidden; }
+olivie-book-atlas figcaption, .atlas-sources { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1rem; padding: .65rem .9rem; }
+olivie-book-atlas figcaption { justify-content: space-between; }
+olivie-book-atlas .diagram-canvas-btn { display: block; width: 100%; padding: 0; background: white; }
+olivie-book-atlas .diagram-canvas-btn img { display: block; width: 100%; max-width: none; height: auto; }
+.atlas-sources { font-size: .875rem; overflow-wrap: anywhere; }

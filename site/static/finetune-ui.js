@@ -224,6 +224,7 @@
     isExtractingNews: false,
     lastNewsResult: null,
     lastFinetuneResult: null,
+    trainingLoss: null,
     activeModelBundle: null,
     lastPredictResult: null,
   };
@@ -577,6 +578,7 @@
       stage: stageMsg.stage || "finetune",
       detail: stageMsg.detail || stageMsg.message || "Adapting parameters on purged chronological split...",
       elapsedMs: stageMsg.training_elapsed_ms ?? null,
+      lossCheckpoint: stageMsg.loss_checkpoint,
     });
     if (!scratchRun) return await callLabWorker("finetune_sync", payload, progress);
 
@@ -880,9 +882,6 @@
       "ft-model-setup-description": scratch
         ? "The browser learns order-book signal weights from zero. The selected family provides a comparison replay."
         : "Ridge regression starts from the selected family’s signal coefficients.",
-      "ft-selection-description": scratch
-        ? "A later window selects the checkpoint with the lowest prediction loss."
-        : "The later window selects the coefficient blend and execution gates.",
       "finetune-safety-pill": scratch ? "Zero Initialization · Chronological Split" : "Zero-Pickle · Empirical-Bayes Shrinkage",
       "run-finetune-btn-label": scratch
         ? ftState.isRunningFinetune ? "Training from scratch…" : "Train from scratch"
@@ -921,13 +920,16 @@
     const fill = document.getElementById("ft-progress-fill");
     const elPill = document.getElementById("ft-elapsed-pill");
 
-    if (badge) {
+    if (badge && badge.dataset.status !== kind) {
+      badge.dataset.status = kind;
       badge.className = `exec-state-badge is-${kind === "running" ? "running" : kind === "error" ? "error" : "complete"}`;
       badge.textContent = kind === "running" ? "Training" : kind === "error" ? "Error" :
         kind === "idle" ? "Ready" : kind === "stopped" ? "Stopped" : "Complete";
     }
     if (msgEl && message) msgEl.textContent = message;
-    if (fill) fill.style.width = `${Math.max(4, Math.min(100, num(pct, 100)))}%`;
+    const percent = Math.max(0, Math.min(100, Math.round(num(pct, 0))));
+    if (fill) fill.style.width = `${percent}%`;
+    document.getElementById("ft-fit-progress").setAttribute("aria-valuenow", String(percent));
     if (elPill) elPill.textContent = elapsedMs === null ? "—" : elapsedLabel(elapsedMs);
   }
 
@@ -1101,37 +1103,14 @@
       renderNewsResult(res.news_result);
     }
 
-    const tm = res.training_metrics || {};
     const bundle = ftState.activeModelBundle || {};
     const work = res.fit_work;
-    const scratch = work?.initialization === "zero";
-    const overfitOk = tm.overfit_guard_passed === true;
-    const causalOk = tm.causal_audit_passed === true;
-
-    const ovBadge = document.getElementById("ft-overfit-guard-badge");
-    if (ovBadge) {
-      ovBadge.textContent = scratch ? "Checkpoint selected by loss" : overfitOk ? "Selection Sum4 ≥ prior" : "Selection Sum4 below prior";
-      ovBadge.className = `tonal-badge ${scratch ? "badge-neutral" : overfitOk ? "badge-pos" : "badge-warn"}`;
-    }
-    const caBadge = document.getElementById("ft-causal-audit-badge");
-    if (caBadge) {
-      caBadge.textContent = causalOk ? "Fit and selection separated" : "Split unconfirmed";
-      caBadge.className = `tonal-badge ${causalOk ? "badge-pos" : "badge-warn"}`;
-    }
-
     const setTxt = (id, text) => {
       const el = document.getElementById(id);
       if (el) el.textContent = text;
     };
-    setTxt("ft-diag-alpha", scratch ? "Initialized at zero" : `Retained blend α = ${num(tm.retention_alpha, 0.55).toFixed(3)}`);
-    setTxt("ft-diag-lambda", scratch ? `L2 = ${num(tm.shrinkage_lambda, 0).toFixed(3)}` :
-      `λ = ${num(tm.shrinkage_lambda, ftState.shrinkageLambda).toFixed(1)}`);
-    setTxt("ft-diag-dof", scratch ? `${work.optimizer_steps.toLocaleString()} optimizer updates` :
-      `Eff. DoF = ${num(tm.effective_dof, 4.2).toFixed(2)}`);
-    setTxt("ft-deltas-count-label", scratch ? "Baseline compared with scratch model" : "Warm-Started Heads");
-    setTxt("ft-diag-val-pnl", `Selection Δ = ${fmtSigned(num(tm.val_improvement_btc, 0), 4)} BTC`);
-    const wSha = String(bundle.weights_sha256 || "").slice(0, 12);
-    setTxt("ft-bundle-sha-badge", `Weights SHA: ${wSha || "—"}…`);
+    document.getElementById("ft-run-receipt").hidden = !work && !bundle.weights_sha256;
+    setTxt("ft-bundle-sha-badge", bundle.weights_sha256 ? `Weights SHA: ${bundle.weights_sha256.slice(0, 12)}…` : "");
     setTxt("ft-active-bundle-badge", work?.outcome || "Fit completed");
     setTxt("ft-runtime-pill", res.runtime_label || "Engine reported no runtime");
     if (work) {
@@ -1144,101 +1123,78 @@
       if (res.native_cli_commands.macos) setTxt("ft-cli-macos-code", res.native_cli_commands.macos);
     }
 
-    // Audit notes
-    const notesEl = document.getElementById("finetune-audit-notes");
-    if (notesEl) {
-      const notes = Array.isArray(tm.audit_notes)
-        ? tm.audit_notes
-        : typeof tm.audit_notes === "string"
-          ? [tm.audit_notes]
-          : [];
-      notesEl.innerHTML = notes.map((n) => `<span class="ft-audit-note-item">${esc(n)}</span>`).join("");
-    }
-
-    renderLossCurveSvg(Array.isArray(tm.loss_curve) ? tm.loss_curve : []);
-    renderParameterDeltasTable(Array.isArray(res.parameter_deltas) ? res.parameter_deltas : []);
+    ftState.trainingLoss = res.training_metrics?.training_loss || null;
+    renderTrainingLoss();
   }
 
-  function renderLossCurveSvg(curve) {
-    const svg = document.getElementById("finetune-loss-curve-svg");
-    if (!svg) return;
-    if (!curve.length) {
-      svg.innerHTML = `<text x="340" y="114" text-anchor="middle" fill="var(--ink-secondary)" font-size="12">Run synchronous fine-tuning to inspect convergence</text>`;
-      return;
+  function renderTrainingLoss() {
+    const panel = document.getElementById("ft-training-loss");
+    const report = ftState.trainingLoss;
+    const points = report?.points;
+    // Legacy/imported models can lack the original fit history.
+    panel.hidden = !Array.isArray(points) || !points.length ||
+      !["closed_form_ridge", "scratch_huber_l2", "warm_huber_irls"].includes(report.kind) ||
+      !points.every((p, i) => p && Number.isFinite(p.loss) && Number.isSafeInteger(p.step) &&
+        (i === 0 ? p.step === 0 : p.step > points[i - 1].step));
+    if (panel.hidden) return;
+    const closedForm = report.kind === "closed_form_ridge";
+    const scratch = report.kind === "scratch_huber_l2";
+    const locale = labText("en-US", "ru-RU");
+    const lossNumber = new Intl.NumberFormat(locale, {maximumSignificantDigits: 5});
+    const steps = new Intl.NumberFormat(locale);
+    const first = points[0], last = points[points.length - 1];
+    const axis = scratch ? labText("Optimizer update", "Шаг оптимизатора") : labText("Solver iteration", "Итерация решателя");
+    const title = labText("Training loss", "Потери при обучении");
+    document.getElementById("ft-loss-title").textContent = title;
+    document.getElementById("ft-loss-description").textContent = closedForm
+      ? labText("Ridge regression solves for the coefficients once. The loss is half the mean squared prediction error plus a penalty for moving away from the prior. Both values are measured before blend selection.",
+          "Гребневая регрессия находит коэффициенты за одно решение системы. Потери равны половине средней квадратичной ошибки прогноза плюс штраф за отклонение от исходных коэффициентов. Оба значения измерены до подбора смеси с исходной моделью.")
+      : scratch
+        ? labText("The target is the 90-second mid-price move in basis points. Each checkpoint measures mean Huber loss on the training rows (6 bp cutoff), plus a penalty on the six signal weights. Lower is better.",
+            "Модель прогнозирует изменение средней цены между лучшими заявками за 90 секунд в базисных пунктах. В каждой контрольной точке измеряются средние потери Хьюбера на обучающих строках (порог 6 б. п.) плюс штраф за величину шести весов. Чем меньше значение, тем лучше.")
+        : labText("Each iteration measures Huber loss on the scaled training targets, plus the penalty for moving away from the starting coefficients.",
+            "На каждой итерации измеряются потери Хьюбера по масштабированным целевым значениям и штраф за отклонение от исходных коэффициентов.");
+    const values = document.getElementById("ft-loss-values");
+    values.replaceChildren();
+    const metric = (label, formatted) => {
+      const group = document.createElement("div");
+      const term = document.createElement("dt");
+      const value = document.createElement("dd");
+      term.textContent = label;
+      value.textContent = formatted;
+      group.append(term, value);
+      values.append(group);
+    };
+    metric(closedForm ? labText("Starting prior", "Исходная модель") : labText("Initial loss", "Начальные потери"), lossNumber.format(first.loss));
+    if (last.step > 0) {
+      metric(closedForm ? labText("Fitted coefficients", "После подгонки") : labText("Latest loss", "Последние потери"), lossNumber.format(last.loss));
     }
-
-    const W = 680;
-    const H = 228;
-    const pad = { l: 52, r: 70, t: 18, b: 30 };
-    const pw = W - pad.l - pad.r;
-    const ph = H - pad.t - pad.b;
-
-    const losses = curve.flatMap((c) => [num(c.train_loss, 0.5), num(c.val_loss, 0.5)]);
-    const pnls = curve.map((c) => num(c.val_pnl_btc, 0));
-    const minL = Math.min(...losses) * 0.96;
-    const maxL = Math.max(...losses) * 1.04 + 1e-4;
-    const minP = Math.min(0, ...pnls);
-    const maxP = Math.max(0.1, ...pnls) * 1.12;
-
-    const xAt = (i) => (curve.length === 1 ? pad.l + pw / 2 : pad.l + (i / (curve.length - 1)) * pw);
-    const yL = (v) => pad.t + (1 - (v - minL) / Math.max(1e-5, maxL - minL)) * ph;
-    const yP = (v) => pad.t + (1 - (v - minP) / Math.max(1e-5, maxP - minP)) * ph;
-
-    const trPath = curve.map((c, i) => `${i === 0 ? "M" : "L"} ${xAt(i).toFixed(1)} ${yL(num(c.train_loss)).toFixed(1)}`).join(" ");
-    const vlPath = curve.map((c, i) => `${i === 0 ? "M" : "L"} ${xAt(i).toFixed(1)} ${yL(num(c.val_loss)).toFixed(1)}`).join(" ");
-    const pnlPath = curve.map((c, i) => `${i === 0 ? "M" : "L"} ${xAt(i).toFixed(1)} ${yP(num(c.val_pnl_btc)).toFixed(1)}`).join(" ");
-
-    const tickCount = Math.min(5, curve.length);
-    const tickIndices = Array.from(
-      new Set(
-        Array.from({ length: tickCount }, (_, k) =>
-          tickCount === 1 ? 0 : Math.round((k / (tickCount - 1)) * (curve.length - 1))
-        )
-      )
-    );
-
-    svg.innerHTML = `
-      <rect x="${pad.l}" y="${pad.t}" width="${pw}" height="${ph}" rx="6" fill="var(--bg-surface)" stroke="var(--border-subtle)" />
-      <line x1="${pad.l}" y1="${(pad.t + ph / 2).toFixed(1)}" x2="${pad.l + pw}" y2="${(pad.t + ph / 2).toFixed(1)}" stroke="var(--chart-grid)" stroke-width="1" />
-      <path d="${trPath}" fill="none" stroke="#1a73e8" stroke-width="2.2" />
-      <path d="${vlPath}" fill="none" stroke="#8430ce" stroke-width="2.1" stroke-dasharray="5 3" />
-      <path d="${pnlPath}" fill="none" stroke="var(--pos-ink)" stroke-width="2.2" />
-      ${tickIndices
-        .map(
-          (idx) =>
-            `<text x="${xAt(idx).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--ink-secondary)">Step ${num(curve[idx]?.step, idx + 1)}</text>`
-        )
-        .join("")}
-      <text x="${pad.l - 6}" y="${pad.t + 10}" text-anchor="end" font-family="var(--font-mono)" font-size="10" fill="#1a73e8">${maxL.toFixed(3)}</text>
-      <text x="${pad.l - 6}" y="${pad.t + ph}" text-anchor="end" font-family="var(--font-mono)" font-size="10" fill="var(--ink-secondary)">${minL.toFixed(3)}</text>
-      <text x="${pad.l + pw + 6}" y="${pad.t + 10}" text-anchor="start" font-family="var(--font-mono)" font-size="10" fill="var(--pos-ink)">${fmtSigned(maxP, 2)} BTC</text>
-      <text x="${pad.l + pw + 6}" y="${pad.t + ph}" text-anchor="start" font-family="var(--font-mono)" font-size="10" fill="var(--ink-secondary)">${fmtSigned(minP, 2)} BTC</text>
-    `;
-  }
-
-  function renderParameterDeltasTable(deltas) {
-    const tbody = document.getElementById("finetune-param-deltas-tbody");
-    const countLbl = document.getElementById("ft-deltas-count-label");
-    if (countLbl) countLbl.textContent = `${deltas.length} Adapted Parameters`;
-    if (!tbody) return;
-
-    tbody.innerHTML = deltas
-      .map((d) => {
-        const pre = num(d.pretrained_val, 0);
-        const ft = num(d.finetuned_val, 0);
-        const shift = num(d.delta, ft - pre);
-        const cls = Math.abs(shift) < 1e-6 ? "cell-null" : shift > 0 ? "cell-pos" : "cell-neg";
-        return `
-          <tr>
-            <td class="mono">${esc(d.param_name || d.name || "param")}</td>
-            <td><span class="prov-tag">${esc(d.group || "Head")}</span></td>
-            <td class="num-td mono">${pre.toFixed(4)}</td>
-            <td class="num-td mono">${ft.toFixed(4)}</td>
-            <td class="num-td mono ${cls}">${fmtSigned(shift, 4)}</td>
-          </tr>
-        `;
-      })
-      .join("");
+    if (!closedForm) metric(axis, steps.format(last.step));
+    const selected = document.getElementById("ft-loss-selected");
+    selected.hidden = !scratch || !Number.isSafeInteger(report.selected_step);
+    if (!selected.hidden) {
+      const step = steps.format(report.selected_step);
+      selected.textContent = labText(
+        `Update ${step} had the lowest prediction loss on the later selection window. Its weights were kept.`,
+        `На последующем отрезке отбора наименьшая ошибка прогноза получена на шаге ${step}. Сохранены веса этого шага.`);
+    }
+    const chart = document.getElementById("ft-loss-chart");
+    chart.hidden = closedForm || points.length < 2;
+    if (chart.hidden) return;
+    const losses = points.map(p => p.loss);
+    const low = Math.min(...losses), high = Math.max(...losses);
+    const y = loss => high === low ? 50 : 96 - 92 * (loss - low) / (high - low);
+    const path = points.map((p, i) => `${i ? "L" : "M"}${(1000 * p.step / last.step).toFixed(2)} ${y(p.loss).toFixed(2)}`).join(" ");
+    document.getElementById("ft-loss-line").setAttribute("d", path);
+    document.getElementById("ft-loss-high").textContent = lossNumber.format(high);
+    document.getElementById("ft-loss-low").textContent = low === high ? "" : lossNumber.format(low);
+    chart.classList.toggle("is-constant", low === high);
+    document.getElementById("ft-loss-axis").textContent = axis;
+    document.getElementById("ft-loss-last-step").textContent = steps.format(last.step);
+    const description = labText(
+      `Training loss from ${lossNumber.format(first.loss)} to ${lossNumber.format(last.loss)} across ${steps.format(last.step)} ${scratch ? "optimizer updates" : "solver iterations"}.`,
+      `Потери при обучении изменились с ${lossNumber.format(first.loss)} до ${lossNumber.format(last.loss)}. ${scratch ? "Шагов оптимизатора" : "Итераций решателя"} — ${steps.format(last.step)}.`);
+    document.getElementById("ft-loss-plot").setAttribute("aria-label", description);
   }
 
   // ---------------------------------------------------------------------------
@@ -1442,7 +1398,7 @@
     if (banner) banner.hidden = true;
   }
 
-  function invalidateFit() {
+  function invalidateFit({keepLoss = false} = {}) {
     const run = ftState.scratchRun;
     if (run && !run.stopped && !run.finished) {
       run.stopped = true;
@@ -1461,15 +1417,13 @@
     updateBaseModelMetadataUI();
     setModelActions(false);
     clearPrediction();
-    for (const id of ["ft-active-bundle-badge", "ft-fit-work", "ft-overfit-guard-badge", "ft-causal-audit-badge",
-      "ft-diag-alpha", "ft-diag-lambda", "ft-diag-dof", "ft-diag-val-pnl", "ft-bundle-sha-badge"]) {
-      const el = document.getElementById(id);
-      if (el) el.textContent = "—";
-    }
-    document.getElementById("finetune-audit-notes")?.replaceChildren();
-    renderLossCurveSvg([]);
-    renderParameterDeltasTable([]);
-    setFinetuneProgress(0, "idle", "Ready to fit the selected inputs.");
+    document.getElementById("ft-active-bundle-badge").textContent = "—";
+    document.getElementById("ft-fit-work").textContent = "";
+    document.getElementById("ft-bundle-sha-badge").textContent = "";
+    document.getElementById("ft-run-receipt").hidden = true;
+    if (!keepLoss) ftState.trainingLoss = null;
+    renderTrainingLoss();
+    if (!keepLoss) setFinetuneProgress(0, "idle", "Ready to fit the selected inputs.");
   }
 
   async function runFinetune({ silent = false, explicit = false } = {}) {
@@ -1488,12 +1442,20 @@
 
     const operation = scratch ? "Scratch training" : "Fine-tuning";
     renderTrainingSetupUI();
-    setFinetuneProgress(3, "running", scratch ? "Preparing chronological windows for scratch training…" :
+    setFinetuneProgress(scratch ? 0 : 3, "running", scratch ? "Preparing chronological windows for scratch training…" :
       `Starting ${MODE_SPECS[ftState.mode]?.shortBadge || ftState.mode} warm-start optimization...`);
 
     try {
       const res = await dispatchFinetuneRun((p) => {
-        if (revision === ftState.fitRevision) setFinetuneProgress(p.pct, "running", p.detail, p.elapsedMs);
+        if (revision !== ftState.fitRevision) return;
+        if (scratch && p.lossCheckpoint) {
+          if (!ftState.trainingLoss) ftState.trainingLoss = {kind: "scratch_huber_l2", points: []};
+          ftState.trainingLoss.points.push(p.lossCheckpoint);
+          renderTrainingLoss();
+        }
+        if (scratchRun && p.elapsedMs !== null) scratchRun.elapsedMs = p.elapsedMs;
+        const progress = scratchRun ? 100 * (scratchRun.elapsedMs || 0) / scratchRun.budgetMs : p.pct;
+        setFinetuneProgress(progress, "running", p.detail, scratchRun?.elapsedMs ?? p.elapsedMs);
       }, scratchRun);
       if (revision !== ftState.fitRevision) return;
       if (!res?.model_bundle?.weights_sha256 || !res?.fit_work) throw new Error("The engine did not return a fit receipt. Reload Studio and update the connected server.");
@@ -1505,13 +1467,15 @@
       setFinetuneProgress(
         100,
         "complete",
-        `${res.fit_work.outcome} · ${res.base_model_title || ftState.baseModelId} · Selection Δ ${fmtSigned(res.training_metrics?.val_improvement_btc, 4)} BTC`,
+        scratch ? "Scratch training finished." :
+          `${res.fit_work.outcome} · ${res.base_model_title || ftState.baseModelId} · Selection Δ ${fmtSigned(res.training_metrics?.val_improvement_btc, 4)} BTC`,
         performance.now() - started
       );
       await runTargetPrediction({ silent: true });
       if (!silent) {
         ftState.bridge?.showToast?.(
-          `${operation} complete · Selection Δ ${fmtSigned(res.training_metrics?.val_improvement_btc, 4)} BTC.`,
+          scratch ? "Scratch training finished." :
+            `${operation} complete · Selection Δ ${fmtSigned(res.training_metrics?.val_improvement_btc, 4)} BTC.`,
           "info",
           4200
         );
@@ -1519,7 +1483,8 @@
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
       if (revision !== ftState.fitRevision) return;
-      setFinetuneProgress(100, "error", `${operation} failed · ${msg}`);
+      const current = document.getElementById("ft-fit-progress").getAttribute("aria-valuenow");
+      setFinetuneProgress(Number(current), "error", `${operation} failed · ${msg}`, scratchRun?.elapsedMs ?? null);
       if (!silent) ftState.bridge?.showToast?.(`${operation} error · ${msg}`, "error", 5600);
     } finally {
       ftState.isRunningFinetune = false;
@@ -1663,73 +1628,6 @@
     }
   }
 
-  function extractParameterDeltasFromBundle(bundle) {
-    const ap = bundle?.adapted_params;
-    if (!ap || typeof ap !== "object") return [];
-
-    const thetaFt = Array.isArray(ap.theta_finetuned)
-      ? ap.theta_finetuned
-      : Array.isArray(ap.theta)
-        ? ap.theta
-        : null;
-    const theta0 = Array.isArray(ap.theta_0)
-      ? ap.theta_0
-      : Array.isArray(ap.theta0)
-        ? ap.theta0
-        : null;
-
-    if (thetaFt && thetaFt.length > 0) {
-      const fNames =
-        Array.isArray(ap.feature_names) && ap.feature_names.length > 0
-          ? ap.feature_names
-          : thetaFt.map((_, i) => `w_${i}`);
-      const rows = thetaFt.map((vfRaw, idx) => {
-        const pName = String(fNames[idx] || `w_${idx}`);
-        const preV = num(theta0?.[idx], 0);
-        const ftV = num(vfRaw, 0);
-        return {
-          param_name: pName,
-          group: /news|film|mood|hawkes|domain/i.test(pName) ? "Multimodal News" : "LOB Signal Head",
-          pretrained_val: preV,
-          finetuned_val: ftV,
-          delta: ftV - preV,
-        };
-      });
-
-      const gateDefs = [
-        ["entry_threshold", "Execution Gate", ap.entry_threshold_0, ap.entry_threshold ?? ap.entry_threshold_bp],
-        ["skew_damping", "Bellman Control", ap.skew_damping_0, ap.skew_damping ?? ap.inv_skew_damping],
-        ["film_gamma_scale", "N6 FiLM News", ap.film_gamma_scale_0 ?? 1.0, ap.film_gamma_scale ?? ap.film_gamma_gain],
-        ["film_beta_scale", "N6 FiLM News", ap.film_beta_scale_0 ?? 0.0, ap.film_beta_scale ?? ap.film_beta_shift],
-      ];
-      gateDefs.forEach(([gName, grp, g0, gFt]) => {
-        if (gFt !== undefined && gFt !== null && Number.isFinite(Number(gFt))) {
-          const preG = num(g0, gName === "film_gamma_scale" ? 1.0 : 0.0);
-          const ftG = num(gFt, preG);
-          rows.push({
-            param_name: gName,
-            group: grp,
-            pretrained_val: preG,
-            finetuned_val: ftG,
-            delta: ftG - preG,
-          });
-        }
-      });
-      return rows;
-    }
-
-    const skipKeys = new Set(["feature_names", "theta_0", "theta0", "theta_finetuned", "theta", "use_news", "use_news_features"]);
-    return Object.entries(ap)
-      .filter(([k, v]) => !skipKeys.has(k) && typeof v === "number" && Number.isFinite(v))
-      .map(([k, v]) => ({
-        param_name: k,
-        group: "Imported Bundle",
-        pretrained_val: 0.0,
-        finetuned_val: Number(v),
-        delta: Number(v),
-      }));
-  }
-
   function exportReadyModelJson() {
     if (!ftState.activeModelBundle) {
       ftState.bridge?.showToast?.("Run synchronous fine-tuning first to export a ready model.", "error", 4000);
@@ -1808,20 +1706,7 @@
       if (shaEl && validatedBundle.weights_sha256) {
         shaEl.textContent = `Weights SHA: ${String(validatedBundle.weights_sha256).slice(0, 12)}…`;
       }
-      const alphaEl = document.getElementById("ft-diag-alpha");
-      if (alphaEl && validatedBundle.hyperparams?.retention_alpha !== undefined) {
-        alphaEl.textContent = `Retained blend α = ${num(validatedBundle.hyperparams.retention_alpha, 0.55).toFixed(3)}`;
-      }
-      const lamEl = document.getElementById("ft-diag-lambda");
-      if (lamEl && validatedBundle.hyperparams?.shrinkage_lambda !== undefined) {
-        lamEl.textContent = `λ = ${num(validatedBundle.hyperparams.shrinkage_lambda, ftState.shrinkageLambda).toFixed(1)}`;
-      }
-
-      const deltas = extractParameterDeltasFromBundle(validatedBundle);
-      if (deltas.length > 0) {
-        renderParameterDeltasTable(deltas);
-      }
-
+      document.getElementById("ft-run-receipt").hidden = !validatedBundle.weights_sha256;
       setFinetuneProgress(100, "complete", `Imported ready model ${file.name} (${validatedBundle.base_model_id})`);
       b?.showToast?.(`Imported ready model ${file.name} — running target evaluation preview.`, "info", 4200);
       await runTargetPrediction({ silent: true });
@@ -1952,8 +1837,9 @@
     });
     document.getElementById("stop-finetune-btn")?.addEventListener("click", () => {
       if (!ftState.scratchRun || ftState.scratchRun.finished || ftState.scratchRun.stopped) return;
-      invalidateFit();
-      setFinetuneProgress(0, "stopped", "Scratch training stopped.");
+      const {elapsedMs = 0, budgetMs} = ftState.scratchRun;
+      invalidateFit({keepLoss: true});
+      setFinetuneProgress(100 * elapsedMs / budgetMs, "stopped", "Scratch training stopped.", elapsedMs);
     });
 
     const modeSelect = document.getElementById("finetune-mode-select");
@@ -2221,6 +2107,7 @@
   function onThemeChanged() {
     if (ftState.lastNewsResult) renderNewsResult(ftState.lastNewsResult);
     if (ftState.lastFinetuneResult) renderFinetuneResult(ftState.lastFinetuneResult);
+    else renderTrainingLoss();
     if (ftState.lastPredictResult) renderPredictResult(ftState.lastPredictResult);
   }
 

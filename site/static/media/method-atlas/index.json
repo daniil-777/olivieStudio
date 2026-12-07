@@ -1,0 +1,2982 @@
+{
+  "cards": {
+    "book-homog": "book-homog",
+    "equal10": "equal10",
+    "fam03q": "fam03q",
+    "five-day": "five-day",
+    "flow-pillar": "flow-pillar",
+    "flow-rule": "flow-rule",
+    "fusion": "fusion",
+    "intraday-mood": "intraday-mood",
+    "iql": "iql",
+    "kramers": "kramers",
+    "l": "l",
+    "lob-ts28": "lob-ts28",
+    "lob9-de4": "lob9-de4",
+    "lowcharge": "lowcharge",
+    "m": "m",
+    "market-mood": "market-mood",
+    "mm96-de-dv": "mm96-de-dv",
+    "mm96-de-sv": "mm96-de-sv",
+    "mood-hjb": "mood-hjb",
+    "n6-dv": "n6-dv",
+    "n6-forward": "n6-forward",
+    "n6-nested": "n6-nested",
+    "n6-sv": "n6-sv",
+    "probgate": "probgate",
+    "probnet": "probnet",
+    "ref-tree": "ref-tree",
+    "ref9": "ref9",
+    "resattn-multi-dv": "resattn-multi-dv",
+    "resattn-sv": "resattn-sv",
+    "ridge": "ridge",
+    "rl-pillar": "rl-pillar",
+    "router": "router",
+    "router-bank": "router-bank",
+    "rung1": "rung1",
+    "rung1-dv": "rung1-dv",
+    "rung4": "rung4",
+    "rung5": "rung5",
+    "runtime": "runtime",
+    "s": "s",
+    "scpi": "scpi",
+    "selector-online": "selector-online",
+    "selector-static": "selector-static",
+    "stu1": "stu1",
+    "stu4": "stu4",
+    "t2": "t2",
+    "telegraph": "telegraph",
+    "tree": "tree",
+    "v43a": "v43a",
+    "v43p": "v43p",
+    "xl": "xl"
+  },
+  "diagrams": {
+    "bellman-matched-teacher": {
+      "dimensions": {
+        "en": [
+          1200,
+          562
+        ],
+        "ru": [
+          1200,
+          562
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/controllers/dp_bellman.py#DualVenueBellmanQVIDPController",
+        "benchmarks/results/v22_flow_rl_mood_cpp_summary.json",
+        "src/trading_olivie/models/distributional_rl.py",
+        "src/trading_olivie/controllers/scpi_rl.py",
+        "cpp/include/trading_olivie/flow_and_kinematics.hpp"
+      ],
+      "svg": {
+        "en": "en/bellman-matched-teacher.svg",
+        "ru": "ru/bellman-matched-teacher.svg"
+      },
+      "title": [
+        "Matched Bellman baseline with patient closing",
+        "Сопоставимая базовая модель Беллмана с ожиданием закрытия"
+      ]
+    },
+    "book-homog": {
+      "dimensions": {
+        "en": [
+          1200,
+          610
+        ],
+        "ru": [
+          1200,
+          610
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/de_physics.py#_HomogADIProny2DOperator",
+        "src/trading_olivie/models/de_physics.py",
+        "src/trading_olivie/calibration/calibrator.py",
+        "src/trading_olivie/controllers/dp_bellman.py",
+        "cpp/include/trading_olivie/calibrator_and_dp.hpp"
+      ],
+      "svg": {
+        "en": "en/book-homog.svg",
+        "ru": "ru/book-homog.svg"
+      },
+      "title": [
+        "One-day homogeneous order-book model",
+        "Однодневная однородная модель стакана"
+      ]
+    },
+    "equal10": {
+      "dimensions": {
+        "en": [
+          1200,
+          638
+        ],
+        "ru": [
+          1200,
+          638
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/autodrive/scores.py#blend_raw",
+        "src/trading_olivie/autodrive/scores.py",
+        "src/trading_olivie/autodrive/pipeline.py",
+        "src/trading_olivie/autodrive/bundle.py",
+        "src/trading_olivie/calibration/calibrator.py"
+      ],
+      "svg": {
+        "en": "en/equal10.svg",
+        "ru": "ru/equal10.svg"
+      },
+      "title": [
+        "Equal10 · ten equally weighted families",
+        "Equal10 · десять семейств с равными весами"
+      ]
+    },
+    "fam03q": {
+      "dimensions": {
+        "en": [
+          1200,
+          610
+        ],
+        "ru": [
+          1200,
+          610
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/probabilistic/live.py#live_readout",
+        "src/trading_olivie/probabilistic/live.py",
+        "src/trading_olivie/autonomy/clock.py",
+        "experiments/live_readout/README.md"
+      ],
+      "svg": {
+        "en": "en/fam03q.svg",
+        "ru": "ru/fam03q.svg"
+      },
+      "title": [
+        "Bayesian online final-layer correction",
+        "Байесовская онлайн-поправка последнего слоя"
+      ]
+    },
+    "five-day": {
+      "dimensions": {
+        "en": [
+          1200,
+          562
+        ],
+        "ru": [
+          1200,
+          562
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/data/splits.py",
+        "src/trading_olivie/models/de_physics.py",
+        "src/trading_olivie/controllers/rational_hjb.py"
+      ],
+      "svg": {
+        "en": "en/five-day.svg",
+        "ru": "ru/five-day.svg"
+      },
+      "title": [
+        "Five-day book and dynamics ensemble",
+        "Пятидневный ансамбль стакана и динамики"
+      ]
+    },
+    "fiveday-mood-dv": {
+      "dimensions": {
+        "en": [
+          1200,
+          610
+        ],
+        "ru": [
+          1200,
+          610
+        ]
+      },
+      "sources": [
+        "benchmarks/results/postfix_26systems_reconciliation.json",
+        "src/trading_olivie/controllers/dp_bellman.py",
+        "src/trading_olivie/processors/news_domains.py",
+        "src/trading_olivie/models/market_mood.py#UnsupervisedMoodConsensusModel",
+        "src/trading_olivie/models/multimodal.py"
+      ],
+      "svg": {
+        "en": "en/fiveday-mood-dv.svg",
+        "ru": "ru/fiveday-mood-dv.svg"
+      },
+      "title": [
+        "Five-day news and regime controller · BitMEX + Deribit",
+        "Пятидневная модель новостей и режимов · BitMEX + Deribit"
+      ]
+    },
+    "fiveday-mood-sv": {
+      "dimensions": {
+        "en": [
+          1200,
+          610
+        ],
+        "ru": [
+          1200,
+          610
+        ]
+      },
+      "sources": [
+        "benchmarks/results/postfix_26systems_reconciliation.json",
+        "src/trading_olivie/controllers/dp_bellman.py",
+        "src/trading_olivie/processors/news_domains.py",
+        "src/trading_olivie/models/market_mood.py#UnsupervisedMoodConsensusModel",
+        "src/trading_olivie/models/multimodal.py"
+      ],
+      "svg": {
+        "en": "en/fiveday-mood-sv.svg",
+        "ru": "ru/fiveday-mood-sv.svg"
+      },
+      "title": [
+        "Five-day news and regime controller · BitMEX",
+        "Пятидневная модель новостей и режимов · BitMEX"
+      ]
+    },
+    "flow-laconic": {
+      "dimensions": {
+        "en": [
+          1200,
+          562
+        ],
+        "ru": [
+          1200,
+          562
+        ]
+      },
+      "sources": [
+        "benchmarks/results/v22_flow_rl_mood_cpp_summary.json",
+        "src/trading_olivie/controllers/flow_cascade.py#FlowCascadeMPCController",
+        "src/trading_olivie/models/order_flow.py",
+        "src/trading_olivie/controllers/flow_cascade.py",
+        "cpp/include/trading_olivie/flow_and_kinematics.hpp"
+      ],
+      "svg": {
+        "en": "en/flow-laconic.svg",
+        "ru": "ru/flow-laconic.svg"
+      },
+      "title": [
+        "Laconic v14 · five one-second flow rules",
+        "Laconic v14 · пять правил секундного потока"
+      ]
+    },
+    "flow-pillar": {
+      "dimensions": {
+        "en": [
+          1200,
+          610
+        ],
+        "ru": [
+          1200,
+          610
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/order_flow.py#MultiScaleCrossVenueFlowModel",
+        "src/trading_olivie/controllers/flow_cascade.py#FlowCascadeMPCController",
+        "src/trading_olivie/models/order_flow.py",
+        "src/trading_olivie/controllers/flow_cascade.py",
+        "src/trading_olivie/adaptive/refill_guard.py"
+      ],
+      "svg": {
+        "en": "en/flow-pillar.svg",
+        "ru": "ru/flow-pillar.svg"
+      },
+      "title": [
+        "Learned cross-venue flow and execution",
+        "Обучаемый поток двух бирж и исполнение"
+      ]
+    },
+    "flow-rule": {
+      "dimensions": {
+        "en": [
+          1200,
+          610
+        ],
+        "ru": [
+          1200,
+          610
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/controllers/flow_cascade.py#FlowCascadeMPCController",
+        "src/trading_olivie/models/order_flow.py",
+        "src/trading_olivie/controllers/flow_cascade.py",
+        "cpp/include/trading_olivie/flow_and_kinematics.hpp",
+        "cpp/src/flow_and_kinematics.cpp"
+      ],
+      "svg": {
+        "en": "en/flow-rule.svg",
+        "ru": "ru/flow-rule.svg"
+      },
+      "title": [
+        "Order-Flow v2 · rule-based execution",
+        "Order-Flow v2 · правила исполнения"
+      ]
+    },
+    "flow-staged-dual": {
+      "dimensions": {
+        "en": [
+          1200,
+          562
+        ],
+        "ru": [
+          1200,
+          562
+        ]
+      },
+      "sources": [
+        "benchmarks/results/v22_flow_rl_mood_cpp_summary.json",
+        "src/trading_olivie/controllers/flow_cascade.py#FlowCascadeMPCController",
+        "src/trading_olivie/models/order_flow.py",
+        "src/trading_olivie/controllers/flow_cascade.py",
+        "src/trading_olivie/adaptive/refill_guard.py"
+      ],
+      "svg": {
+        "en": "en/flow-staged-dual.svg",
+        "ru": "ru/flow-staged-dual.svg"
+      },
+      "title": [
+        "Staged asymmetric flow strategy · two venues",
+        "Ступенчатая асимметричная стратегия двух бирж"
+      ]
+    },
+    "fusion": {
+      "dimensions": {
+        "en": [
+          1200,
+          610
+        ],
+        "ru": [
+          1200,
+          610
+        ]
+      },
+      "sources": [
+        "docs/AUTODRIVE_METHODS_AND_METRICS_ANALYSIS.md",
+        "benchmarks/results/autodrive_v39_v43_audited_summary.json",
+        "src/trading_olivie/models/forecast_fusion.py#mix_forecasts",
+        "src/trading_olivie/models/forecast_fusion.py",
+        "src/trading_olivie/autonomy/scheduled.py"
+      ],
+      "svg": {
+        "en": "en/fusion.svg",
+        "ru": "ru/fusion.svg"
+      },
+      "title": [
+        "One-day and multi-day forecast fusion",
+        "Слияние однодневного и многодневного прогнозов"
+      ]
+    },
+    "homogeneous-track-dv": {
+      "dimensions": {
+        "en": [
+          1200,
+          610
+        ],
+        "ru": [
+          1200,
+          610
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/de_physics.py",
+        "src/trading_olivie/controllers/dp_bellman.py#DualVenueBellmanQVIDPController",
+        "src/trading_olivie/controllers/multimodal_dual_hjb.py",
+        "src/trading_olivie/controllers/dp_bellman.py",
+        "src/trading_olivie/engine/session.py"
+      ],
+      "svg": {
+        "en": "en/homogeneous-track-dv.svg",
+        "ru": "ru/homogeneous-track-dv.svg"
+      },
+      "title": [
+        "Track A · homogeneous dynamics on two venues",
+        "Трек A · однородная динамика на двух биржах"
+      ]
+    },
+    "intraday-mood": {
+      "dimensions": {
+        "en": [
+          1200,
+          610
+        ],
+        "ru": [
+          1200,
+          610
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/processors/news_domains.py",
+        "src/trading_olivie/models/market_mood.py#UnsupervisedMoodConsensusModel",
+        "src/trading_olivie/models/multimodal.py",
+        "src/trading_olivie/models/market_mood.py",
+        "src/trading_olivie/dp/bellman_solvers.py"
+      ],
+      "svg": {
+        "en": "en/intraday-mood.svg",
+        "ru": "ru/intraday-mood.svg"
+      },
+      "title": [
+        "Intraday news, market regimes and control",
+        "Внутридневные новости, режимы и управление"
+      ]
+    },
+    "iql": {
+      "dimensions": {
+        "en": [
+          1200,
+          610
+        ],
+        "ru": [
+          1200,
+          610
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/distributional_rl.py",
+        "src/trading_olivie/controllers/scpi_rl.py",
+        "cpp/include/trading_olivie/flow_and_kinematics.hpp"
+      ],
+      "svg": {
+        "en": "en/iql.svg",
+        "ru": "ru/iql.svg"
+      },
+      "title": [
+        "Offline expectile action-value learning",
+        "Офлайн-обучение ценности действий по экспектилям"
+      ]
+    },
+    "kramers": {
+      "dimensions": {
+        "en": [
+          1200,
+          610
+        ],
+        "ru": [
+          1200,
+          610
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/de_physics.py#_KramersLangevinPhaseLayer",
+        "src/trading_olivie/models/de_physics.py",
+        "cpp/include/trading_olivie/onnx_model_runner.hpp"
+      ],
+      "svg": {
+        "en": "en/kramers.svg",
+        "ru": "ru/kramers.svg"
+      },
+      "title": [
+        "Kramers–Langevin phase-space model",
+        "Фазовая модель Крамерса–Ланжевена"
+      ]
+    },
+    "l": {
+      "dimensions": {
+        "en": [
+          1200,
+          590
+        ],
+        "ru": [
+          1200,
+          590
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/autodrive/scores.py#recalibrate_later_day",
+        "src/trading_olivie/autonomy/tiers.py#run_tier",
+        "src/trading_olivie/autonomy/tiers.py",
+        "src/trading_olivie/selection/monotone.py",
+        "src/trading_olivie/autonomy/clock.py"
+      ],
+      "svg": {
+        "en": "en/l.svg",
+        "ru": "ru/l.svg"
+      },
+      "title": [
+        "Adaptive Execution L · a fixed policy",
+        "Адаптивное исполнение L · одно правило"
+      ]
+    },
+    "lob-ts28": {
+      "dimensions": {
+        "en": [
+          1200,
+          610
+        ],
+        "ru": [
+          1200,
+          610
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/processors/orderbook.py",
+        "src/trading_olivie/models/ssm_kan.py",
+        "src/trading_olivie/models/timeseries.py",
+        "src/trading_olivie/processors/raw_financial.py"
+      ],
+      "svg": {
+        "en": "en/lob-ts28.svg",
+        "ru": "ru/lob-ts28.svg"
+      },
+      "title": [
+        "Order book with 28 slow time-series features",
+        "Стакан и 28 медленных признаков временного ряда"
+      ]
+    },
+    "lob9-de4": {
+      "dimensions": {
+        "en": [
+          1200,
+          610
+        ],
+        "ru": [
+          1200,
+          610
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/ensembles.py#HorizonDecoupledEnsembleModel",
+        "src/trading_olivie/models/de_physics.py",
+        "src/trading_olivie/models/timeseries.py",
+        "src/trading_olivie/models/ensembles.py",
+        "src/trading_olivie/controllers/dp_bellman.py"
+      ],
+      "svg": {
+        "en": "en/lob9-de4.svg",
+        "ru": "ru/lob9-de4.svg"
+      },
+      "title": [
+        "Nine book models plus four dynamics models",
+        "Девять моделей стакана и четыре модели динамики"
+      ]
+    },
+    "lowcharge": {
+      "dimensions": {
+        "en": [
+          1200,
+          610
+        ],
+        "ru": [
+          1200,
+          610
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/autonomy/tiers.py#ControllerProfile",
+        "experiments/autonomy_shadow/outputs/FINAL_shadow_lowcharge.md",
+        "src/trading_olivie/autonomy/shadow.py",
+        "src/trading_olivie/autonomy/tiers.py",
+        "src/trading_olivie/autodrive/scores.py"
+      ],
+      "svg": {
+        "en": "en/lowcharge.svg",
+        "ru": "ru/lowcharge.svg"
+      },
+      "title": [
+        "XL with a low-fee disagreement hurdle",
+        "XL с порогом по разбросу прогнозов"
+      ]
+    },
+    "m": {
+      "dimensions": {
+        "en": [
+          1200,
+          610
+        ],
+        "ru": [
+          1200,
+          610
+        ]
+      },
+      "sources": [
+        "experiments/autonomy_shadow/scripts/tier_scores.py",
+        "experiments/method_selection/scripts/zoo.py",
+        "experiments/autonomy_shadow/scripts/distill.py",
+        "src/trading_olivie/autonomy/tiers.py#Tier",
+        "src/trading_olivie/autonomy/tiers.py",
+        "src/trading_olivie/models/tree_ensembles.py",
+        "src/trading_olivie/selection/monotone.py"
+      ],
+      "svg": {
+        "en": "en/m.svg",
+        "ru": "ru/m.svg"
+      },
+      "title": [
+        "Adaptive Execution M · distilled linear and tree models",
+        "Адаптивное исполнение M · линейная модель и деревья"
+      ]
+    },
+    "market-mood": {
+      "dimensions": {
+        "en": [
+          1200,
+          562
+        ],
+        "ru": [
+          1200,
+          562
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/market_mood.py#SparseJumpSkillMoodDetector",
+        "src/trading_olivie/models/market_mood.py#ResidualPersistenceMoodForecaster",
+        "src/trading_olivie/processors/market_mood.py",
+        "src/trading_olivie/models/market_mood.py",
+        "src/trading_olivie/controllers/mood_trajectory_hjb.py"
+      ],
+      "svg": {
+        "en": "en/market-mood.svg",
+        "ru": "ru/market-mood.svg"
+      },
+      "title": [
+        "Regime detection and trajectory forecasting",
+        "Определение режима и прогноз его траектории"
+      ]
+    },
+    "market-only-n0": {
+      "dimensions": {
+        "en": [
+          1200,
+          610
+        ],
+        "ru": [
+          1200,
+          610
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/lob_de_news_fusion.py#LOBDENewsResidualFusionModel",
+        "benchmarks/results/postfix_26systems_reconciliation.json",
+        "src/trading_olivie/models/lob_de_news_fusion.py",
+        "src/trading_olivie/processors/multimodal_sync.py",
+        "src/trading_olivie/controllers/dp_bellman.py"
+      ],
+      "svg": {
+        "en": "en/market-only-n0.svg",
+        "ru": "ru/market-only-n0.svg"
+      },
+      "title": [
+        "N0 · muted-news market baseline",
+        "N0 · рыночная модель с отключёнными новостями"
+      ]
+    },
+    "mm64-dv": {
+      "dimensions": {
+        "en": [
+          1200,
+          638
+        ],
+        "ru": [
+          1200,
+          638
+        ]
+      },
+      "sources": [
+        "tests/test_mm64_cache_layout.py",
+        "benchmarks/results/postfix_26systems_reconciliation.json",
+        "src/trading_olivie/models/ensembles.py",
+        "src/trading_olivie/models/multimodal.py",
+        "src/trading_olivie/processors/news_domains.py"
+      ],
+      "svg": {
+        "en": "en/mm64-dv.svg",
+        "ru": "ru/mm64-dv.svg"
+      },
+      "title": [
+        "First-generation MM64 · BitMEX + Deribit",
+        "Первое поколение MM64 · BitMEX + Deribit"
+      ]
+    },
+    "mm64-sv": {
+      "dimensions": {
+        "en": [
+          1200,
+          638
+        ],
+        "ru": [
+          1200,
+          638
+        ]
+      },
+      "sources": [
+        "tests/test_mm64_cache_layout.py",
+        "benchmarks/results/postfix_26systems_reconciliation.json",
+        "src/trading_olivie/models/ensembles.py",
+        "src/trading_olivie/models/multimodal.py",
+        "src/trading_olivie/processors/news_domains.py"
+      ],
+      "svg": {
+        "en": "en/mm64-sv.svg",
+        "ru": "ru/mm64-sv.svg"
+      },
+      "title": [
+        "First-generation MM64 · BitMEX",
+        "Первое поколение MM64 · BitMEX"
+      ]
+    },
+    "mm96-de-dv": {
+      "dimensions": {
+        "en": [
+          1200,
+          638
+        ],
+        "ru": [
+          1200,
+          638
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/processors/news_domains.py",
+        "src/trading_olivie/models/multimodal.py#DomainGroupedMultimodalModel",
+        "src/trading_olivie/models/multimodal.py",
+        "src/trading_olivie/controllers/dp_bellman.py",
+        "src/trading_olivie/dp/bellman_solvers.py"
+      ],
+      "svg": {
+        "en": "en/mm96-de-dv.svg",
+        "ru": "ru/mm96-de-dv.svg"
+      },
+      "title": [
+        "Multi-day MM96 and dynamics · two venues",
+        "Многодневный MM96 и динамика · две биржи"
+      ]
+    },
+    "mm96-de-sv": {
+      "dimensions": {
+        "en": [
+          1200,
+          638
+        ],
+        "ru": [
+          1200,
+          638
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/processors/news_domains.py",
+        "src/trading_olivie/models/multimodal.py#DomainGroupedMultimodalModel",
+        "src/trading_olivie/models/multimodal.py",
+        "src/trading_olivie/controllers/dp_bellman.py",
+        "src/trading_olivie/dp/bellman_solvers.py"
+      ],
+      "svg": {
+        "en": "en/mm96-de-sv.svg",
+        "ru": "ru/mm96-de-sv.svg"
+      },
+      "title": [
+        "Multi-day MM96 and dynamics · one venue",
+        "Многодневный MM96 и динамика · одна биржа"
+      ]
+    },
+    "mood-hjb": {
+      "dimensions": {
+        "en": [
+          1200,
+          562
+        ],
+        "ru": [
+          1200,
+          562
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/controllers/mood_trajectory_hjb.py#MoodTrajectoryHJBController",
+        "src/trading_olivie/controllers/mood_trajectory_hjb.py",
+        "src/trading_olivie/models/market_mood.py",
+        "src/trading_olivie/controllers/dp_bellman.py"
+      ],
+      "svg": {
+        "en": "en/mood-hjb.svg",
+        "ru": "ru/mood-hjb.svg"
+      },
+      "title": [
+        "Regime trajectories in two-venue inventory control",
+        "Траектории режимов в управлении двумя позициями"
+      ]
+    },
+    "multiday-lob9-dv": {
+      "dimensions": {
+        "en": [
+          1200,
+          610
+        ],
+        "ru": [
+          1200,
+          610
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/controllers/dp_bellman.py#DualVenueBellmanQVIDPController",
+        "src/trading_olivie/models/ensembles.py#HorizonDecoupledEnsembleModel",
+        "src/trading_olivie/models/de_physics.py",
+        "src/trading_olivie/models/timeseries.py",
+        "src/trading_olivie/models/ensembles.py"
+      ],
+      "svg": {
+        "en": "en/multiday-lob9-dv.svg",
+        "ru": "ru/multiday-lob9-dv.svg"
+      },
+      "title": [
+        "Nine book and four dynamics models · two venues",
+        "Девять моделей стакана и четыре модели динамики · две биржи"
+      ]
+    },
+    "multiday-resattn-sv": {
+      "dimensions": {
+        "en": [
+          1200,
+          610
+        ],
+        "ru": [
+          1200,
+          610
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/multimodal.py#ResAttnHomogMultimodalModel",
+        "src/trading_olivie/models/multimodal.py",
+        "src/trading_olivie/processors/news_domains.py",
+        "src/trading_olivie/controllers/dp_bellman.py"
+      ],
+      "svg": {
+        "en": "en/multiday-resattn-sv.svg",
+        "ru": "ru/multiday-resattn-sv.svg"
+      },
+      "title": [
+        "Multi-day residual news attention · BitMEX",
+        "Многодневное остаточное внимание · BitMEX"
+      ]
+    },
+    "n6-dv": {
+      "dimensions": {
+        "en": [
+          1200,
+          610
+        ],
+        "ru": [
+          1200,
+          610
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/lob_de_news_fusion.py#LOBDENewsResidualFusionModel",
+        "src/trading_olivie/models/multimodal.py",
+        "src/trading_olivie/models/lob_de_news_fusion.py",
+        "src/trading_olivie/controllers/dp_bellman.py",
+        "src/trading_olivie/controllers/multimodal_dual_hjb.py"
+      ],
+      "svg": {
+        "en": "en/n6-dv.svg",
+        "ru": "ru/n6-dv.svg"
+      },
+      "title": [
+        "N6 · news modulation on two venues",
+        "N6 · новостная модуляция на двух биржах"
+      ]
+    },
+    "n6-forward": {
+      "dimensions": {
+        "en": [
+          1200,
+          562
+        ],
+        "ru": [
+          1200,
+          562
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/data/splits.py",
+        "src/trading_olivie/models/lob_de_news_fusion.py",
+        "src/trading_olivie/controllers/dp_bellman.py",
+        "benchmarks/run_forward_january_n6_experiment.py"
+      ],
+      "svg": {
+        "en": "en/n6-forward.svg",
+        "ru": "ru/n6-forward.svg"
+      },
+      "title": [
+        "N6 · forward-only intraday refits",
+        "N6 · обучение только на предшествующей части дня"
+      ]
+    },
+    "n6-nested": {
+      "dimensions": {
+        "en": [
+          1200,
+          562
+        ],
+        "ru": [
+          1200,
+          562
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/data/splits.py",
+        "src/trading_olivie/models/lob_de_news_fusion.py",
+        "src/trading_olivie/controllers/dp_bellman.py"
+      ],
+      "svg": {
+        "en": "en/n6-nested.svg",
+        "ru": "ru/n6-nested.svg"
+      },
+      "title": [
+        "N6 · nested six-by-five training",
+        "N6 · вложенное обучение шесть на пять"
+      ]
+    },
+    "n6-sv": {
+      "dimensions": {
+        "en": [
+          1200,
+          610
+        ],
+        "ru": [
+          1200,
+          610
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/lob_de_news_fusion.py#LOBDENewsResidualFusionModel",
+        "src/trading_olivie/models/lob_de_news_fusion.py",
+        "src/trading_olivie/processors/multimodal_sync.py",
+        "src/trading_olivie/controllers/dp_bellman.py"
+      ],
+      "svg": {
+        "en": "en/n6-sv.svg",
+        "ru": "ru/n6-sv.svg"
+      },
+      "title": [
+        "N6 · news modulation on one venue",
+        "N6 · новостная модуляция на одной бирже"
+      ]
+    },
+    "nested-locked-sv": {
+      "dimensions": {
+        "en": [
+          1200,
+          562
+        ],
+        "ru": [
+          1200,
+          562
+        ]
+      },
+      "sources": [
+        "benchmarks/results/v22_flow_rl_mood_cpp_summary.json",
+        "src/trading_olivie/data/splits.py",
+        "src/trading_olivie/models/lob_de_news_fusion.py",
+        "src/trading_olivie/controllers/dp_bellman.py"
+      ],
+      "svg": {
+        "en": "en/nested-locked-sv.svg",
+        "ru": "ru/nested-locked-sv.svg"
+      },
+      "title": [
+        "Nested N6 with locked single-venue execution",
+        "Вложенная схема N6 с фиксированным правилом одной биржи"
+      ]
+    },
+    "nested-stock-dp": {
+      "dimensions": {
+        "en": [
+          1200,
+          562
+        ],
+        "ru": [
+          1200,
+          562
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/controllers/dp_bellman.py#BellmanQVIDPController",
+        "src/trading_olivie/data/splits.py",
+        "src/trading_olivie/models/lob_de_news_fusion.py",
+        "src/trading_olivie/controllers/dp_bellman.py"
+      ],
+      "svg": {
+        "en": "en/nested-stock-dp.svg",
+        "ru": "ru/nested-stock-dp.svg"
+      },
+      "title": [
+        "Nested N6 with standard Bellman execution",
+        "Вложенная схема N6 со стандартным правилом Беллмана"
+      ]
+    },
+    "oneday-mood-dv": {
+      "dimensions": {
+        "en": [
+          1200,
+          610
+        ],
+        "ru": [
+          1200,
+          610
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/controllers/dp_bellman.py#DualVenueBellmanQVIDPController",
+        "src/trading_olivie/processors/news_domains.py",
+        "src/trading_olivie/models/market_mood.py#UnsupervisedMoodConsensusModel",
+        "src/trading_olivie/models/multimodal.py",
+        "src/trading_olivie/models/market_mood.py"
+      ],
+      "svg": {
+        "en": "en/oneday-mood-dv.svg",
+        "ru": "ru/oneday-mood-dv.svg"
+      },
+      "title": [
+        "One-day intraday news and mood · two venues",
+        "Однодневные новости и режимы · две биржи"
+      ]
+    },
+    "oneday-resattn-dv": {
+      "dimensions": {
+        "en": [
+          1200,
+          610
+        ],
+        "ru": [
+          1200,
+          610
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/controllers/dp_bellman.py#DualVenueBellmanQVIDPController",
+        "src/trading_olivie/models/multimodal.py#ResAttnHomogMultimodalModel",
+        "src/trading_olivie/models/multimodal.py",
+        "src/trading_olivie/models/news_attention.py",
+        "src/trading_olivie/controllers/dp_bellman.py"
+      ],
+      "svg": {
+        "en": "en/oneday-resattn-dv.svg",
+        "ru": "ru/oneday-resattn-dv.svg"
+      },
+      "title": [
+        "One-day residual news attention · two venues",
+        "Однодневное остаточное внимание · две биржи"
+      ]
+    },
+    "opt-constant-leaf-trees": {
+      "dimensions": {
+        "en": [
+          1200,
+          562
+        ],
+        "ru": [
+          1200,
+          562
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/tree_ensembles.py#Z2BaggedTreeModel",
+        "src/trading_olivie/selection/catalog.py#_all_26_specs",
+        "src/trading_olivie/models/tree_ensembles.py",
+        "src/trading_olivie/data/block_bagging.py"
+      ],
+      "svg": {
+        "en": "en/opt-constant-leaf-trees.svg",
+        "ru": "ru/opt-constant-leaf-trees.svg"
+      },
+      "title": [
+        "Optimizer · bagged constant-leaf trees",
+        "Оптимизатор · деревья с постоянными листьями"
+      ]
+    },
+    "opt-linear-leaf-trees": {
+      "dimensions": {
+        "en": [
+          1200,
+          562
+        ],
+        "ru": [
+          1200,
+          562
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/tree_ensembles.py#Z2BaggedTreeModel",
+        "src/trading_olivie/selection/catalog.py#_all_26_specs",
+        "src/trading_olivie/models/tree_ensembles.py",
+        "src/trading_olivie/data/block_bagging.py"
+      ],
+      "svg": {
+        "en": "en/opt-linear-leaf-trees.svg",
+        "ru": "ru/opt-linear-leaf-trees.svg"
+      },
+      "title": [
+        "Optimizer · bagged linear-leaf trees",
+        "Оптимизатор · деревья с линейными листьями"
+      ]
+    },
+    "opt-scale-free-ridge": {
+      "dimensions": {
+        "en": [
+          1200,
+          562
+        ],
+        "ru": [
+          1200,
+          562
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/scale_free_ridge.py#ScaleFreeRidgeModel",
+        "src/trading_olivie/selection/catalog.py#_all_26_specs",
+        "src/trading_olivie/models/timeseries.py",
+        "src/trading_olivie/models/scale_free_ridge.py"
+      ],
+      "svg": {
+        "en": "en/opt-scale-free-ridge.svg",
+        "ru": "ru/opt-scale-free-ridge.svg"
+      },
+      "title": [
+        "Optimizer · scale-free ridge",
+        "Оптимизатор · масштабно-инвариантная регрессия"
+      ]
+    },
+    "probgate": {
+      "dimensions": {
+        "en": [
+          1200,
+          562
+        ],
+        "ru": [
+          1200,
+          562
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/probabilistic/guard.py#p_worth",
+        "src/trading_olivie/probabilistic/guard.py#fit_belief",
+        "src/trading_olivie/probabilistic/guard.py",
+        "src/trading_olivie/selection/monotone.py",
+        "experiments/probabilistic_gate/README.md"
+      ],
+      "svg": {
+        "en": "en/probgate.svg",
+        "ru": "ru/probgate.svg"
+      },
+      "title": [
+        "Tier L with an 84% probability threshold",
+        "Уровень L с вероятностным порогом 84%"
+      ]
+    },
+    "probnet": {
+      "dimensions": {
+        "en": [
+          1200,
+          638
+        ],
+        "ru": [
+          1200,
+          638
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/probabilistic/network.py#ProbNet",
+        "src/trading_olivie/probabilistic/network.py",
+        "src/trading_olivie/probabilistic/fit.py",
+        "src/trading_olivie/probabilistic/scores.py",
+        "experiments/probabilistic_gate/README.md"
+      ],
+      "svg": {
+        "en": "en/probnet.svg",
+        "ru": "ru/probnet.svg"
+      },
+      "title": [
+        "ProbNet M · distributional forecast stacker",
+        "ProbNet M · объединение прогнозов с оценкой распределения"
+      ]
+    },
+    "pure-de8-day": {
+      "dimensions": {
+        "en": [
+          1200,
+          562
+        ],
+        "ru": [
+          1200,
+          562
+        ]
+      },
+      "sources": [
+        "benchmarks/results/postfix_26systems_reconciliation.json",
+        "src/trading_olivie/models/de_physics.py",
+        "src/trading_olivie/models/timeseries.py",
+        "src/trading_olivie/models/ensembles.py",
+        "src/trading_olivie/controllers/dp_bellman.py"
+      ],
+      "svg": {
+        "en": "en/pure-de8-day.svg",
+        "ru": "ru/pure-de8-day.svg"
+      },
+      "title": [
+        "One-day DE8 · eight dynamics models",
+        "Однодневный DE8 · восемь моделей динамики"
+      ]
+    },
+    "pure-de8-multiday": {
+      "dimensions": {
+        "en": [
+          1200,
+          562
+        ],
+        "ru": [
+          1200,
+          562
+        ]
+      },
+      "sources": [
+        "benchmarks/results/postfix_26systems_reconciliation.json",
+        "src/trading_olivie/models/de_physics.py",
+        "src/trading_olivie/models/timeseries.py",
+        "src/trading_olivie/models/ensembles.py",
+        "src/trading_olivie/controllers/dp_bellman.py"
+      ],
+      "svg": {
+        "en": "en/pure-de8-multiday.svg",
+        "ru": "ru/pure-de8-multiday.svg"
+      },
+      "title": [
+        "Multi-day DE8 · eight dynamics models",
+        "Многодневный DE8 · восемь моделей динамики"
+      ]
+    },
+    "ref-tree": {
+      "dimensions": {
+        "en": [
+          1200,
+          610
+        ],
+        "ru": [
+          1200,
+          610
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/family_ensemble.py",
+        "src/trading_olivie/models/tree_ensembles.py#Z2BaggedTreeModel",
+        "src/trading_olivie/models/tree_ensembles.py",
+        "src/trading_olivie/autodrive/scores.py"
+      ],
+      "svg": {
+        "en": "en/ref-tree.svg",
+        "ru": "ru/ref-tree.svg"
+      },
+      "title": [
+        "Reference plus linear-leaf trees",
+        "Базовый ансамбль с линейными листьями"
+      ]
+    },
+    "ref9": {
+      "dimensions": {
+        "en": [
+          1200,
+          562
+        ],
+        "ru": [
+          1200,
+          562
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/autodrive/forecasts.py#family_forecasts",
+        "src/trading_olivie/selection/catalog.py",
+        "src/trading_olivie/autodrive/forecasts.py",
+        "src/trading_olivie/autodrive/scores.py",
+        "src/trading_olivie/models/family_ensemble.py"
+      ],
+      "svg": {
+        "en": "en/ref9.svg",
+        "ru": "ru/ref9.svg"
+      },
+      "title": [
+        "Nine-family one-day reference",
+        "Однодневная модель из девяти семейств"
+      ]
+    },
+    "resattn-multi-dv": {
+      "dimensions": {
+        "en": [
+          1200,
+          610
+        ],
+        "ru": [
+          1200,
+          610
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/multimodal.py#ResAttnHomogMultimodalModel",
+        "src/trading_olivie/models/multimodal.py",
+        "src/trading_olivie/processors/news_domains.py",
+        "src/trading_olivie/controllers/dp_bellman.py"
+      ],
+      "svg": {
+        "en": "en/resattn-multi-dv.svg",
+        "ru": "ru/resattn-multi-dv.svg"
+      },
+      "title": [
+        "Multi-day residual news attention · two venues",
+        "Многодневное остаточное внимание · две биржи"
+      ]
+    },
+    "resattn-sv": {
+      "dimensions": {
+        "en": [
+          1200,
+          610
+        ],
+        "ru": [
+          1200,
+          610
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/multimodal.py#ResAttnHomogMultimodalModel",
+        "src/trading_olivie/models/multimodal.py",
+        "src/trading_olivie/models/news_attention.py",
+        "src/trading_olivie/controllers/dp_bellman.py"
+      ],
+      "svg": {
+        "en": "en/resattn-sv.svg",
+        "ru": "ru/resattn-sv.svg"
+      },
+      "title": [
+        "Book-queried news attention · one venue",
+        "Внимание к новостям по стакану · одна биржа"
+      ]
+    },
+    "ridge": {
+      "dimensions": {
+        "en": [
+          1200,
+          562
+        ],
+        "ru": [
+          1200,
+          562
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/timeseries.py#RidgeLangevinModel",
+        "src/trading_olivie/models/timeseries.py",
+        "src/trading_olivie/models/scale_free_ridge.py"
+      ],
+      "svg": {
+        "en": "en/ridge.svg",
+        "ru": "ru/ridge.svg"
+      },
+      "title": [
+        "Mirror-balanced, fill-weighted ridge",
+        "Симметричная гребневая регрессия с весами по исполнениям"
+      ]
+    },
+    "ridge-gain": {
+      "dimensions": {
+        "en": [
+          1200,
+          610
+        ],
+        "ru": [
+          1200,
+          610
+        ]
+      },
+      "sources": [
+        "experiments/scale_free_gain/study.py",
+        "src/trading_olivie/calibration/online_gain.py",
+        "src/trading_olivie/models/scale_free_ridge.py#ScaleFreeRidgeModel",
+        "src/trading_olivie/models/timeseries.py",
+        "src/trading_olivie/models/scale_free_ridge.py"
+      ],
+      "svg": {
+        "en": "en/ridge-gain.svg",
+        "ru": "ru/ridge-gain.svg"
+      },
+      "title": [
+        "Scale-free ridge with online gain",
+        "Масштабно-инвариантная регрессия с онлайн-усилением"
+      ]
+    },
+    "rl-pillar": {
+      "dimensions": {
+        "en": [
+          1200,
+          590
+        ],
+        "ru": [
+          1200,
+          590
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/distributional_rl.py#DistributionalQuantileRLModel",
+        "src/trading_olivie/controllers/scpi_rl.py#SupportedCounterfactualRLController",
+        "src/trading_olivie/models/distributional_rl.py",
+        "src/trading_olivie/controllers/scpi_rl.py",
+        "cpp/include/trading_olivie/flow_and_kinematics.hpp"
+      ],
+      "svg": {
+        "en": "en/rl-pillar.svg",
+        "ru": "ru/rl-pillar.svg"
+      },
+      "title": [
+        "Distributional execution and supported actions",
+        "Распределение результатов и допустимые действия"
+      ]
+    },
+    "router": {
+      "dimensions": {
+        "en": [
+          1200,
+          704
+        ],
+        "ru": [
+          1200,
+          704
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/adaptive/router.py#route_expert_scores",
+        "src/trading_olivie/adaptive/router.py",
+        "src/trading_olivie/adaptive/streaming_router.py",
+        "src/trading_olivie/adaptive/refill_guard.py",
+        "src/trading_olivie/adaptive/bundle_scorer.py"
+      ],
+      "svg": {
+        "en": "en/router.svg",
+        "ru": "ru/router.svg"
+      },
+      "title": [
+        "Adaptive five-minute news routing",
+        "Адаптивный выбор новостей за пять минут"
+      ]
+    },
+    "router-bank": {
+      "dimensions": {
+        "en": [
+          1200,
+          562
+        ],
+        "ru": [
+          1200,
+          562
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/adaptive/router.py#route_expert_scores",
+        "src/trading_olivie/processors/news_domains.py",
+        "src/trading_olivie/adaptive/router.py",
+        "src/trading_olivie/adaptive/bundle_scorer.py",
+        "src/trading_olivie/adaptive/refill_guard.py"
+      ],
+      "svg": {
+        "en": "en/router-bank.svg",
+        "ru": "ru/router-bank.svg"
+      },
+      "title": [
+        "Frozen bank-filtered news expert",
+        "Фиксированный новостной эксперт без банковской темы"
+      ]
+    },
+    "rung1": {
+      "dimensions": {
+        "en": [
+          1200,
+          562
+        ],
+        "ru": [
+          1200,
+          562
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/ensembles.py#HorizonDecoupledEnsembleModel",
+        "src/trading_olivie/models/de_physics.py",
+        "src/trading_olivie/models/ensembles.py",
+        "src/trading_olivie/controllers/rational_hjb.py",
+        "src/trading_olivie/strategy.py"
+      ],
+      "svg": {
+        "en": "en/rung1.svg",
+        "ru": "ru/rung1.svg"
+      },
+      "title": [
+        "Rung 1 · seven one-day market models",
+        "Ступень 1 · семь однодневных рыночных моделей"
+      ]
+    },
+    "rung1-dv": {
+      "dimensions": {
+        "en": [
+          1200,
+          610
+        ],
+        "ru": [
+          1200,
+          610
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/controllers/dp_bellman.py#DualVenueBellmanQVIDPController",
+        "src/trading_olivie/controllers/multimodal_dual_hjb.py",
+        "src/trading_olivie/controllers/dp_bellman.py",
+        "src/trading_olivie/engine/session.py"
+      ],
+      "svg": {
+        "en": "en/rung1-dv.svg",
+        "ru": "ru/rung1-dv.svg"
+      },
+      "title": [
+        "Two-venue market model and inventory control",
+        "Рыночная модель и позиции двух бирж"
+      ]
+    },
+    "rung4": {
+      "dimensions": {
+        "en": [
+          1200,
+          732
+        ],
+        "ru": [
+          1200,
+          732
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/ensembles.py#HorizonDecoupledEnsembleModel",
+        "src/trading_olivie/models/ensembles.py",
+        "src/trading_olivie/models/multimodal.py",
+        "src/trading_olivie/processors/news_domains.py",
+        "src/trading_olivie/controllers/dp_bellman.py"
+      ],
+      "svg": {
+        "en": "en/rung4.svg",
+        "ru": "ru/rung4.svg"
+      },
+      "title": [
+        "Rung 4 · multi-day mood on one venue",
+        "Ступень 4 · многодневные режимы на одной бирже"
+      ]
+    },
+    "rung5": {
+      "dimensions": {
+        "en": [
+          1200,
+          732
+        ],
+        "ru": [
+          1200,
+          732
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/ensembles.py#HorizonDecoupledEnsembleModel",
+        "src/trading_olivie/models/ensembles.py",
+        "src/trading_olivie/models/multimodal.py",
+        "src/trading_olivie/dp/bellman_solvers.py",
+        "src/trading_olivie/controllers/dp_bellman.py"
+      ],
+      "svg": {
+        "en": "en/rung5.svg",
+        "ru": "ru/rung5.svg"
+      },
+      "title": [
+        "Rung 5 · multi-day mood on two venues",
+        "Ступень 5 · многодневные режимы на двух биржах"
+      ]
+    },
+    "runtime": {
+      "dimensions": {
+        "en": [
+          1200,
+          562
+        ],
+        "ru": [
+          1200,
+          562
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/export/onnx_exporter.py",
+        "cpp/include/trading_olivie/onnx_model_runner.hpp",
+        "cpp/include/trading_olivie/flow_and_kinematics.hpp",
+        "cpp/include/trading_olivie/calibrator_and_dp.hpp"
+      ],
+      "svg": {
+        "en": "en/runtime.svg",
+        "ru": "ru/runtime.svg"
+      },
+      "title": [
+        "Model export, parity and timed replay",
+        "Экспорт модели, проверка совпадения и задержка"
+      ]
+    },
+    "s": {
+      "dimensions": {
+        "en": [
+          1200,
+          562
+        ],
+        "ru": [
+          1200,
+          562
+        ]
+      },
+      "sources": [
+        "experiments/autonomy_shadow/scripts/tier_scores.py",
+        "experiments/method_selection/scripts/zoo.py",
+        "experiments/autonomy_shadow/scripts/distill.py",
+        "src/trading_olivie/autonomy/tiers.py#Tier",
+        "src/trading_olivie/autonomy/tiers.py",
+        "src/trading_olivie/calibration/calibrator.py"
+      ],
+      "svg": {
+        "en": "en/s.svg",
+        "ru": "ru/s.svg"
+      },
+      "title": [
+        "Adaptive Execution S · one distilled linear model",
+        "Адаптивное исполнение S · линейная модель-ученик"
+      ]
+    },
+    "scpi": {
+      "dimensions": {
+        "en": [
+          1200,
+          562
+        ],
+        "ru": [
+          1200,
+          562
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/controllers/scpi_rl.py#SupportedCounterfactualRLController",
+        "src/trading_olivie/controllers/scpi_rl.py",
+        "src/trading_olivie/models/distributional_rl.py",
+        "cpp/include/trading_olivie/flow_and_kinematics.hpp"
+      ],
+      "svg": {
+        "en": "en/scpi.svg",
+        "ru": "ru/scpi.svg"
+      },
+      "title": [
+        "Supported counterfactual policy improvement",
+        "Выбор альтернативных действий с проверкой покрытия"
+      ]
+    },
+    "sdk-adi-prony": {
+      "dimensions": {
+        "en": [
+          1200,
+          638
+        ],
+        "ru": [
+          1200,
+          638
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/de_physics.py#ADIPronyModel"
+      ],
+      "svg": {
+        "en": "en/sdk-adi-prony.svg",
+        "ru": "ru/sdk-adi-prony.svg"
+      },
+      "title": [
+        "ADI–Prony spectral operator",
+        "Спектральный оператор ADI–Прони"
+      ]
+    },
+    "sdk-bellman-aim-distiller": {
+      "dimensions": {
+        "en": [
+          1200,
+          638
+        ],
+        "ru": [
+          1200,
+          638
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/market_mood.py#BellmanAimDistillerModel"
+      ],
+      "svg": {
+        "en": "en/sdk-bellman-aim-distiller.svg",
+        "ru": "ru/sdk-bellman-aim-distiller.svg"
+      },
+      "title": [
+        "Bellman target-position student",
+        "Дистилляция целевой позиции Беллмана"
+      ]
+    },
+    "sdk-bilinear-tucker-multimodal": {
+      "dimensions": {
+        "en": [
+          1200,
+          638
+        ],
+        "ru": [
+          1200,
+          638
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/multimodal.py#BilinearTuckerMultimodalModel"
+      ],
+      "svg": {
+        "en": "en/sdk-bilinear-tucker-multimodal.svg",
+        "ru": "ru/sdk-bilinear-tucker-multimodal.svg"
+      },
+      "title": [
+        "Low-rank Tucker fusion",
+        "Низкоранговое слияние Таккера"
+      ]
+    },
+    "sdk-chebyshev-rational-kan": {
+      "dimensions": {
+        "en": [
+          1200,
+          638
+        ],
+        "ru": [
+          1200,
+          638
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/ssm_kan.py#ChebyshevRationalKANModel"
+      ],
+      "svg": {
+        "en": "en/sdk-chebyshev-rational-kan.svg",
+        "ru": "ru/sdk-chebyshev-rational-kan.svg"
+      },
+      "title": [
+        "Rational Chebyshev network",
+        "Рациональная сеть Чебышёва"
+      ]
+    },
+    "sdk-cross-attn-multimodal": {
+      "dimensions": {
+        "en": [
+          1200,
+          638
+        ],
+        "ru": [
+          1200,
+          638
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/multimodal.py#CrossAttnMultimodalModel"
+      ],
+      "svg": {
+        "en": "en/sdk-cross-attn-multimodal.svg",
+        "ru": "ru/sdk-cross-attn-multimodal.svg"
+      },
+      "title": [
+        "Book-to-news cross-attention",
+        "Перекрёстное внимание от стакана к новостям"
+      ]
+    },
+    "sdk-distributional-quantile-rl": {
+      "dimensions": {
+        "en": [
+          1200,
+          732
+        ],
+        "ru": [
+          1200,
+          732
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/distributional_rl.py#DistributionalQuantileRLModel"
+      ],
+      "svg": {
+        "en": "en/sdk-distributional-quantile-rl.svg",
+        "ru": "ru/sdk-distributional-quantile-rl.svg"
+      },
+      "title": [
+        "Distributional action-value model",
+        "Распределительная модель ценности действий"
+      ]
+    },
+    "sdk-domain-grouped-multimodal": {
+      "dimensions": {
+        "en": [
+          1200,
+          638
+        ],
+        "ru": [
+          1200,
+          638
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/multimodal.py#DomainGroupedMultimodalModel"
+      ],
+      "svg": {
+        "en": "en/sdk-domain-grouped-multimodal.svg",
+        "ru": "ru/sdk-domain-grouped-multimodal.svg"
+      },
+      "title": [
+        "Domain-grouped news fusion",
+        "Объединение новостей по темам"
+      ]
+    },
+    "sdk-fokker-planck-km": {
+      "dimensions": {
+        "en": [
+          1200,
+          638
+        ],
+        "ru": [
+          1200,
+          638
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/de_physics.py#FokkerPlanckKMModel"
+      ],
+      "svg": {
+        "en": "en/sdk-fokker-planck-km.svg",
+        "ru": "ru/sdk-fokker-planck-km.svg"
+      },
+      "title": [
+        "Fokker–Planck moment operator",
+        "Оператор моментов Фоккера–Планка"
+      ]
+    },
+    "sdk-gauge-regime-moe": {
+      "dimensions": {
+        "en": [
+          1200,
+          638
+        ],
+        "ru": [
+          1200,
+          638
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/multimodal.py#GaugeRegimeMoEModel"
+      ],
+      "svg": {
+        "en": "en/sdk-gauge-regime-moe.svg",
+        "ru": "ru/sdk-gauge-regime-moe.svg"
+      },
+      "title": [
+        "Regime-gated mixture of experts",
+        "Смесь экспертов по режиму"
+      ]
+    },
+    "sdk-google-tide": {
+      "dimensions": {
+        "en": [
+          1200,
+          638
+        ],
+        "ru": [
+          1200,
+          638
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/timeseries.py#GoogleTiDEModel"
+      ],
+      "svg": {
+        "en": "en/sdk-google-tide.svg",
+        "ru": "ru/sdk-google-tide.svg"
+      },
+      "title": [
+        "TiDE dense time-series encoder",
+        "Плотный временной энкодер TiDE"
+      ]
+    },
+    "sdk-griffin-fdt": {
+      "dimensions": {
+        "en": [
+          1200,
+          590
+        ],
+        "ru": [
+          1200,
+          590
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/de_physics.py#GriffinFDTModel"
+      ],
+      "svg": {
+        "en": "en/sdk-griffin-fdt.svg",
+        "ru": "ru/sdk-griffin-fdt.svg"
+      },
+      "title": [
+        "Griffin temporal encoder",
+        "Временной энкодер Griffin"
+      ]
+    },
+    "sdk-homog-liquid-ssm": {
+      "dimensions": {
+        "en": [
+          1200,
+          590
+        ],
+        "ru": [
+          1200,
+          590
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/ssm_kan.py#HomogLiquidSSMModel"
+      ],
+      "svg": {
+        "en": "en/sdk-homog-liquid-ssm.svg",
+        "ru": "ru/sdk-homog-liquid-ssm.svg"
+      },
+      "title": [
+        "Homogeneous liquid state-space model",
+        "Однородная модель пространства состояний"
+      ]
+    },
+    "sdk-homog-swiglu-mlp": {
+      "dimensions": {
+        "en": [
+          1200,
+          590
+        ],
+        "ru": [
+          1200,
+          590
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/timeseries.py#HomogSwiGLUMLPModel"
+      ],
+      "svg": {
+        "en": "en/sdk-homog-swiglu-mlp.svg",
+        "ru": "ru/sdk-homog-swiglu-mlp.svg"
+      },
+      "title": [
+        "Homogeneous SwiGLU perceptron",
+        "Однородный перцептрон SwiGLU"
+      ]
+    },
+    "sdk-horizon-decoupled-ensemble": {
+      "dimensions": {
+        "en": [
+          1200,
+          590
+        ],
+        "ru": [
+          1200,
+          590
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/ensembles.py#HorizonDecoupledEnsembleModel"
+      ],
+      "svg": {
+        "en": "en/sdk-horizon-decoupled-ensemble.svg",
+        "ru": "ru/sdk-horizon-decoupled-ensemble.svg"
+      },
+      "title": [
+        "Horizon-decoupled model ensemble",
+        "Ансамбль с весами по горизонтам"
+      ]
+    },
+    "sdk-kramers-langevin-de": {
+      "dimensions": {
+        "en": [
+          1200,
+          590
+        ],
+        "ru": [
+          1200,
+          590
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/de_physics.py#KramersLangevinDEModel"
+      ],
+      "svg": {
+        "en": "en/sdk-kramers-langevin-de.svg",
+        "ru": "ru/sdk-kramers-langevin-de.svg"
+      },
+      "title": [
+        "Kramers–Langevin encoder",
+        "Энкодер Крамерса–Ланжевена"
+      ]
+    },
+    "sdk-lob-de-news-residual-fusion": {
+      "dimensions": {
+        "en": [
+          1200,
+          638
+        ],
+        "ru": [
+          1200,
+          638
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/lob_de_news_fusion.py#LOBDENewsResidualFusionModel"
+      ],
+      "svg": {
+        "en": "en/sdk-lob-de-news-residual-fusion.svg",
+        "ru": "ru/sdk-lob-de-news-residual-fusion.svg"
+      },
+      "title": [
+        "News correction to a book forecast",
+        "Новостная поправка к прогнозу стакана"
+      ]
+    },
+    "sdk-lorentz-liquid-ssm": {
+      "dimensions": {
+        "en": [
+          1200,
+          590
+        ],
+        "ru": [
+          1200,
+          590
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/ssm_kan.py#LorentzLiquidSSMModel"
+      ],
+      "svg": {
+        "en": "en/sdk-lorentz-liquid-ssm.svg",
+        "ru": "ru/sdk-lorentz-liquid-ssm.svg"
+      },
+      "title": [
+        "Lorentz-normalized liquid model",
+        "Модель состояний с нормировкой Лоренца"
+      ]
+    },
+    "sdk-mori-zwanzig": {
+      "dimensions": {
+        "en": [
+          1200,
+          638
+        ],
+        "ru": [
+          1200,
+          638
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/de_physics.py#MoriZwanzigModel"
+      ],
+      "svg": {
+        "en": "en/sdk-mori-zwanzig.svg",
+        "ru": "ru/sdk-mori-zwanzig.svg"
+      },
+      "title": [
+        "Mori–Zwanzig memory operator",
+        "Оператор памяти Мори–Цванцига"
+      ]
+    },
+    "sdk-multihorizon-mood-forecaster": {
+      "dimensions": {
+        "en": [
+          1200,
+          638
+        ],
+        "ru": [
+          1200,
+          638
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/market_mood.py#MultiHorizonMoodForecasterModel"
+      ],
+      "svg": {
+        "en": "en/sdk-multihorizon-mood-forecaster.svg",
+        "ru": "ru/sdk-multihorizon-mood-forecaster.svg"
+      },
+      "title": [
+        "Multi-horizon mood forecaster",
+        "Прогноз режима на нескольких горизонтах"
+      ]
+    },
+    "sdk-multiscale-cross-venue-flow": {
+      "dimensions": {
+        "en": [
+          1200,
+          590
+        ],
+        "ru": [
+          1200,
+          590
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/order_flow.py#MultiScaleCrossVenueFlowModel"
+      ],
+      "svg": {
+        "en": "en/sdk-multiscale-cross-venue-flow.svg",
+        "ru": "ru/sdk-multiscale-cross-venue-flow.svg"
+      },
+      "title": [
+        "Multi-scale cross-venue flow",
+        "Многомасштабный межбиржевой поток"
+      ]
+    },
+    "sdk-patch-tsmixer": {
+      "dimensions": {
+        "en": [
+          1200,
+          590
+        ],
+        "ru": [
+          1200,
+          590
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/timeseries.py#PatchTSMixerModel"
+      ],
+      "svg": {
+        "en": "en/sdk-patch-tsmixer.svg",
+        "ru": "ru/sdk-patch-tsmixer.svg"
+      },
+      "title": [
+        "Causal patch mixer",
+        "Каузальный миксер временных фрагментов"
+      ]
+    },
+    "sdk-port-hamiltonian": {
+      "dimensions": {
+        "en": [
+          1200,
+          638
+        ],
+        "ru": [
+          1200,
+          638
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/de_physics.py#PortHamiltonianModel"
+      ],
+      "svg": {
+        "en": "en/sdk-port-hamiltonian.svg",
+        "ru": "ru/sdk-port-hamiltonian.svg"
+      },
+      "title": [
+        "Port-Hamiltonian dynamics",
+        "Порт-гамильтонова динамика"
+      ]
+    },
+    "sdk-res-attn-homog-multimodal": {
+      "dimensions": {
+        "en": [
+          1200,
+          638
+        ],
+        "ru": [
+          1200,
+          638
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/multimodal.py#ResAttnHomogMultimodalModel"
+      ],
+      "svg": {
+        "en": "en/sdk-res-attn-homog-multimodal.svg",
+        "ru": "ru/sdk-res-attn-homog-multimodal.svg"
+      },
+      "title": [
+        "Residual homogeneous news attention",
+        "Однородная сеть с вниманием к новостям"
+      ]
+    },
+    "sdk-residual-persistence-mood-forecaster": {
+      "dimensions": {
+        "en": [
+          1200,
+          638
+        ],
+        "ru": [
+          1200,
+          638
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/market_mood.py#ResidualPersistenceMoodForecaster"
+      ],
+      "svg": {
+        "en": "en/sdk-residual-persistence-mood-forecaster.svg",
+        "ru": "ru/sdk-residual-persistence-mood-forecaster.svg"
+      },
+      "title": [
+        "Persistence-anchored regime forecast",
+        "Прогноз режима с опорой на инерцию"
+      ]
+    },
+    "sdk-ridge-langevin": {
+      "dimensions": {
+        "en": [
+          1200,
+          590
+        ],
+        "ru": [
+          1200,
+          590
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/timeseries.py#RidgeLangevinModel"
+      ],
+      "svg": {
+        "en": "en/sdk-ridge-langevin.svg",
+        "ru": "ru/sdk-ridge-langevin.svg"
+      },
+      "title": [
+        "Mirror-paired ridge regression",
+        "Гребневая регрессия на зеркальных парах"
+      ]
+    },
+    "sdk-rough-hawkes-wavenet": {
+      "dimensions": {
+        "en": [
+          1200,
+          638
+        ],
+        "ru": [
+          1200,
+          638
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/ssm_kan.py#RoughHawkesWaveNetModel"
+      ],
+      "svg": {
+        "en": "en/sdk-rough-hawkes-wavenet.svg",
+        "ru": "ru/sdk-rough-hawkes-wavenet.svg"
+      },
+      "title": [
+        "Causal dilated WaveNet",
+        "Каузальная сеть WaveNet"
+      ]
+    },
+    "sdk-sparse-jump-skill-mood-detector": {
+      "dimensions": {
+        "en": [
+          1200,
+          638
+        ],
+        "ru": [
+          1200,
+          638
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/market_mood.py#SparseJumpSkillMoodDetector"
+      ],
+      "svg": {
+        "en": "en/sdk-sparse-jump-skill-mood-detector.svg",
+        "ru": "ru/sdk-sparse-jump-skill-mood-detector.svg"
+      },
+      "title": [
+        "Sparse-jump and skill detector",
+        "Детектор скачков и качества сигнала"
+      ]
+    },
+    "sdk-telegrapher-advection-pde": {
+      "dimensions": {
+        "en": [
+          1200,
+          638
+        ],
+        "ru": [
+          1200,
+          638
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/de_physics.py#TelegrapherAdvectionPDEModel"
+      ],
+      "svg": {
+        "en": "en/sdk-telegrapher-advection-pde.svg",
+        "ru": "ru/sdk-telegrapher-advection-pde.svg"
+      },
+      "title": [
+        "Telegrapher wave operator",
+        "Волновой телеграфный оператор"
+      ]
+    },
+    "sdk-tft-varsel": {
+      "dimensions": {
+        "en": [
+          1200,
+          638
+        ],
+        "ru": [
+          1200,
+          638
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/timeseries.py#TFTVarSelModel"
+      ],
+      "svg": {
+        "en": "en/sdk-tft-varsel.svg",
+        "ru": "ru/sdk-tft-varsel.svg"
+      },
+      "title": [
+        "Gated variable selection",
+        "Отбор групп признаков"
+      ]
+    },
+    "sdk-uddo-physres": {
+      "dimensions": {
+        "en": [
+          1200,
+          638
+        ],
+        "ru": [
+          1200,
+          638
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/de_physics.py#UDDOPhysResModel"
+      ],
+      "svg": {
+        "en": "en/sdk-uddo-physres.svg",
+        "ru": "ru/sdk-uddo-physres.svg"
+      },
+      "title": [
+        "Underdamped oscillator",
+        "Осциллятор с затуханием"
+      ]
+    },
+    "sdk-unsupervised-mood-consensus": {
+      "dimensions": {
+        "en": [
+          1200,
+          638
+        ],
+        "ru": [
+          1200,
+          638
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/market_mood.py#UnsupervisedMoodConsensusModel"
+      ],
+      "svg": {
+        "en": "en/sdk-unsupervised-mood-consensus.svg",
+        "ru": "ru/sdk-unsupervised-mood-consensus.svg"
+      },
+      "title": [
+        "Unsupervised regime consensus",
+        "Определение режима без разметки"
+      ]
+    },
+    "sdk-z2-antisym-gbdt": {
+      "dimensions": {
+        "en": [
+          1200,
+          590
+        ],
+        "ru": [
+          1200,
+          590
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/timeseries.py#Z2AntisymGBDTModel"
+      ],
+      "svg": {
+        "en": "en/sdk-z2-antisym-gbdt.svg",
+        "ru": "ru/sdk-z2-antisym-gbdt.svg"
+      },
+      "title": [
+        "Mirror-paired boosted trees",
+        "Бустинг деревьев с зеркальными примерами"
+      ]
+    },
+    "sdk-zerogate-film-multimodal": {
+      "dimensions": {
+        "en": [
+          1200,
+          638
+        ],
+        "ru": [
+          1200,
+          638
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/multimodal.py#ZeroGateFiLMMultimodalModel"
+      ],
+      "svg": {
+        "en": "en/sdk-zerogate-film-multimodal.svg",
+        "ru": "ru/sdk-zerogate-film-multimodal.svg"
+      },
+      "title": [
+        "Zero-gated FiLM fusion",
+        "FiLM со стартовым нулевым затвором"
+      ]
+    },
+    "sdk-zoh-cde-leadlag-ssm": {
+      "dimensions": {
+        "en": [
+          1200,
+          590
+        ],
+        "ru": [
+          1200,
+          590
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/ssm_kan.py#ZOHCDELeadLagSSMModel"
+      ],
+      "svg": {
+        "en": "en/sdk-zoh-cde-leadlag-ssm.svg",
+        "ru": "ru/sdk-zoh-cde-leadlag-ssm.svg"
+      },
+      "title": [
+        "Lead–lag controlled state model",
+        "Модель состояний с опережением и запаздыванием"
+      ]
+    },
+    "selector-online": {
+      "dimensions": {
+        "en": [
+          1200,
+          562
+        ],
+        "ru": [
+          1200,
+          562
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/selection/selector.py#SelectedTradingStrategy",
+        "src/trading_olivie/selection/online.py",
+        "src/trading_olivie/selection/selector.py",
+        "src/trading_olivie/selection/statistics.py",
+        "src/trading_olivie/selection/weights.py"
+      ],
+      "svg": {
+        "en": "en/selector-online.svg",
+        "ru": "ru/selector-online.svg"
+      },
+      "title": [
+        "Online scenario-specific model selector",
+        "Онлайн-выбор моделей по сценарию"
+      ]
+    },
+    "selector-static": {
+      "dimensions": {
+        "en": [
+          1200,
+          562
+        ],
+        "ru": [
+          1200,
+          562
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/selection/selector.py#SelectedTradingStrategy",
+        "src/trading_olivie/selection/domain.py#DomainGate",
+        "src/trading_olivie/selection/selector.py",
+        "src/trading_olivie/selection/statistics.py",
+        "src/trading_olivie/selection/weights.py"
+      ],
+      "svg": {
+        "en": "en/selector-static.svg",
+        "ru": "ru/selector-static.svg"
+      },
+      "title": [
+        "Static scenario-specific model selector",
+        "Фиксированный выбор моделей по сценарию"
+      ]
+    },
+    "shadow-dmix": {
+      "dimensions": {
+        "en": [
+          1200,
+          704
+        ],
+        "ru": [
+          1200,
+          704
+        ]
+      },
+      "sources": [
+        "experiments/autonomy_shadow/scripts/tier_scores.py",
+        "experiments/method_selection/scripts/zoo.py",
+        "experiments/autonomy_shadow/scripts/distill.py",
+        "experiments/autonomy_shadow/scripts/readme_shadow.py#_setup_dmix",
+        "experiments/autonomy_shadow/scripts/mix_distilled.py",
+        "src/trading_olivie/autonomy/shadow.py",
+        "src/trading_olivie/autonomy/tiers.py",
+        "src/trading_olivie/autodrive/scores.py"
+      ],
+      "svg": {
+        "en": "en/shadow-dmix.svg",
+        "ru": "ru/shadow-dmix.svg"
+      },
+      "title": [
+        "Five-policy selector with two distilled family slots",
+        "Выбор из пяти правил с заменой двух семейств"
+      ]
+    },
+    "shadow-equal-five": {
+      "dimensions": {
+        "en": [
+          1200,
+          590
+        ],
+        "ru": [
+          1200,
+          590
+        ]
+      },
+      "sources": [
+        "experiments/autonomy_shadow/scripts/readme_shadow.py",
+        "src/trading_olivie/autonomy/tiers.py#run_tier",
+        "src/trading_olivie/autonomy/shadow.py#arbitrate",
+        "src/trading_olivie/autonomy/tiers.py",
+        "src/trading_olivie/autonomy/shadow.py"
+      ],
+      "svg": {
+        "en": "en/shadow-equal-five.svg",
+        "ru": "ru/shadow-equal-five.svg"
+      },
+      "title": [
+        "Five equally funded paper-policy alternatives",
+        "Пять правил с равными долями капитала"
+      ]
+    },
+    "shadow-faster-high-fee": {
+      "dimensions": {
+        "en": [
+          1200,
+          590
+        ],
+        "ru": [
+          1200,
+          590
+        ]
+      },
+      "sources": [
+        "experiments/autonomy_shadow/scripts/readme_shadow.py",
+        "src/trading_olivie/autonomy/tiers.py#run_tier",
+        "src/trading_olivie/autonomy/shadow.py#arbitrate",
+        "src/trading_olivie/autonomy/tiers.py",
+        "src/trading_olivie/autonomy/shadow.py"
+      ],
+      "svg": {
+        "en": "en/shadow-faster-high-fee.svg",
+        "ru": "ru/shadow-faster-high-fee.svg"
+      },
+      "title": [
+        "XL with faster high-fee adaptation",
+        "XL с ускоренной калибровкой при высокой комиссии"
+      ]
+    },
+    "stu1": {
+      "dimensions": {
+        "en": [
+          1200,
+          590
+        ],
+        "ru": [
+          1200,
+          590
+        ]
+      },
+      "sources": [
+        "experiments/probabilistic_gate/scripts/student.py#train",
+        "experiments/probabilistic_gate/scripts/student.py#eval_job",
+        "experiments/probabilistic_gate/scripts/student.py",
+        "src/trading_olivie/autodrive/pipeline.py",
+        "src/trading_olivie/selection/monotone.py"
+      ],
+      "svg": {
+        "en": "en/stu1.svg",
+        "ru": "ru/stu1.svg"
+      },
+      "title": [
+        "XL teacher distilled into one neural model",
+        "Дистилляция учителя XL в одну нейросеть"
+      ]
+    },
+    "stu4": {
+      "dimensions": {
+        "en": [
+          1200,
+          590
+        ],
+        "ru": [
+          1200,
+          590
+        ]
+      },
+      "sources": [
+        "experiments/probabilistic_gate/scripts/student.py#fit_job",
+        "experiments/probabilistic_gate/scripts/student.py#eval_job",
+        "experiments/probabilistic_gate/scripts/student.py",
+        "src/trading_olivie/autodrive/pipeline.py",
+        "src/trading_olivie/selection/monotone.py"
+      ],
+      "svg": {
+        "en": "en/stu4.svg",
+        "ru": "ru/stu4.svg"
+      },
+      "title": [
+        "Four-student distillation ensemble",
+        "Ансамбль из четырёх дистиллированных учеников"
+      ]
+    },
+    "t2": {
+      "dimensions": {
+        "en": [
+          1200,
+          638
+        ],
+        "ru": [
+          1200,
+          638
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/selection/monotone.py#MonotoneCalibration",
+        "src/trading_olivie/selection/monotone.py",
+        "src/trading_olivie/autonomy/tiers.py",
+        "src/trading_olivie/autonomy/shadow.py",
+        "docs/AUTODRIVE_METHODS_AND_METRICS_ANALYSIS.md"
+      ],
+      "svg": {
+        "en": "en/t2.svg",
+        "ru": "ru/t2.svg"
+      },
+      "title": [
+        "XL with fee-specific decision-level calibration",
+        "XL с калибровкой по решениям и комиссии"
+      ]
+    },
+    "telegraph": {
+      "dimensions": {
+        "en": [
+          1200,
+          590
+        ],
+        "ru": [
+          1200,
+          590
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/de_physics.py#_TelegrapherIMEXGridSolver",
+        "src/trading_olivie/models/de_physics.py",
+        "src/trading_olivie/modeling_utils.py"
+      ],
+      "svg": {
+        "en": "en/telegraph.svg",
+        "ru": "ru/telegraph.svg"
+      },
+      "title": [
+        "Telegrapher wave and advection model",
+        "Телеграфная модель волн и переноса"
+      ]
+    },
+    "tree": {
+      "dimensions": {
+        "en": [
+          1200,
+          562
+        ],
+        "ru": [
+          1200,
+          562
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/models/tree_ensembles.py#Z2BaggedTreeModel",
+        "src/trading_olivie/models/tree_ensembles.py#CompiledForest",
+        "src/trading_olivie/models/tree_ensembles.py",
+        "src/trading_olivie/data/block_bagging.py"
+      ],
+      "svg": {
+        "en": "en/tree.svg",
+        "ru": "ru/tree.svg"
+      },
+      "title": [
+        "Sign-symmetric bagged trees with linear leaves",
+        "Симметричные деревья с линейными листьями"
+      ]
+    },
+    "v43a": {
+      "dimensions": {
+        "en": [
+          1200,
+          590
+        ],
+        "ru": [
+          1200,
+          590
+        ]
+      },
+      "sources": [
+        "experiments/deep_research_v43/src/v43_blend.py#huber_irls_blend",
+        "experiments/deep_research_v43/src/v43_pacer.py#DualPriceParticipationPacer",
+        "experiments/deep_research_v43/README.md",
+        "experiments/deep_research_v43/src/v43_blend.py",
+        "src/trading_olivie/autodrive/scores.py"
+      ],
+      "svg": {
+        "en": "en/v43a.svg",
+        "ru": "ru/v43a.svg"
+      },
+      "title": [
+        "Huber blend with policy selection and participation control",
+        "Смесь Хьюбера с выбором правила и контролем участия"
+      ]
+    },
+    "v43p": {
+      "dimensions": {
+        "en": [
+          1200,
+          610
+        ],
+        "ru": [
+          1200,
+          610
+        ]
+      },
+      "sources": [
+        "experiments/deep_research_v43/src/v43_pacer.py#DualPriceParticipationPacer",
+        "experiments/deep_research_v43/src/v43_pacer.py",
+        "src/trading_olivie/controllers/participation.py",
+        "src/trading_olivie/autonomy/tiers.py",
+        "experiments/deep_research_v43/README.md"
+      ],
+      "svg": {
+        "en": "en/v43p.svg",
+        "ru": "ru/v43p.svg"
+      },
+      "title": [
+        "XL with a volume-participation pacer",
+        "XL с ограничением доли рыночного объёма"
+      ]
+    },
+    "xl": {
+      "dimensions": {
+        "en": [
+          1200,
+          590
+        ],
+        "ru": [
+          1200,
+          590
+        ]
+      },
+      "sources": [
+        "src/trading_olivie/autonomy/tiers.py#run_tier",
+        "src/trading_olivie/autonomy/shadow.py#arbitrate",
+        "src/trading_olivie/autonomy/tiers.py",
+        "src/trading_olivie/autonomy/shadow.py",
+        "src/trading_olivie/autonomy/mode.py"
+      ],
+      "svg": {
+        "en": "en/xl.svg",
+        "ru": "ru/xl.svg"
+      },
+      "title": [
+        "Adaptive Execution XL · five-policy selector",
+        "Адаптивное исполнение XL · выбор из пяти правил"
+      ]
+    }
+  },
+  "methods": {
+    "FewDays5_Multimodal_DP_Mood_DV": "fiveday-mood-dv",
+    "FewDays5_Multimodal_DP_Mood_SV": "fiveday-mood-sv",
+    "MultiDay_LOB9_Plus_HomogDE4_SV": "lob9-de4",
+    "MultiDay_MM96_HomogDE_DP_DV": "mm96-de-dv",
+    "MultiDay_MM96_HomogDE_DP_DV__recorded_asof": "mm96-de-dv",
+    "MultiDay_MM96_HomogDE_DP_SV": "mm96-de-sv",
+    "MultiDay_MM96_HomogDE_DP_SV__recorded_asof": "mm96-de-sv",
+    "MultiDay_ResAttnHomogMM_DV": "resattn-multi-dv",
+    "MultiDay_ResAttnHomogMM_SV": "multiday-resattn-sv",
+    "OneDay_LOB_HomogDE_ResAttnNews_DV": "n6-dv",
+    "OneDay_LOB_HomogDE_ResAttnNews_DV__recorded_asof": "n6-dv",
+    "OneDay_LOB_HomogDE_ResAttnNews_SV": "n6-sv",
+    "OneDay_LOB_HomogDE_ResAttnNews_SV__recorded_asof": "n6-sv",
+    "OneDay_Multimodal_DP_Mood_DV": "oneday-mood-dv",
+    "OneDay_Multimodal_DP_Mood_SV": "intraday-mood",
+    "OneDay_Pure_Improved_LOB_HomogDE_SV": "market-only-n0",
+    "OneDay_Pure_Improved_LOB_HomogDE_SV__recorded_asof": "market-only-n0",
+    "OneDay_ResAttnHomogMM_DV": "oneday-resattn-dv",
+    "OneDay_ResAttnHomogMM_SV": "resattn-sv",
+    "Prior_v1_MultiDay_MM64_DV": "mm64-dv",
+    "Prior_v1_MultiDay_MM64_SV": "mm64-sv",
+    "Pure_HomogDE8_1Day_SV": "pure-de8-day",
+    "Pure_HomogDE8_MultiDay_SV": "pure-de8-multiday",
+    "Rung1_1Day_LOB_SingleVenue": "rung1",
+    "Rung2_5Day_FewDays_LOB_SingleVenue": "five-day",
+    "Rung3_MultiDay_LOB_TS28_SingleVenue": "lob-ts28",
+    "Rung4_MultiDay_Multimodal_MM96_DP_Mood_SingleVenue": "rung4",
+    "Rung5_MultiDay_Multimodal_MM96_DP_Mood_DualVenue": "rung5",
+    "TrackA_1Day_LOB_DualVenue": "rung1-dv",
+    "TrackA_1Day_LOB_HomogDE_DV": "homogeneous-track-dv",
+    "TrackA_1Day_LOB_HomogDE_SV": "book-homog",
+    "autodrive_l_v40": "l",
+    "autodrive_m_v40": "m",
+    "autodrive_s_v40": "s",
+    "autodrive_xl_v40": "xl",
+    "champion_plus_tree_lin_v38": "ref-tree",
+    "equal10_v39": "equal10",
+    "fusion_fork_f_v42": "fusion",
+    "lb1d_adi_prony": "sdk-adi-prony",
+    "lb1d_bellman_aim_distiller": "sdk-bellman-aim-distiller",
+    "lb1d_bilinear_tucker_multimodal": "sdk-bilinear-tucker-multimodal",
+    "lb1d_chebyshev_rational_kan": "sdk-chebyshev-rational-kan",
+    "lb1d_cross_attn_multimodal": "sdk-cross-attn-multimodal",
+    "lb1d_domain_grouped_multimodal": "sdk-domain-grouped-multimodal",
+    "lb1d_fokker_planck_km": "sdk-fokker-planck-km",
+    "lb1d_gauge_regime_moe": "sdk-gauge-regime-moe",
+    "lb1d_google_tide": "sdk-google-tide",
+    "lb1d_griffin_fdt": "sdk-griffin-fdt",
+    "lb1d_homog_liquid_ssm": "sdk-homog-liquid-ssm",
+    "lb1d_homog_swiglu_mlp": "sdk-homog-swiglu-mlp",
+    "lb1d_horizon_decoupled_ensemble": "sdk-horizon-decoupled-ensemble",
+    "lb1d_lorentz_liquid_ssm": "sdk-lorentz-liquid-ssm",
+    "lb1d_mori_zwanzig": "sdk-mori-zwanzig",
+    "lb1d_multihorizon_mood_forecaster": "sdk-multihorizon-mood-forecaster",
+    "lb1d_patch_tsmixer": "sdk-patch-tsmixer",
+    "lb1d_port_hamiltonian": "sdk-port-hamiltonian",
+    "lb1d_ridge_langevin": "sdk-ridge-langevin",
+    "lb1d_rough_hawkes_wavenet": "sdk-rough-hawkes-wavenet",
+    "lb1d_tft_varsel": "sdk-tft-varsel",
+    "lb1d_uddo_physres": "sdk-uddo-physres",
+    "lb1d_unsupervised_mood_consensus": "sdk-unsupervised-mood-consensus",
+    "lb1d_z2_antisym_gbdt": "sdk-z2-antisym-gbdt",
+    "lb1d_zerogate_film_multimodal": "sdk-zerogate-film-multimodal",
+    "lb1d_zoh_cde_leadlag_ssm": "sdk-zoh-cde-leadlag-ssm",
+    "live_readout_fam03q_v41": "fam03q",
+    "multiday_lob9_dv_m0d_recorded_tick": "multiday-lob9-dv",
+    "multiday_lob9_m0_recorded_tick": "lob9-de4",
+    "prob_gate84_on_l_v41": "probgate",
+    "probnet_m_v41": "probnet",
+    "published_champion_recorded_tick": "ref9",
+    "remix0_retrained_l_v41": "l",
+    "scale_free_ridge_gain_v37": "ridge-gain",
+    "selector_v2_scenario_online_v41": "selector-online",
+    "selector_v2_static_v41": "selector-static",
+    "shadow_ftl_dmix_v40": "shadow-dmix",
+    "shadow_ftl_eq5_v40": "shadow-equal-five",
+    "shadow_ftl_fasthf_v40_posthoc": "shadow-faster-high-fee",
+    "shadow_lowcharge_v40": "lowcharge",
+    "t2_plus_xl_v42": "t2",
+    "tree_lin_v38": "tree",
+    "tstu_xl_distilled_v41": "stu1",
+    "tstus4_distilled_v41": "stu4",
+    "v22_expectile_iql": "iql",
+    "v22_homogde_mood_trajectory_hjb_v2_dv": "mood-hjb",
+    "v22_january_nested_6x5_locked_sv0": "nested-locked-sv",
+    "v22_january_nested_6x5_stock_dp": "nested-stock-dp",
+    "v22_laconic_v14": "flow-laconic",
+    "v22_nextgen_v4_dual_attn": "flow-staged-dual",
+    "v22_olivie_flow_v2": "flow-rule",
+    "v22_rl_matched_teacher_base": "bellman-matched-teacher",
+    "v22_rolling_n6_adaptive_5m": "router",
+    "v22_rolling_n6_bank_parent": "router-bank",
+    "v22_scpi_qr_recourse_v2": "scpi",
+    "v43_a_honest_exit": "v43a",
+    "v43_p_honest_exit": "v43p"
+  },
+  "schema_version": 1,
+  "sdk_models": {
+    "adi_prony": "sdk-adi-prony",
+    "bellman_aim_distiller": "sdk-bellman-aim-distiller",
+    "bilinear_tucker_multimodal": "sdk-bilinear-tucker-multimodal",
+    "chebyshev_rational_kan": "sdk-chebyshev-rational-kan",
+    "cross_attn_multimodal": "sdk-cross-attn-multimodal",
+    "distributional_quantile_rl": "sdk-distributional-quantile-rl",
+    "domain_grouped_multimodal": "sdk-domain-grouped-multimodal",
+    "fokker_planck_km": "sdk-fokker-planck-km",
+    "gauge_regime_moe": "sdk-gauge-regime-moe",
+    "google_tide": "sdk-google-tide",
+    "griffin_fdt": "sdk-griffin-fdt",
+    "homog_liquid_ssm": "sdk-homog-liquid-ssm",
+    "homog_swiglu_mlp": "sdk-homog-swiglu-mlp",
+    "horizon_decoupled_ensemble": "sdk-horizon-decoupled-ensemble",
+    "kramers_langevin_de": "sdk-kramers-langevin-de",
+    "lob_de_news_residual_fusion": "sdk-lob-de-news-residual-fusion",
+    "lorentz_liquid_ssm": "sdk-lorentz-liquid-ssm",
+    "mori_zwanzig": "sdk-mori-zwanzig",
+    "multihorizon_mood_forecaster": "sdk-multihorizon-mood-forecaster",
+    "multiscale_cross_venue_flow": "sdk-multiscale-cross-venue-flow",
+    "patch_tsmixer": "sdk-patch-tsmixer",
+    "port_hamiltonian": "sdk-port-hamiltonian",
+    "res_attn_homog_multimodal": "sdk-res-attn-homog-multimodal",
+    "residual_persistence_mood_forecaster": "sdk-residual-persistence-mood-forecaster",
+    "ridge_langevin": "sdk-ridge-langevin",
+    "rough_hawkes_wavenet": "sdk-rough-hawkes-wavenet",
+    "sparse_jump_skill_mood_detector": "sdk-sparse-jump-skill-mood-detector",
+    "telegrapher_advection_pde": "sdk-telegrapher-advection-pde",
+    "tft_varsel": "sdk-tft-varsel",
+    "uddo_physres": "sdk-uddo-physres",
+    "unsupervised_mood_consensus": "sdk-unsupervised-mood-consensus",
+    "z2_antisym_gbdt": "sdk-z2-antisym-gbdt",
+    "zerogate_film_multimodal": "sdk-zerogate-film-multimodal",
+    "zoh_cde_leadlag_ssm": "sdk-zoh-cde-leadlag-ssm"
+  },
+  "selector_methods": {
+    "adi_prony": "sdk-adi-prony",
+    "chebyshev_rational_kan": "sdk-chebyshev-rational-kan",
+    "distributional_quantile_rl": "sdk-distributional-quantile-rl",
+    "domain_grouped_multimodal": "sdk-domain-grouped-multimodal",
+    "fokker_planck_km": "sdk-fokker-planck-km",
+    "google_tide": "sdk-google-tide",
+    "griffin_fdt": "sdk-griffin-fdt",
+    "homog_liquid_ssm": "sdk-homog-liquid-ssm",
+    "homog_swiglu_mlp": "sdk-homog-swiglu-mlp",
+    "kramers_langevin_de": "sdk-kramers-langevin-de",
+    "lorentz_liquid_ssm": "sdk-lorentz-liquid-ssm",
+    "mori_zwanzig": "sdk-mori-zwanzig",
+    "multiscale_cross_venue_flow": "sdk-multiscale-cross-venue-flow",
+    "patch_tsmixer": "sdk-patch-tsmixer",
+    "port_hamiltonian": "sdk-port-hamiltonian",
+    "res_attn_homog_multimodal": "sdk-res-attn-homog-multimodal",
+    "ridge_langevin": "sdk-ridge-langevin",
+    "rough_hawkes_wavenet": "sdk-rough-hawkes-wavenet",
+    "scale_free_ridge": "opt-scale-free-ridge",
+    "telegrapher_advection_pde": "sdk-telegrapher-advection-pde",
+    "tft_varsel": "sdk-tft-varsel",
+    "uddo_physres": "sdk-uddo-physres",
+    "z2_antisym_gbdt": "sdk-z2-antisym-gbdt",
+    "z2_bagged_trees": "opt-linear-leaf-trees",
+    "z2_bagged_trees_const": "opt-constant-leaf-trees",
+    "zoh_cde_leadlag_ssm": "sdk-zoh-cde-leadlag-ssm"
+  },
+  "supplements": {
+    "1-day-n6-forward-only-jan-0400-utc": "n6-forward",
+    "compare_kramers_langevin_de": "kramers",
+    "compare_ridge_langevin": "ridge",
+    "compare_telegrapher_advection_pde": "telegraph",
+    "v22_cpp20_vs_python_study": "runtime",
+    "v22_olivie_flow_v2_neural": "flow-pillar"
+  }
+}

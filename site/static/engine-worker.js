@@ -5087,7 +5087,7 @@
 
   let activeScratchRun = null;
 
-  function emitFinetuneProgress(reqId, pct, stage, detail, trainingElapsedMs) {
+  function emitFinetuneProgress(reqId, pct, stage, detail, trainingElapsedMs, lossCheckpoint) {
     self.postMessage({
       type: "progress",
       reqId,
@@ -5098,6 +5098,7 @@
       detail,
       message: detail,
       training_elapsed_ms: trainingElapsedMs,
+      ...(lossCheckpoint ? {loss_checkpoint: lossCheckpoint} : {}),
     });
   }
 
@@ -5228,8 +5229,8 @@
             files_payload: filesPayload,
             precomputed_news_result: precomputedNews,
           };
-          const progress = ({ pct, stage, detail, training_elapsed_ms }) =>
-            emitFinetuneProgress(reqId, pct, stage, detail, training_elapsed_ms);
+          const progress = ({ pct, stage, detail, training_elapsed_ms, loss_checkpoint }) =>
+            emitFinetuneProgress(reqId, pct, stage, detail, training_elapsed_ms, loss_checkpoint);
           const result = scratch
             ? await ftEng.runScratchTraining(options, progress, () => job.stopped)
             : ftEng.runOnlineFinetuneSync(options, progress);

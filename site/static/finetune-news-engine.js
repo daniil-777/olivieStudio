@@ -3459,17 +3459,19 @@
       };
     }
 
+    function huberLoss(residual) {
+      const magnitude = Math.abs(residual);
+      return magnitude <= 6 ? 0.5 * residual * residual : 6 * (magnitude - 3);
+    }
+
     function huberMseLossOnPartitions(partitions, useNewsFeatures, params) {
       let totalLoss = 0.0;
       let count = 0;
-      const deltaHuber = 6.0;
       for (const part of partitions) {
         const edge = computeEdgeTraceFromParams(part.design, params, useNewsFeatures);
         const y = part.design.yBp;
         for (let i = part.start; i < part.end; i += 1) {
-          const r = y[i] - edge[i];
-          const absR = Math.abs(r);
-          totalLoss += absR <= deltaHuber ? 0.5 * r * r : deltaHuber * (absR - 0.5 * deltaHuber);
+          totalLoss += huberLoss(y[i] - edge[i]);
           count += 1;
         }
       }
@@ -3669,6 +3671,7 @@
       const XtX = new Float64Array(activeDim * activeDim);
       const XtRes = new Float64Array(activeDim);
       let nTrainSamples = 0;
+      let priorSquaredError = 0;
 
       for (const tp of trainPartitions) {
         const { X, yBp } = tp.design;
@@ -3677,6 +3680,7 @@
           let priorPred = 0.0;
           for (let c = 0; c < activeDim; c += 1) priorPred += X[base + c] * theta0[c];
           const resid = yBp[i] - priorPred;
+          priorSquaredError += resid * resid;
           for (let r = 0; r < activeDim; r += 1) {
             const xr = X[base + r];
             XtRes[r] += xr * resid;
@@ -3721,6 +3725,23 @@
         const df = thetaFit[k] - theta0[k];
         sqPriorDiff += df * df;
       }
+      // Measure the bounded ridge candidate on the same rows used by the solve,
+      // before blend selection and the optional execution/news gates.
+      let fittedSquaredError = 0;
+      for (const {design, start, end} of trainPartitions) {
+        for (let i = start; i < end; i++) {
+          let signal = 0;
+          for (let k = 0; k < activeDim; k++) signal += design.X[i * 10 + k] * thetaFit[k];
+          fittedSquaredError += (design.yBp[i] - signal) ** 2;
+        }
+      }
+      const trainingLoss = {
+        kind: "closed_form_ridge",
+        points: [
+          {step: 0, loss: priorSquaredError / (2 * nTrainSamples)},
+          {step: 1, loss: (fittedSquaredError + effLambdaDiag * sqPriorDiff) / (2 * nTrainSamples)},
+        ],
+      };
       let nValSamples = 0;
       for (const vp of valPartitions) nValSamples += Math.max(0, vp.end - vp.start);
       const ebPriorPenaltyScale = (1.8 / Math.max(nValSamples, 60)) * (sessions.length === 1 ? 2.4 : 0.9);
@@ -3855,7 +3876,7 @@
 
       return finishOnlineFit(prepared, {
         pretrainedParams, bestParams, thetaFit, activeDim, nTrainSamples, nValSamples, lambda,
-        effectiveDof, bestAlpha, pretrainedValBtc, bestValBtc, lossCurve,
+        effectiveDof, bestAlpha, pretrainedValBtc, bestValBtc, lossCurve, trainingLoss,
       });
     }
 
@@ -3920,13 +3941,30 @@
       let bestLoss = Infinity;
       let selectedStep = 0;
       let bestValBtc = 0;
+      // The optimizer sees unrounded, unclipped predictions from standardized features.
+      // The separate checkpoint-selection loss below evaluates the deployed signal.
+      function measureObjective() {
+        let total = 0;
+        for (let i = 0; i < nTrainSamples; i++) {
+          let prediction = 0;
+          for (let k = 0; k < activeDim; k++) prediction += weights[k] * features[i * activeDim + k];
+          total += huberLoss(prediction - targets[i]);
+        }
+        return total / nTrainSamples + 0.5 * lambda * weights.reduce((sum, w) => sum + w * w, 0);
+      }
+      const trainingLoss = {
+        kind: "scratch_huber_l2",
+        points: [{step: 0, loss: initialTrainLoss}],
+      };
 
       const checkpointInterval = Math.max(250, budget / 60);
       const started = fitClockMs();
       const deadline = started + budget;
       let elapsed = 0;
       let lastCheckpoint = 0;
-      emit(54, "scratch_train", "Starting from zero signal weights.", { training_elapsed_ms: 0 });
+      emit(54, "scratch_train", "Starting from zero signal weights.", {
+        training_elapsed_ms: 0, loss_checkpoint: trainingLoss.points[0],
+      });
       do {
         if (isCancelled()) throw new Error("Scratch training stopped.");
         const chunkEnd = Math.min(deadline, fitClockMs() + 32);
@@ -3971,6 +4009,8 @@
           const trainLoss = huberMseLossOnPartitions(trainPartitions, false, params);
           const valLoss = huberMseLossOnPartitions(valPartitions, false, params);
           const valBtc = evalValPortfolioBtc(valPartitions, false, params);
+          const point = {step: steps, loss: measureObjective()};
+          trainingLoss.points.push(point);
           lossCurve.push({ step: steps, train_loss: roundDec(trainLoss, 5), val_loss: roundDec(valLoss, 5), val_pnl_btc: valBtc });
           if (valLoss < bestLoss) {
             bestLoss = valLoss;
@@ -3979,8 +4019,8 @@
             bestValBtc = valBtc;
           }
           emit(54 + 43 * Math.min(elapsed / budget, 1), "scratch_train",
-            `${passes.toLocaleString()} passes · ${steps.toLocaleString()} updates · fit loss ${trainLoss.toFixed(4)} · selection loss ${valLoss.toFixed(4)}`,
-            { training_elapsed_ms: elapsed });
+            `${steps.toLocaleString()} optimizer updates`,
+            { training_elapsed_ms: elapsed, loss_checkpoint: point });
         }
         if (elapsed < budget) await new Promise(resolve => setTimeout(resolve, 0));
       } while (elapsed < budget);
@@ -3993,7 +4033,8 @@
       auditNotes.push("The later selection window chose a checkpoint by prediction loss. A separate target session measures replay performance.");
       return finishOnlineFit(prepared, {
         pretrainedParams, bestParams, thetaFit: bestParams.theta,
-        activeDim, nTrainSamples, nValSamples, lambda, effectiveDof: null, pretrainedValBtc, bestValBtc, lossCurve,
+        activeDim, nTrainSamples, nValSamples, lambda, effectiveDof: null, pretrainedValBtc, bestValBtc,
+        lossCurve, trainingLoss: {...trainingLoss, selected_step: selectedStep},
         scratchWork: {
           initialization: "zero",
           initial_coefficients: Array.from(initial.theta),
@@ -4015,7 +4056,7 @@
       const { options, t0, emit, mode, useNews, baseModelId, baseSpec, computeTargetObj, sessions,
         newsResult, auditNotes, trainPartitions, valPartitions, daysSummary, splitChecked } = prepared;
       const { pretrainedParams, bestParams, thetaFit, activeDim, nTrainSamples, nValSamples, lambda,
-        effectiveDof, bestAlpha, pretrainedValBtc, bestValBtc, lossCurve, scratchWork } = fit;
+        effectiveDof, bestAlpha, pretrainedValBtc, bestValBtc, lossCurve, trainingLoss, scratchWork } = fit;
       const theta0 = pretrainedParams.theta;
 
       // Parameter deltas table
@@ -4181,6 +4222,7 @@
         days_summary: daysSummary,
         news_result: useNews ? newsResult : newsResult || null,
         training_metrics: {
+          training_loss: trainingLoss,
           loss_curve: lossCurve,
           pretrained_val_btc: pretrainedValBtc,
           finetuned_val_btc: bestValBtc,

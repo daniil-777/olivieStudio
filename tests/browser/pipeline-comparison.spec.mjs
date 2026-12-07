@@ -22,11 +22,12 @@ async function checkPlot(plot, tableRows, attribute, metric) {
   ]))).toEqual(expected);
 }
 
-test('the two PnL charts use the exact catalog values and follow their tables', async ({ page }) => {
+test('the two horizontal PnL charts use the exact catalog values and follow their tables', async ({ page }) => {
   await page.goto('./?lang=en');
   const daily = page.locator('#studio-method-pnl');
   const dailyRows = page.locator('#studio-overall-tbody tr[data-studio-row-id]');
   await expect(dailyRows).toHaveCount(rows.length);
+  await daily.locator('[data-pnl-view="bars"]').click();
   await checkPlot(daily, dailyRows, 'data-studio-row-id', 'sum4');
   await daily.locator('[data-pnl-metric]').selectOption('higher_fees');
   await checkPlot(daily, dailyRows, 'data-studio-row-id', 'higher_fees');
@@ -38,6 +39,7 @@ test('the two PnL charts use the exact catalog values and follow their tables', 
   const benchmark = page.locator('#benchmark-method-pnl');
   const benchmarkRows = page.locator('#benchmarks-tbody tr[data-row-id]');
   await expect(benchmarkRows).toHaveCount(rows.length);
+  await benchmark.locator('[data-pnl-view="bars"]').click();
   await benchmark.locator('[data-pnl-metric]').selectOption('base');
   await checkPlot(benchmark, benchmarkRows, 'data-row-id', 'base');
   await page.locator('#benchmark-sort-select').selectOption('latency_ms');
@@ -85,9 +87,17 @@ test('chart controls stay within the card with enlarged Russian text', async ({ 
   await page.addInitScript(() => localStorage.setItem('olivie_studio_text_scale', '1.5'));
   await page.goto('index.html?lang=ru#benchmarks');
   const chart = page.locator('#benchmark-method-pnl');
+  await expect(chart.locator('[data-curve-method] option')).toHaveCount(rows.length + 1);
+  async function staysInside(controls) {
+    const bounds = await chart.boundingBox();
+    for (const element of await controls.all()) {
+      const control = await element.boundingBox();
+      expect(control.x).toBeGreaterThanOrEqual(bounds.x);
+      expect(control.x + control.width).toBeLessThanOrEqual(bounds.x + bounds.width + 1);
+    }
+  }
+  await staysInside(chart.locator('olivie-pnl-curves select, [data-pnl-view]'));
+  await chart.locator('[data-pnl-view="bars"]').click();
   await expect(chart.locator('[data-pnl-id]')).toHaveCount(rows.length);
-  const bounds = await chart.boundingBox();
-  const control = await chart.locator('[data-pnl-metric]').boundingBox();
-  expect(control.x).toBeGreaterThanOrEqual(bounds.x);
-  expect(control.x + control.width).toBeLessThanOrEqual(bounds.x + bounds.width + 1);
+  await staysInside(chart.locator('[data-pnl-metric]'));
 });

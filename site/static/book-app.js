@@ -2370,8 +2370,9 @@
         <section class="mc-section">
           <h4 class="mc-section-heading">
             <span class="mc-section-num">2</span>
-            Google-Style Architecture Diagram &amp; Block Dataflow
+            Architecture and data flow
           </h4>
+          <olivie-book-atlas data-card="${slugEsc}" data-method="${escapeHtml(variant?.slug === card.slug ? variant.id : "")}"></olivie-book-atlas>
           <div class="diagram-artboard">
             <div class="diagram-artboard-bar">
               <span class="diagram-artboard-caption">${diagTitle}</span>
@@ -2868,6 +2869,9 @@
             ? "Как устроена библиотека Olivie"
             : "How the Olivie library is organized";
           heading.after(map);
+          const atlas = document.createElement("olivie-book-atlas");
+          atlas.setAttribute("browse", "");
+          map.after(atlas);
         }
       }
 
@@ -3408,12 +3412,16 @@
       if (!lightboxModal || !lightboxImg) {
         return;
       }
-      appState.lightboxZoomed = false;
+      // Start a detailed diagram at its readable drawing size on a phone.
+      const atlas = src.includes("/media/method-atlas/");
+      appState.lightboxZoomed = atlas && window.matchMedia("(max-width: 740px)").matches;
       if (lightboxStage) {
-        lightboxStage.classList.remove("is-zoomed");
+        lightboxStage.classList.toggle("is-atlas", atlas);
+        lightboxStage.classList.toggle("is-zoomed", appState.lightboxZoomed);
+        lightboxStage.scrollTo(0, 0);
       }
       if (lightboxZoomBtn) {
-        lightboxZoomBtn.textContent = "Zoom 1.65x";
+        lightboxZoomBtn.textContent = appState.lightboxZoomed ? "Fit Width" : atlas ? "Actual size" : "Zoom 1.65x";
       }
       lightboxImg.dataset.retriedLocal = "";
       lightboxImg.setAttribute("src", src);
@@ -3448,7 +3456,8 @@
       lightboxZoomBtn.addEventListener("click", () => {
         appState.lightboxZoomed = !appState.lightboxZoomed;
         lightboxStage.classList.toggle("is-zoomed", appState.lightboxZoomed);
-        lightboxZoomBtn.textContent = appState.lightboxZoomed ? "Fit Width" : "Zoom 1.65x";
+        lightboxZoomBtn.textContent = appState.lightboxZoomed ? "Fit Width"
+          : lightboxStage.classList.contains("is-atlas") ? "Actual size" : "Zoom 1.65x";
       });
     }
 

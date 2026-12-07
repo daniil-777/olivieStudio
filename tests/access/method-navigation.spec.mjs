@@ -26,7 +26,9 @@ test('signed-in ledger links open individual book explanations in both languages
   await page.locator('[data-studio-scope="all"]').click();
   const rows = page.locator('#studio-overall-tbody tr[data-studio-row-id]');
   await expect(rows).toHaveCount(95);
-  await expect(page.locator('#studio-method-pnl [data-pnl-id]')).toHaveCount(95);
+  const daily = page.locator('#studio-method-pnl');
+  await expect(daily.locator('[data-pnl-view="curves"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(daily.locator('[data-curve-svg] path[data-points]').first()).toBeVisible();
   for (const row of await rows.evaluateAll(items => items.map(item => {
     const link = item.querySelector('a.method-book-link');
     const url = new URL(link.href);
@@ -40,6 +42,9 @@ test('signed-in ledger links open individual book explanations in both languages
   await page.locator('tr[data-studio-row-id="lb1d_patch_tsmixer"] a.method-book-link').click();
   const variant = page.locator('[data-book-variant="lb1d_patch_tsmixer"]');
   await expect(variant).toBeVisible();
+  const detailedFigure = page.locator('olivie-book-atlas[data-method="lb1d_patch_tsmixer"] img');
+  await detailedFigure.scrollIntoViewIfNeeded();
+  await expect.poll(() => detailedFigure.evaluate(img => img.naturalWidth)).toBeGreaterThan(600);
   await expect(variant).toContainText(/patch/i);
   await expectToolbar(page, 'book-theme-toggle');
   await page.locator('[data-olivie-language-picker] select').selectOption('ru');
@@ -61,6 +66,8 @@ test('signed-in deep links load the interactive library pipeline and the compari
   await expect(pipeline.getByRole('tabpanel').locator('dd')).toHaveCount(2);
   await page.goto('index.html?lang=en#benchmarks');
   const chart = page.locator('#benchmark-method-pnl');
+  await expect(chart.locator('[data-curve-svg] path[data-points]').first()).toBeVisible();
+  await chart.locator('[data-pnl-view="bars"]').click();
   await expect(chart.locator('[data-pnl-id]')).toHaveCount(95);
   await page.locator('#benchmark-search-input').fill('Adaptive Execution XL');
   await expect(chart.locator('[data-pnl-id]').first()).toContainText(/Adaptive Execution XL/i);

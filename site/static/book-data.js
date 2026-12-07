@@ -2851,7 +2851,7 @@ globalThis.OLIVIE_METHODS_BOOK_DATA = {
         "training_scope": "Track A: Fitted on `2023-01-30` alone via 6-block purged `OOF` distillation from `Equal10` + causal `MOC` (1-day task-eligible)",
         "headline_metrics": "Cap25 Base: +3.9148 BTC (#2 overall, +1.2036 ahead of XL!) | L26 1 s Sum4: +17.9903 BTC (3 s +15.9667) | 2-Day Pair: +9.5979 BTC | 2.2 MB · 0.67 ms · 0 NNs",
         "plain_words_why_it_works": "Compresses `Equal10`'s `42 MB` 10-family `OOF` wisdom into `2.2 MB` of pure linear Ridge + branch-free $\\mathbb{Z}_2$ trees + causal `MOC` (zero neural networks at runtime), naturally conserving rolling 60-second market-volume quota for crisp breakouts; pairs seamlessly with `30 KB` `Tier S` (`#s`, `20 µs`) and `C++20 ONNX` (`#runtime`, `3.7 µs`).",
-        "core_math_and_algo": "6-block `450 s`-purged `Equal10` `OOF` teacher targets $\\to$ Scale-free Ridge + 6-bag $\\mathbb{Z}_2$ linear-leaf `CompiledForest` student + `BookClock` ($\\ge 31\\text{ s}$) 25-bin `PAVA` `MOC` (companions: `#s` `30 KB` single dot product at `0.4 µs`; `#runtime` 34-model `ONNX Opset-17` & `0.79 µs` `C++20`).",
+        "core_math_and_algo": "6-block `450 s`-purged `Equal10` `OOF` teacher targets $\\to$ Distilled Ridge + 6-bag $\\mathbb{Z}_2$ linear-leaf `CompiledForest` student + `BookClock` ($\\ge 31\\text{ s}$) 25-bin `PAVA` `MOC` (companions: `#s` `30 KB` single dot product at `0.4 µs`; `#runtime` 34-model `ONNX Opset-17` & `0.79 µs` `C++20`).",
         "honest_limitation": "Dropping the 8 smooth neural/PDE families and 5-copy `FTL` supervisor leaves `-3.6821 BTC` on uncapped `L26` `1 s Sum4` compared to full `Tier XL` (`+17.9903` vs `+21.6724 BTC`, especially in `HF2` `+3.3181` vs `+5.8857 BTC`).",
         "when_to_choose": "Top choice under strict $\\le 25\\%$ market-volume participation caps, sub-millisecond CPU budgets without PyTorch/GPUs (`0.67 ms`), or alongside `#s` (`20 µs`) and `#runtime` (`3.7 µs`) for microsecond `C++20` production.",
         "mini_icon_svg": "./static/method_icons/m.svg",
@@ -7270,7 +7270,7 @@ globalThis.OLIVIE_METHODS_BOOK_DATA = {
       "mini_icon_svg": "./static/method_icons/equal10.svg",
       "diagram_title": "Card 34 Architecture: Equal10 Uniform 10-Family Ensemble",
       "diagram_desc": "Ten diverse 1-day model families averaged with uniform 1/10 weights in float64 before frozen 6-block linear leverage calibration.",
-      "plain_english_summary": "Equal10 is the shared forecast ensemble for the tradingOlivie adaptive execution models. At every event on the two-sided digital waiting line of buy and sell price offers (the limit order book), ten genuinely distinct model architectures inspect the sign-odd queue state and emit 74 raw horizon/target forecasts in local volatility units. Nine of those families are smooth continuous operators—gated neural networks (homog_swiglu_mlp), alternating-direction implicit partial differential equations (adi_prony), liquid state-space models (homog_liquid_ssm), causal dilated convolutions (rough_hawkes_wavenet), drift-diffusion operators (fokker_planck_km), underdamped oscillators (uddo_physres), volatility-deflated linear ridge (ridge_langevin), second-order inertial stochastic differential equations (kramers_langevin_de), and finite-speed wave equations (telegrapher_advection_pde)—while the tenth family (tree_lin) is a 6-bag ensemble of sign-symmetric decision trees with ridge-regularized linear leaves.\n\nInstead of fitting learned stacking weights across the ten families on a single 24-hour training tape, Equal10 averages all ten raw forecast tensors with an exact uniform weight of 1/10 in 64-bit floating point before casting to 32-bit float and applying a frozen 6-block zero-intercept linear leverage calibrator (JointLeverageCalibrator). On a single day of overlapping 30-second return windows (~3,000 effectively independent episodes) where pairwise family correlations hover near 0.95, unconstrained or simplex-constrained meta-regression overfits noise and lost -2.46 BTC in pre-cutoff experiments; exact 1/10 averaging captures genuine structural diversity without paying an estimation-variance penalty.",
+      "plain_english_summary": "Equal10 is the shared forecast ensemble for the tradingOlivie adaptive execution models. At every event on the two-sided digital waiting line of buy and sell price offers (the limit order book), ten genuinely distinct model architectures inspect the sign-odd queue state and emit 74 raw horizon/target forecasts in local volatility units. Nine of those families are smooth continuous operators—gated neural networks (homog_swiglu_mlp), alternating-direction implicit partial differential equations (adi_prony), liquid state-space models (homog_liquid_ssm), causal dilated convolutions (rough_hawkes_wavenet), drift-diffusion operators (fokker_planck_km), underdamped oscillators (uddo_physres), paired affine ridge regression (ridge_langevin), second-order inertial stochastic differential equations (kramers_langevin_de), and finite-speed wave equations (telegrapher_advection_pde)—while the tenth family (tree_lin) is a 6-bag ensemble of sign-symmetric decision trees with ridge-regularized linear leaves.\n\nInstead of fitting learned stacking weights across the ten families on a single 24-hour training tape, Equal10 averages all ten raw forecast tensors with an exact uniform weight of 1/10 in 64-bit floating point before casting to 32-bit float and applying a frozen 6-block zero-intercept linear leverage calibrator (JointLeverageCalibrator). On a single day of overlapping 30-second return windows (~3,000 effectively independent episodes) where pairwise family correlations hover near 0.95, unconstrained or simplex-constrained meta-regression overfits noise and lost -2.46 BTC in pre-cutoff experiments; exact 1/10 averaging captures genuine structural diversity without paying an estimation-variance penalty.",
       "real_world_analogy": "Think of the sensor-fusion perception module on an autonomous vehicle driving through dense fog. Nine of its sensors are smooth continuous wave instruments (radar, Doppler velocity, thermal infrared, inertial gyroscopes) that extrapolate motion smoothly—which is accurate most of the time, but can overshoot wildly if a reflection glitches. The tenth sensor is a discrete lidar voxel grid (tree_lin) whose outputs are strictly bounded inside physical range boxes and cannot extrapolate to infinity. If you only have one afternoon of test-track driving to calibrate the ten sensors, fitting a complex neural combiner memorizes which sensor got lucky on one puddle; giving every sensor an equal 1/10 vote damps single-sensor spikes while preserving the crisp boundary checks of the discrete voxel grid.",
       "architecture_walkthrough": [
         {
@@ -7694,16 +7694,19 @@ globalThis.OLIVIE_METHODS_BOOK_DATA = {
       "compute_profile": "2.2 MB bundle · 0.67 ms/decision (CPU, 3.2x faster & 19x smaller than XL) · Zero PyTorch neural networks at runtime",
       "source_files": [
         "src/trading_olivie/autonomy/tiers.py",
-        "src/trading_olivie/models/scale_free_ridge.py",
+        "src/trading_olivie/models/timeseries.py",
         "src/trading_olivie/models/tree_ensembles.py",
-        "src/trading_olivie/selection/monotone.py"
+        "src/trading_olivie/selection/monotone.py",
+        "experiments/autonomy_shadow/scripts/distill.py",
+        "experiments/autonomy_shadow/scripts/tier_scores.py",
+        "experiments/method_selection/scripts/zoo.py"
       ],
       "benchmark_highlight": "Zero-neural distilled research tier (fitted on 2023-01-30 alone). Read once on L26: 1 s Sum4 = +17.9903 BTC (Base +9.7397, 50 ms Delay +4.9324, Higher Fees +2.3506, Combined Stress +0.9675; HF2 = +3.3181 BTC; 3 s Sum4 = +15.9667 BTC), lifting +2.83 BTC over label-trained Ridge+Trees (+15.16 BTC) and achieving #2 overall Cap25 Base = +3.9148 BTC (+1.20 BTC ahead of XL!).",
       "diagram_svg": "./static/book_cards/m.svg",
       "mini_icon_svg": "./static/method_icons/m.svg",
       "diagram_title": "Card 37 Architecture: Adaptive Execution M Zero-Neural Distilled Stack",
-      "diagram_desc": "Offline teacher distillation from Equal10 into Scale-Free Ridge and 6-Bag Z2 Linear-Leaf Trees, paired with online causal MOC recalibration and zero neural networks at runtime.",
-      "plain_english_summary": "Adaptive Execution M asks a classic systems-engineering question: can we eliminate *every* neural network and partial-differential-equation solver at runtime—shrinking model footprint 19x (42 MB -> 2.2 MB) and cutting latency 3.2x (2.17 ms -> 0.67 ms)—while retaining almost all of Equal10's perception quality?\n\nTraining a simple linear ridge model plus decision trees directly on raw 30-second market price changes scored +15.16 BTC on L26 because raw 30-second price outcomes have a tiny signal-to-noise ratio (~99% unforecastable arrival noise). Tier M instead uses **offline knowledge distillation** on 2023-01-30: it computes Equal10's 6-block purged out-of-block predictions Y_teach [N, 74] and trains two pure-CPU tabular students—a volatility-deflated linear model (`ScaleFreeRidgeModel`) and a 6-bag sign-symmetric linear-leaf tree forest (`Z2BaggedTreeModel`, compiled into contiguous flat arrays)—to regress onto Y_teach rather than raw noisy returns! Paired with Tier L's causal 25-bin MOC (+0.50 bp shift), distillation jumps L26 1 s performance from +15.16 to +17.9903 BTC—and under a realistic 25% market-volume participation cap (`Cap25 Base`), Tier M's naturally selective 43.6% turnover earns +3.9148 BTC, outperforming full Tier XL (+2.7112 BTC)!",
+      "diagram_desc": "Offline distillation from Equal10 into ridge regression and six tree bags with linear leaves, followed by causal online calibration.",
+      "plain_english_summary": "Adaptive Execution M asks a classic systems-engineering question: can we eliminate *every* neural network and partial-differential-equation solver at runtime—shrinking model footprint 19x (42 MB -> 2.2 MB) and cutting latency 3.2x (2.17 ms -> 0.67 ms)—while retaining almost all of Equal10's perception quality?\n\nTraining a simple linear ridge model plus decision trees directly on raw 30-second market price changes scored +15.16 BTC on L26 because raw 30-second price outcomes have a tiny signal-to-noise ratio (~99% unforecastable arrival noise). Tier M instead uses **offline knowledge distillation** on 2023-01-30: it computes Equal10's 6-block purged out-of-block predictions Y_teach [N, 74] and trains two pure-CPU tabular students—an affine ridge model (`RidgeLangevinModel`) and a 6-bag sign-symmetric linear-leaf tree forest (`Z2BaggedTreeModel`, compiled into contiguous flat arrays)—to regress onto Y_teach rather than raw noisy returns! Paired with Tier L's causal 25-bin MOC (+0.50 bp shift), distillation jumps L26 1 s performance from +15.16 to +17.9903 BTC—and under a realistic 25% market-volume participation cap (`Cap25 Base`), Tier M's naturally selective 43.6% turnover earns +3.9148 BTC, outperforming full Tier XL (+2.7112 BTC)!",
       "real_world_analogy": "Imagine training a lightweight embedded microcontroller for a drone's wind-gust stabilizer. If the microcontroller tries to learn aerodynamics directly from chaotic raw wind-tunnel pressure spikes, its shallow decision trees chase turbulence noise. Instead, you first run a supercomputer fluid-dynamics ensemble (Equal10) on yesterday's flight log to extract clean lift/drag surfaces, then train the microcontroller's lookup trees to copy the supercomputer's smooth forces. At flight time, the supercomputer stays in the lab while the 2.2 MB C-array controller flies the drone in 670 microseconds.",
       "architecture_walkthrough": [
         {
@@ -7713,8 +7716,8 @@ globalThis.OLIVIE_METHODS_BOOK_DATA = {
         },
         {
           "step": 2,
-          "block": "Student 1: ScaleFreeRidgeModel (ridge_d)",
-          "role": "Fits closed-form volatility-deflated linear ridge weights onto Y_teach over the 95-feature sign-odd core95 vector, capturing smooth global linear gradients."
+          "block": "Student 1: RidgeLangevinModel (ridge_d)",
+          "role": "Fits RidgeLangevinModel to held-block teacher forecasts on 95 prepared core95 inputs. The fitted coefficients include one intercept per output channel."
         },
         {
           "step": 3,
@@ -7731,7 +7734,7 @@ globalThis.OLIVIE_METHODS_BOOK_DATA = {
         "variables": [
           {
             "symbol": "X \\in \\mathbb{R}^{N \\times 95}",
-            "meaning": "Sign-odd core95 tabular queue feature matrix on 2023-01-30."
+            "meaning": "Prepared core95 book features for each fit-day event."
           },
           {
             "symbol": "Y^{\\text{teach}} \\in \\mathbb{R}^{N \\times 74}",
@@ -7747,7 +7750,7 @@ globalThis.OLIVIE_METHODS_BOOK_DATA = {
           },
           {
             "symbol": "\\alpha_{\\text{tree}} \\in (0, 1)",
-            "meaning": "Fixed blend weight combining ScaleFreeRidgeModel and Z2BaggedTreeModel in classic_dd."
+            "meaning": "Fixed blend weight combining RidgeLangevinModel and Z2BaggedTreeModel in classic_dd."
           },
           {
             "symbol": "r_{\\text{raw}} = f^*(x) + \\xi",
@@ -7765,9 +7768,9 @@ globalThis.OLIVIE_METHODS_BOOK_DATA = {
             "explanation": "$x$ is the queue input, $f^*(x)$ the expected target, $Y^{\\mathrm{teach}}(x)$ the teacher forecast, and $r_{\\mathrm{raw}}$ the realized return. $\\xi$ denotes residual target noise. The displayed decomposition assumes a zero-mean noise term orthogonal to the teacher error.\n\nBecause raw 30-second price outcomes contain enormous unforecastable order-arrival variance Var(xi), regressing trees onto Y^teach prevents greedy split search from chasing accidental single-day return spikes."
           },
           {
-            "label": "Closed-Form Distilled Scale-Free Ridge Student",
-            "latex": "W_{\\text{ridge}} = \\left(X^\\top D_w X + \\lambda I_{95}\\right)^{-1} X^\\top D_w Y^{\\text{teach}}",
-            "explanation": "$X$ contains 95 features per fit row, $Y^{\\mathrm{teach}}$ the teacher forecasts and $D_w$ diagonal row weights. $\\lambda$ regularizes with the 95-dimensional identity $I_{95}$. $W_{\\mathrm{ridge}}$ is the fitted student matrix.\n\nSolves all 74 target channels simultaneously on volatility-normalized features X with diagonal sample weights D_w and Tikhonov regularization lambda > 0 (zero intercept preserves exact odd symmetry)."
+            "label": "Closed-Form Distilled Ridge Student",
+            "latex": "\\Theta=(A^\\top D_w A+R)^{-1}A^\\top D_wY_{\\mathrm{pair}}^{\\mathrm{teach}},\\qquad A=[X_{\\mathrm{pair}},\\mathbf{1}],\\quad R=\\mathrm{diag}(\\lambda,\\ldots,\\lambda,10^{-3})",
+            "explanation": "$X_{\\mathrm{pair}}$ stacks prepared buy and reflected sell rows with 95 features. The ones column $\\mathbf{1}$ in $A$ fits the intercept. $Y_{\\mathrm{pair}}^{\\mathrm{teach}}$ stacks the corresponding 74-channel teacher targets, and $D_w$ contains normalized row weights. $R$ penalizes each feature coefficient by $\\lambda$ and the intercept by $10^{-3}$. The last row of $\\Theta$ contains the fitted intercepts.\n\nOne weighted fit learns coefficients and an intercept for each teacher output. Both market views contribute to the same fit."
           },
           {
             "label": "Sign-Antisymmetric Linear-Leaf Tree Student",
@@ -7776,20 +7779,20 @@ globalThis.OLIVIE_METHODS_BOOK_DATA = {
           },
           {
             "label": "Runtime Zero-Neural Perception + Sign-Symmetric Causal MOC",
-            "latex": "\\hat{y}_M(x_t) = (1 - \\alpha_{\\text{tree}})\\, x_t^\\top w_{\\text{ridge}} + \\alpha_{\\text{tree}}\\, T_{\\text{forest}}(x_t), \\qquad e^{\\text{eff}}_t = \\operatorname{sign}\\!\\big(\\operatorname{MOC}_t(\\hat{y}_M)\\big)\\max\\!\\big(|\\operatorname{MOC}_t(\\hat{y}_M)| - 0.50,\\; 0\\big)",
-            "explanation": "$x_t$ is the event row. The coefficients $w_{\\mathrm{ridge}}$ and forest $T_{\\mathrm{forest}}$ supply branch forecasts. $\\alpha_{\\mathrm{tree}}$ is the tree weight and $\\hat y_M$ the mixture. $\\mathrm{MOC}_t$ calibrates it in bp to produce effective edge $e_t^{\\mathrm{eff}}$ after the 0.50 bp margin.\n\nAt runtime, Equal10 is never loaded; only the 95-dot-product ridge vector, the 6-tree compiled array traversal, and the sign-symmetric +0.50 bp hurdle shift execute."
+            "latex": "\\hat{y}_M(x_t) = (1 - \\alpha_{\\text{tree}})\\, (x_t^\\top w_{\\text{ridge}}+b_{\\text{ridge}}) + \\alpha_{\\text{tree}}\\, T_{\\text{forest}}(x_t), \\qquad e^{\\text{eff}}_t = \\operatorname{sign}\\!\\big(\\operatorname{MOC}_t(\\hat{y}_M)\\big)\\max\\!\\big(|\\operatorname{MOC}_t(\\hat{y}_M)| - 0.50,\\; 0\\big)",
+            "explanation": "$x_t$ is the prepared event row. $w_{\\mathrm{ridge}}$ and $b_{\\mathrm{ridge}}$ are the ridge weights and intercept for the illustrated output. $T_{\\mathrm{forest}}$ is the tree prediction and $\\alpha_{\\mathrm{tree}}$ its mixing weight. $\\hat y_M$ is the mixture. $\\mathrm{MOC}_t$ is the time-dependent monotone calibration and $e_t^{\\mathrm{eff}}$ the effective edge after the 0.50 bp margin.\n\nThe two students contribute equally to the raw forecast. Online calibration and the margin determine how much of the forecast reaches the controller."
           }
         ]
       },
       "algorithm_steps": [
         "On 2023-01-30, run 6-block 450 s-purged cross-fitting of all 10 Equal10 families to obtain held-block out-of-block teacher targets Y_teach [N, 74].",
-        "Fit ScaleFreeRidgeModel on (X_core95, Y_teach) via closed-form Cholesky ridge regression with zero intercept.",
+        "Fit RidgeLangevinModel to the teacher’s buy-side and reflected sell-side outputs on core95. The original a7_ridge_core95 recipe uses ridge penalty 400 and includes an intercept.",
         "Construct mirrored dataset ([X; -X], [Y_teach; -Y_teach]) and fit 6 bagged Z2BaggedTreeModel trees with ridge-regularized linear leaves, compiling split indices, thresholds, and leaf weights into flat numpy arrays.",
         "Fit the 6-block out-of-block leverage slope and 25-bin prior MonotoneCalibration knots on the blended (Ridge + Tree) student predictions (never using the teacher's calibrator directly when student dispersion differs, or fitting OOB cleanly).",
         "Serialize only the 2.2 MB Ridge + CompiledForest + prior MOC bundle (zero PyTorch dependencies).",
         "At runtime on each event, evaluate Ridge + CompiledForest in 0.67 ms, refresh BookClock-gated MOC every 10 s on matured 31 s outcomes, subtract +0.50 bp, and step RationalHJBController."
       ],
-      "reimplementation_pseudocode": "import numpy as np\n\ndef fit_distilled_ridge(\n    x_odd: np.ndarray, y_teacher_oof: np.ndarray, l2_reg: float = 100.0\n) -> np.ndarray:\n    \"\"\"Closed-form zero-intercept ridge student distilled on Equal10 OOF targets.\"\"\"\n    x64 = np.asarray(x_odd, dtype=np.float64)\n    y64 = np.asarray(y_teacher_oof, dtype=np.float64)\n    gram = x64.T @ x64 + l2_reg * np.eye(x64.shape[1], dtype=np.float64)\n    rhs = x64.T @ y64\n    w_ridge = np.linalg.solve(gram, rhs)\n    return w_ridge.astype(np.float32)\n\ndef eval_antisymmetric_compiled_tree(\n    x_row: np.ndarray,\n    feat_idx: np.ndarray,\n    thresh: np.ndarray,\n    left_child: np.ndarray,\n    right_child: np.ndarray,\n    leaf_const: np.ndarray,\n    leaf_coeff: np.ndarray,\n) -> float:\n    \"\"\"Evaluate CompiledForest tree antisymmetrically (child < 0 -> leaf_idx = -child - 1).\"\"\"\n    def _traverse(vec: np.ndarray) -> float:\n        node = 0\n        while node >= 0:\n            if vec[feat_idx[node]] <= thresh[node]:\n                node = int(left_child[node])\n            else:\n                node = int(right_child[node])\n        leaf_id = -node - 1\n        return float(leaf_const[leaf_id] + np.dot(leaf_coeff[leaf_id], vec))\n\n    return 0.5 * (_traverse(x_row) - _traverse(-x_row))\n\ndef tier_m_perception_step(\n    x_core95: np.ndarray,\n    w_ridge_touch: np.ndarray,\n    forest_trees: list[tuple],\n    alpha_tree: float = 0.50,\n) -> float:\n    \"\"\"Zero-neural Tier M raw touch score in ~0.67 ms.\"\"\"\n    pred_lin = float(np.dot(x_core95, w_ridge_touch))\n    pred_tree = float(\n        np.mean([eval_antisymmetric_compiled_tree(x_core95, *t) for t in forest_trees])\n    )\n    return (1.0 - alpha_tree) * pred_lin + alpha_tree * pred_tree",
+      "reimplementation_pseudocode": "import numpy as np\nfrom trading_olivie.models.auto import AutoConfig\nfrom trading_olivie.models.timeseries import RidgeLangevinModel\n\ndef fit_distilled_ridge(x_buy, x_sell, teacher_buy, teacher_sell, buy_weights, sell_weights):\n    # Each target row is a teacher forecast from a held training block.\n    config = AutoConfig.for_model(\n        \"ridge_langevin\", in_dim=x_buy.shape[1], out_dim=teacher_buy.shape[1],\n        ridge_alpha=400.0,\n    )\n    student = RidgeLangevinModel(config)\n    return student.fit(\n        x_buy, x_sell, (teacher_buy, teacher_sell),\n        sample_weights=(buy_weights, sell_weights),\n    )\n\ndef combine_student_forecasts(ridge_raw, tree_raw):\n    # The classic_dd recipe uses the two distilled families with equal weights.\n    return 0.5 * np.asarray(ridge_raw) + 0.5 * np.asarray(tree_raw)",
       "pros": [
         "Zero PyTorch / GPU / neural-runtime footprint: runs in 0.67 ms/event from a 2.2 MB pure NumPy/C-array bundle (3.2x faster and 19x smaller than Tiers XL and L).",
         "Huge +2.83 BTC distillation dividend: regressing onto Equal10 held-block soft targets lifted L26 1 s Sum4 from +15.16 BTC (label-trained) to +17.9903 BTC—approaching standalone Equal10 (+18.1077 BTC) while beating it on 50 ms Delay (+4.9324 vs +4.6917 BTC) and Combined Stress (+0.9675 vs +0.1163 BTC)!",
@@ -7811,8 +7814,8 @@ globalThis.OLIVIE_METHODS_BOOK_DATA = {
           "answer": "On 2023-01-30, Equal10's neural networks and trees partially memorize training-block idiosyncrasies, giving inflated in-sample forecast variance. If Tier M distilled onto in-sample teacher outputs, both the student weights and its subsequent calibration curve would inherit memorized training spikes (the exact 2nd-order stacking leak quantified at +8.24 BTC of illusory fit-day bias in v41!). Purged 6-block OOF targets prevent that leak."
         },
         {
-          "question": "Why keep ScaleFreeRidgeModel alongside Z2BaggedTreeModel instead of using trees alone?",
-          "answer": "Axis-aligned tree splits approximate diagonal linear combinations (like weighted multi-level queue imbalance across 10 price levels) via jagged staircases unless depth is huge. Pairing a global smooth linear hyperplane (ScaleFreeRidgeModel) with shallow residual-like linear-leaf trees lets the linear model handle smooth global tilts while trees specialize in saturation and cross-feature interactions."
+          "question": "Why keep RidgeLangevinModel alongside Z2BaggedTreeModel instead of using trees alone?",
+          "answer": "Axis-aligned tree splits approximate diagonal linear combinations (like weighted multi-level queue imbalance across 10 price levels) via jagged staircases unless depth is huge. Pairing a global smooth linear hyperplane (RidgeLangevinModel) with shallow residual-like linear-leaf trees lets the linear model handle smooth global tilts while trees specialize in saturation and cross-feature interactions."
         }
       ],
       "is_top10": true
@@ -7833,15 +7836,18 @@ globalThis.OLIVIE_METHODS_BOOK_DATA = {
       "compute_profile": "30 KB ONNX / NumPy linear graph · 0.4 µs model dot product / 0.02 ms full decision (108x faster & 1,400x smaller than XL)",
       "source_files": [
         "src/trading_olivie/autonomy/tiers.py",
-        "src/trading_olivie/models/scale_free_ridge.py",
-        "src/trading_olivie/calibration/calibrator.py"
+        "src/trading_olivie/models/timeseries.py",
+        "src/trading_olivie/calibration/calibrator.py",
+        "experiments/autonomy_shadow/scripts/distill.py",
+        "experiments/autonomy_shadow/scripts/tier_scores.py",
+        "experiments/method_selection/scripts/zoo.py"
       ],
       "benchmark_highlight": "Ultra-compact linear floor (fitted on 2023-01-30 alone). Read once on L26: 1 s Sum4 = +7.3430 BTC (Base +6.4924, 50 ms Delay +0.6895, Higher Fees +2.4337, Combined Stress -2.2725; HF2 = +0.1612 BTC; 3 s Sum4 = +6.3526 BTC; Cap25 Base = +2.6914 BTC at 32.6% share). Teacher distillation more than doubles label-trained linear ridge (+3.58 -> +7.3430 BTC)!",
       "diagram_svg": "./static/book_cards/s.svg",
       "mini_icon_svg": "./static/method_icons/s.svg",
       "diagram_title": "Card 38 Architecture: Adaptive Execution S 30 KB Ultra-Fast Floor",
-      "diagram_desc": "1,400x compression of the 42 MB 10-family teacher into one 30 KB volatility-deflated linear matrix with frozen calibration and 20-microsecond stateless execution.",
-      "plain_english_summary": "Adaptive Execution S defines the extreme minimal-compute boundary of the adaptive execution ladder: what happens when we compress the entire 42 MB 10-family perception stack into a **single 30 KB matrix multiplication** (`ScaleFreeRidgeModel`, `recalibrate=False`, `supervisor=False`, `shift_bp=0.0`) that executes its model forward pass in **0.4 microseconds** (0.02 ms end-to-end with feature scaling and no-action comfort-band HJB control)?\n\nEven at this ultra-stripped 30 KB limit, teacher distillation delivers a striking scientific result: fitting the exact same linear ridge operator directly on noisy 2023-01-30 returns earned +3.58 BTC on L26, whereas distilling it onto Equal10's held-block out-of-block forecasts more than doubled 26-month performance to **+7.3430 BTC** (and nearly matched XL's volume-capped score: +2.6914 vs +2.7112 BTC on Cap25 Base!). Equally important is where Tier S breaks: without nonlinear trees to cap extreme queue spikes and without online causal MOC to adapt calibration slopes, Combined Stress (1.75 bp fee + 50 ms wire delay) falls to **-2.2725 BTC**—proving exactly why Tiers M, L, and XL need nonlinear bounding and online monotone recalibration.",
+      "diagram_desc": "The 42 MB ten-family teacher supplies targets for a 30 KB affine ridge student with frozen calibration. The recorded decision time is 20 microseconds.",
+      "plain_english_summary": "Adaptive Execution S defines the extreme minimal-compute boundary of the adaptive execution ladder: what happens when we compress the entire 42 MB 10-family perception stack into a **30 KB affine ridge model** (`RidgeLangevinModel`, `recalibrate=False`, `supervisor=False`, `shift_bp=0.0`) that executes its model forward pass in **0.4 microseconds** (0.02 ms end-to-end with feature scaling and no-action comfort-band HJB control)?\n\nEven at this ultra-stripped 30 KB limit, teacher distillation delivers a striking scientific result: fitting the exact same linear ridge operator directly on noisy 2023-01-30 returns earned +3.58 BTC on L26, whereas distilling it onto Equal10's held-block out-of-block forecasts more than doubled 26-month performance to **+7.3430 BTC** (and nearly matched XL's volume-capped score: +2.6914 vs +2.7112 BTC on Cap25 Base!). Equally important is where Tier S breaks: without nonlinear trees to cap extreme queue spikes and without online causal MOC to adapt calibration slopes, Combined Stress (1.75 bp fee + 50 ms wire delay) falls to **-2.2725 BTC**—proving exactly why Tiers M, L, and XL need nonlinear bounding and online monotone recalibration.",
       "real_world_analogy": "Tier S is the emergency mechanical backup reflex wired directly into a vehicle's steering column—a single weighted sum of wheel-speed and lane-offset voltages burned onto a 30-kilobyte ROM chip that responds in 400 nanoseconds. On dry, clear highway lanes (low-fee Base: +6.49 BTC), that reflex keeps the car centered surprisingly well because its weights were distilled from a full supercomputer driver. In icy crosswinds with worn brakes (Combined Stress: -2.27 BTC), however, a fixed linear reflex overshoots whenever sensor voltages spike.",
       "architecture_walkthrough": [
         {
@@ -7851,8 +7857,8 @@ globalThis.OLIVIE_METHODS_BOOK_DATA = {
         },
         {
           "step": 2,
-          "block": "30 KB ScaleFreeRidgeModel (0.4 µs Matrix-Vector Multiply)",
-          "role": "Multiplies the 95-element volatility-deflated odd feature vector x_t by a frozen [95 x 74] float32 weight matrix (exportable as a standalone ONNX MatMul graph)."
+          "block": "30 KB RidgeLangevinModel (0.4 µs Matrix-Vector Multiply)",
+          "role": "Applies a frozen 95-by-74 float32 matrix and its 74 fitted intercepts to each prepared market view. This gives the raw forecasts before decoding and frozen calibration."
         },
         {
           "step": 3,
@@ -7868,49 +7874,49 @@ globalThis.OLIVIE_METHODS_BOOK_DATA = {
       "math_explained": {
         "variables": [
           {
-            "symbol": "\\tilde{x}_t = x_t / \\hat{\\sigma}_t \\in \\mathbb{R}^{95}",
-            "meaning": "Scale-free odd feature vector normalized by trailing local midpoint volatility sigma_hat_t."
+            "symbol": "\\tilde{x}_t \\in \\mathbb{R}^{95}",
+            "meaning": "Prepared core95 feature row at event t, using the training-time market feature transform."
           },
           {
             "symbol": "W_S \\in \\mathbb{R}^{95 \\times 74}",
             "meaning": "Frozen 30 KB float32 weight matrix (~7,030 parameters = 28.1 KB) distilled from Equal10 OOF."
           },
           {
-            "symbol": "w_{\\text{eff},\\ell} = s_{\\ell}\\, W_{S,:,\\text{touch}(\\ell)} \\in \\mathbb{R}^{95}",
-            "meaning": "Fused single-vector dot product combining linear perception and frozen leverage slope s_l."
+            "symbol": "b_S\\in\\mathbb{R}^{74},\\quad j\\in\\{1,\\ldots,74\\}",
+            "meaning": "Fitted intercept vector and index of a raw forecast channel."
           },
           {
-            "symbol": "\\hat{e}^{(S)}_{t,\\ell} = \\tilde{x}_t^\\top w_{\\text{eff},\\ell},\\; \\lambda > 0",
-            "meaning": "Unbounded linear calibrated edge estimate in basis points (0.4 microseconds on CPU) and Tikhonov L2 ridge penalty."
+            "symbol": "\\hat y_{t,j},\\quad \\lambda>0",
+            "meaning": "Raw prediction for channel j and ridge regularization strength."
           }
         ],
         "equations": [
           {
-            "label": "Fused Single-Dot-Product Inference Operator",
-            "latex": "\\hat{e}^{(S)}_{t,\\ell} = s_{\\ell}\\left(\\tilde{x}_t^\\top W_{S,:,\\text{touch}(\\ell)}\\right) = \\tilde{x}_t^\\top w_{\\text{eff},\\ell}",
-            "explanation": "$\\tilde x_t$ is the volatility-scaled feature row at event $t$. For delay slot $\\ell$, $W_{S,:,\\mathrm{touch}(\\ell)}$ selects the student’s touch-output column, $s_\\ell$ is the fixed calibration slope and $w_{\\mathrm{eff},\\ell}$ their product. $\\hat e^{(S)}$ is its predicted edge.\n\nBecause both ScaleFreeRidgeModel and JointLeverageCalibrator are zero-intercept linear maps, their composition collapses at deployment time into one 95-element dot product per wire-delay slot."
+            "label": "Affine inference before calibration",
+            "latex": "\\hat y_{t,j}=\\tilde{x}_t^\\top W_{S,:,j}+b_{S,j}",
+            "explanation": "$\\tilde{x}_t$ contains 95 prepared features for event $t$. Column $j$ of $W_S$ and its intercept $b_{S,j}$ give the raw prediction $\\hat y_{t,j}$ for that channel.\n\nThe fitted model uses a matrix multiply and adds the stored intercepts. Decoding and the fixed fit-day calibration then produce trading edges."
           },
           {
-            "label": "Teacher Projection Theorem (L2 Distillation)",
-            "latex": "w_S = \\arg\\min_{w} \\mathbb{E}_{2023\\text{-}01\\text{-}30}\\!\\left[\\big(Y^{\\text{teach}}(x) - \\tilde{x}^\\top w\\big)^2\\right] + \\lambda \\|w\\|_2^2",
-            "explanation": "$Y^{\\mathrm{teach}}(x)$ is the teacher target for input $x$, $\\tilde x$ the scaled feature row and $w$ a candidate weight vector. The date on the expectation identifies the fit observations. $\\lambda$ sets the ridge penalty and $w_S$ minimizes this objective.\n\nIn Hilbert space L2(P_01-30), distilling onto Y^teach finds the orthogonal linear projection of the smooth 10-family conditional expectation surface without corrupting the right-hand side X^T y with high-variance unforecastable return shocks."
+            "label": "Teacher-target ridge fit",
+            "latex": "(w_j,b_j)=\\arg\\min_{w,b}\\sum_i d_i\\bigl(Y^{\\mathrm{teach}}_{i,j}-x_i^\\top w-b\\bigr)^2+\\lambda\\|w\\|_2^2+10^{-3}b^2",
+            "explanation": "$i$ indexes paired training views. For output $j$, $Y^{\\mathrm{teach}}_{i,j}$ is the held-block teacher forecast, $x_i$ the prepared input and $d_i$ the normalized row weight. The fit estimates weights $w_j$ and intercept $b_j$. The original recipe sets the weight penalty $\\lambda$ to 400 and penalizes the intercept by $10^{-3}$.\n\nThe fit runs on the two prepared market views. A small separate penalty allows the average forecast level of each channel to differ from zero."
           },
           {
             "label": "Unbounded Tail Overshoot Under High Friction",
-            "latex": "\\lim_{\\|\\tilde{x}_t\\|_\\infty \\to \\infty} \\big|\\tilde{x}_t^\\top w_{\\text{eff},\\ell}\\big| = \\infty \\quad \\text{whereas true } \\mathbb{E}[r_{t+30\\text{s}} \\mid \\tilde{x}_t] \\text{ saturates}",
-            "explanation": "$\\|\\tilde x_t\\|_\\infty$ is the largest absolute input coordinate and $w_{\\mathrm{eff},\\ell}$ the fixed weight vector for delay $\\ell$. $r_{t+30\\mathrm{s}}$ is the future return. The linear extrapolation argument concerns a direction with nonzero projection on the weights, before input clipping.\n\nReal 30-second returns bend sub-linearly during extreme queue sweeps; a purely linear map without trees or isotonic clamping predicts > 4 bp when true expected return is only ~2 bp, triggering losing trades against a 3.65 bp round-trip fee+delay hurdle."
+            "latex": "\\hat y_j(x+av)-\\hat y_j(x)=a\\,v^\\top w_j",
+            "explanation": "$x$ is a prepared input and $v$ a direction. Moving a distance $a$ along $v$ changes the raw channel prediction $\\hat y_j$ by $a$ times its projection on the fitted weights $w_j$. Along a direction with nonzero projection, an affine model keeps extrapolating. This can overstate the edge on extreme inputs.\n\nReal 30-second returns bend sub-linearly during extreme queue sweeps; a purely linear map without trees or isotonic clamping predicts > 4 bp when true expected return is only ~2 bp, triggering losing trades against a 3.65 bp round-trip fee+delay hurdle."
           }
         ]
       },
       "algorithm_steps": [
         "Compute Equal10's 6-block 450 s-purged out-of-block forecast matrix Y_teach [N, 74] on 2023-01-30.",
-        "Normalize the 95 sign-odd queue features by local trailing volatility to obtain scale-free vectors x_tilde.",
-        "Solve the closed-form ridge linear system (X^T D_w X + lambda I) W_S = X^T D_w Y_teach in float64 and cast W_S to a 28.1 KB float32 array.",
-        "Compute 6-block out-of-block predictions of W_S on 2023-01-30 and fit frozen zero-intercept JointLeverageCalibrator slopes s_5ms, s_50ms.",
-        "Export fused weights w_eff = s_l * W_S[:, touch_col] (or ONNX graph) with recalibrate=False and supervisor=False.",
-        "At runtime, execute one 95-float dot product (0.4 µs) per event and pass directly into RationalHJBController (0.02 ms total)."
+        "Prepare the 95 core95 features and their reflected view using the same market preprocessing as the teacher study.",
+        "Fit the paired weighted ridge system with an intercept in float64. Store the 95-by-74 coefficient matrix (28.1 KB float32) and the 74 intercepts.",
+        "Use the six held-block student predictions on 2023-01-30 to fit the frozen calibration used by the controller.",
+        "Keep model coefficients and calibration fixed during replay (recalibrate=False and supervisor=False).",
+        "Evaluate the affine raw forecast (reported kernel time 0.4 µs), decode it and pass the calibrated edge to the controller (reported total 0.02 ms)."
       ],
-      "reimplementation_pseudocode": "import numpy as np\n\nclass TierSLinearFloor:\n    \"\"\"Adaptive Execution S: 30 KB teacher-distilled linear ridge + frozen slope (0.02 ms).\"\"\"\n\n    def __init__(self, w_eff_5ms: np.ndarray, w_eff_50ms: np.ndarray) -> None:\n        self.w_5ms = np.asarray(w_eff_5ms, dtype=np.float32)\n        self.w_50ms = np.asarray(w_eff_50ms, dtype=np.float32)\n\n    @classmethod\n    def fit_from_teacher_oof(\n        cls,\n        x_scale_free: np.ndarray,\n        y_teacher_touch_2col: np.ndarray,\n        r_realized_bp_2col: np.ndarray,\n        block_ids: np.ndarray,\n        l2_reg: float = 150.0,\n    ) -> \"TierSLinearFloor\":\n        n, d = x_scale_free.shape\n        x64 = x_scale_free.astype(np.float64)\n        y64 = y_teacher_touch_2col.astype(np.float64)\n        # 1. Full-day teacher-distilled linear weights\n        gram = x64.T @ x64 + l2_reg * np.eye(d, dtype=np.float64)\n        w_full = np.linalg.solve(gram, x64.T @ y64)  # [95, 2]\n        # 2. 6-block OOB predictions to fit frozen calibration slopes cleanly\n        z_oob = np.zeros((n, 2), dtype=np.float64)\n        for blk in np.unique(block_ids):\n            tr = np.abs(block_ids - blk) > 0  # pre-purged block mask\n            te = block_ids == blk\n            w_fold = np.linalg.solve(\n                x64[tr].T @ x64[tr] + l2_reg * np.eye(d), x64[tr].T @ y64[tr]\n            )\n            z_oob[te] = x64[te] @ w_fold\n        slopes = [\n            max(0.0, float(np.dot(z_oob[:, j], r_realized_bp_2col[:, j]) / np.dot(z_oob[:, j], z_oob[:, j])))\n            for j in range(2)\n        ]\n        return cls(slopes[0] * w_full[:, 0], slopes[1] * w_full[:, 1])\n\n    def predict_edge_bp(self, x_row: np.ndarray, is_50ms_delay: bool = False) -> float:\n        w = self.w_50ms if is_50ms_delay else self.w_5ms\n        return float(np.dot(x_row, w))",
+      "reimplementation_pseudocode": "import numpy as np\n\ndef student_raw_forecast(prepared_core95, weight_mat, bias_vec):\n    \"\"\"Apply the raw, single-view predictor before decoding and fixed calibration.\"\"\"\n    x = np.asarray(prepared_core95, dtype=np.float32)\n    weights = np.asarray(weight_mat, dtype=np.float32)\n    bias = np.asarray(bias_vec, dtype=np.float32)\n    if x.shape[-1] != 95 or weights.shape != (95, 74) or bias.shape != (74,):\n        raise ValueError(\"Expected 95 input features and 74 teacher outputs\")\n    return x @ weights + bias\n\n# Run with the buy-side and reflected sell-side feature views.\n# The execution pipeline decodes the two outputs and applies its fit-day calibration.",
       "pros": [
         "1,400x smaller (30 KB vs 42 MB) and 108x faster (0.02 ms vs 2.17 ms decision; 0.4 µs model dot product) than Tier XL, deployable in pure ONNX or C without trees or neural libraries.",
         "Demonstrates pure distillation leverage: +7.3430 BTC vs +3.58 BTC for the identical linear architecture trained on raw 2023-01-30 labels (+105% relative score lift).",
@@ -7919,7 +7925,7 @@ globalThis.OLIVIE_METHODS_BOOK_DATA = {
       "cons": [
         "Loses money in Combined Stress (-2.2725 BTC on L26 1 s, pulling HF2 down to +0.1612 BTC) and drops to +0.6895 BTC on 50 ms Delay because unbounded linear extrapolation misjudges delayed high-hurdle tail precision.",
         "Leaves -10.65 BTC on the table relative to Tier M (+17.99 BTC), quantifying the combined cost of dropping compiled trees and online causal MOC.",
-        "Zero runtime adaptation to intraday volatility scale changes or broken input channels beyond static volatility normalization."
+        "The frozen student and edge map do not adapt their coefficients during the session."
       ],
       "conclusion": "Adaptive Execution S anchors the bottom rung of the S -> M -> L -> XL autonomy ladder. It is not meant for high-fee stress venues; instead, it serves as an ultra-fast hardware/browser floor (and powers the `onnx_cpu_fast` candidate slot in Studio `auto_best` for violent jump-dominated regimes) while isolating the exact +3.76 BTC contribution of teacher distillation to a single linear equation.",
       "student_qa": [

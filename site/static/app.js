@@ -215,6 +215,7 @@
     allBenchmarks: [],
     benchmarkCatalogStatus: "loading",
     benchmarkView: "all",
+    benchmarkScope: "all",
     benchmarkSortBy: "sum4",
     benchmarkOrder: "desc",
     benchmarkFilters: new Set(),
@@ -2152,6 +2153,10 @@
     return filtered;
   }
 
+  function visibleBenchmarks(sorted = getFilteredAndSortedBenchmarks()) {
+    return state.benchmarkScope === "top15" ? sorted.slice(0, 15) : sorted;
+  }
+
   function resolveMethodArchitecture(row) {
     const reg =
       typeof window !== "undefined" &&
@@ -2458,7 +2463,8 @@
   }
 
   function renderBenchmarksTable() {
-    const rows = getFilteredAndSortedBenchmarks();
+    const matching = getFilteredAndSortedBenchmarks();
+    const rows = visibleBenchmarks(matching);
     document.getElementById("benchmark-method-pnl")?.update?.(
       rows, state.benchmarkSortBy, state.benchmarkOrder, state.benchmarkCatalogStatus
     );
@@ -2469,11 +2475,15 @@
     const isNarrowed =
       state.benchmarkFilters.size > 0 ||
       Boolean(state.benchmarkSearch.trim()) ||
-      state.benchmarkView !== "all";
+      state.benchmarkView !== "all" || state.benchmarkScope !== "all";
 
+    const scopeSelect = document.getElementById("benchmark-scope-select");
+    if (scopeSelect) scopeSelect.value = state.benchmarkScope;
     if (tabCount) tabCount.textContent = String(state.allBenchmarks.length);
     if (showingLabel) {
-      showingLabel.textContent = `Showing ${rows.length} of ${state.allBenchmarks.length} methods`;
+      showingLabel.textContent = state.benchmarkScope === "top15"
+        ? `Showing ${rows.length} of ${matching.length} matching methods (${state.allBenchmarks.length} total)`
+        : `Showing ${rows.length} of ${state.allBenchmarks.length} methods`;
       showingLabel.classList.toggle("is-filtered", isNarrowed);
     }
     if (resetBtn) {
@@ -2807,7 +2817,8 @@
   }
 
   function exportBenchmarks(format) {
-    const rows = getFilteredAndSortedBenchmarks();
+    const rows = visibleBenchmarks();
+    const scope = state.benchmarkScope === "top15" ? "_top15" : "";
     const cols = [
       "id", "name", "version", "family", "eligibility", "tick_regime", "inputs",
       "shipped_in_main", "sum4", "base", "higher_fees", "delay_50ms", "combined",
@@ -2819,7 +2830,7 @@
     let filename;
     if (format === "json") {
       blob = new Blob([JSON.stringify(rows, null, 2)], { type: "application/json" });
-      filename = `olivie_benchmarks_${state.benchmarkView}_${state.benchmarkSortBy}.json`;
+      filename = `olivie_benchmarks_${state.benchmarkView}${scope}_${state.benchmarkSortBy}.json`;
     } else {
       const csvLines = [
         cols.join(","),
@@ -2837,7 +2848,7 @@
         ),
       ];
       blob = new Blob([csvLines.join("\n")], { type: "text/csv;charset=utf-8" });
-      filename = `olivie_benchmarks_${state.benchmarkView}_${state.benchmarkSortBy}.csv`;
+      filename = `olivie_benchmarks_${state.benchmarkView}${scope}_${state.benchmarkSortBy}.csv`;
     }
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -4447,6 +4458,11 @@
       });
     });
 
+    document.getElementById("benchmark-scope-select")?.addEventListener("change", (ev) => {
+      state.benchmarkScope = ev.target.value === "top15" ? "top15" : "all";
+      renderBenchmarksTable();
+    });
+
     document.getElementById("benchmark-sort-select")?.addEventListener("change", (ev) => {
       state.benchmarkSortBy = ev.target.value;
       // Default latency & losing_days to ascending if user picks them fresh
@@ -4502,6 +4518,7 @@
       state.benchmarkFilters.clear();
       state.benchmarkSearch = "";
       state.benchmarkView = "all";
+      state.benchmarkScope = "all";
       const sInput = document.getElementById("benchmark-search-input");
       if (sInput) sInput.value = "";
       document.querySelectorAll("#benchmark-filter-chips .m3-filter-chip[data-filter]").forEach((c) =>
@@ -4536,7 +4553,7 @@
 
     document.getElementById("compare-preset-btn")?.addEventListener("click", () => {
       state.comparedIds.clear();
-      const rows = getFilteredAndSortedBenchmarks();
+      const rows = visibleBenchmarks();
       rows.slice(0, 3).forEach((r) => state.comparedIds.add(r.id));
       renderBenchmarksTable();
       renderCompareDrawer();

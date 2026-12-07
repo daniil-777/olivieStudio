@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 471" width="960" height="471" role="img">
   <title>Card 38 Architecture: Adaptive Execution S 30 KB Ultra-Fast Floor</title>
-  <desc>1,400x compression of the 42 MB 10-family teacher into one 30 KB volatility-deflated linear matrix with frozen calibration and 20-microsecond stateless execution.</desc>
+  <desc>The 42 MB ten-family teacher supplies targets for a 30 KB affine ridge student with frozen calibration. The recorded decision time is 20 microseconds.</desc>
   <defs>
     <style>
       text { font-family: 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
@@ -9,7 +9,7 @@
   </defs>
   <rect x="2" y="2" width="956" height="356" rx="16" fill="#F8FAFD" stroke="#DCE3EE" stroke-width="1.5"/>
   <line x1="18" y1="44" x2="942" y2="44" stroke="#E2E8F0" stroke-width="1.2"/>
-  <text x="20" y="27.5" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Card 38 · Adaptive Execution S — 30 KB Distilled Scale-Free Linear Matrix + Frozen Calibration</text>
+  <text x="20" y="27.5" font-size="12.8" font-weight="700" fill="#0F172A" text-anchor="start">Card 38 · Adaptive Execution S — 30 KB Distilled Ridge + Frozen Calibration</text>
   <rect x="721.4" y="11" width="220.6" height="24" rx="12" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2"/>
   <text x="831.7" y="26.5" font-size="10.0" font-weight="700" fill="#174EA6" text-anchor="middle">30 KB · 0.02 ms · Cap25: +2.69 BTC</text>
   <rect x="190.0" y="56.0" width="360.0" height="48.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6" stroke-dasharray="5,4"/>
@@ -20,9 +20,9 @@
   <circle cx="35.0" cy="157.0" r="9.5" fill="#1A73E8"/>
   <text x="35.0" y="160.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
   <text x="105.0" y="185.3" font-size="11.4" font-weight="700" fill="#174EA6" text-anchor="middle">Stream Snapshot</text>
-  <text x="105.0" y="198.3" font-size="9.7" font-weight="500" fill="#334155" text-anchor="middle">core95 Z2-Odd Row</text>
-  <text x="105.0" y="211.3" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">Vol Deflation exp(-dl)</text>
-  <text x="105.0" y="224.3" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">Clip u in [-4, +4]</text>
+  <text x="105.0" y="198.3" font-size="9.7" font-weight="500" fill="#334155" text-anchor="middle">core95 market features</text>
+  <text x="105.0" y="211.3" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">Buy and sell views</text>
+  <text x="105.0" y="224.3" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">95 inputs per view</text>
   <path d="M 188 201 L 236 201" fill="none" stroke="#1A73E8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
   <rect x="238.0" y="144.0" width="246.0" height="114.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6"/>
   <circle cx="251.0" cy="157.0" r="9.5" fill="#9334E6"/>
@@ -57,7 +57,7 @@
   <rect x="525.0" y="284.0" width="250.0" height="20.0" rx="10" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.1"/>
   <text x="650.0" y="297.6" font-size="9.8" font-weight="600" fill="#174EA6" text-anchor="middle">16.9 us ONNX Runtime Batch Execution</text>
   <rect x="22.0" y="334" width="12" height="12" rx="3" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2"/>
-  <text x="40.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Volatility-Deflated Odd Input</text>
+  <text x="40.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">Prepared core95 Input</text>
   <rect x="252.0" y="334" width="12" height="12" rx="3" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.2"/>
   <text x="270.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">30 KB Distilled Linear Projection</text>
   <rect x="482.0" y="334" width="12" height="12" rx="3" fill="#F1F5F9" stroke="#64748B" stroke-width="1.2"/>
@@ -68,8 +68,8 @@
 <rect x="0" y="360" width="960" height="111" fill="#F8FAFD"/>
 <path d="M16 360H944" stroke="#CBD8EB"/>
 <text id="notation-heading" x="24" y="382" fill="#263750" font-weight="700">Notation</text>
-<text x="24" y="405" fill="#174EA6" font-weight="600">x, dl, u</text>
-<text fill="#263750"><tspan x="244" y="405">Queue row, log volatility scale, and the rescaled row clipped to the indicated interval.</tspan></text>
+<text x="24" y="405" fill="#174EA6" font-weight="600">core95, u</text>
+<text fill="#263750"><tspan x="244" y="405">core95 is the 95-feature market preset. u is one prepared input row.</tspan></text>
 <text x="24" y="426" fill="#174EA6" font-weight="600">W_distill, b, y, @</text>
 <text fill="#263750"><tspan x="244" y="426">Fitted student weights, intercept, output vector and row-by-matrix multiplication.</tspan></text>
 <text x="24" y="447" fill="#174EA6" font-weight="600">OOF, L26, Cap25</text>

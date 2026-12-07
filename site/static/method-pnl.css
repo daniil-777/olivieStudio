@@ -111,3 +111,52 @@ olivie-method-pnl :focus-visible { outline: 2px solid var(--accent-blue-ink); ou
   .mp-row { padding-block: .45rem; }
   .mp-row[data-pnl-state="missing"] .mp-track { display: none; }
 }
+
+.mp-view-switch { display: inline-flex; align-self: flex-start; max-width: 100%; gap: .15rem; background: var(--bg-tonal); padding: .18rem; border-radius: .7rem; }
+.mp-view-switch button {
+  min-width: 0; min-height: 2.25rem; padding: .38rem .85rem; border-radius: .55rem; border: 0;
+  background: transparent; color: var(--ink-secondary); font: inherit; font-size: .84rem; font-weight: 600; cursor: pointer;
+}
+.mp-view-switch button[aria-pressed="true"] { color: var(--accent-blue-ink); background: var(--bg-surface); box-shadow: var(--shadow-card); }
+olivie-pnl-curves { display: block; min-width: 0; margin-top: .8rem; }
+.mp-curve-controls, .mp-curve-readers { display: flex; flex-wrap: wrap; gap: .55rem .9rem; align-items: end; }
+.mp-curve-controls label, .mp-curve-readers label { display: grid; grid-template-columns: minmax(0, 1fr); gap: .25rem; min-width: 0; color: var(--ink-secondary); font-size: .76rem; font-weight: 600; }
+.mp-curve-controls label { flex: 1 1 10rem; }
+.mp-curve-readers label:first-child { flex: 1 1 16rem; min-width: 0; max-width: 36rem; }
+.mp-curve-readers label:last-child { flex: 0 1 13rem; }
+.mp-curve-controls select, .mp-curve-readers select, [data-curve-retry] {
+  box-sizing: border-box; min-height: 2.25rem; width: 100%; min-width: 0; max-width: 100%; padding: .36rem .6rem;
+  border: 1px solid var(--border-hairline); border-radius: .5rem; background: var(--bg-surface); color: var(--ink-primary); font: inherit; font-size: .83rem;
+}
+[data-curve-retry] { width: auto; cursor: pointer; }
+.mp-curve-coverage { margin: .65rem 0; color: var(--ink-primary); font-size: .8rem; font-variant-numeric: tabular-nums; }
+[data-curve-message]:not(:empty) { margin: .6rem 0; color: var(--ink-secondary); font-size: .85rem; }
+.mp-curve-svg { --mp-aqua: #067776; --mp-indigo: #565fa0; --mp-rose: #984568; }
+[data-theme="dark"] .mp-curve-svg { --mp-aqua: #62cdc0; --mp-indigo: #ababed; --mp-rose: #ef9cbb; }
+.mp-curve-svg { display: block; width: 100%; margin-top: .6rem; overflow: visible; }
+.mp-curve-svg text { fill: var(--ink-secondary); font: 11px var(--font-sans); }
+.mp-grid-line { stroke: var(--border-subtle); stroke-width: 1; }
+.mp-zero-line { stroke: var(--chart-zero); stroke-width: 1.2; }
+.mp-date-line { stroke: var(--accent-blue-ink); stroke-width: 1; stroke-dasharray: 3 4; opacity: .6; }
+.mp-curve-svg [data-curve-id] { cursor: pointer; stroke-width: 1.45; opacity: .75; }
+.mp-curve-svg [data-curve-id].is-muted { opacity: .19; }
+.mp-curve-svg [data-curve-id]:hover, .mp-curve-svg [data-curve-id].is-chosen { opacity: 1; stroke-width: 2.8; }
+.mp-curve-caption, .mp-curve-selected { color: var(--ink-secondary); font-size: .79rem; line-height: 1.48; margin: .5rem 0; }
+.mp-curve-selected:empty { display: none; }
+.mp-curve-selected { color: var(--ink-primary); font-weight: 600; }
+.mp-curve-details summary { font-weight: 600; font-size: .84rem; color: var(--accent-blue-ink); cursor: pointer; width: fit-content; }
+.mp-curve-table { max-height: 17rem; overflow: auto; margin: .4rem 0; }
+.mp-curve-table table { border-collapse: collapse; width: 100%; font-size: .77rem; font-variant-numeric: tabular-nums; }
+.mp-curve-table th, .mp-curve-table td { padding: .4rem .55rem; text-align: start; border-block-end: 1px solid var(--border-subtle); }
+.mp-curve-table th { font-weight: 600; }
+.mp-curve-table thead { position: sticky; top: 0; background: var(--bg-surface); }
+.mp-curve-table td:nth-child(2), .mp-curve-table td:nth-child(3) { text-align: end; white-space: nowrap; }
+@media(max-width:680px) {
+  .mp-view-switch button, .mp-curve-controls select, .mp-curve-readers select { min-height: 44px; }
+  .mp-curve-controls, .mp-curve-readers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.8rem), 1fr)); }
+  .mp-curve-readers label:first-child { grid-column: 1/-1; max-width: none; }
+}
+
+@media (max-width: 375px) {
+  .mp-curve-controls, .mp-curve-readers { grid-template-columns: minmax(0, 1fr); }
+}

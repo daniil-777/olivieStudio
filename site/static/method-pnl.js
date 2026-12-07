@@ -36,6 +36,7 @@
   );
   const text = {
     en: {
+      curves: "Curves", bars: "Horizontal bars", view: "Chart view",
       title: "Net P&L by method", measure: "Plotted measure", order: "Sort by P&L", high: "Highest first", low: "Lowest first",
       coverage: (n, total) => `Recorded ${n} of ${total} · Missing ${total - n}`,
       legend: "Recorded periods", loading: "Loading published benchmarks…", unavailable: "The published benchmark catalog could not be loaded.",
@@ -43,6 +44,7 @@
       missing: "No published value", rows: "Methods and net profit or loss in bitcoin", axis: "Net BTC",
     },
     ru: {
+      curves: "Кривые", bars: "Горизонтальные столбцы", view: "Вид графика",
       title: "Чистый финансовый результат по методам", measure: "Показатель", order: "Сортировать по результату", high: "По убыванию", low: "По возрастанию",
       coverage: (n, total) => `Есть данные для ${n} из ${total} · Без данных ${total - n}`,
       legend: "Периоды расчёта", loading: "Загружаются опубликованные результаты…", unavailable: "Не удалось загрузить каталог опубликованных результатов.",
@@ -96,7 +98,12 @@
 
   if (typeof module === "object" && module.exports) module.exports = { chartData, measures, studioMeasures, referenceDelta };
   if (typeof customElements === "undefined") return;
-  window.OlivieMethodPnl = { referenceDelta, periodLabel: (row, key) => periods[periodFor(row, key)][0] };
+  window.OlivieMethodPnl = {
+    referenceDelta,
+    scaleFor,
+    periodLabel: (row, key) => periods[periodFor(row, key)][0],
+    accountDescription: (scenario, locale) => measures[scenario][locale === "ru" ? 3 : 2],
+  };
 
   function node(tag, className, content) {
     const element = document.createElement(tag);
@@ -112,11 +119,16 @@
           <section class="mp-figure">
             <div class="mp-header">
               <div><h3></h3><p class="mp-description"></p></div>
+              <div class="mp-view-switch" role="group">
+                <button type="button" data-pnl-view="curves" aria-pressed="true"></button>
+                <button type="button" data-pnl-view="bars" aria-pressed="false"></button>
+              </div>
               <div class="mp-controls">
                 <label><span></span><select data-pnl-metric></select></label>
                 <button type="button" data-pnl-order></button>
               </div>
             </div>
+            <olivie-pnl-curves></olivie-pnl-curves>
             <div class="mp-meta"><ul data-pnl-legend></ul><span data-pnl-coverage aria-live="polite"></span></div>
             <div class="mp-status" role="status"></div>
             <div data-pnl-plot tabindex="0" role="region">
@@ -127,6 +139,15 @@
         const title = this.querySelector("h3");
         title.id = this.id + "-title";
         this.querySelector("section").setAttribute("aria-labelledby", title.id);
+        this.curves = this.querySelector("olivie-pnl-curves");
+        this.view = "curves";
+        this.querySelector(".mp-view-switch").addEventListener("click", event => {
+          const next = event.target.closest("button")?.dataset.pnlView;
+          if (next && next !== this.view) {
+            this.view = next;
+            this.render();
+          }
+        });
         this.select = this.querySelector("[data-pnl-metric]");
         this.orderButton = this.querySelector("[data-pnl-order]");
         this.plot = this.querySelector("[data-pnl-plot]");
@@ -162,6 +183,9 @@
       }
       this.rows = rows;
       this.metric = nextMetric;
+      if (sortKey !== this.sortKey && ["base", "higher_fees", "delay_50ms", "combined"].includes(sortKey)) {
+        this.curves.account = sortKey;
+      }
       this.sortKey = sortKey;
       this.direction = direction;
       this.status = status;
@@ -172,8 +196,22 @@
       const ru = document.documentElement.lang === "ru";
       const lang = ru ? "ru" : "en";
       const t = text[lang], index = ru ? 1 : 0;
-      const data = chartData(this.rows, this.metric);
       this.querySelector("h3").textContent = t.title;
+      const showCurves = this.view === "curves";
+      this.querySelector(".mp-view-switch").setAttribute("aria-label", t.view);
+      for (const button of this.querySelectorAll("[data-pnl-view]")) {
+        button.textContent = t[button.dataset.pnlView];
+        button.setAttribute("aria-pressed", String(button.dataset.pnlView === this.view));
+      }
+      for (const selector of [".mp-description", ".mp-controls", ".mp-meta", ".mp-status", "[data-pnl-plot]"]) {
+        this.querySelector(selector).hidden = showCurves;
+      }
+      this.curves.hidden = !showCurves;
+      if (showCurves) {
+        this.curves.update(this.rows, this.status);
+        return;
+      }
+      const data = chartData(this.rows, this.metric);
       this.querySelector(".mp-description").textContent = measures[this.metric][index + 2];
       this.querySelector("label span").textContent = t.measure;
       const options = this.measureKeys.map(key => new Option(measures[key][index], key));

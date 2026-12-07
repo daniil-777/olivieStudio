@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 505" width="960" height="505" role="img" lang="ru">
   <title>Карточка 37. Уровень M: дистилляция без нейросетей при исполнении</title>
-  <desc>Прогнозы Equal10 переносятся в гребневую регрессию и шесть ансамблей Z2-деревьев с линейными листьями. Во время работы действует причинная калибровка MOC.</desc>
+  <desc>Дистилляция Equal10 в гребневую регрессию и шесть групп деревьев с линейными листьями. Далее применяется причинная онлайн-калибровка.</desc>
   <defs>
     <style>
       text { font-family: 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
@@ -21,8 +21,8 @@
   <rect x="20.0" y="152.0" width="146.0" height="96.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6" />
   <circle cx="33.0" cy="165.0" r="9.5" fill="#1A73E8" />
   <text x="33.0" y="168.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
-  <text x="93.0" y="184.3" font-size="11.2" font-weight="700" fill="#174EA6" text-anchor="middle" textLength="142.00" lengthAdjust="spacingAndGlyphs">Компактные нечётные признаки</text>
-  <text x="93.0" y="197.3" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">95 табличных L2-признаков</text>
+  <text x="93.0" y="184.3" font-size="11.2" font-weight="700" fill="#174EA6" text-anchor="middle">Представления рынка</text>
+  <text x="93.0" y="197.3" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">Признаки core95</text>
   <text x="93.0" y="210.3" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">Без нейросетей PyTorch</text>
   <text x="93.0" y="223.3" font-size="9.6" font-weight="500" fill="#334155" text-anchor="middle">[N x 95]</text>
   <path d="M 166 184 L 208 164" fill="none" stroke="#1A73E8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-blue)" />
@@ -30,8 +30,8 @@
   <rect x="210.0" y="138.0" width="224.0" height="54.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6" />
   <circle cx="223.0" cy="151.0" r="9.5" fill="#1A73E8" />
   <text x="223.0" y="154.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
-  <text x="322.0" y="161.6" font-size="10.8" font-weight="700" fill="#174EA6" text-anchor="middle">Ученик 1: ScaleFreeRidgeModel</text>
-  <text x="322.0" y="176.1" font-size="9.4" font-weight="500" fill="#334155" text-anchor="middle" textLength="220.00" lengthAdjust="spacingAndGlyphs">Аналитическая ridge с поправкой на волатильность (ridge_d)</text>
+  <text x="322.0" y="161.6" font-size="10.8" font-weight="700" fill="#174EA6" text-anchor="middle">Ученик 1: RidgeLangevinModel</text>
+  <text x="322.0" y="176.1" font-size="9.4" font-weight="500" fill="#334155" text-anchor="middle">Взвешенная регрессия со сдвигом (ridge_d)</text>
   <rect x="210.0" y="216.0" width="224.0" height="56.0" rx="12.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6" />
   <circle cx="223.0" cy="229.0" r="9.5" fill="#9334E6" />
   <text x="223.0" y="232.5" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>

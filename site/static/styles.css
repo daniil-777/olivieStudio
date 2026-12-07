@@ -4207,14 +4207,12 @@ textarea:focus-visible,
 .finetune-upload-card,
 .finetune-weights-card,
 .finetune-news-card,
-.finetune-diag-card,
 .finetune-predict-card {
   padding: 15px 17px;
 }
 
 .finetune-hero-header,
 .ft-news-header,
-.ft-diag-header,
 .ft-predict-header {
   display: flex;
   align-items: flex-start;
@@ -4226,7 +4224,6 @@ textarea:focus-visible,
 
 .finetune-hero-header > div:first-child,
 .ft-news-header > div:first-child,
-.ft-diag-header > div:first-child,
 .ft-predict-header > div:first-child {
   flex: 1 1 320px;
   min-width: 0;
@@ -5008,9 +5005,8 @@ textarea:focus-visible,
   gap: 4px;
 }
 
-/* SVG Subcharts (Hawkes Trajectory, Loss Curve, Equity Curve) */
+/* SVG subcharts */
 .ft-hawkes-chart-box,
-.ft-loss-chart-pane,
 .ft-equity-chart-box {
   padding: 11px 13px;
   border-radius: var(--radius-sm);
@@ -5162,66 +5158,19 @@ textarea:focus-visible,
   border-radius: var(--radius-pill);
 }
 
-/* 5. Convergence & Diagnostics Card */
-.ft-diag-kpis {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-}
-
-.finetune-diag-grid {
-  display: grid;
-  grid-template-columns: 1.18fr 1fr;
-  gap: 14px;
-  align-items: stretch;
-}
-
-.ft-audit-notes-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 8px;
-}
-
-.ft-audit-note-item {
-  font-size: 0.73rem;
-  padding: 3px 9px;
-  border-radius: var(--radius-xs);
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  color: var(--ink-secondary);
-}
-
-.ft-deltas-pane {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.ft-deltas-scroll {
-  max-height: 310px;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-}
-
-.ft-deltas-table,
 .ft-ab-table {
   font-size: 0.82rem;
 }
 
-.ft-deltas-table thead th,
 .ft-ab-table thead th {
   padding: 9px 7px;
   font-size: 0.75rem;
 }
 
-.ft-deltas-table tbody td,
 .ft-ab-table tbody td {
   padding: 8px 7px;
 }
 
-.ft-deltas-table .num-td,
 .ft-ab-table .num-td,
 .ft-ab-table .pnl-badge {
   font-size: 0.82rem;
@@ -5417,7 +5366,6 @@ textarea:focus-visible,
 [data-text-scale-tier="xlarge"] .compare-drawer-grid,
 [data-text-scale-tier="xlarge"] .arch-main-grid,
 [data-text-scale-tier="xlarge"] .finetune-setup-grid,
-[data-text-scale-tier="xlarge"] .finetune-diag-grid,
 [data-text-scale-tier="xlarge"] .finetune-predict-grid {
   grid-template-columns: minmax(0, 1fr);
 }
@@ -5432,7 +5380,6 @@ textarea:focus-visible,
   }
   [data-text-scale-tier="large"] .studio-grid,
   [data-text-scale-tier="large"] .finetune-setup-grid,
-  [data-text-scale-tier="large"] .finetune-diag-grid,
   [data-text-scale-tier="large"] .finetune-predict-grid,
   [data-text-scale-tier="large"] .forecast-control-grid,
   [data-text-scale-tier="large"] .forecast-main-grid {
@@ -5467,7 +5414,6 @@ textarea:focus-visible,
   .compare-drawer-grid,
   .arch-main-grid,
   .finetune-setup-grid,
-  .finetune-diag-grid,
   .finetune-predict-grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -5808,7 +5754,6 @@ textarea:focus-visible,
   .finetune-upload-card,
   .finetune-weights-card,
   .finetune-news-card,
-  .finetune-diag-card,
   .finetune-predict-card {
     padding: 0.85rem 0.75rem;
   }

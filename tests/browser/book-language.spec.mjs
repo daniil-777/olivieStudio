@@ -33,14 +33,15 @@ test('the Russian edition preserves a shared card link, its equations, and open 
   expect(await equation.innerHTML()).toBe(englishEquation);
   await expect(card.locator('.js-qa-toggle').first()).toHaveAttribute('aria-expanded', 'true');
   await expect(card.locator('.js-qa-answer').first()).toContainText(/[А-Яа-я]/);
-  const figure = card.locator('.diagram-canvas-btn img').first();
+  const artboard = card.locator('.diagram-artboard').first();
+  const figure = artboard.locator('.diagram-canvas-btn img');
   await figure.scrollIntoViewIfNeeded();
   const russianBox = await figureBox(figure);
   expect(russianBox.reserved).toEqual(russianBox.natural);
   await expect(page.locator('article.model-card')).toHaveCount(50);
   await expect(page).toHaveURL(/#ridge$/);
 
-  await card.locator('.js-zoom-trigger').first().click();
+  await artboard.locator('.js-zoom-trigger').first().click();
   const image = page.locator('#lightbox-svg-img');
   await expect(image).toHaveAttribute('src', /book_cards\/ru\/ridge\.svg$/);
   await expect.poll(() => image.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);

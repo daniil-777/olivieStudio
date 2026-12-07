@@ -895,7 +895,6 @@
       </div>
 
       <!-- Full-Width Inline Overall Methods & Scenarios Results Ledger on Tab 1 -->
-      <olivie-overview-figure kind="scenario-pnl"></olivie-overview-figure>
       <div class="m3-card table-card studio-overall-card" id="studio-overall-results-card">
         <div class="studio-overall-header">
           <div class="studio-overall-titles">
@@ -959,7 +958,7 @@
       hidden
     >
       <div class="section-stack finetune-stack">
-        <!-- 1. 4 Synchronous Training Modes Selector (Material 3 Interactive Mode Cards) -->
+        <!-- Training approach and day configuration -->
         <div class="m3-card finetune-modes-card" id="finetune-modes-card">
           <div class="finetune-hero-header">
             <div>
@@ -990,6 +989,18 @@
                 </li>
               </ul>
             </div>
+            <div class="ft-mode-field">
+              <label class="field-inline-label" for="finetune-mode-select">Training mode</label>
+              <div class="ft-mode-control">
+                <select class="m3-select ft-full-select" id="finetune-mode-select" aria-describedby="ft-mode-description">
+                  <option value="1_single_day">One day · market</option>
+                  <option value="2_multi_day">Multiple days · market</option>
+                  <option value="3_single_day_news" selected>One day · market and news</option>
+                  <option value="4_multi_day_news">Multiple days · market and news</option>
+                </select>
+              </div>
+              <p class="card-subtitle" id="ft-mode-description"></p>
+            </div>
             <div class="ft-field-block" id="ft-scratch-options" hidden>
               <label class="field-inline-label" for="finetune-training-budget">Training time budget</label>
               <select class="m3-select ft-full-select" id="finetune-training-budget">
@@ -998,17 +1009,6 @@
                 <option value="240000">Long run · 4 minutes</option>
               </select>
             </div>
-          </div>
-
-          <div class="ft-mode-field">
-            <label class="field-inline-label" for="finetune-mode-select">Training mode</label>
-            <select class="m3-select ft-full-select" id="finetune-mode-select" aria-describedby="ft-mode-description">
-              <option value="1_single_day">One day · market</option>
-              <option value="2_multi_day">Multiple days · market</option>
-              <option value="3_single_day_news" selected>One day · market and news</option>
-              <option value="4_multi_day_news">Multiple days · market and news</option>
-            </select>
-            <p class="card-subtitle" id="ft-mode-description"></p>
           </div>
         </div>
 
@@ -1314,10 +1314,10 @@
             </div>
 
             <!-- Live Synchronous Step Progress Rail -->
-            <div class="ft-progress-rail" id="finetune-progress-rail" aria-live="polite">
+            <div class="ft-progress-rail" id="finetune-progress-rail">
               <div class="ft-progress-top">
                 <div class="ft-progress-status">
-                  <span class="exec-state-badge is-complete" id="ft-exec-badge">Ready</span>
+                  <span class="exec-state-badge is-complete" id="ft-exec-badge" role="status">Ready</span>
                   <span class="ft-progress-msg" id="ft-exec-message">Select mode &amp; click Run Synchronous Fine-Tuning.</span>
                 </div>
                 <div class="ft-progress-pills">
@@ -1325,10 +1325,29 @@
                   <span class="telemetry-pill mono" id="ft-elapsed-pill">— ms</span>
                 </div>
               </div>
-              <div class="ft-progress-bar-track">
-                <div class="ft-progress-bar-fill" id="ft-progress-fill" style="width: 100%"></div>
+              <div class="ft-progress-bar-track" id="ft-fit-progress" role="progressbar" aria-label="Training progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="ft-progress-bar-fill" id="ft-progress-fill" style="width: 0%"></div>
               </div>
             </div>
+            <section id="ft-training-loss" class="ft-training-loss" translate="no" aria-labelledby="ft-loss-title" hidden>
+              <h3 class="card-title" id="ft-loss-title"></h3>
+              <p class="card-subtitle" id="ft-loss-description"></p>
+              <dl class="ft-loss-values" id="ft-loss-values"></dl>
+              <div id="ft-loss-chart" class="ft-loss-chart" hidden>
+                <div class="ft-loss-scale" aria-hidden="true"><span id="ft-loss-high"></span><span id="ft-loss-low"></span></div>
+                <svg id="ft-loss-plot" viewBox="0 0 1000 100" preserveAspectRatio="none" role="img">
+                  <path class="ft-loss-grid" d="M0 4H1000 M0 50H1000 M0 96H1000"></path>
+                  <path class="ft-loss-line" id="ft-loss-line"></path>
+                </svg>
+                <div class="ft-loss-steps" aria-hidden="true"><span>0</span><span id="ft-loss-axis"></span><span id="ft-loss-last-step"></span></div>
+              </div>
+              <p class="card-subtitle" id="ft-loss-selected" hidden></p>
+            </section>
+            <details class="ft-run-receipt" id="ft-run-receipt" hidden>
+              <summary>Fit receipt</summary>
+              <p class="chart-subtitle" id="ft-fit-work"></p>
+              <span class="ft-small-muted mono" id="ft-bundle-sha-badge"></span>
+            </details>
           </div>
         </div>
 
@@ -1409,79 +1428,6 @@
                   <!-- Populated by finetune-ui.js -->
                 </tbody>
               </table>
-            </div>
-          </div>
-        </div>
-
-        <!-- 5. Fine-Tuning Convergence & Anti-Overfit Diagnostics Card -->
-        <div class="m3-card finetune-diag-card" id="finetune-diagnostics-card">
-          <div class="ft-diag-header">
-            <div>
-              <div class="finetune-title-row">
-                <h3 class="card-title">Fit &amp; Selection Diagnostics</h3>
-                <span class="tonal-badge badge-neutral" id="ft-overfit-guard-badge">Awaiting selection</span>
-                <span class="tonal-badge badge-neutral" id="ft-causal-audit-badge">Awaiting split</span>
-              </div>
-              <p class="card-subtitle" id="ft-selection-description">
-                Coefficient blend selected on the later window <code>θ_final = (1 − α)θ₀ + α θ_fit</code>, and adapted parameter shifts
-              </p>
-            </div>
-            <div class="ft-diag-kpis" id="finetune-diag-kpis">
-              <span class="telemetry-pill mono" id="ft-diag-alpha">Retained blend α = —</span>
-              <span class="telemetry-pill mono" id="ft-diag-lambda">λ = —</span>
-              <span class="telemetry-pill mono" id="ft-diag-dof">Eff. DoF = —</span>
-              <span class="telemetry-pill is-warm mono" id="ft-diag-val-pnl">Selection Δ = — BTC</span>
-              <span class="telemetry-pill mono" id="ft-bundle-sha-badge">Weights SHA: —</span>
-            </div>
-          </div>
-
-          <div class="finetune-diag-grid">
-            <div class="ft-loss-chart-pane">
-              <div class="ft-subchart-header">
-                <div>
-                  <h4 class="chart-title">Fit loss, selection loss &amp; simulated PnL</h4>
-                  <p class="chart-subtitle">The later window selects the blend and execution gates. Its PnL is a model-selection statistic.</p>
-                </div>
-                <div class="chart-legend-inline">
-                  <span class="legend-item"><span class="series-swatch swatch-base"></span>Train Loss</span>
-                  <span class="legend-item"><span class="series-swatch swatch-comb"></span>Purged Val Loss</span>
-                  <span class="legend-item"><span class="series-swatch swatch-delay"></span>Val PnL (BTC)</span>
-                </div>
-              </div>
-              <div class="ft-svg-stage">
-                <svg
-                  id="finetune-loss-curve-svg"
-                  class="ft-responsive-svg"
-                  viewBox="0 0 680 228"
-                  role="img"
-                  aria-label="Train versus purged validation loss and PnL convergence chart"
-                ></svg>
-              </div>
-              <p class="chart-subtitle" id="ft-fit-work" aria-live="polite"></p>
-              <div class="ft-audit-notes-list" id="finetune-audit-notes"></div>
-            </div>
-
-            <div class="ft-deltas-pane">
-              <div class="ft-subtable-header">
-                <span class="section-overline">Adapted Parameter Deltas (<code>θ₀ → θ*</code>)</span>
-                <span class="mono ft-small-muted" id="ft-deltas-count-label">Warm-Started Heads</span>
-              </div>
-              <div class="table-scroll-container ft-deltas-scroll">
-                <table class="m3-data-table ft-deltas-table" id="finetune-param-deltas-table" aria-label="Adapted model parameter deltas">
-                  <thead>
-                    <tr>
-                      <th scope="col">Parameter</th>
-                      <th scope="col">Group</th>
-                      <th class="num-th" scope="col">Pretrained (θ₀)</th>
-                      <th class="num-th" scope="col">Fine-Tuned (θ*)</th>
-                      <th class="num-th" scope="col">Δ Shift</th>
-                    </tr>
-                  </thead>
-                  <tbody id="finetune-param-deltas-tbody">
-                    <!-- Populated by finetune-ui.js -->
-                  </tbody>
-                </table>
-              </div>
             </div>
           </div>
         </div>
@@ -1678,6 +1624,11 @@
 
             <!-- Explicit Sort by Scenario Dropdown + Direction + Export -->
             <div class="sort-export-controls">
+              <label class="sort-select-label" for="benchmark-scope-select">Methods shown</label>
+              <select id="benchmark-scope-select" class="m3-select" title="The chart, table and exports use the same filtered rows in the current sort order.">
+                <option value="all">All matches</option>
+                <option value="top15">Top 15</option>
+              </select>
               <label class="sort-select-label" for="benchmark-sort-select">Sort by Scenario:</label>
               <select id="benchmark-sort-select" class="m3-select" aria-label="Sort benchmark methods by scenario or metric">
                 <option value="sum4">Sum4 Primary (BTC)</option>
@@ -1703,7 +1654,7 @@
                 DESC ↓
               </button>
 
-              <button type="button" class="m3-tonal-btn btn-sm" id="compare-preset-btn" title="Select flagship 1-Day methods for side-by-side comparison">
+              <button type="button" class="m3-tonal-btn btn-sm" id="compare-preset-btn" title="Compare the first three displayed methods. Manual selections are kept when filters change.">
                 Compare Top 3
               </button>
 
@@ -2482,6 +2433,7 @@
 
   <script src="./static/overview-figures.js" defer></script>
   <script src="./static/library-pipeline.js" defer></script>
+  <script src="./static/method-pnl-curves.js" defer></script>
   <script src="./static/method-pnl.js" defer></script>
   <script src="./static/text-scale.js" defer></script>
   <script src="./static/method-architectures.js" defer></script>
