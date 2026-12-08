@@ -5,7 +5,6 @@ import { expect, test as base } from '@playwright/test';
 const catalog = async name => JSON.parse(await readFile(new URL('../../site/static/data/' + name, import.meta.url)));
 const models = await catalog('models.json');
 const benchmark = await catalog('benchmarks.json');
-const ledger = await catalog('per-day-reproduction.json');
 const samples = await catalog('presets-precomputed.json');
 const tabs = ['studio', 'finetune', 'benchmarks', 'forecast', 'architecture', 'optimizer'];
 const accounts = ['base', 'higher_fees', 'delay_50ms', 'combined', 'sum4'];
@@ -67,7 +66,7 @@ test('original navigation, two-column dashboard, text size and theme', async ({ 
   await expect(page.locator('#text-size-btn-label')).toHaveText(scale);
 });
 
-test('all presets reproduce their recorded accounts and every model can run', async ({ page }) => {
+test('presets reproduce their recorded accounts and each recommended model can run', async ({ page }) => {
   await openStudio(page);
   for (const preset of samples.presets) {
     await page.locator('[data-preset="' + preset + '"]').click();
@@ -80,17 +79,45 @@ test('all presets reproduce their recorded accounts and every model can run', as
       expect(parseFloat(text), preset + '/' + key).toBeCloseTo(reference.scenarios[key], 4);
     }
   }
-  await page.locator('#repro-extended-models-details summary').click();
-  for (const model of models.all_executable_models.filter(m => m.id !== 'auto_best')) {
-    const card = page.locator('[data-model-id="' + model.id + '"], [data-ext-model-id="' + model.id + '"]').first();
-    await card.click();
+  const recommended = ['auto_best', 'autodrive_xl_v40', 'autodrive_l_v40', 'selector_v2_online'];
+  const selector = page.getByRole('combobox', { name: 'Recommended model' });
+  await expect(selector.locator('option')).toHaveCount(recommended.length);
+  expect(await selector.locator('option').evaluateAll(options => options.map(o => o.value))).toEqual(recommended);
+  for (const id of recommended.slice(1)) {
+    const model = models.models.find(model => model.id === id);
+    await selector.selectOption(id);
     await page.locator('#run-studio-btn').click();
     await expect(page.locator('#exec-status-message')).toContainText(model.name);
     await expect(page.locator('#exec-state-badge')).toHaveText('Complete');
   }
+  await expect(page.locator('#studio-text-notes, #audit-rationale-bar, #repro-extended-models-details')).toHaveCount(0);
   const toggle = page.locator('#pnl-series-toggles [data-series=base]');
   await toggle.click();
   await expect(toggle).not.toHaveClass(/is-on/);
+});
+
+test('a custom catalog can run its default model or its first available model', async ({ page }) => {
+  let custom = models.models.filter(model => ['lob_homog_de_1d', 'onnx_cpu_fast'].includes(model.id));
+  let defaultId = custom[1].id;
+  await page.route('**/static/data/models.json', route => route.fulfill({
+    json: { ...models, models: custom, default_model_id: defaultId },
+  }));
+  for (const expected of [custom[1], custom[0]]) {
+    await openStudio(page);
+    const selector = page.getByRole('combobox', { name: 'Recommended model' });
+    await expect(selector.locator('option')).toHaveCount(1);
+    await expect(selector).toHaveValue(expected.id);
+    await page.locator('#run-studio-btn').click();
+    await expect(page.locator('#exec-status-message')).toContainText(expected.name);
+    defaultId = 'retired_model';
+  }
+  // A valid server default stays selectable alongside any known recommendations.
+  custom = models.models.filter(model => ['selector_v2_online', 'onnx_cpu_fast'].includes(model.id));
+  defaultId = 'onnx_cpu_fast';
+  await openStudio(page);
+  const selector = page.getByRole('combobox', { name: 'Recommended model' });
+  await expect(selector.locator('option')).toHaveCount(2);
+  await expect(selector).toHaveValue(defaultId);
 });
 
 test('a compressed local upload reaches the replay worker', async ({ page }) => {
@@ -110,7 +137,7 @@ test('a compressed local upload reaches the replay worker', async ({ page }) => 
   await expect(page.locator('#day-file-input')).toHaveValue('');
 });
 
-test('benchmark filters, exports, eight original tables and daily views', async ({ page }) => {
+test('benchmark filters and exports preserve the displayed cohort and columns', async ({ page }) => {
   await openStudio(page);
   await tab(page, 'benchmarks');
   for (const view of benchmark.available_views) {
@@ -137,25 +164,15 @@ test('benchmark filters, exports, eight original tables and daily views', async 
   await page.locator('#compare-preset-btn').click();
   await expect(page.locator('#compare-drawer')).toBeVisible();
   await page.locator('#clear-compare-btn').click();
-  const search = page.locator('#repro-table-search');
-  await search.pressSequentially('autodrive');
-  await expect(search).toBeFocused();
-  await expect(search).toHaveValue('autodrive');
-  const matches = page.locator('#repro-explorer-body tbody tr:visible');
-  expect(await matches.count()).toBeGreaterThan(0);
-  expect(await matches.count()).toBeLessThan(96);
-  await search.fill('');
-  for (const table of ledger.readme_tables_audit) {
-    await page.locator('#repro-table-select').selectOption(table.table_id);
-    await expect(page.locator('#repro-explorer-body tbody tr')).toHaveCount(table.row_count);
+  await expect(page.locator('#repro-explorer-card, #open-repro-explorer-btn')).toHaveCount(0);
+  await expect(page.locator('#benchmarks-thead-row')).not.toContainText(/Vault.?1|D12|t-stat/i);
+  await expect(page.locator('#benchmarks-thead-row [data-sort="sum4"]')).toContainText('4-scenario total');
+  await expect(page.locator('#benchmark-sort-select option[value="vault1_d12_sum4"], #benchmark-sort-select option[value="t_stat_vs_xl"]')).toHaveCount(0);
+  for (const row of rows) {
+    expect(row).not.toHaveProperty('t_stat_vs_xl');
+    expect(row).not.toHaveProperty('vault1_d12_sum4');
+    expect([row.name, row.notes, row.caveat].join(' ')).not.toMatch(/Vault.?1|\bD12\b|\bt-stat|\bt=[-+]?\d/i);
   }
-  await page.locator('[data-repro-mode=method]').click();
-  await expect(page.locator('#repro-method-select option')).toHaveCount(Object.keys(ledger.per_day_series_by_method).length);
-  await page.locator('#repro-method-select').selectOption({ index: 1 });
-  await expect(page.locator('#repro-explorer-body svg')).toBeVisible();
-  await page.locator('[data-repro-mode=date]').click();
-  await page.locator('#repro-date-select').selectOption(ledger.distinct_dates[1]);
-  await expect(page.locator('#repro-explorer-body tbody tr').first()).toBeVisible();
 });
 
 test('four fine-tuning modes, news, holdout checks and model exchange', async ({ page }) => {
@@ -212,7 +229,10 @@ test('four fine-tuning modes, news, holdout checks and model exchange', async ({
   await expect(page.locator('#ds-day-label')).toHaveText(target.eval_day_utc);
   const baseBtc = target.finetuned_scenarios.base;
   await expect(page.locator('#kpi-base')).toHaveText((baseBtc > 0 ? '+' : '') + baseBtc.toFixed(4) + ' BTC');
-  await expect(page.locator('#audit-router-stability')).toBeHidden();
+  await expect(page.locator('#run-model-select')).toHaveValue(target.bundle_id);
+  await expect(page.locator('#clear-promoted-model-btn')).toBeVisible();
+  await page.locator('#clear-promoted-model-btn').click();
+  await expect(page.locator('#run-model-select')).toHaveValue('auto_best');
 });
 
 test('scratch training is explicit, stoppable and produces a reusable model', async ({ page }) => {
@@ -244,7 +264,8 @@ test('scratch training is explicit, stoppable and produces a reusable model', as
   await expect(page.locator('#finetune-predict-tbody tr').first()).toBeVisible();
   await page.locator('#promote-finetuned-studio-btn').click();
   await expect(page.locator('#panel-studio')).toBeVisible();
-  await expect(page.locator('[data-promoted-card]')).toContainText('Scratch-trained market signal');
+  await expect(page.locator('#run-model-select option:checked')).toHaveText('Scratch-trained market signal');
+  await expect(page.getByRole('button', { name: 'Remove promoted model' })).toBeVisible();
 });
 
 test('forecast distribution and live engine latency', async ({ page }) => {
@@ -471,21 +492,6 @@ test('the General playbook filters both tables and links to the method cards', a
   await expect(stages.getByRole('link', { name: 'Projection implementation' })).toHaveAttribute(
     'href', /^https:\/\/github\.com\/daniil-777\/tradingOlivie\/blob\/[0-9a-f]{40}\/src\/trading_olivie\/processors\/kernels\.py$/
   );
-});
-
-test('the explorer labels missing and failed comparisons', async ({ page }) => {
-  const incomplete = structuredClone(ledger);
-  Object.assign(incomplete.summary, { cell_checks_passed: 0, cell_checks_total: 0, missing_reference_count: 1 });
-  const [missing, mismatch] = incomplete.readme_tables_audit[0].rows;
-  Object.assign(missing, { checks_count: 1, missing_reference_metrics: ['base'], verified_exact: false });
-  Object.assign(mismatch, { checks_count: 1, missing_reference_metrics: [], verified_exact: false });
-  await page.route('**/per-day-reproduction.json', route => route.fulfill({ json: incomplete }));
-  await openStudio(page);
-  await tab(page, 'benchmarks');
-  const explorer = page.locator('#repro-explorer-card');
-  await expect(explorer.getByText(/README values.*No comparison/)).toBeVisible();
-  await expect(explorer.getByText('Reference missing', { exact: true }).first()).toBeVisible();
-  await expect(explorer.getByText('Mismatch', { exact: true }).first()).toBeVisible();
 });
 
 test('the secondary market lab remains accessible at its own address', async ({ page }) => {

@@ -579,47 +579,11 @@
             </details>
           </div>
 
-          <!-- Step 2: Current-Day Market Text / Headlines -->
+          <!-- Step 2: Model & Fast Engine Selector -->
           <div class="m3-card rail-card">
             <div class="card-header-compact">
               <div class="step-title-group">
                 <span class="step-num-badge">2</span>
-                <div>
-                  <h2 class="card-title">Current-Day Market Text</h2>
-                  <p class="card-subtitle">Optional macro/crypto headlines for Next-Day Forecaster</p>
-                </div>
-              </div>
-            </div>
-
-            <textarea
-              id="studio-text-notes"
-              class="m3-textarea"
-              rows="2"
-              placeholder="Optional macro/crypto headlines (e.g. CPI/FOMC tomorrow, ETF inflows, or venue stress)..."
-              aria-label="Current-day market text and headlines"
-            ></textarea>
-
-            <div class="sample-headline-chips" aria-label="Sample market text templates">
-              <button type="button" class="tonal-action-chip" data-text-sample="macro_fomc">
-                + CPI &amp; FOMC Catalyst
-              </button>
-              <button type="button" class="tonal-action-chip" data-text-sample="etf_calm">
-                + Steady ETF Flow
-              </button>
-              <button type="button" class="tonal-action-chip" data-text-sample="stress_liq">
-                + Liquidation Stress
-              </button>
-              <button type="button" class="tonal-action-chip is-muted" data-text-sample="clear">
-                Clear
-              </button>
-            </div>
-          </div>
-
-          <!-- Step 3: Model & Fast Engine Selector -->
-          <div class="m3-card rail-card">
-            <div class="card-header-compact">
-              <div class="step-title-group">
-                <span class="step-num-badge">3</span>
                 <div>
                   <h2 class="card-title">Model &amp; Fast Engine</h2>
                   <p class="card-subtitle">Resident warm pool · Zero-pickle safetensors</p>
@@ -637,9 +601,10 @@
               </div>
             </div>
 
-            <!-- Dynamic Model Radio List (populated from GET /api/models) -->
-            <div class="model-selector-list" id="model-selector-list" role="radiogroup" aria-label="Select trading model">
-              <!-- Populated immediately by app.js -->
+            <div class="run-model-field">
+              <label for="run-model-select">Recommended model</label>
+              <select id="run-model-select"></select>
+              <button type="button" id="clear-promoted-model-btn" class="tonal-action-chip" hidden>Remove promoted model</button>
             </div>
 
             <!-- Primary Google Blue Action CTA -->
@@ -760,8 +725,8 @@
           <div class="kpi-five-grid" id="scenario-kpi-grid" aria-label="Four-scenario settled BTC performance">
             <article class="m3-card kpi-card kpi-card-hero">
               <div class="kpi-header">
-                <span class="kpi-label">Sum4 Total (BTC)</span>
-                <span class="kpi-tag kpi-tag-blue">4-Account Sum</span>
+                <span class="kpi-label">4-scenario total (BTC)</span>
+                <span class="kpi-tag kpi-tag-blue">Selected day</span>
               </div>
               <div class="kpi-value mono" id="kpi-sum4">—</div>
               <div class="kpi-foot">4 separate flat-to-flat accounts</div>
@@ -804,25 +769,6 @@
             </article>
           </div>
 
-          <!-- Execution Audit & Selected Model Rationale Strip -->
-          <div class="m3-card audit-rationale-bar" id="audit-rationale-bar">
-            <div class="audit-chips-wrap">
-              <span class="audit-chip" id="audit-task-rules-pill">Task checks pending</span>
-              <span class="audit-chip is-pass" id="audit-flat-eod">Flat EOD [0, 0]: —</span>
-              <span class="audit-chip is-pass" id="audit-peak-inv">Peak Inventory: — (≤ $1.00M)</span>
-              <span class="audit-chip" id="audit-fills-count">Fills: —</span>
-              <span class="audit-chip is-accent" id="audit-model-chip">Model: —</span>
-              <span class="audit-chip is-router-stability" id="audit-router-stability" hidden>Router Stability: —</span>
-              <span class="audit-chip is-causal-prefix" id="audit-causal-prefix" hidden>Causal Prefix (0% Lookahead)</span>
-              <span class="audit-chip is-runner-up" id="audit-runner-up" hidden>Runner-Up Margin: —</span>
-              <span class="audit-chip" id="audit-diag-chip" hidden></span>
-            </div>
-            <div class="router-candidate-strip" id="router-candidate-strip" hidden aria-label="Auto-selector candidate utility ranking"></div>
-            <p class="selection-rationale-text" id="selection-rationale-text">
-              Selected model rationale appears here after server execution.
-            </p>
-          </div>
-
           <div class="m3-card chart-card">
             <div class="chart-card-header">
               <div>
@@ -860,7 +806,7 @@
               </div>
               <div class="outlook-metrics-inline">
                 <div class="outlook-mini-stat">
-                  <span class="outlook-mini-label">Expected Sum4 Median (q50)</span>
+                  <span class="outlook-mini-label">Median 4-scenario total (q50)</span>
                   <span class="outlook-mini-val mono" id="preview-sum4-q50">—</span>
                 </div>
                 <div class="outlook-mini-stat">
@@ -903,7 +849,7 @@
               <span class="tonal-badge badge-blue mono" id="studio-overall-count-pill">All methods</span>
             </div>
             <p class="card-subtitle">
-              Published benchmark results. Select a column to rank methods by that measure.
+              Each row shows the recording period for its four-scenario total. Select a column to sort the methods.
             </p>
           </div>
           <div class="studio-overall-controls">
@@ -926,7 +872,7 @@
                 <tr id="studio-overall-thead-row">
                   <th class="col-sticky-rank" scope="col">#</th>
                   <th class="col-sticky-name col-studio-sticky-name sortable-studio-th" scope="col" data-studio-sort="name" aria-sort="none">Method &amp; Provenance</th>
-                  <th class="num-th sortable-studio-th is-sorted" scope="col" data-studio-sort="sum4" aria-sort="descending">Sum4 (BTC) ↓</th>
+                  <th class="num-th sortable-studio-th is-sorted" scope="col" data-studio-sort="sum4" aria-sort="descending">4-scenario total (BTC) ↓</th>
                   <th class="num-th sortable-studio-th" scope="col" data-studio-sort="base" aria-sort="none">Base</th>
                   <th class="num-th sortable-studio-th" scope="col" data-studio-sort="higher_fees" aria-sort="none">Higher Fees</th>
                   <th class="num-th sortable-studio-th" scope="col" data-studio-sort="delay_50ms" aria-sort="none">50ms Delay</th>
@@ -935,7 +881,7 @@
                   <th class="num-th sortable-studio-th" scope="col" data-studio-sort="d_20230130_sum4" aria-sort="none">2023-01-30</th>
                   <th class="num-th sortable-studio-th" scope="col" data-studio-sort="d_20230201_sum4" aria-sort="none">2023-02-01</th>
                   <th class="num-th sortable-studio-th" scope="col" data-studio-sort="pair_2day_sum4" aria-sort="none">2-Day Pair</th>
-                  <th class="num-th sortable-studio-th" scope="col" data-studio-sort="l26_1s_sum4" aria-sort="none">L26 (1s)</th>
+                  <th class="num-th sortable-studio-th" scope="col" data-studio-sort="l26_1s_sum4" aria-sort="none">26 sessions · 1 s</th>
                 </tr>
               </thead>
               <tbody id="studio-overall-tbody">
@@ -1556,7 +1502,7 @@
                       <th class="num-th" scope="col">Stress (BTC)</th>
                       <th class="num-th" scope="col">Higher fees (BTC)</th>
                       <th class="num-th" scope="col">Latency (BTC)</th>
-                      <th class="num-th" scope="col">Sum4 Total (BTC)</th>
+                      <th class="num-th" scope="col">4-scenario total (BTC)</th>
                     </tr>
                   </thead>
                   <tbody id="finetune-predict-tbody">
@@ -1631,22 +1577,20 @@
               </select>
               <label class="sort-select-label" for="benchmark-sort-select">Sort by Scenario:</label>
               <select id="benchmark-sort-select" class="m3-select" aria-label="Sort benchmark methods by scenario or metric">
-                <option value="sum4">Sum4 Primary (BTC)</option>
-                <option value="l26_1s_sum4">L26 (1s) Sum4 (BTC)</option>
-                <option value="l26_3s_sum4">L26 (3s) Sum4 (BTC)</option>
+                <option value="sum4">4-scenario total (BTC)</option>
+                <option value="l26_1s_sum4">26 sessions · 4 scenarios (1 s, BTC)</option>
+                <option value="l26_3s_sum4">26 sessions · 4 scenarios (3 s, BTC)</option>
                 <option value="base">Base Scenario (BTC)</option>
                 <option value="higher_fees">Higher Fees (BTC)</option>
                 <option value="delay_50ms">50ms Delay (BTC)</option>
                 <option value="combined">Combined Stress (BTC)</option>
                 <option value="hf2">HF2 (2x Fee Stress Sum)</option>
-                <option value="d_20230130_sum4">2023-01-30 Sum4 (Fit/Dev)</option>
-                <option value="d_20230201_sum4">2023-02-01 Sum4 (Design)</option>
-                <option value="pair_2day_sum4">2-Day Pair Sum4</option>
-                <option value="vault1_d12_sum4">Vault-1 D12 Sum4</option>
+                <option value="d_20230130_sum4">30 Jan · 4 scenarios (fit day)</option>
+                <option value="d_20230201_sum4">1 Feb · 4 scenarios (design day)</option>
+                <option value="pair_2day_sum4">Two days · 4 scenarios</option>
                 <option value="cap25_sum4">Cap25 (25% Vol Cap)</option>
                 <option value="vol_share_pct">Volume Share %</option>
                 <option value="losing_days_l26">Losing Days (L26)</option>
-                <option value="t_stat_vs_xl">t-stat vs XL / Ref</option>
                 <option value="latency_ms">Inference Latency (ms)</option>
               </select>
 
@@ -1697,7 +1641,12 @@
               <path d="M12 16v-4m0-4h.01" stroke-linecap="round" />
             </svg>
             <span>
-              <strong>Scope &amp; Accounting Discipline:</strong> <code>Base</code> is single-account net BTC (<code>0.5 bp</code> fee, <code>5 ms</code>, <code>±$1M</code>/venue, <code>[0, 0]</code> flat EOD); <code>Sum4</code> sums 4 separate flat-to-flat scenario accounts. Eligible <code>1-Day</code> task rows are fitted on <code>2023-01-30</code> alone; <code>Multi-Day</code> rows (data up to <code>2023-01-30</code>, not 1-day eligible) and historical <code>L26</code> panels (<code>2023-02-01..2025-03-01</code>, prior campaign exposure) carry explicit badges. Missing cohorts show <code>—</code> (never interpolated).
+              <strong>Reading the results</strong>
+              <span>The 4-scenario total adds net BTC from four independent accounts over the period shown in each row.</span>
+              <span>The two-day pair covers January 30 and February 1, 2023. The 26 monthly sessions run from February 2023 through March 2025 and were used in earlier model comparisons.</span>
+              <span>The 1 s and 3 s columns show how long earlier fills reduce available liquidity. A dash means the result is unavailable.</span>
+              <span>One-day eligibility limits fitting to January 30, 2023. Multi-day fits also use earlier sessions.</span>
+              <span>Base uses 5 ms order latency and fees of 0.5 bp on BitMEX and 1 bp on Deribit per fill. Each venue has a $1M position limit and closes flat.</span>
             </span>
           </div>
         </div>
@@ -1731,7 +1680,7 @@
                   <th class="col-sticky-check" scope="col" aria-label="Select row to compare">Cmp</th>
                   <th class="col-sticky-rank" scope="col">#</th>
                   <th class="col-sticky-name sortable-th" scope="col" data-sort="name" aria-sort="none">Method &amp; Provenance</th>
-                  <th class="num-th sortable-th is-sorted" scope="col" data-sort="sum4" aria-sort="descending">Sum4 (BTC)</th>
+                  <th class="num-th sortable-th is-sorted" scope="col" data-sort="sum4" aria-sort="descending">4-scenario total (BTC)</th>
                   <th class="num-th sortable-th" scope="col" data-sort="base" aria-sort="none">Base</th>
                   <th class="num-th sortable-th" scope="col" data-sort="higher_fees" aria-sort="none">Higher Fees</th>
                   <th class="num-th sortable-th" scope="col" data-sort="delay_50ms" aria-sort="none">50ms Delay</th>
@@ -1740,13 +1689,11 @@
                   <th class="num-th sortable-th" scope="col" data-sort="d_20230130_sum4" aria-sort="none">2023-01-30</th>
                   <th class="num-th sortable-th" scope="col" data-sort="d_20230201_sum4" aria-sort="none">2023-02-01</th>
                   <th class="num-th sortable-th" scope="col" data-sort="pair_2day_sum4" aria-sort="none">2-Day Pair</th>
-                  <th class="num-th sortable-th" scope="col" data-sort="vault1_d12_sum4" aria-sort="none">Vault-1 D12</th>
-                  <th class="num-th sortable-th" scope="col" data-sort="l26_1s_sum4" aria-sort="none">L26 (1s)</th>
-                  <th class="num-th sortable-th" scope="col" data-sort="l26_3s_sum4" aria-sort="none">L26 (3s)</th>
+                  <th class="num-th sortable-th" scope="col" data-sort="l26_1s_sum4" aria-sort="none">26 sessions · 1 s</th>
+                  <th class="num-th sortable-th" scope="col" data-sort="l26_3s_sum4" aria-sort="none">26 sessions · 3 s</th>
                   <th class="num-th sortable-th" scope="col" data-sort="cap25_sum4" aria-sort="none">Cap25</th>
                   <th class="num-th sortable-th" scope="col" data-sort="vol_share_pct" aria-sort="none">Vol Share %</th>
                   <th class="num-th sortable-th" scope="col" data-sort="losing_days_l26" aria-sort="none">Losing Days</th>
-                  <th class="num-th sortable-th" scope="col" data-sort="t_stat_vs_xl" aria-sort="none">t-stat</th>
                   <th class="num-th sortable-th" scope="col" data-sort="latency_ms" aria-sort="none">Latency (ms)</th>
                 </tr>
               </thead>
@@ -1905,7 +1852,7 @@
             <div class="chart-card-header">
               <div>
                 <h3 class="chart-title">Calibrated Next-Day Strategy PnL Quantiles (q10 / q25 / q50 / q75 / q90)</h3>
-                <p class="chart-subtitle">Non-crossing split-conformal predictive intervals (BTC) across all 4 stress scenarios &amp; Sum4</p>
+                <p class="chart-subtitle">Non-crossing split-conformal predictive intervals (BTC) across all 4 stress scenarios and their total</p>
               </div>
               <div class="chart-legend-inline">
                 <span class="legend-item"><span class="fan-swatch fan-outer"></span>80% Band [q10–q90]</span>
@@ -2433,12 +2380,12 @@
 
   <script src="./static/overview-figures.js" defer></script>
   <script src="./static/library-pipeline.js" defer></script>
+  <script src="./static/intraday-pnl.js" defer></script>
   <script src="./static/method-pnl-curves.js" defer></script>
   <script src="./static/method-pnl.js" defer></script>
   <script src="./static/text-scale.js" defer></script>
   <script src="./static/method-architectures.js" defer></script>
   <script src="./static/finetune-ui.js" defer></script>
-  <script src="./static/repro-inspector.js" defer></script>
   <script src="./static/optimizer.js" defer></script>
   <script src="./static/optimizer-ui.js" defer></script>
   <script src="./static/app.js" defer></script>

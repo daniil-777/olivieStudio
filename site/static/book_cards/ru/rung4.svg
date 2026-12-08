@@ -59,7 +59,7 @@
   <rect x="540.0" y="68.0" width="194.0" height="108.0" rx="12.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.6" />
   <circle cx="553.5" cy="81.5" r="8.0" fill="#E37400" />
   <text x="553.5" y="84.8" text-anchor="middle" font-size="9.2" font-weight="700" fill="#FFFFFF" class="f-sans">4</text>
-  <text x="637.0" y="119.3" text-anchor="middle" font-size="11.0" font-weight="700" fill="#B06000" class="f-sans">Отбор на D12 до отсечки</text>
+  <text x="637.0" y="119.3" text-anchor="middle" font-size="11.0" font-weight="700" fill="#B06000" class="f-sans">Отбор на ранних сессиях</text>
   <text x="637.0" y="134.5" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">Таблица с исключением сессии</text>
   <text x="637.0" y="149.7" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">Допуск: побед больше поражений</text>
   <rect x="540.0" y="194.0" width="194.0" height="112.0" rx="12.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.6" />

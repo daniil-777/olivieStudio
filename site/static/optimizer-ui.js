@@ -427,7 +427,7 @@
     paragraph(box,
       "Lab selection window on " + r.day_utc + ", " + (r.end_row-r.start_row) + " snapshots. Scores sum the net BTC from four independent simulated accounts before fine-tuning.",
       "Отрезок отбора в лаборатории за " + r.day_utc + ", снимков стакана: " + (r.end_row-r.start_row) + ". Оценка суммирует чистую прибыль в BTC на четырёх независимых модельных счетах до дообучения.");
-    table(box, [tr("Rank","Место"),tr("Adapter prior","Начальная модель"),"Sum4 · BTC"],
+    table(box, [tr("Rank","Место"),tr("Adapter prior","Начальная модель"),tr("4-scenario total (BTC)","Итог по 4 сценариям (BTC)")],
       r.ranked.map(row => [row.rank,row.id,format(row.score,6,true)]));
     const back = label("a","Return to the lab","Вернуться в лабораторию");
     back.href = "#finetune"; box.append(back);

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 543" width="960" height="543" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 526" width="960" height="526" role="img">
   <title>Card 42 Architecture: AdaptiveMethodSelector v2 Scenario-Online Router</title>
   <desc>Successive Halving with pillar diversity, stationary-bootstrap Model Confidence Set, Paired Empirical-Bayes weights, Bernstein Online Aggregation, and tail-preserving BookClock MOC.</desc>
   <defs>
@@ -61,7 +61,7 @@
   <text x="885.0" y="149.3" font-size="9.8" font-weight="500" fill="#FFFFFF" text-anchor="middle">1s: +21.34</text>
   <text x="885.0" y="162.3" font-size="9.8" font-weight="500" fill="#FFFFFF" text-anchor="middle">3s: +18.90</text>
   <text x="885.0" y="175.3" font-size="9.6" font-weight="500" fill="#FFFFFF" text-anchor="middle">17/26 Wins</text>
-  <text x="885.0" y="188.3" font-size="9.6" font-weight="500" fill="#FFFFFF" text-anchor="middle">t = 2.83</text>
+  <text x="885.0" y="188.3" font-size="9.6" font-weight="500" fill="#FFFFFF" text-anchor="middle">26 sessions</text>
   <rect x="206.0" y="244.0" width="592.0" height="68.0" rx="12.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.6" stroke-dasharray="5,4"/>
   <text x="502.0" y="267.3" font-size="10.6" font-weight="700" fill="#B06000" text-anchor="middle">Receipt-Causal BookClock &amp; Live DayTapes Outcome Loop (Zero External Cache)</text>
   <text x="502.0" y="281.8" font-size="9.4" font-weight="500" fill="#334155" text-anchor="middle">tau_mat = max(t + 31s, BookClock.known_at(t + lat + 30s))  |  2023-08-01 (114s feed lag): 0.0 bp 12h-cut error</text>
@@ -78,16 +78,16 @@
   <rect x="712.0" y="334" width="12" height="12" rx="3" fill="#FEF7E0" stroke="#E37400" stroke-width="1.2"/>
   <text x="730.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">114s Lag-Safe BookClock Loop</text>
 <g id="notation-key" role="group" aria-labelledby="notation-heading" font-family="Arial, Helvetica, sans-serif" font-size="13">
-<rect x="0" y="360" width="960" height="183" fill="#F8FAFD"/>
+<rect x="0" y="360" width="960" height="166" fill="#F8FAFD"/>
 <path d="M16 360H944" stroke="#CBD8EB"/>
 <text id="notation-heading" x="24" y="382" fill="#263750" font-weight="700">Notation</text>
 <text x="24" y="405" fill="#174EA6" font-weight="600">α, ρ, η, ℓ</text>
 <text fill="#263750"><tspan x="244" y="405">Confidence-set test level, correlation between members, online learning rate and relative </tspan><tspan x="244" y="422">loss.</tspan></text>
 <text x="24" y="443" fill="#174EA6" font-weight="600">t, lat, τ_mat</text>
-<text fill="#263750"><tspan x="244" y="443">Decision time, wire delay and first observable label time. In the results box t is a paired </tspan><tspan x="244" y="460">test statistic.</tspan></text>
-<text x="24" y="481" fill="#174EA6" font-weight="600">MCS, EB, BOA, MOC</text>
-<text fill="#263750"><tspan x="244" y="481">Model confidence set, empirical Bayes, Bernstein online aggregation and monotone online </tspan><tspan x="244" y="498">calibration.</tspan></text>
-<text x="24" y="519" fill="#174EA6" font-weight="600">PBO, DSR, RC</text>
-<text fill="#263750"><tspan x="244" y="519">Probability of backtest overfitting, deflated Sharpe ratio and White’s Reality Check.</tspan></text>
+<text fill="#263750"><tspan x="244" y="443">Decision time, wire delay and first observable label time.</tspan></text>
+<text x="24" y="464" fill="#174EA6" font-weight="600">MCS, EB, BOA, MOC</text>
+<text fill="#263750"><tspan x="244" y="464">Model confidence set, empirical Bayes, Bernstein online aggregation and monotone online </tspan><tspan x="244" y="481">calibration.</tspan></text>
+<text x="24" y="502" fill="#174EA6" font-weight="600">PBO, DSR, RC</text>
+<text fill="#263750"><tspan x="244" y="502">Probability of backtest overfitting, deflated Sharpe ratio and White’s Reality Check.</tspan></text>
 </g>
 </svg>

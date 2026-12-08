@@ -856,7 +856,7 @@
     const ranked = Array.isArray(receipt.ranked) ? receipt.ranked : [];
     const line = (a, b) => labText(a,b);
     box.innerHTML = `<p><strong>${esc(title(receipt.winner))}</strong> · ${esc(receipt.day_utc)} · ${Number(receipt.end_row) - Number(receipt.start_row)} ${line("selection snapshots", "снимков стакана на отрезке отбора")}</p>
-      <table class="m3-data-table ft-selection-table"><thead><tr><th>${line("Rank","Место")}</th><th>${line("Starting prior","Начальная модель")}</th><th class="num-th">${line("Net BTC · Sum4","Чистая прибыль, BTC · Sum4")}</th></tr></thead>
+      <table class="m3-data-table ft-selection-table"><thead><tr><th>${line("Rank","Место")}</th><th>${line("Starting prior","Начальная модель")}</th><th class="num-th">${line("4-scenario total (BTC)","Итог по 4 сценариям (BTC)")}</th></tr></thead>
       <tbody>${ranked.map(row => `<tr><td>${esc(row.rank)}</td><td>${esc(title(row.id))}</td><td class="num-td mono">${fmtSigned(row.score,6)}</td></tr>`).join("")}</tbody></table>
       ${excluded ? `<p>${line("Outside the mode’s input requirements","Несовместимы с входными данными режима")}: ${excluded}.</p>` : ""}`;
   }
@@ -1540,7 +1540,7 @@
       if (!silent) {
         const dSum4 = num(res?.delta_scenarios?.sum4, 0);
         ftState.bridge?.showToast?.(
-          `Target day ${res.eval_day_utc} A/B replay complete: Δ Sum4 ${fmtSigned(dSum4, 4)} BTC.`,
+          `Target day ${res.eval_day_utc} A/B replay complete: change in 4-scenario total ${fmtSigned(dSum4, 4)} BTC.`,
           res.overlap_with_train ? "info" : "info",
           4200
         );

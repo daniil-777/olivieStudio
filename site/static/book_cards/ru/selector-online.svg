@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" lang="ru">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 543" width="960" height="543" role="img" lang="ru">
   <title>Карточка 42. Адаптивный отбор методов v2 с онлайн-обновлением по сценарию</title>
   <desc>Поэтапный отбор сохраняет разнообразие семейств. Доверительное множество моделей строится стационарным бутстрэпом, затем применяются парные эмпирические байесовские веса, онлайн-агрегация Бернштейна и MOC с сохранением хвоста.</desc>
   <defs>
@@ -61,7 +61,7 @@
   <text x="885.0" y="149.3" font-size="9.8" font-weight="500" fill="#FFFFFF" text-anchor="middle">1 с: +21.34</text>
   <text x="885.0" y="162.3" font-size="9.8" font-weight="500" fill="#FFFFFF" text-anchor="middle">3 с: +18.90</text>
   <text x="885.0" y="175.3" font-size="9.6" font-weight="500" fill="#FFFFFF" text-anchor="middle">17 побед из 26</text>
-  <text x="885.0" y="188.3" font-size="9.6" font-weight="500" fill="#FFFFFF" text-anchor="middle">t = 2.83</text>
+  <text x="885.0" y="188.3" font-size="9.6" font-weight="500" fill="#FFFFFF" text-anchor="middle">26 сессий</text>
   <rect x="206.0" y="244.0" width="592.0" height="68.0" rx="12.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.6" stroke-dasharray="5,4" />
   <text x="502.0" y="267.3" font-size="10.6" font-weight="700" fill="#B06000" text-anchor="middle">Причинные часы получения BookClock и оценка исходов по лентам без внешнего кеша</text>
   <text x="502.0" y="281.8" font-size="9.4" font-weight="500" fill="#334155" text-anchor="middle">tau_mat = max(t + 31s, BookClock.known_at(t + lat + 30s))  |  2023-08-01: при задержке 114 с ошибка к 12 ч равна 0.0 б. п.</text>
@@ -78,16 +78,16 @@
   <rect x="712.0" y="334" width="12" height="12" rx="3" fill="#FEF7E0" stroke="#E37400" stroke-width="1.2" />
   <text x="730.0" y="344.0" font-size="10.0" font-weight="600" fill="#334155" text-anchor="start">BookClock при задержке 114 с</text>
 <g id="notation-key" role="group" aria-labelledby="notation-heading" font-family="Arial, Helvetica, sans-serif" font-size="13">
-<rect x="0" y="360" width="960" height="200" fill="#F8FAFD"/>
+<rect x="0" y="360" width="960" height="183" fill="#F8FAFD"/>
 <path d="M16 360H944" stroke="#CBD8EB"/>
 <text id="notation-heading" x="24" y="382" fill="#263750" font-weight="700">Обозначения</text>
 <text x="24" y="405" fill="#174EA6" font-weight="600">α, ρ, η, ℓ</text>
 <text fill="#263750"><tspan x="244" y="405">Уровень значимости теста доверительного множества, корреляция моделей, темп онлайн-обучения </tspan><tspan x="244" y="422">и относительные потери.</tspan></text>
 <text x="24" y="443" fill="#174EA6" font-weight="600">t, lat, τ_mat</text>
-<text fill="#263750"><tspan x="244" y="443">Время решения, сетевая задержка и момент наблюдаемости метки. В блоке результатов t — </tspan><tspan x="244" y="460">парная тестовая статистика.</tspan></text>
-<text x="24" y="481" fill="#174EA6" font-weight="600">MCS, EB, BOA, MOC</text>
-<text fill="#263750"><tspan x="244" y="481">Доверительное множество моделей, эмпирический Байес, онлайн-агрегирование Бернштейна и </tspan><tspan x="244" y="498">монотонная онлайн-калибровка.</tspan></text>
-<text x="24" y="519" fill="#174EA6" font-weight="600">PBO, DSR, RC</text>
-<text fill="#263750"><tspan x="244" y="519">Вероятность переобучения при бэктесте, скорректированный коэффициент Шарпа и тест Уайта на </tspan><tspan x="244" y="536">эффект перебора.</tspan></text>
+<text fill="#263750"><tspan x="244" y="443">Время решения, задержка передачи и первый момент, когда доступна целевая метка.</tspan></text>
+<text x="24" y="464" fill="#174EA6" font-weight="600">MCS, EB, BOA, MOC</text>
+<text fill="#263750"><tspan x="244" y="464">Доверительное множество моделей, эмпирический Байес, онлайн-агрегирование Бернштейна и </tspan><tspan x="244" y="481">монотонная онлайн-калибровка.</tspan></text>
+<text x="24" y="502" fill="#174EA6" font-weight="600">PBO, DSR, RC</text>
+<text fill="#263750"><tspan x="244" y="502">Вероятность переобучения при бэктесте, скорректированный коэффициент Шарпа и тест Уайта на </tspan><tspan x="244" y="519">эффект перебора.</tspan></text>
 </g>
 </svg>

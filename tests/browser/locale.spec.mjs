@@ -19,7 +19,9 @@ async function openTab(page, id) {
 test('changing language preserves a replay, user text and an active scratch fit', async ({ page }) => {
   await page.goto('./?lang=en');
   await expect(page.locator('#exec-state-badge')).toHaveText('Complete');
-  await page.locator('#studio-text-notes').fill('My input 123.45 — мой текст');
+  await openTab(page, 'forecast');
+  await page.locator('#forecast-text-input').fill('My input 123.45 — мой текст');
+  await openTab(page, 'studio');
   const previous = await page.locator('#kpi-sum4').innerText();
   await page.evaluate(() => { window.__studioLanguageTest = 'same session'; });
   await changeLanguage(page, 'ru');
@@ -27,8 +29,13 @@ test('changing language preserves a replay, user text and an active scratch fit'
   await expect(page.locator('#run-studio-btn')).toContainText('Запустить модель');
   await expect(page.locator('#exec-status-message')).toContainText('Сессия');
   await expect(page.locator('#kpi-sum4')).toHaveText(previous.replace('.', ','));
-  await expect(page.locator('#studio-text-notes')).toHaveValue('My input 123.45 — мой текст');
+  await expect(page.locator('#forecast-text-input')).toHaveValue('My input 123.45 — мой текст');
   await expect(page.locator('#top-methods-book-link')).toHaveAttribute('href', /book\.html\?lang=ru/);
+  await expect(page.locator('#scenario-kpi-grid .kpi-tag-blue')).toHaveText('Выбранный день');
+  await openTab(page, 'benchmarks');
+  await expect(page.locator('.honesty-disclosure-strip')).toContainText('26 ежемесячных сессий');
+  await expect(page.locator('.honesty-disclosure-strip')).toContainText('1 февраля 2023 года');
+  await expect(page.locator('#benchmarks-tbody .pnl-report-period').first()).toHaveText(/26 дней|Два дня/);
   await openTab(page, 'finetune');
   await page.locator('[data-ft-initialization="zero"]').click();
   await page.locator('#finetune-training-budget').selectOption('5000');
@@ -45,7 +52,7 @@ test('changing language preserves a replay, user text and an active scratch fit'
   await expect(page.locator('#ft-fit-work')).toContainText('Строк для обучения');
   await expect(page.locator('#ft-bundle-sha-badge')).toContainText(/[a-f0-9]{8}/);
   await openTab(page, 'studio');
-  await expect(page.locator('#studio-text-notes')).toHaveValue('My input 123.45 — мой текст');
+  await expect(page.locator('#forecast-text-input')).toHaveValue('My input 123.45 — мой текст');
   await changeLanguage(page, 'en');
   await expect(page.locator('#kpi-sum4')).toHaveText(previous);
 });
@@ -88,8 +95,8 @@ test('secondary market lab and the fifty-method guide use the same language', as
 
 test('Russian architecture labels fit their diagram and model lookups preserve the equation', async ({ page }) => {
   await page.goto('./?lang=ru');
-  await expect(page.locator('#selection-rationale-text')).toContainText('Автоматически выбрана модель');
-  await expect(page.locator('#selection-rationale-text')).toContainText('0,431 б. п.');
+  await expect(page.getByRole('combobox', {name:'Рекомендуемая модель'})).toHaveValue('auto_best');
+  await expect(page.locator('#selection-rationale-text')).toHaveCount(0);
   await openTab(page, 'architecture');
   const diagram = page.locator('.arch-pipeline-svg');
   await expect(diagram).toHaveAccessibleName('Схема архитектуры быстрого сервера Olivie');

@@ -188,6 +188,7 @@
     workerSeq: 0,
     health: null,
     models: [...FALLBACK_MODELS],
+    defaultModelId: "auto_best",
     selectedModelId: "auto_best",
     selectedPreset: "synthetic_active_day",
     latencyPreference: "balanced",
@@ -563,7 +564,7 @@
 
     return {
       id: String(r.id ?? r.method ?? `method_${idx}`),
-      name: cleanText(r.name ?? r.display_name ?? r.method ?? `Method ${idx + 1}`),
+      name: cleanText(r.name ?? r.display_name ?? r.method ?? `Method ${idx + 1}`).replace(/(?:5-Blk|12-leave-one-day) D12 · /g, ""),
       version: cleanText(r.version ?? r.campaign ?? ""),
       family: cleanText(r.family ?? r.regime ?? "Quantitative"),
       view_tags: rawTags,
@@ -581,15 +582,16 @@
       d_20230130_sum4: numOrNull(r.d_20230130_sum4 ?? r.d20230130?.sum4),
       d_20230201_sum4: numOrNull(r.d_20230201_sum4 ?? r.d20230201?.sum4),
       pair_2day_sum4: numOrNull(r.pair_2day_sum4 ?? r.two_day_pair?.sum4),
-      vault1_d12_sum4: numOrNull(r.vault1_d12_sum4 ?? r.vault1_d12_four_scenario_score),
       l26_1s_sum4: l26_1s,
       l26_3s_sum4: numOrNull(r.l26_3s_sum4 ?? r.u26_3s_sum4),
       cap25_sum4: numOrNull(r.cap25_sum4 ?? r.cap25_1s_base),
       vol_share_pct: numOrNull(r.vol_share_pct ?? r.pooled_volume_share_pct),
       losing_days_l26: numOrNull(r.losing_days_l26 ?? r.losing_days),
-      t_stat_vs_xl: numOrNull(r.t_stat_vs_xl ?? r.t_stat),
       latency_ms: numOrNull(r.latency_ms),
-      notes: cleanText(r.notes ?? r.description ?? ""),
+      notes: cleanText(r.notes ?? r.description ?? "")
+        .replace(/^Decontaminated nested expanding-window D12 \([^)]*\) & archived /, "Archived ")
+        .replace(/L26 1s t=[+-]?[\d.]+ \((\d+)\/26 positive days\)\./g, "$1 of 26 sessions were positive (1 s).")
+        .replace(/ \(vault1_\w+_pretask\)/g, ""),
       caveat: cleanText(r.caveat ?? r.honesty_note ?? ""),
     };
   }
@@ -937,6 +939,7 @@
   }
 
   function refreshLanguageLayout() {
+    renderModelSelector();
     window.requestAnimationFrame(() => {
       updateTabIndicator();
       redrawVisibleCharts();
@@ -979,131 +982,37 @@
   }
 
   function renderModelSelector() {
-    const container = document.getElementById("model-selector-list");
-    if (!container) return;
-
-    let promotedCardHtml = "";
-    if (state.promotedModelBundle && state.promotedModelBundle.bundle_id) {
-      const pb = state.promotedModelBundle;
-      const selected = pb.bundle_id === state.selectedModelId;
-      const scratch = pb.fit_work?.initialization === "zero";
-      const alphaVal = numOrNull(pb.hyperparams?.retention_alpha ?? pb.val_summary?.retention_alpha);
-      const alphaTxt = scratch ? "Zero start" : alphaVal !== null ? `α=${alphaVal.toFixed(2)}` : "EB Shrunk";
-      const pbTitle = promotedModelTitle(pb);
-      const pbStub = {
-        id: pb.base_model_id || "autodrive_xl_v40",
-        base_model_id: pb.base_model_id || "autodrive_xl_v40",
-        name: pbTitle,
-      };
-      promotedCardHtml = `
-        <div
-          class="model-option-card ${selected ? "is-selected" : ""}"
-          role="radio"
-          aria-checked="${selected ? "true" : "false"}"
-          tabindex="0"
-          data-model-id="${escapeHtml(pb.bundle_id)}"
-          data-promoted-card="true"
-        >
-          <span class="model-radio-dot" aria-hidden="true"></span>
-          <div class="model-option-body">
-            <div class="model-option-top">
-              <span class="model-option-name" style="display:inline-flex; align-items:center; gap:7px;">
-                ${renderMethodIconHtml(pbStub)}
-                <span>${escapeHtml(pbTitle)}</span>
-              </span>
-              <span class="model-option-badges">
-                <span class="mini-pill is-finetuned">${scratch ? "Scratch-trained" : "Fine-Tuned"}</span>
-                <span class="mini-pill">${escapeHtml(alphaTxt)}</span>
-                <button
-                  type="button"
-                  class="promoted-model-clear-btn"
-                  id="clear-promoted-model-btn"
-                  title="Remove promoted fine-tuned model and revert to Auto-Select"
-                  aria-label="Remove promoted fine-tuned model"
-                >×</button>
-              </span>
-            </div>
-            <div class="model-option-desc">Promoted bundle ${escapeHtml(pb.bundle_id)} · Mode ${escapeHtml(pb.mode || "warm-start")} · Ready for live preset or uploaded session replay.</div>
-          </div>
-        </div>
-      `;
+    const select = document.getElementById("run-model-select");
+    if (!select) return;
+    const recommended = ["auto_best", "autodrive_xl_v40", "autodrive_l_v40", "selector_v2_online"];
+    const byId = new Map(state.models.map(model => [model.id, model]));
+    const shortlist = recommended.map(id => byId.get(id)).filter(Boolean);
+    // A private server can supply a different set of executable models.
+    if (!shortlist.length && state.models.length) {
+      shortlist.push(byId.get(state.defaultModelId) ?? state.models[0]);
     }
-
-    container.innerHTML =
-      promotedCardHtml +
-      state.models
-        .map((m) => {
-          const selected = m.id === state.selectedModelId;
-          const isAuto = m.id === "auto_best";
-          const sum4Ref = numOrNull(m.reference_l26_sum4_btc ?? m.reference_2day_sum4_btc);
-          const latencyBadge = m.latency_class ? String(m.latency_class) : "";
-          return `
-            <div
-              class="model-option-card ${selected ? "is-selected" : ""}"
-              role="radio"
-              aria-checked="${selected ? "true" : "false"}"
-              tabindex="0"
-              data-model-id="${escapeHtml(m.id)}"
-            >
-              <span class="model-radio-dot" aria-hidden="true"></span>
-              <div class="model-option-body">
-                <div class="model-option-top">
-                  <span class="model-option-name" style="display:inline-flex; align-items:center; gap:7px;">
-                    ${renderMethodIconHtml(m)}
-                    <span>${escapeHtml(m.name)}</span>
-                  </span>
-                  <span class="model-option-badges">
-                    ${isAuto ? '<span class="mini-pill is-rec">Recommended</span>' : ""}
-                    ${
-                      sum4Ref !== null && !isAuto
-                        ? `<span class="mini-pill is-pos">${fmtSignedBtc(sum4Ref, 2)} BTC</span>`
-                        : ""
-                    }
-                    ${
-                      latencyBadge
-                        ? `<span class="mini-pill">${escapeHtml(latencyBadge)}</span>`
-                        : ""
-                    }
-                  </span>
-                </div>
-                <div class="model-option-desc">${escapeHtml(m.description ?? m.tier ?? "")}</div>
-              </div>
-            </div>
-          `;
-        })
-        .join("");
-
-    document.getElementById("clear-promoted-model-btn")?.addEventListener("click", (ev) => {
-      ev.stopPropagation();
+    // A server forecast or its catalog default may explicitly select another model.
+    const selected = byId.get(state.selectedModelId);
+    if (selected && !shortlist.includes(selected)) shortlist.push(selected);
+    const choices = shortlist.map(model => new Option(chartLabel(model.name), model.id));
+    const promoted = state.promotedModelBundle;
+    if (promoted?.bundle_id) choices.unshift(new Option(promotedModelTitle(promoted), promoted.bundle_id));
+    if (!choices.some(option => option.value === state.selectedModelId) && choices.length) {
+      state.selectedModelId = choices[0].value;
+    }
+    select.replaceChildren(...choices);
+    select.value = state.selectedModelId;
+    select.onchange = () => { state.selectedModelId = select.value; };
+    const clear = document.getElementById("clear-promoted-model-btn");
+    clear.hidden = !promoted?.bundle_id;
+    clear.onclick = () => {
       const wasSelected = Boolean(getActivePromotedBundle());
       state.promotedModelBundle = null;
       state.promotedPredictResult = null;
-      if (wasSelected) {
-        state.selectedModelId = "auto_best";
-      }
+      if (wasSelected) state.selectedModelId = "auto_best";
       renderModelSelector();
-      if (wasSelected) {
-        runStudioExecution();
-      }
-    });
-
-    container.querySelectorAll(".model-option-card").forEach((card) => {
-      const selectCard = (ev) => {
-        if (ev?.target?.closest?.("#clear-promoted-model-btn")) return;
-        const nextId = card.dataset.modelId || "auto_best";
-        if (state.selectedModelId === nextId) return;
-        state.selectedModelId = nextId;
-        renderModelSelector();
-      };
-      card.addEventListener("click", selectCard);
-      card.addEventListener("keydown", (ev) => {
-        if (ev.target?.closest?.("#clear-promoted-model-btn")) return;
-        if (ev.key === "Enter" || ev.key === " ") {
-          ev.preventDefault();
-          selectCard(ev);
-        }
-      });
-    });
+      if (wasSelected) runStudioExecution();
+    };
   }
 
   function updateSourceControlsUI() {
@@ -1233,11 +1142,7 @@
     }
   }
 
-  function buildExecutionRequestInit(overrideNotes = null) {
-    const textNotes =
-      overrideNotes !== null
-        ? overrideNotes
-        : document.getElementById("studio-text-notes")?.value?.trim() ?? "";
+  function buildExecutionRequestInit(textNotes = "") {
     const activePromoted = getActivePromotedBundle();
 
     if (state.primaryFile || state.auxFile) {
@@ -1304,12 +1209,6 @@
         : `Dispatching ${sourceDesc} to resident warm pool...`
     );
 
-    const syncNotes = document.getElementById("studio-text-notes")?.value ?? "";
-    const forecastTextarea = document.getElementById("forecast-text-input");
-    if (forecastTextarea && syncNotes && !forecastTextarea.value) {
-      forecastTextarea.value = syncNotes;
-    }
-
     try {
       let finalPayload = null;
 
@@ -1323,7 +1222,6 @@
             modelId: state.selectedModelId,
             modelBundle: activePromoted || undefined,
             latencyPreference: state.latencyPreference,
-            textNotes: syncNotes,
             primaryFile: state.primaryFile,
             auxFile: state.auxFile,
             silentBoot,
@@ -1556,130 +1454,6 @@
     setKpi("kpi-delay-50ms", sc.delay_50ms);
     setKpi("kpi-combined", sc.combined);
 
-    const tc = res.task_compliance || {};
-    const taskPill = document.getElementById("audit-task-rules-pill");
-    if (taskPill) {
-      const checks = [
-        ["Inverse settlement", tc.exact_inverse_formula_verified],
-        ["Position cap", tc.venue_cap_respected],
-        ["Flat at close", tc.initial_and_final_pos_zero],
-        ["Prefix replay", tc.causal_no_future_peek],
-      ];
-      const failed = checks.some(([, value]) => value === false);
-      const passed = checks.filter(([, value]) => value === true).length;
-      taskPill.className = `audit-chip${failed ? " is-warn" : passed === checks.length ? " is-pass" : ""}`;
-      taskPill.textContent = failed ? "Task checks need review" : `Task checks passed: ${passed} of ${checks.length}`;
-      taskPill.title = checks.map(([label, value]) =>
-        `${label}: ${value === true ? "passed" : value === false ? "failed" : "not tested"}`
-      ).join(" · ");
-    }
-
-    const flatChip = document.getElementById("audit-flat-eod");
-    if (flatChip) {
-      flatChip.textContent = `Flat EOD [0, 0]: ${sc.flat_eod ? "True" : "Check"}`;
-      flatChip.className = `audit-chip ${sc.flat_eod ? "is-pass" : "is-warn"}`;
-    }
-
-    const peakM = sc.peak_abs_usd === null ? null : sc.peak_abs_usd / 1e6;
-    const peakOk = peakM !== null && peakM <= 1.0001;
-    const peakChip = document.getElementById("audit-peak-inv");
-    if (peakChip) {
-      peakChip.textContent = peakM === null ? "Peak inventory unreported" : `Peak Inventory: $${peakM.toFixed(2)}M (≤ $1.00M)`;
-      peakChip.className = `audit-chip ${peakOk ? "is-pass" : "is-warn"}`;
-    }
-
-    setEl("audit-fills-count", `Fills: ${fmtInt(sc.fills_count)}`);
-    setEl("audit-model-chip", `Selected: ${sm.name}`);
-
-    const stabChip = document.getElementById("audit-router-stability");
-    if (stabChip) {
-      if (sm.stability_pct !== null) {
-        stabChip.hidden = false;
-        stabChip.textContent = `Router Stability: ${sm.stability_pct.toFixed(1)}%`;
-        const novTxt =
-          sm.novelty_weight !== null ? ` · Novelty Gate ω=${sm.novelty_weight.toFixed(2)}` : "";
-        stabChip.title = `B = 32 antithetic perturbation draws${novTxt}`;
-      } else {
-        stabChip.hidden = true;
-      }
-    }
-
-    const causalChip = document.getElementById("audit-causal-prefix");
-    if (causalChip) {
-      if (sm.causal_prefix_only === true) {
-        causalChip.hidden = false;
-        causalChip.className = "audit-chip is-causal-prefix";
-        causalChip.textContent = "Causal Prefix (0% Lookahead)";
-        causalChip.title =
-          sm.prefix_events_used !== null
-            ? `Router inspected strictly the opening causal prefix (${fmtInt(sm.prefix_events_used)} snapshots) with 0% lookahead`
-            : "Router inspected strictly the opening causal prefix with 0% lookahead";
-      } else if (sm.causal_prefix_only === false && sm.stability_pct !== null) {
-        causalChip.hidden = false;
-        causalChip.className = "audit-chip is-runner-up";
-        causalChip.textContent = "Summary Router Descriptor";
-        causalChip.title = "Routed from summary microstructure statistics";
-      } else {
-        causalChip.hidden = true;
-      }
-    }
-
-    const runnerChip = document.getElementById("audit-runner-up");
-    if (runnerChip) {
-      if (sm.runner_up_name && sm.utility_margin !== null) {
-        runnerChip.hidden = false;
-        const shortRunner = sm.runner_up_name
-          .replace(/\s*\(v\d+.*?\)/i, "")
-          .replace("AdaptiveMethodSelector", "Selector")
-          .replace("Graph-Optimized Fast Path", "Fast Path");
-        runnerChip.textContent = `Runner-Up: ${shortRunner} (ΔU +${Math.abs(sm.utility_margin).toFixed(3)})`;
-        runnerChip.title = `Expected utility margin +${Math.abs(sm.utility_margin).toFixed(4)} over ${sm.runner_up_name}`;
-      } else {
-        runnerChip.hidden = true;
-      }
-    }
-
-    const candStrip = document.getElementById("router-candidate-strip");
-    if (candStrip) {
-      if (Array.isArray(sm.candidate_ranking) && sm.candidate_ranking.length > 0) {
-        candStrip.hidden = false;
-        candStrip.innerHTML =
-          '<span class="router-cand-label">Candidate Utility Ranking:</span>' +
-          sm.candidate_ranking
-            .slice(0, 5)
-            .map((c, idx) => {
-              const cId = String(c.id ?? "");
-              const rawName = cleanText(c.name ?? cId);
-              const shortLbl = rawName
-                .replace(/\s*\(v\d+.*?\)/i, "")
-                .replace("AdaptiveMethodSelector v2 Online", "Selector v2")
-                .replace("ONNX Runtime Graph-Optimized Fast Path", "ONNX Fast")
-                .replace("1-Day Deep LOB + Homogeneous DE", "1-Day LOB+DE");
-              const uVal = numOrNull(c.utility);
-              const wVal = numOrNull(c.win_share_pct);
-              const uTxt = uVal !== null ? `${uVal >= 0 ? "+" : ""}${uVal.toFixed(3)}` : "—";
-              const wTxt = wVal !== null ? ` · ${wVal.toFixed(1)}%` : "";
-              const isWin = cId === sm.id || idx === 0;
-              return `<span class="router-cand-pill ${isWin ? "is-winner" : ""}" title="${escapeHtml(rawName)}">${idx + 1}. ${escapeHtml(shortLbl)} (U ${uTxt}${wTxt})</span>`;
-            })
-            .join("");
-      } else {
-        candStrip.hidden = true;
-        candStrip.innerHTML = "";
-      }
-    }
-
-    const diagChip = document.getElementById("audit-diag-chip");
-    if (diagChip) {
-      if (ds.diagnostic_badge) {
-        diagChip.hidden = false;
-        diagChip.textContent = ds.diagnostic_badge;
-      } else {
-        diagChip.hidden = true;
-      }
-    }
-
-    setEl("selection-rationale-text", sm.selection_reason);
     renderStudioOverallTable();
 
     // Inline Tomorrow Outlook Preview
@@ -1996,7 +1770,7 @@
         { key: "higher_fees", label: "Higher Fees" },
         { key: "delay_50ms", label: "50ms Delay" },
         { key: "combined", label: "Combined Stress" },
-        { key: "sum4", label: "Sum4 Total" },
+        { key: "sum4", label: "4-scenario total" },
       ];
       cmpCanvas.addEventListener("mousemove", (ev) => {
         const selected = state.allBenchmarks.filter((r) => state.comparedIds.has(r.id));
@@ -2040,7 +1814,7 @@
         { key: "higher_fees", label: "Higher Fees" },
         { key: "delay_50ms", label: "50ms Delay" },
         { key: "combined", label: "Combined Stress" },
-        { key: "sum4", label: "Sum4 Total" },
+        { key: "sum4", label: "4-scenario total" },
       ];
       fanCanvas.addEventListener("mousemove", (ev) => {
         if (!state.lastForecast) return;
@@ -2394,15 +2168,15 @@
         : baseLabel;
     });
 
-    const renderCell = (val, colKey, emphasize = false) => {
+    const renderCell = (val, colKey, period = "") => {
       const n = numOrNull(val);
       const sortedCls = sortKey === colKey ? "is-sorted-col" : "";
       if (n === null) {
         return `<td class="num-td cell-null ${sortedCls}">—</td>`;
       }
-      if (emphasize) {
+      if (period) {
         const cls = n > 0 ? "is-pos" : n < 0 ? "is-neg" : "";
-        return `<td class="num-td ${sortedCls}"><span class="pnl-badge ${cls}">${fmtSignedBtc(n, 4)}</span></td>`;
+        return `<td class="num-td ${sortedCls}"><span class="pnl-badge ${cls}">${fmtSignedBtc(n, 4)}</span><small class="pnl-report-period">${escapeHtml(period)}</small></td>`;
       }
       const cls = n > 0 ? "cell-pos" : n < 0 ? "cell-neg" : "";
       return `<td class="num-td ${cls} ${sortedCls}">${fmtSignedBtc(n, 4)}</td>`;
@@ -2435,7 +2209,7 @@
                 </div>
               </div>
             </td>
-            ${renderCell(r.sum4, "sum4", true)}
+            ${renderCell(r.sum4, "sum4", window.OlivieMethodPnl.periodLabel(r, "sum4"))}
             ${renderCell(r.base, "base")}
             ${renderCell(r.higher_fees, "higher_fees")}
             ${renderCell(r.delay_50ms, "delay_50ms")}
@@ -2539,7 +2313,7 @@
     if (rows.length === 0) {
       tbody.innerHTML = `
         <tr>
-          <td colspan="20" style="text-align:center; padding: 28px; color: var(--ink-secondary);">
+          <td colspan="18" style="text-align:center; padding: 28px; color: var(--ink-secondary);">
             No benchmark methods match the active filter combination. Click <strong>Reset Filters</strong> to view all methods.
           </td>
         </tr>
@@ -2547,15 +2321,15 @@
       return;
     }
 
-    const renderPnlCell = (val, colKey, emphasize = false) => {
+    const renderPnlCell = (val, colKey, period = "") => {
       const n = numOrNull(val);
       const sortedCls = state.benchmarkSortBy === colKey ? "is-sorted-col" : "";
       if (n === null) {
         return `<td class="num-td cell-null ${sortedCls}">—</td>`;
       }
-      if (emphasize) {
+      if (period) {
         const cls = n > 0 ? "is-pos" : n < 0 ? "is-neg" : "";
-        return `<td class="num-td ${sortedCls}"><span class="pnl-badge ${cls}">${fmtSignedBtc(n, 4)}</span></td>`;
+        return `<td class="num-td ${sortedCls}"><span class="pnl-badge ${cls}">${fmtSignedBtc(n, 4)}</span><small class="pnl-report-period">${escapeHtml(period)}</small></td>`;
       }
       const cls = n > 0 ? "cell-pos" : n < 0 ? "cell-neg" : "";
       return `<td class="num-td ${cls} ${sortedCls}">${fmtSignedBtc(n, 4)}</td>`;
@@ -2609,7 +2383,7 @@
                 </div>
               </div>
             </td>
-            ${renderPnlCell(r.sum4, "sum4", true)}
+            ${renderPnlCell(r.sum4, "sum4", window.OlivieMethodPnl.periodLabel(r, "sum4"))}
             ${renderPnlCell(r.base, "base")}
             ${renderPnlCell(r.higher_fees, "higher_fees")}
             ${renderPnlCell(r.delay_50ms, "delay_50ms")}
@@ -2618,13 +2392,11 @@
             ${renderPnlCell(r.d_20230130_sum4, "d_20230130_sum4")}
             ${renderPnlCell(r.d_20230201_sum4, "d_20230201_sum4")}
             ${renderPnlCell(r.pair_2day_sum4, "pair_2day_sum4")}
-            ${renderPnlCell(r.vault1_d12_sum4, "vault1_d12_sum4")}
             ${renderPnlCell(r.l26_1s_sum4, "l26_1s_sum4")}
             ${renderPnlCell(r.l26_3s_sum4, "l26_3s_sum4")}
             ${renderPnlCell(r.cap25_sum4, "cap25_sum4")}
             ${renderPlainCell(r.vol_share_pct, "vol_share_pct", (n) => `${n.toFixed(1)}%`)}
             ${renderPlainCell(r.losing_days_l26, "losing_days_l26", (n) => `${Math.round(n)}/26`)}
-            ${renderPlainCell(r.t_stat_vs_xl, "t_stat_vs_xl", (n) => `${n >= 0 ? "+" : ""}${n.toFixed(2)}`)}
             ${renderPlainCell(r.latency_ms, "latency_ms", (n) => `${n.toFixed(2)} ms`)}
           </tr>
         `;
@@ -2707,7 +2479,7 @@
                 aria-label="Remove ${escapeHtml(m.name)} from comparison"
               >×</button>
             </div>
-            <div class="cmp-kv"><span>Sum4 (BTC)</span><strong>${fmtSignedBtc(m.sum4, 4)}</strong></div>
+            <div class="cmp-kv"><span>4-scenario total (BTC)</span><strong>${fmtSignedBtc(m.sum4, 4)}</strong></div>
             <div class="cmp-kv"><span>Reporting period</span><strong>${escapeHtml(period || "—")}</strong></div>
             <div class="cmp-kv"><span>Δ vs XL</span><strong class="${deltaCls}">${deltaTxt}</strong></div>
             <div class="cmp-kv"><span>HF2 Stress</span><strong>${fmtSignedBtc(m.hf2, 4)}</strong></div>
@@ -2747,7 +2519,7 @@
       { key: "higher_fees", label: "Higher Fees" },
       { key: "delay_50ms", label: "50ms Delay" },
       { key: "combined", label: "Combined" },
-      { key: "sum4", label: "Sum4" },
+      { key: "sum4", label: "4-scenario total" },
     ];
     const palette = tc.isDark
       ? ["#8ab4f8", "#81c995", "#fdd663", "#c58af9"]
@@ -2822,9 +2594,9 @@
     const cols = [
       "id", "name", "version", "family", "eligibility", "tick_regime", "inputs",
       "shipped_in_main", "sum4", "base", "higher_fees", "delay_50ms", "combined",
-      "hf2", "d_20230130_sum4", "d_20230201_sum4", "pair_2day_sum4", "vault1_d12_sum4",
+      "hf2", "d_20230130_sum4", "d_20230201_sum4", "pair_2day_sum4",
       "l26_1s_sum4", "l26_3s_sum4", "cap25_sum4", "vol_share_pct", "losing_days_l26",
-      "t_stat_vs_xl", "latency_ms", "notes", "caveat",
+      "latency_ms", "notes", "caveat",
     ];
     let blob;
     let filename;
@@ -2891,7 +2663,7 @@
               ${row.eligibility === "1-day" ? "1-Day Strict (Fitted on 2023-01-30)" : "Multi-Day Cohort (<= 2023-01-30)"}
             </span>
             <span class="prov-tag">${row.tick_regime === "recorded" ? "Manifest $0.10 · Exch-AsOf" : "Fixed $0.50 · Receipt Clock"}</span>
-            ${row.sum4 !== null ? `<span class="pnl-badge ${row.sum4 >= 0 ? "is-pos" : "is-neg"}">Sum4 ${fmtSignedBtc(row.sum4, 4)} BTC</span>` : ""}
+            ${row.sum4 !== null ? `<span class="pnl-badge ${row.sum4 >= 0 ? "is-pos" : "is-neg"}">4-scenario total ${fmtSignedBtc(row.sum4, 4)} BTC</span>` : ""}
           </div>
           <div style="color:var(--ink-primary); font-size:0.84rem; line-height:1.4;">${escapeHtml(arch.intuition)}</div>
         </div>
@@ -3146,7 +2918,7 @@
       { key: "higher_fees", label: "Higher Fees" },
       { key: "delay_50ms", label: "50ms Delay" },
       { key: "combined", label: "Combined Stress" },
-      { key: "sum4", label: "Sum4 Total" },
+      { key: "sum4", label: "4-scenario total" },
     ];
     if (qTbody) {
       qTbody.innerHTML = scenOrder
@@ -3176,7 +2948,7 @@
     if (hurdleList) {
       const hurdles = [
         { label: "P(Base Net PnL > 0 BTC)", p: fc.exceedance.p_positive_base_pnl, cls: "fill-pos" },
-        { label: "P(Sum4 Net PnL > 0 BTC)", p: fc.exceedance.p_positive_sum4_pnl, cls: "fill-blue" },
+        { label: "P(4-scenario total > 0 BTC)", p: fc.exceedance.p_positive_sum4_pnl, cls: "fill-blue" },
         { label: "P(Maker Edge > Higher Fees)", p: fc.exceedance.p_edge_gt_higher_fees, cls: "fill-blue" },
         { label: "P(Stress Tail Drawdown Risk)", p: fc.exceedance.p_stress_drawdown_risk, cls: "fill-warn" },
       ];
@@ -3343,7 +3115,7 @@
       { key: "higher_fees", label: "Higher Fees" },
       { key: "delay_50ms", label: "50ms Delay" },
       { key: "combined", label: "Combined" },
-      { key: "sum4", label: "Sum4 Total" },
+      { key: "sum4", label: "4-scenario total" },
     ];
 
     const cs = getCanvasTextScale();
@@ -3682,6 +3454,7 @@
 
     // Models
     if (modelsJson && Array.isArray(modelsJson.models) && modelsJson.models.length > 0) {
+      state.defaultModelId = modelsJson.default_model_id;
       state.models = modelsJson.models.map((m) => ({
         ...m,
         name: cleanText(m.name),
@@ -4086,7 +3859,7 @@
           return [
             {
               title: m.name,
-              meta: `Sum4 ${fmtSignedBtc(m.sum4, 2)} BTC`,
+              meta: `4-scenario total ${fmtSignedBtc(m.sum4, 2)} BTC`,
               run: () => {
                 switchTab("benchmarks");
                 state.benchmarkSearch = m.name;
@@ -4339,16 +4112,6 @@
       state.auxFile = null;
       if (auxInput) auxInput.value = "";
       updateSourceControlsUI();
-    });
-
-    // Studio Sample Headline Chips
-    document.querySelectorAll("[data-text-sample]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const key = btn.dataset.textSample;
-        const ta = document.getElementById("studio-text-notes");
-        if (!ta) return;
-        ta.value = key === "clear" ? "" : SAMPLE_HEADLINES[key] ?? "";
-      });
     });
 
     // Latency Routing Priority Segmented Control

@@ -160,3 +160,25 @@ olivie-pnl-curves { display: block; min-width: 0; margin-top: .8rem; }
 @media (max-width: 375px) {
   .mp-curve-controls, .mp-curve-readers { grid-template-columns: minmax(0, 1fr); }
 }
+
+.mp-intraday { margin-top: 1.15rem; padding-top: 1rem; border-top: 1px solid var(--border-hairline); }
+.mp-intraday h4 { font-size: 1.12rem; margin: 0 0 .65rem; }
+.mp-intraday-controls, .mp-explore-actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: end; }
+.mp-explore-actions { margin-top: .45rem; }
+.mp-intraday button, .mp-explore-actions button { border: 1px solid var(--border-hairline); background: var(--bg-surface); color: var(--accent-blue-ink); border-radius: .5rem; padding: .4rem .65rem; min-height: 2.25rem; font: inherit; font-size: .82rem; cursor: pointer; }
+.mp-intraday button:disabled, .mp-explore-actions button:disabled { opacity: .55; cursor: default; }
+.mp-curve-svg [data-session-id] { stroke-width: 1.6; opacity: .83; }
+.mp-curve-svg [data-session-id].is-muted { opacity: .18; }
+.mp-curve-svg [data-session-id].is-chosen { stroke-width: 2.8; opacity: 1; }
+[data-session-svg] { touch-action: pan-y; cursor: crosshair; }
+.mp-brush { fill: var(--accent-blue-ink); opacity: .17; }
+.mp-hover { display: block; min-height: 1.3em; color: var(--ink-primary); font: .8rem var(--font-sans); font-variant-numeric: tabular-nums; }
+
+.mp-method-key { display:flex; flex-wrap:wrap; gap:.35rem .65rem; }
+.mp-method-key:empty { display:none; }
+.mp-method-key button { display:inline-flex; align-items:center; gap:.35rem; padding:.34rem .42rem; border:1px solid transparent; border-radius:.35rem; background:transparent; color:var(--ink-secondary); font:inherit; font-size:.78rem; cursor:pointer; }
+.mp-method-key button::before { content:''; width:1.1rem; border-top:3px solid var(--key-color); }
+.mp-method-key button:hover, .mp-method-key button[aria-pressed="true"] { border-color:var(--border-hairline); color:var(--ink-primary); background:var(--bg-tonal); }
+
+olivie-pnl-curves { --mp-tree:#ad6015; --mp-equal:#3975ae; --mp-small:#b44a65; --mp-medium:#7956a3; --mp-large:#648831; --mp-xl:#007a70; --mp-online:#394b68; }
+[data-theme="dark"] olivie-pnl-curves { --mp-tree:#edaa65; --mp-equal:#81b8ed; --mp-small:#f18ea9; --mp-medium:#bb9be7; --mp-large:#a6cc70; --mp-xl:#64cabd; --mp-online:#aebcdc; }

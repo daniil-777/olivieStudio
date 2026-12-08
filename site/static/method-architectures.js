@@ -344,7 +344,7 @@
       ],
       "equation": "e_t = w_LOB9^T f_LOB9(x_t) + w_HDE4^T f_HomogDE4(x_t),   f_HomogDE4(lambda * x) = lambda * f_HomogDE4(x)",
       "intuition": "Pairs multi-week cross-regime sample breadth (LOB9) with exact scale-equivariant PDE physics (Homog DE-4) so models trained at $17k-$23k BTC transport cleanly to $42k-$105k BTC.",
-      "strengths": "Top market-only system on Vault-1 D12 (+46.8283 BTC Sum4) and strong 2024-2025 portability without any news dependency.",
+      "strengths": "On 26 monthly sessions with fixed $0.50 ticks, this order-book model earned +24.5156 BTC across four scenarios.",
       "tradeoffs": "Requires multi-day pre-cutoff training history (not eligible for strict single-day 2023-01-30 task scoring); -0.2529 Sum4 on 2023-02-01.",
       "modules": [
         "src/trading_olivie/models/de_physics.py",
@@ -364,7 +364,7 @@
       "pipelineStages": [
         {
           "stage": "1. Raw Inputs",
-          "title": "Pre-Cutoff Vault-1 L2",
+          "title": "Historical order-book data",
           "detail": "Multi-regime BitMEX order-book and trade tapes up to 2023-01-30"
         },
         {
@@ -390,7 +390,7 @@
       ],
       "equation": "s_TS28 = concat_{1m,5m,30m,2h}(RV, Spread, OFI),   e_t = g_theta(x_LOB, s_TS28)",
       "intuition": "Augments fast sub-second LOB features with 28 slow multi-hour regime summaries (TS28) so the controller widens entry hurdles automatically during macro volatility spikes.",
-      "strengths": "Lifts 26-session 1s Sum4 from +14.6587 (5-Day Rung 2) to +22.1855 BTC (+43.8358 BTC on Vault-1 D12).",
+      "strengths": "Across 26 monthly sessions, the four-scenario total increased from +14.6587 BTC for five-day Rung 2 to +22.1855 BTC for Rung 3, with 1 s liquidity memory.",
       "tradeoffs": "Multi-day training scope; superseded by Multi-Day LOB9 + Homog DE-4 (+24.5156 BTC) once degree-1 homogeneity was added.",
       "modules": [
         "src/trading_olivie/models/timeseries.py",
@@ -660,7 +660,7 @@
       ],
       "equation": "Attn(Q_LOB, K_news, V_news) = softmax((Q_LOB * K_news^T) / sqrt(d_k)) * V_news",
       "intuition": "Uses the live order-book state as the query vector to selectively attend to relevant macro or crypto headlines, routing the fused edge into Bellman QVI dynamic programming.",
-      "strengths": "High 50 ms delay resilience on 2023-01-30 (+2.7306 BTC) and Vault-1 D12 (+36.7487 Sum4).",
+      "strengths": "On January 30, 2023, the account with 50 ms delay earned +2.7306 BTC.",
       "tradeoffs": "Cross-attention adds variance on FOMC day 2023-02-01 (+1.1804 Sum4 vs +2.3658 when cross-attn is turned off in Zero-Gate FiLM N6).",
       "modules": [
         "src/trading_olivie/models/multimodal.py",
@@ -739,7 +739,7 @@
         },
         {
           "stage": "4. Calibration",
-          "title": "Pre-Cutoff Vault-1 Fit",
+          "title": "Multi-day fit through Jan 30",
           "detail": "Cross-day leverage, venue basis, and depletion calibration"
         },
         {
@@ -750,8 +750,8 @@
       ],
       "equation": "V_t(q_BM, q_DR) = max_a { R_Homog_MM96(a) - C_scen(a) + E[V_{t+1}(q'_BM, q'_DR)] }",
       "intuition": "Combines degree-1 homogeneous PDE price-scale invariance with 10-domain macro/crypto news gating and dual-venue Bellman inventory planning.",
-      "strengths": "+27.3010 BTC 1s / +25.3462 BTC 3s Sum4 on Fixed-$0.50 26-session panel (20/26 positive sessions, t = 3.47 on Manifest).",
-      "tradeoffs": "Trailed Rung 5 slightly on pre-cutoff Vault-1 D12 (+45.4369 vs +45.8602), so pre-cutoff promotion vs retrospective U26 rank are disclosed side-by-side.",
+      "strengths": "On 26 sessions with fixed $0.50 ticks, the four scenarios earned +27.3010 BTC at 1 s liquidity memory and +25.3462 BTC at 3 s.",
+      "tradeoffs": "Requires synchronized quotes from two venues and timestamped news throughout the multi-day training period.",
       "modules": [
         "src/trading_olivie/models/de_physics.py",
         "src/trading_olivie/processors/news_domains.py",
@@ -807,7 +807,7 @@
       "id": "multi-day-10-dom-mm96-dp-mood-rung-5-dv",
       "iconFile": "icon_mm96_mood_dp.svg",
       "iconPath": "./static/method_icons/icon_mm96_mood_dp.svg",
-      "badgeLabel": "Pre-Cutoff D12 Promoted Rung 5",
+      "badgeLabel": "Rung 5 · multi-day fit",
       "familyTitle": "Section 4 \u00b7 Multi-Day Multimodal",
       "archAnchor": "multi-day-10-dom-mm96-dp-mood-rung-5-dv",
       "docsUrl": "https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#multi-day-10-dom-mm96-dp-mood-rung-5-dv",
@@ -815,7 +815,7 @@
         {
           "stage": "1. Raw Inputs",
           "title": "30d BM+DR + 10-Dom News",
-          "detail": "Vault-1 dual-venue depth-10 books and 10-domain news up to 2023-01-30"
+          "detail": "Ten order-book levels from two venues and ten news topics through January 30, 2023"
         },
         {
           "stage": "2. Symmetry & Features",
@@ -830,7 +830,7 @@
         {
           "stage": "4. Calibration",
           "title": "RolloutPolicySelector",
-          "detail": "Pre-cutoff D12 policy iteration with sign guard"
+          "detail": "Earlier sessions select policies with more wins than losses"
         },
         {
           "stage": "5. Optimal Control",
@@ -839,8 +839,8 @@
         }
       ],
       "equation": "mood_t = argmax_m [ log p(obs_t | m) + max_m' (V_{t-1}(m') - kappa * 1_{m != m'}) ]",
-      "intuition": "Cuts noisy regime chatter via Sticky-DP mood consensus and couples 10-domain news signals with dual-venue Bellman inventory control, winning pre-cutoff Vault-1 D12 selection.",
-      "strengths": "Pre-cutoff Vault-1 D12 promoted winner (+45.8602 1s / +45.3600 3s Sum4) with high 3s depletion retention.",
+      "intuition": "Sticky-DP reduces rapid regime changes. A Bellman controller combines ten news topics and order books from two venues to manage inventory.",
+      "strengths": "Across 26 monthly sessions with fixed $0.50 ticks, the four scenarios earned +24.2347 BTC at 1 s liquidity memory and +22.1069 BTC at 3 s.",
       "tradeoffs": "Multi-day scope; without Homog DE price-scale homogeneity, trails Homog DE-4 in late 2024-2025 high-price BTC sessions.",
       "modules": [
         "src/trading_olivie/processors/news_domains.py",
@@ -870,7 +870,7 @@
         {
           "stage": "3. Core Model",
           "title": "Multi-Day ResAttnHomog",
-          "detail": "Residual cross-attention multimodal trunk trained across Vault-1"
+          "detail": "Residual cross-attention model fitted on earlier trading days"
         },
         {
           "stage": "4. Calibration",
@@ -885,7 +885,7 @@
       ],
       "equation": "HF2 = PnL_Fees1 (+3.4054) + PnL_Combined (+1.8157) = +5.2211 BTC (Fixed $0.50 U26 1s)",
       "intuition": "Multi-day training stabilizes cross-attention weights so news-conditioned uncertainty selectively filters marginal trades under 3.5x-5x elevated taker fees.",
-      "strengths": "#1 Higher-Fees HF2 (+5.2211 1s / +5.3533 3s) across the 26-system Fixed-$0.50 ledger (+45.5610 D12 Sum4).",
+      "strengths": "On 26 sessions with fixed $0.50 ticks, the two high-fee scenarios earned +5.2211 BTC at 1 s liquidity memory and +5.3533 BTC at 3 s.",
       "tradeoffs": "Multi-day historical-aggregate lineage; conservative gating sacrifices -0.4804 Sum4 on 2023-02-01.",
       "modules": [
         "src/trading_olivie/models/multimodal.py",
@@ -1010,7 +1010,7 @@
         },
         {
           "stage": "4. Calibration",
-          "title": "Nested Expanding D12",
+          "title": "Nested expanding windows",
           "detail": "Leak-free nested window calibration of HJB boundary elasticities"
         },
         {
@@ -1021,7 +1021,7 @@
       ],
       "equation": "b_+- (q, t) = b_0(q) +- sum_{h=1..H} w_h * mood_toxic(t+h|t) - psi(q) * surplus(t+h|t)",
       "intuition": "Instead of reacting only to current volatility, anticipates whether market toxicity is rising or subsiding over the next 30-300 seconds to widen entry bands ahead of bursts or hold winners longer.",
-      "strengths": "+46.1080 BTC on Vault-1 D12 and +30.5912 BTC 1s Sum4 on 26-session v1+T-2 lineage.",
+      "strengths": "The v1+T-2 variant earned +30.5912 BTC across four scenarios on 26 monthly sessions with 1 s liquidity memory.",
       "tradeoffs": "Cross-lineage PIT v2 and N6 sensitivity checks show modest gains over simpler patient_timeout_close=True defaults.",
       "modules": [
         "src/trading_olivie/controllers/mood_trajectory_hjb.py",
@@ -1066,7 +1066,7 @@
       ],
       "equation": "L_V^tau(s) = E[ |tau - 1{Q(s,a) - V(s) < 0}| * (Q(s,a) - V(s))^2 ]",
       "intuition": "Estimates the full 64-quantile return distribution over a Kalman-filtered belief state and uses expectile backups strictly within historical action support to avoid offline RL extrapolation.",
-      "strengths": "Highest Vault-1 D12 Sum4 (+47.1247 BTC) and strongest 50 ms delay score (+6.9656 BTC) in Group 4.",
+      "strengths": "On 26 monthly sessions, the 50 ms delay account earned +6.9656 BTC, the highest result in Group 4.",
       "tradeoffs": "Slightly trails its matched non-RL Teacher_Base on Base Net BTC (+17.4450 vs +18.2766), so retained as stress overlay.",
       "modules": [
         "src/trading_olivie/models/distributional_rl.py",
@@ -1111,7 +1111,7 @@
       ],
       "equation": "pi_SCPI(s) = argmax_{a in A_supp(s)} { CVaR_alpha(Z(s, a)) - c_scen(a) }",
       "intuition": "Evaluates actions by their lower-tail conditional value-at-risk (CVaR) within empirically supported states, vetoing entries whose downside tail under 50 ms + high fees exceeds recourse value.",
-      "strengths": "Leads Group 4 on Vault-1 D12 Base (+23.4447 BTC) and 26-session Combined Stress (+2.7345 BTC).",
+      "strengths": "On 26 monthly sessions the combined-stress account earned +2.7345 BTC, the highest result in Group 4.",
       "tradeoffs": "Conservative lower-bound pruning trims upside on 2023-02-01 (+0.9030 Sum4) and Base U26 (+17.3969 vs +18.2766 Teacher).",
       "modules": [
         "src/trading_olivie/controllers/scpi_rl.py",
@@ -1248,7 +1248,7 @@
       "equation": "w_{t+1,i} prop w_{t,i} * exp(-eta_{t,i} * r_{t,i} * (1 + eta_{t,i} * r_{t,i})),   r_{t,i} = loss_{t,i} - E_w[loss_t]",
       "intuition": "Prunes weak 1-day families via Model Confidence Set testing on 2023-01-30, shrinks weights via Paired Empirical Bayes, and routes live across three top experts using second-order Bernstein Online Aggregation.",
       "strengths": "Ahead of matched champion in all 4 scenarios (+10.6650 / +3.6733 / +5.0549 / +1.9444), 17/26 positive sessions, +7.9987 2-day Sum4.",
-      "tradeoffs": "55.2% uncapped BitMEX share (+2.5145 Cap25 Base); statistically level with Adaptive Execution XL (-0.33 BTC, t = -0.23).",
+      "tradeoffs": "Uncapped BitMEX volume share was 55.2%. Base earned +2.5145 BTC under the 25% participation cap. Its four-scenario total was 0.33 BTC below Adaptive Execution XL over 26 sessions.",
       "modules": [
         "src/trading_olivie/selection/selector.py",
         "src/trading_olivie/selection/online.py",
@@ -1474,7 +1474,7 @@
       "equation": "c*_low(t) = argmax_{c in 1..5} [P_paper,c(t-) - lambda_low * ||q_c - q_live||_1],   lambda_low < lambda_XL",
       "intuition": "Tests sensitivity of XL's 5-copy Follow-The-Leader supervisor to a lighter disagreement charge ( alongside equal-split eq5 and distilled dmix ablations).",
       "strengths": "+22.2219 BTC L26 1s Sum4 (+11.2501 Base), 9/26 losing days, and +2.9686 BTC under 25% participation cap.",
-      "tradeoffs": "Stage-2 sensitivity variant (+0.55 BTC vs XL, t = +0.37, level) and slightly lower on 2023-02-01 (+1.7516 vs +2.3631 XL); not promoted.",
+      "tradeoffs": "Over 26 sessions, the four-scenario total was 0.55 BTC above XL. On February 1, 2023, it earned +1.7516 BTC against XL’s +2.3631 BTC.",
       "modules": [
         "src/trading_olivie/autonomy/shadow.py",
         "src/trading_olivie/autonomy/arbiters.py",
@@ -1963,7 +1963,7 @@
       "equation": "e_F(t) = MOC_t( (1 - alpha) * e_1day(t) + alpha * e_multiday_<=0130(t) )",
       "intuition": "Tests naive linear blending of a multi-day signal into the one-day adaptive execution controller; lowers losing days (8/26) and lifts Base (+11.1885), but sacrifices 1-day eligibility while trailing XL overall.",
       "strengths": "+11.1885 BTC L26 Base and 18/26 positive sessions.",
-      "tradeoffs": "Not 1-day task-eligible and trails pure 1-day XL on L26 Sum4 (+19.3434 vs +21.6724, t = -0.98); not promoted.",
+      "tradeoffs": "This model requires multi-day training. Across 26 sessions it earned +19.3434 BTC across four scenarios, compared with +21.6724 BTC for single-day XL.",
       "modules": [
         "src/trading_olivie/models/forecast_fusion.py",
         "src/trading_olivie/selection/weights.py"

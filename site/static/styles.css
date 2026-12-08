@@ -5997,3 +5997,9 @@ textarea:focus-visible,
   text-underline-offset: 0.19em;
 }
 .method-book-link:hover { text-decoration-thickness: 2px; }
+
+.run-model-field { display: grid; gap: .45rem; margin: 1rem 0; }
+.run-model-field label { color: var(--ink-secondary); font-size: .85rem; font-weight: 600; }
+#run-model-select { font: inherit; width: 100%; min-width: 0; min-height: 44px; padding: .5rem .7rem; color: var(--ink-primary); background: var(--bg-surface); border: 1px solid var(--accent-blue-ink); border-radius: .6rem; }
+.run-model-field button { justify-self: start; }
+.pnl-report-period { display: block; color: var(--ink-secondary); font: .7rem var(--font-sans); white-space: normal; }

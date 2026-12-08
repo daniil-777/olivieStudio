@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recorded PnL explorer · tradingOlivie</title>
+  <link rel="stylesheet" href="method-pnl.css">
+  <style>
+    :root { color-scheme: light; --font-sans: system-ui,sans-serif; --font-mono: ui-monospace,monospace;
+      --bg-surface:#fff; --bg-tonal:#f2f6f8; --ink-primary:#152e3b; --ink-secondary:#4c606c;
+      --ink-muted:#566974; --border-hairline:#c3cfd5; --border-subtle:#e1e8eb; --chart-zero:#87969f;
+      --accent-blue-ink:#195c9b; --pos-ink:#007768; --neg-ink:#ab4037; --purple-accent:#72529e; --warn-ink:#945a08; }
+    * { box-sizing:border-box; } body { margin:0 auto; max-width:1120px; padding:clamp(12px,3vw,36px); background:var(--bg-surface); color:var(--ink-primary); font:16px/1.45 var(--font-sans); }
+    h1 { margin:.2rem 0; font-size:clamp(1.55rem,3.2vw,2.4rem); letter-spacing:-.035em; }
+    .intro { margin:.2rem 0 1.35rem; color:var(--ink-secondary); }
+    [hidden] { display:none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 id="title">Recorded PnL by method</h1>
+    <p class="intro" id="intro">Compare session closes across 26 monthly dates, then inspect a day’s marked equity below. Each scenario uses a separate account.</p>
+    <olivie-pnl-curves reference></olivie-pnl-curves>
+  </main>
+  <!-- Offline Python exports embed only their selected methods and dates here. -->
+  <script id="pnl-payload" type="application/json">null</script>
+  <script>
+    const embedded = JSON.parse(document.getElementById("pnl-payload").textContent);
+    if (embedded) {
+      window.OliviePnlEmbedded = embedded;
+      Object.assign(document.querySelector("olivie-pnl-curves").dataset, embedded.options);
+    }
+    // A direct README link follows the language already selected in Studio.
+    // Explicit language links also work in a downloaded file with storage disabled.
+    const requestedLang = new URLSearchParams(location.search).get("lang");
+    let savedLang;
+    try { savedLang = localStorage.getItem("olivie.locale"); } catch { /* Storage is optional. */ }
+    if ((["en", "ru"].includes(requestedLang) ? requestedLang : savedLang) === "ru") {
+      document.documentElement.lang = "ru";
+      document.title = "Результаты торговых сессий · tradingOlivie";
+      document.getElementById("title").textContent = "Результаты торговых сессий по методам";
+      document.getElementById("intro").textContent = "Сравните результаты за 26 ежемесячных сессий и выберите дату, чтобы изучить внутридневную кривую. Для каждого сценария ведётся отдельный счёт.";
+    }
+  </script>
+  <script src="intraday-pnl.js"></script>
+  <script src="method-pnl.js"></script>
+  <script src="method-pnl-curves.js"></script>
+</body>
+</html>

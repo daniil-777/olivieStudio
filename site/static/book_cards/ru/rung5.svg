@@ -69,10 +69,10 @@
   <text x="609.0" y="134.5" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-mono">Штраф за смену kappa * I[m!=m']</text>
   <text x="609.0" y="149.7" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">4 режима и причинная TCN</text>
   <rect x="502.0" y="196.0" width="214.0" height="112.0" rx="12.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.6" />
-  <rect x="630.4" y="200.5" width="79.6" height="15.5" rx="5" fill="#FFFFFF" stroke="#E37400" stroke-width="0.9" />
-  <text x="670.2" y="211.5" text-anchor="middle" font-size="8.8" font-weight="600" fill="#E37400" class="f-mono" textLength="75.60" lengthAdjust="spacingAndGlyphs">Прошёл отбор на D12</text>
+  <rect x="624.6" y="200.5" width="85.4" height="15.5" rx="5" fill="#FFFFFF" stroke="#E37400" stroke-width="0.9" />
+  <text x="667.3" y="211.5" text-anchor="middle" font-size="8.8" font-weight="600" fill="#E37400" class="f-mono" textLength="81.40" lengthAdjust="spacingAndGlyphs">На нескольких днях</text>
   <text x="609.0" y="249.8" text-anchor="middle" font-size="11.0" font-weight="700" fill="#B06000" class="f-sans">RolloutPolicySelector</text>
-  <text x="609.0" y="265.0" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">Повтор торгов на D12 до отсечки</text>
+  <text x="609.0" y="265.0" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">Прогоны на ранних сессиях</text>
   <text x="609.0" y="280.2" text-anchor="middle" font-size="9.8" font-weight="500" fill="#3C4043" class="f-sans">Допуск: побед больше поражений</text>
   <rect x="750.0" y="108.0" width="190.0" height="152.0" rx="12.0" fill="#174EA6" stroke="#0D3B82" stroke-width="1.6" />
   <circle cx="763.5" cy="121.5" r="8.0" fill="#FFFFFF" />
@@ -109,7 +109,7 @@
 <text fill="#263750"><tspan x="244" y="405">Веса моделей на коротких, средних и длинных горизонтах. В каждом диапазоне они </tspan><tspan x="244" y="422">неотрицательны и в сумме равны единице.</tspan></text>
 <text x="24" y="443" fill="#174EA6" font-weight="600">j, κ, I[m ≠ m′]</text>
 <text fill="#263750"><tspan x="244" y="443">j — индекс модели, κ — штраф за смену режима. Индикатор равен единице при переходе от </tspan><tspan x="244" y="460">режима m′ к m.</tspan></text>
-<text x="24" y="481" fill="#174EA6" font-weight="600">[0:24], D12, EOD</text>
-<text fill="#263750"><tspan x="244" y="481">Срезы колонок начинаются с нуля и не включают верхнюю границу. D12 — 12 сессий для отбора. </tspan><tspan x="244" y="498">EOD — конец сессии.</tspan></text>
+<text x="24" y="481" fill="#174EA6" font-weight="600">[0:24], EOD</text>
+<text fill="#263750"><tspan x="244" y="481">Нумерация начинается с нуля. Правая граница среза не включается. EOD — конец торговой </tspan><tspan x="244" y="498">сессии.</tspan></text>
 </g>
 </svg>

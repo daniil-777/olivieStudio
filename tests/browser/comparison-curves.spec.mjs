@@ -29,7 +29,7 @@ test('daily curves show single-account receipts, missing histories and the selec
   await expect(xl.locator('td').nth(0)).toHaveAttribute('data-btc', String(february));
   await expect(xl.locator('td').nth(1)).toHaveAttribute('data-btc', String(1.6961179730507068 + february));
   await expect(xl).toContainText('Replay receipt');
-  await expect(chart.locator('g.is-chosen circle')).toHaveCount(2);
+  await expect(chart.locator('[data-curve-svg] g.is-chosen circle')).toHaveCount(2);
   const single = 'tstu_xl_distilled_v41';
   await expect(chart.locator('[data-curve-id="' + single + '"]')).toHaveCount(0);
   await chart.locator('[data-curve-measure]').selectOption('session');
@@ -40,11 +40,11 @@ test('daily curves show single-account receipts, missing histories and the selec
   await chart.locator('[data-curve-calendar]').selectOption('monthly');
   await expect(coverage).toHaveAttribute('data-full', '47');
   await expect(coverage).toHaveAttribute('data-single', '41');
-  await chart.locator('[data-curve-calendar]').selectOption('d12');
-  await expect(coverage).toHaveAttribute('data-full', '16');
-  await expect(coverage).toHaveAttribute('data-missing', '79');
-  await expect(chart.locator('[data-curve-day]')).toHaveValue('2023-01-30');
-  await expect(chart.locator('.mp-curve-caption')).toContainText('own archived calibration');
+  await expect(chart.locator('[data-curve-calendar] option[value=d12]')).toHaveCount(0);
+  await chart.locator('[data-session-day]').selectOption('2023-03-01');
+  await expect(chart.locator('[data-curve-day]')).toHaveValue('2023-03-01');
+  await expect(chart.locator('[data-session-id="autodrive_xl_v40"] path')).toBeVisible();
+  await expect(chart.locator('[data-session-svg]')).toHaveAttribute('aria-label', /2023-03-01.*delay_50ms/);
   await page.locator('[data-studio-scope="top15"]').click();
   await expect(table).toHaveCount(15);
   await sameMethods(chart, table, 'data-studio-row-id');
@@ -69,12 +69,12 @@ test('benchmark curves follow search, sort and language, including an empty resu
   await page.locator('[data-olivie-language-picker] select').first().selectOption('ru');
   await expect(chart.getByRole('button', { name: 'Кривые' })).toHaveAttribute('aria-pressed', 'true');
   await expect(chart.getByLabel('Торговые сессии')).toBeVisible();
-  await expect(chart.locator('.mp-curve-caption')).toContainText('ликвидность');
+  await expect(chart.locator('.mp-curve-caption').first()).toContainText('ликвидность');
   await chart.locator('[data-curve-calendar]').selectOption('monthly');
   await chart.locator('[data-curve-day]').selectOption('2025-03-01');
   await chart.locator('[data-curve-method]').selectOption('autodrive_xl_v40');
-  await expect(chart.locator('g.is-chosen circle')).toHaveCount(26);
-  await expect(chart.locator('.mp-curve-selected')).toContainText('2025');
+  await expect(chart.locator('[data-curve-svg] g.is-chosen circle')).toHaveCount(26);
+  await expect(chart.locator('[data-overview-selection]')).toContainText('2025');
   await page.locator('#benchmark-search-input').fill('this is not a method');
   await expect(chart.locator('[data-curve-message]')).toHaveText('Нет методов, соответствующих фильтрам.');
   await expect(chart.locator('[data-curve-content]')).toBeHidden();
@@ -151,4 +151,119 @@ test('curve axes follow a resized viewport and a reopened tab without observer e
   await expect.poll(() => svg.evaluate(el => el.viewBox.baseVal.height)).toBe(288);
   await expect(svg.locator('[data-curve-id]')).toHaveCount(85);
   expect(errors).toEqual([]);
+});
+
+test('published reference explorer links the two views and zooms a real intraday curve', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto('static/pnl-explorer.html');
+  const chart = page.locator('olivie-pnl-curves');
+  const intraday = chart.locator('olivie-intraday-pnl');
+  await expect(chart.locator('[data-method-key] button')).toHaveCount(7);
+  await expect(intraday.locator('[data-session-id] path')).toHaveCount(7);
+  await expect(intraday.locator('option')).toHaveCount(26);
+  const xl = 'autodrive_xl_v40';
+  await chart.locator('[data-key-method="' + xl + '"]').click();
+  await expect(chart.locator('[data-curve-method]')).toHaveValue(xl);
+  await expect(intraday.locator('[data-session-id="' + xl + '"]')).toHaveClass(/is-chosen/);
+  await chart.locator('[data-overview-zoom]').click();
+  expect(Number(await chart.locator('[data-curve-id="' + xl + '"] path').getAttribute('data-points'))).toBeLessThan(26);
+  await chart.locator('[data-overview-reset]').click();
+  await expect(chart.locator('[data-curve-id="' + xl + '"] path')).toHaveAttribute('data-points','26');
+  await intraday.locator('select').selectOption('2023-03-01');
+  await expect(chart.locator('[data-curve-day]')).toHaveValue('2023-03-01');
+  await expect(intraday.locator('[data-session-svg]')).toHaveAttribute('aria-label',/2023-03-01/);
+  const path = intraday.locator('[data-session-id="' + xl + '"] path');
+  const original = await path.getAttribute('d');
+  const initialHeight = await intraday.locator('[data-session-svg]').getAttribute('height');
+  await intraday.locator('[data-session-enlarge]').click();
+  expect(Number(await intraday.locator('[data-session-svg]').getAttribute('height'))).toBeGreaterThan(Number(initialHeight));
+  await intraday.locator('[data-session-enlarge]').click();
+  await expect(intraday.locator('[data-session-svg]')).toHaveAttribute('height', initialHeight);
+  await intraday.locator('[data-session-zoom]').click();
+  await expect(path).not.toHaveAttribute('d', original);
+  await intraday.locator('[data-session-reset]').click();
+  await expect(path).toHaveAttribute('d', original);
+  // Hover an actual path vertex using the SVG transform (valid also on narrow layouts).
+  await intraday.locator('[data-session-svg]').scrollIntoViewIfNeeded();
+  const sample = await path.evaluate(node => {
+    const vertices = node.getAttribute('d').match(/[ML][^ML]+/g);
+    const [x,y] = vertices[Math.floor(vertices.length / 2)].slice(1).split(',').map(Number);
+    const pt = new DOMPoint(x, y).matrixTransform(node.getScreenCTM());
+    return {x:pt.x, y:pt.y};
+  });
+  if (!test.info().project.use.hasTouch) {
+    await page.mouse.move(sample.x, sample.y);
+    await expect(intraday.locator('output')).toContainText('BTC');
+  }
+  expect(errors).toEqual([]);
+});
+
+test('intraday reads recover from failure and ignore stale day responses', async ({ page }) => {
+  await page.goto('static/pnl-explorer.html?lang=ru');
+  const chart=page.locator('olivie-intraday-pnl');
+  await expect(chart.locator('h4')).toContainText('Внутридневной');
+  let fail=true;
+  await page.route('**/pnl-sessions/2023-03-01.json', async route => {
+    if (fail) { fail=false; await route.fulfill({status:503,body:''}); }
+    else await route.continue();
+  });
+  await chart.locator('select').selectOption('2023-03-01');
+  await expect(chart.locator('[data-session-status]')).toContainText('Не удалось');
+  await chart.locator('[data-session-retry]').click();
+  await expect(chart.locator('[data-session-id] path')).toHaveCount(7);
+  let release;
+  const held=new Promise(resolve => { release=resolve; });
+  await page.route('**/pnl-sessions/2023-04-01.json', async route => { await held; await route.continue(); });
+  await chart.locator('select').selectOption('2023-04-01');
+  await chart.locator('select').selectOption('2023-05-01');
+  await expect(chart.locator('[data-session-svg]')).toHaveAttribute('aria-label',/2023-05-01/);
+  const received=page.waitForResponse('**/pnl-sessions/2023-04-01.json');
+  release();
+  await received;
+  await expect(chart.locator('[data-session-svg]')).toHaveAttribute('aria-label',/2023-05-01/);
+  await expect(chart.locator('[data-session-id] path')).toHaveCount(7);
+  await page.evaluate(() => localStorage.setItem('olivie.locale', 'ru'));
+  await page.goto('static/pnl-explorer.html');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
+  await page.goto('static/pnl-explorer.html?lang=en');
+  await expect(chart.locator('h4')).toHaveText('Intraday PnL by method');
+});
+
+test('all methods show only measured trajectories, isolated closes or an explicit gap', async ({ page }) => {
+  const read = async name => JSON.parse(await readFile(new URL('../../site/static/'+name, import.meta.url)));
+  const [ledger, packet] = await Promise.all([read('method-pnl-history.json'), read('pnl-sessions/2023-02-01.json')]);
+  await page.goto('index.html?lang=en#benchmarks');
+  const chart = page.locator('#benchmark-method-pnl');
+  const intraday=chart.locator('olivie-intraday-pnl');
+  const indices=Object.entries(ledger.methods);
+  const closeValues = new Map(indices.map(([id,record]) => [id, record.days['2023-02-01']?.[1]?.[0]]));
+  const expectedPaths = indices.filter(([id])=>packet.methods[id]?.[0]?.length);
+  const onlyCloses = indices.filter(([id]) => Number.isFinite(closeValues.get(id)) && !packet.methods[id]?.[0]?.length);
+  await expect(intraday.locator('[data-session-id] path')).toHaveCount(expectedPaths.length);
+  await expect(intraday.locator('[data-only-close="true"] circle')).toHaveCount(onlyCloses.length);
+  await expect(intraday.locator('[data-only-close="true"] path')).toHaveCount(0);
+  const [marker] = onlyCloses;
+  if (marker) {
+    await chart.locator('[data-curve-method]').selectOption(marker[0]);
+    const group=intraday.locator('[data-session-id="'+marker[0]+'"]');
+    await expect(group).toHaveAttribute('data-close-btc', String(closeValues.get(marker[0])));
+    await expect(intraday.locator('[data-session-selection]')).toContainText('closing balance only');
+  }
+  for (const [method, marks] of Object.entries(packet.portfolio_marks || {})) {
+    await chart.locator('[data-curve-method]').selectOption(method);
+    await expect(intraday.locator('[data-session-selection]')).toContainText(
+      `Equal allocation across ${marks.accounts} expert accounts · recorded every ${marks.interval_s / 60} min`
+    );
+  }
+  const alias = Object.entries(packet.identical_receipt_sources || {}).find(([, sources]) => sources.base);
+  if (alias) {
+    await chart.locator('[data-curve-method]').selectOption(alias[0]);
+    await expect(intraday.locator('[data-session-selection]')).toContainText('Identical execution receipt and fills');
+  }
+  const gap=indices.find(([id]) => !Number.isFinite(closeValues.get(id)));
+  expect(gap).toBeDefined();
+  await chart.locator('[data-curve-method]').selectOption(gap[0]);
+  await expect(intraday.locator('[data-session-id="'+gap[0]+'"]')).toHaveCount(0);
+  await expect(intraday.locator('[data-session-selection]')).toContainText('No recorded account');
 });

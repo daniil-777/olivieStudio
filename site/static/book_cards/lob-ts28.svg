@@ -27,7 +27,7 @@
   <text x="88.0" y="168.0" text-anchor="middle" font-size="10" font-weight="500" fill="#1967D2">Pre-cutoff sessions</text>
   <text x="88.0" y="182.5" text-anchor="middle" font-size="10" font-weight="500" fill="#1967D2">&lt;= 2023-01-30</text>
   <text x="88.0" y="197.0" text-anchor="middle" font-size="10" font-weight="500" fill="#1967D2">Sub-ms book + trades</text>
-  <rect x="34.8" y="203.0" width="106.4" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1"/><text x="88.0" y="212.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#174EA6">Vault-1 &lt;= Jan30</text>
+  <rect x="43.6" y="203.0" width="88.7" height="13.5" rx="6.5" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1"/><text x="88.0" y="212.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600" fill="#174EA6">To 2023-01-30</text>
   <rect x="184.0" y="68.0" width="196.0" height="88.0" rx="12.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.8" filter="url(#soft-shadow)"/>
   <circle cx="202.0" cy="68.0" r="10.5" fill="#1A73E8" stroke="#FFFFFF" stroke-width="1.8"/><text x="202.0" y="71.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">2</text>
   <text x="282.0" y="94.8" text-anchor="middle" font-size="11.5" font-weight="700" fill="#174EA6">Fast Queue State (Sub-Sec)</text>

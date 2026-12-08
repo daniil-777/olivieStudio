@@ -3,20 +3,19 @@
   "use strict";
 
   // Each entry is a BTC-valued column in the benchmark ledger. The other sortable
-  // columns (latency, participation, t-statistic, etc.) can order rows but have different units.
+  // columns (latency, participation, etc.) can order rows but have different units.
   const measures = {
-    sum4: ["Sum4 · primary", "Sum4 · основной результат", "Four separate scenario accounts are added over each method’s recorded period.", "Сумма результатов четырёх отдельных сценарных счетов за указанный для метода период."],
+    sum4: ["4-scenario total", "Итог по 4 сценариям", "Four separate scenario accounts are added over each method’s recorded period.", "Сумма результатов четырёх отдельных сценарных счетов за указанный для метода период."],
     base: ["Base", "Базовый сценарий", "5 ms delay. Fees per fill on BitMEX and Deribit are 0.5 and 1 basis point, respectively.", "Задержка 5 мс. Комиссия за исполнение на BitMEX — 0,5 базисного пункта, на Deribit — 1."],
     higher_fees: ["Higher fees", "Повышенные комиссии", "5 ms delay. Fees per fill on BitMEX and Deribit are 1.75 and 5 basis points, respectively.", "Задержка 5 мс. Комиссия за исполнение на BitMEX — 1,75 базисного пункта, на Deribit — 5."],
     delay_50ms: ["50 ms delay", "Задержка 50 мс", "50 ms delay with base fees of 0.5 basis points on BitMEX and 1 on Deribit.", "Задержка 50 мс. Базовая комиссия на BitMEX — 0,5 базисного пункта, на Deribit — 1."],
     combined: ["Combined stress", "Комиссии и задержка", "50 ms delay with higher fees of 1.75 basis points on BitMEX and 5 on Deribit.", "Задержка 50 мс. Повышенная комиссия на BitMEX — 1,75 базисного пункта, на Deribit — 5."],
     hf2: ["HF2 · higher-fee accounts", "HF2 · счета с повышенными комиссиями", "Net BTC from both higher-fee scenarios, with 5 ms and 50 ms delays.", "Суммарный результат двух счетов с повышенными комиссиями при задержках 5 и 50 мс."],
-    d_20230130_sum4: ["30 Jan 2023 · Sum4", "30 янв. 2023 · Sum4", "Four-account total for the January fit and development day.", "Сумма по четырём счетам за январский день обучения и разработки."],
-    d_20230201_sum4: ["1 Feb 2023 · Sum4", "1 февр. 2023 · Sum4", "Four-account total for the February design day.", "Сумма по четырём счетам за февральский день, использованный при разработке."],
-    pair_2day_sum4: ["Two-day pair · Sum4", "Два дня · Sum4", "Four-account total over the January fit day and the February design day.", "Сумма по четырём счетам за январский день обучения и февральский день разработки."],
-    vault1_d12_sum4: ["Vault-1 D12 · Sum4", "Vault-1 D12 · Sum4", "Four-account total across 12 historical sessions with 1 s liquidity memory.", "Сумма по четырём счетам за 12 исторических сессий при времени учёта ликвидности 1 с."],
-    l26_1s_sum4: ["L26 · 1 s · Sum4", "L26 · 1 с · Sum4", "Four-account total across 26 historical sessions with 1 s liquidity memory.", "Сумма по четырём счетам за 26 исторических сессий при времени учёта ликвидности 1 с."],
-    l26_3s_sum4: ["L26 · 3 s · Sum4", "L26 · 3 с · Sum4", "Four-account total across 26 historical sessions with 3 s liquidity memory.", "Сумма по четырём счетам за 26 исторических сессий при времени учёта ликвидности 3 с."],
+    d_20230130_sum4: ["30 Jan 2023 · 4 scenarios", "30 янв. 2023 · 4 сценария", "Four-account total for the January fit and development day.", "Сумма по четырём счетам за январский день обучения и разработки."],
+    d_20230201_sum4: ["1 Feb 2023 · 4 scenarios", "1 февр. 2023 · 4 сценария", "Four-account total for the February design day.", "Сумма по четырём счетам за февральский день, использованный при разработке."],
+    pair_2day_sum4: ["Two-day pair · 4 scenarios", "Два дня · 4 сценария", "Four-account total over the January fit day and the February design day.", "Сумма по четырём счетам за январский день обучения и февральский день разработки."],
+    l26_1s_sum4: ["26 sessions · 4 scenarios · 1 s", "26 сессий · 4 сценария · 1 с", "Four-account total across 26 historical sessions with 1 s liquidity memory.", "Сумма по четырём счетам за 26 исторических сессий при времени учёта ликвидности 1 с."],
+    l26_3s_sum4: ["26 sessions · 4 scenarios · 3 s", "26 сессий · 4 сценария · 3 с", "Four-account total across 26 historical sessions with 3 s liquidity memory.", "Сумма по четырём счетам за 26 исторических сессий при времени учёта ликвидности 3 с."],
     cap25_sum4: ["Cap25 · base account", "Cap25 · базовый счёт", "Base-account net BTC with a 25% participation cap and 1 s liquidity memory.", "Результат базового счёта при ограничении доли участия в торгах до 25% и времени учёта ликвидности 1 с."],
   };
   const periods = {
@@ -24,15 +23,14 @@
     pair: ["Two-day pair", "Два дня", "30 Jan + 1 Feb 2023", "30.01 и 01.02.2023"],
     jan: ["Fit day", "День обучения", "30 Jan 2023", "30.01.2023"],
     feb: ["Design day", "День разработки", "1 Feb 2023", "01.02.2023"],
-    d12: ["D12 · 12 days", "D12 · 12 дней", "1 Mar 2022 – 30 Jan 2023", "01.03.2022 – 30.01.2023"],
     unspecified: ["Period unreported", "Период не указан", "", ""],
   };
   const fixedPeriods = {
     d_20230130_sum4: "jan", d_20230201_sum4: "feb", pair_2day_sum4: "pair",
-    vault1_d12_sum4: "d12", l26_1s_sum4: "l26", l26_3s_sum4: "l26", cap25_sum4: "l26",
+    l26_1s_sum4: "l26", l26_3s_sum4: "l26", cap25_sum4: "l26",
   };
   const studioMeasures = Object.keys(measures).filter(key =>
-    !["l26_3s_sum4", "vault1_d12_sum4", "cap25_sum4"].includes(key)
+    !["l26_3s_sum4", "cap25_sum4"].includes(key)
   );
   const text = {
     en: {
@@ -64,14 +62,16 @@
     // Sum4 may cover different dates. Take the reference's explicit column
     // for this method's dates, under the same price-tick convention.
     if (!reference || !method.tick_regime || method.tick_regime !== reference.tick_regime) return null;
-    const column = { l26: "l26_1s_sum4", pair: "pair_2day_sum4", jan: "d_20230130_sum4", feb: "d_20230201_sum4", d12: "vault1_d12_sum4" }[periodFor(method, "sum4")];
+    const column = { l26: "l26_1s_sum4", pair: "pair_2day_sum4", jan: "d_20230130_sum4", feb: "d_20230201_sum4" }[periodFor(method, "sum4")];
     const baseline = reference[column];
     return Number.isFinite(method.sum4) && Number.isFinite(baseline) ? method.sum4 - baseline : null;
   }
 
-  function scaleFor(values) {
+  function scaleFor(values, includeZero = true) {
     if (!values.length) return null;
-    const low = Math.min(0, ...values), high = Math.max(0, ...values);
+    // Bars share a zero baseline; a zoomed line chart fits its visible observations.
+    const low = includeZero ? Math.min(0, ...values) : Math.min(...values);
+    const high = includeZero ? Math.max(0, ...values) : Math.max(...values);
     if (low === high) return { low: -1, high: 1, ticks: [-1, 0, 1] };
     const target = (high - low) / 4;
     const power = 10 ** Math.floor(Math.log10(target));
