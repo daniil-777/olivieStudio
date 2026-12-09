@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" lang="ru">
+  <title>Мультиагентная архитектура количественного трейдинга</title>
+  <desc>Двухуровневая мультиагентная архитектура количественного трейдинга, разделяющая субмиллисекундный конвейер реального времени (агенты прогнозирования, робастный консенсус, причинная калибровка, управление портфелем, контур риска и аудита) на монотонной шине событий и автономный контур исследований и контроля (Python Agent API, проверяемый локальный LLM-обзор, изоляция исследований и аудит).</desc>
+  <defs>
+    <style>
+      text { font-family: 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#475569" /></marker><marker id="arr-blue" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1A73E8" /></marker><marker id="arr-purple" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#9334E6" /></marker><marker id="arr-green" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1E8E3E" /></marker><marker id="arr-amber" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#E37400" /></marker><marker id="arr-red" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#C5221F" /></marker><marker id="arr-navy" viewBox="0 0 10 8" refX="8.5" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#174EA6" /></marker>
+  </defs>
+  <rect x="2" y="2" width="956" height="356" rx="16" fill="#F8FAFD" stroke="#DCE3EE" stroke-width="1.5" />
+  <line x1="18" y1="44" x2="942" y2="44" stroke="#E2E8F0" stroke-width="1.2" />
+  <text x="20" y="27.5" font-size="12.6" font-weight="700" fill="#0F172A" text-anchor="start">Глава G6 · Мультиагентная архитектура трейдинга</text>
+  <rect x="784.3" y="11" width="157.7" height="24" rx="12" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.2" />
+  <text x="863.1" y="26.5" font-size="10.0" font-weight="700" fill="#681DA8" text-anchor="middle">Агенты · Гл. G6</text>
+  <rect x="18.0" y="50.0" width="924.0" height="158.0" rx="12" fill="#E8F0FE" fill-opacity="0.42" stroke="#1A73E8" stroke-width="1.2" stroke-dasharray="5,4" />
+  <text x="30.0" y="66.5" font-size="10.4" font-weight="700" fill="#174EA6" text-anchor="start">Причинный конвейер реального времени (детерминированный · 0.46 мс)</text>
+  <rect x="30.0" y="72.0" width="171.0" height="126.0" rx="11.0" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6" />
+  <circle cx="43.0" cy="85.0" r="9.0" fill="#1A73E8" />
+  <text x="43.0" y="88.4" font-size="10.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="115.5" y="115.4" font-size="10.4" font-weight="700" fill="#174EA6" text-anchor="middle">Агенты прогноза</text>
+  <text x="115.5" y="128.6" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">Ядро 10 мод. + безмасштаб.</text>
+  <text x="115.5" y="141.8" font-size="8.9" font-weight="500" fill="#334155" text-anchor="middle">Деревья и нейросети</text>
+  <text x="115.5" y="155.0" font-size="8.8" font-weight="500" fill="#334155" text-anchor="middle">Нормировка волатильности</text>
+  <text x="115.5" y="168.2" font-size="8.8" font-weight="500" fill="#334155" text-anchor="middle">Точная симметрия сторон</text>
+  <line x1="115.5" y1="199.0" x2="115.5" y2="214.0" stroke="#64748B" stroke-width="1.3" stroke-dasharray="3,2" />
+  <path d="M 202.0 135 L 210.8 135" fill="none" stroke="#1A73E8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-blue)" />
+  <rect x="212.2" y="72.0" width="171.0" height="126.0" rx="11.0" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6" />
+  <circle cx="225.2" cy="85.0" r="9.0" fill="#9334E6" />
+  <text x="225.2" y="88.4" font-size="10.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="297.8" y="115.4" font-size="10.4" font-weight="700" fill="#681DA8" text-anchor="middle">Робастный консенсус</text>
+  <text x="297.8" y="128.6" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">Проверка симметрии</text>
+  <text x="297.8" y="141.8" font-size="8.9" font-weight="500" fill="#334155" text-anchor="middle">Веса Катони (выбросы)</text>
+  <text x="297.8" y="155.0" font-size="8.8" font-weight="500" fill="#334155" text-anchor="middle">Разброс оценок MAD</text>
+  <text x="297.8" y="168.2" font-size="8.8" font-weight="500" fill="#334155" text-anchor="middle">Подавление выбросов</text>
+  <line x1="297.8" y1="199.0" x2="297.8" y2="214.0" stroke="#64748B" stroke-width="1.3" stroke-dasharray="3,2" />
+  <path d="M 384.2 135 L 393.0 135" fill="none" stroke="#9334E6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-purple)" />
+  <rect x="394.5" y="72.0" width="171.0" height="126.0" rx="11.0" fill="#FEF7E0" stroke="#E37400" stroke-width="1.6" />
+  <circle cx="407.5" cy="85.0" r="9.0" fill="#E37400" />
+  <text x="407.5" y="88.4" font-size="10.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="480.0" y="115.4" font-size="10.4" font-weight="700" fill="#B06000" text-anchor="middle">Причинная калибровка</text>
+  <text x="480.0" y="128.6" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">Лаг созревания (≥31 с)</text>
+  <text x="480.0" y="141.8" font-size="8.9" font-weight="500" fill="#334155" text-anchor="middle">Монотонная кривая</text>
+  <text x="480.0" y="155.0" font-size="8.8" font-weight="500" fill="#334155" text-anchor="middle">Сжатие по задержке</text>
+  <text x="480.0" y="168.2" font-size="8.8" font-weight="500" fill="#334155" text-anchor="middle">Без заглядывания вперёд</text>
+  <line x1="480.0" y1="199.0" x2="480.0" y2="214.0" stroke="#64748B" stroke-width="1.3" stroke-dasharray="3,2" />
+  <path d="M 566.5 135 L 575.2 135" fill="none" stroke="#E37400" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-amber)" />
+  <rect x="576.8" y="72.0" width="171.0" height="126.0" rx="11.0" fill="#174EA6" stroke="#0D3B82" stroke-width="1.6" />
+  <circle cx="589.8" cy="85.0" r="9.0" fill="#FFFFFF" />
+  <text x="589.8" y="88.4" font-size="10.0" font-weight="700" fill="#0D3B82" text-anchor="middle">4</text>
+  <text x="662.2" y="115.4" font-size="10.4" font-weight="700" fill="#FFFFFF" text-anchor="middle">Управление позицией</text>
+  <text x="662.2" y="128.6" font-size="9.0" font-weight="500" fill="#FFFFFF" text-anchor="middle">Конкуренция политик</text>
+  <text x="662.2" y="141.8" font-size="8.9" font-weight="500" fill="#FFFFFF" text-anchor="middle">HJB-контроль позиции</text>
+  <text x="662.2" y="155.0" font-size="8.8" font-weight="500" fill="#FFFFFF" text-anchor="middle">Защита неопред. и сделок</text>
+  <text x="662.2" y="168.2" font-size="8.8" font-weight="500" fill="#FFFFFF" text-anchor="middle">Лимит ±$1M · 25% объёма</text>
+  <line x1="662.2" y1="199.0" x2="662.2" y2="214.0" stroke="#64748B" stroke-width="1.3" stroke-dasharray="3,2" />
+  <path d="M 748.8 135 L 757.5 135" fill="none" stroke="#1E8E3E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)" />
+  <rect x="759.0" y="72.0" width="171.0" height="126.0" rx="11.0" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.6" />
+  <circle cx="772.0" cy="85.0" r="9.0" fill="#1E8E3E" />
+  <text x="772.0" y="88.4" font-size="10.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+  <text x="844.5" y="115.4" font-size="10.4" font-weight="700" fill="#0D652D" text-anchor="middle">Контур риска и аудита</text>
+  <text x="844.5" y="128.6" font-size="9.0" font-weight="500" fill="#334155" text-anchor="middle">1,944 / 1,944 проверок</text>
+  <text x="844.5" y="141.8" font-size="8.9" font-weight="500" fill="#334155" text-anchor="middle">50-значный расчёт BTC</text>
+  <text x="844.5" y="155.0" font-size="8.8" font-weight="500" fill="#334155" text-anchor="middle">Ноль к 23:50 UTC</text>
+  <text x="844.5" y="168.2" font-size="8.8" font-weight="500" fill="#334155" text-anchor="middle">Жёсткий фильтр вето</text>
+  <line x1="844.5" y1="199.0" x2="844.5" y2="214.0" stroke="#64748B" stroke-width="1.3" stroke-dasharray="3,2" />
+  <rect x="18.0" y="214.0" width="924.0" height="24.0" rx="8.0" fill="#F1F5F9" stroke="#64748B" stroke-width="1.6" />
+  <text x="480.0" y="229.8" font-size="9.3" font-weight="700" fill="#1E293B" text-anchor="middle">Причинная шина событий · Монотонное время · Права тем · Предложение/Критика/Вето · Аудит</text>
+  <rect x="18.0" y="245.0" width="924.0" height="83.0" rx="12" fill="#F3E8FD" fill-opacity="0.42" stroke="#9334E6" stroke-width="1.2" stroke-dasharray="5,4" />
+  <text x="30.0" y="261.5" font-size="10.4" font-weight="700" fill="#681DA8" text-anchor="start">Автономный совет исследований и Python Agent API (0 задержки в торгах)</text>
+  <line x1="177.0" y1="238.0" x2="177.0" y2="266.0" stroke="#9334E6" stroke-width="1.3" stroke-dasharray="3,2" />
+  <rect x="30.0" y="267.0" width="294.0" height="54.0" rx="9.5" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6" />
+  <text x="177.0" y="283.3" font-size="9.8" font-weight="700" fill="#174EA6" text-anchor="middle">Python Agent API</text>
+  <text x="177.0" y="297.8" font-size="8.6" font-weight="500" fill="#334155" text-anchor="middle">TradingAgent · AgentTeam · ExecutionHarness</text>
+  <text x="177.0" y="312.3" font-size="8.6" font-weight="500" fill="#334155" text-anchor="middle">Сборные конвейеры и инструменты анализа</text>
+  <line x1="480.0" y1="238.0" x2="480.0" y2="266.0" stroke="#9334E6" stroke-width="1.3" stroke-dasharray="3,2" />
+  <rect x="333.0" y="267.0" width="294.0" height="54.0" rx="9.5" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.6" />
+  <text x="480.0" y="283.3" font-size="9.8" font-weight="700" fill="#681DA8" text-anchor="middle">Локальный LLM-обзор</text>
+  <text x="480.0" y="297.8" font-size="8.6" font-weight="500" fill="#334155" text-anchor="middle">Текущая сводка · Архив BM25 · Правила</text>
+  <text x="480.0" y="312.3" font-size="8.6" font-weight="500" fill="#334155" text-anchor="middle">Строгая JSON-схема · 0/12 ошибок фактов</text>
+  <line x1="783.0" y1="238.0" x2="783.0" y2="266.0" stroke="#9334E6" stroke-width="1.3" stroke-dasharray="3,2" />
+  <rect x="636.0" y="267.0" width="294.0" height="54.0" rx="9.5" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.6" />
+  <text x="783.0" y="283.3" font-size="9.8" font-weight="700" fill="#0D652D" text-anchor="middle">Изоляция и аудит</text>
+  <text x="783.0" y="297.8" font-size="8.6" font-weight="500" fill="#334155" text-anchor="middle">1-дневная задача vs многодневный стенд</text>
+  <text x="783.0" y="312.3" font-size="8.6" font-weight="500" fill="#334155" text-anchor="middle">Заморозка SHA-256 · Автоаудит</text>
+  <rect x="22.0" y="334" width="12" height="12" rx="3" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2" />
+  <text x="40.0" y="344.0" font-size="9.8" font-weight="600" fill="#334155" text-anchor="start">Торговый контур (0.46 мс)</text>
+  <rect x="252.0" y="334" width="12" height="12" rx="3" fill="#F3E8FD" stroke="#9334E6" stroke-width="1.2" />
+  <text x="270.0" y="344.0" font-size="9.8" font-weight="600" fill="#334155" text-anchor="start">Консенсус Катони и LLM</text>
+  <rect x="482.0" y="334" width="12" height="12" rx="3" fill="#FEF7E0" stroke="#E37400" stroke-width="1.2" />
+  <text x="500.0" y="344.0" font-size="9.8" font-weight="600" fill="#334155" text-anchor="start">Калибровка (лаг ≥31 с)</text>
+  <rect x="712.0" y="334" width="12" height="12" rx="3" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="1.2" />
+  <text x="730.0" y="344.0" font-size="9.8" font-weight="600" fill="#334155" text-anchor="start">Контур риска и SHA-256</text>
+<g id="notation-key" role="group" aria-labelledby="notation-heading" font-family="Arial, Helvetica, sans-serif" font-size="13">
+<rect x="0" y="360" width="960" height="200" fill="#F8FAFD"/>
+<path d="M16 360H944" stroke="#CBD8EB"/>
+<text id="notation-heading" x="24" y="382" fill="#263750" font-weight="700">Обозначения</text>
+<text x="24" y="405" fill="#174EA6" font-weight="600">Buy–Sell Symmetry · Catoni · MAD</text>
+<text fill="#263750"><tspan x="244" y="405">Перестановка стаканов покупки и продажи в точности меняет знак прогноза. M-оценка Катони </tspan><tspan x="244" y="422">снижает вес выбросов, а медианное абсолютное отклонение (MAD) измеряет расхождение моделей.</tspan></text>
+<text x="24" y="443" fill="#174EA6" font-weight="600">Maturity Lag ≥ 31 s · Shrinkage</text>
+<text fill="#263750"><tspan x="244" y="443">Онлайн изотоническая калибровка обновляется только после сетевой задержки и 30-секундного </tspan><tspan x="244" y="460">горизонта, раздельно сжимая наклоны для 5 мс и 50 мс.</tspan></text>
+<text x="24" y="481" fill="#174EA6" font-weight="600">HJB Control · Policy Competition</text>
+<text fill="#263750"><tspan x="244" y="481">Контроллер Гамильтона — Якоби — Беллмана балансирует ожидаемую доходность, комиссии и риск </tspan><tspan x="244" y="498">позиции, пока виртуальные политики онлайн выбирают надёжный порог.</tspan></text>
+<text x="24" y="519" fill="#174EA6" font-weight="600">Causal Event Bus · Grounded LLM</text>
+<text fill="#263750"><tspan x="244" y="519">Монотонные метки времени и права тем аудируют каждый живой этап, а локальная LLM автономно </tspan><tspan x="244" y="536">проверяет сводки по строгой JSON-схеме без задержки в торгах.</tspan></text>
+</g>
+</svg>

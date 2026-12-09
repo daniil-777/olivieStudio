@@ -45,6 +45,7 @@
   ];
 
   const SUPPORTED_EXTENSIONS = [
+    ".zip",
     ".txt.gz",
     ".txt",
     ".csv",
@@ -2095,6 +2096,7 @@
         day_label: dayFmt,
         source_kind: sourceKind,
         n_events: this.rawBookCount,
+        tick_size_usd: roundDec(this.tickSize, 4),
         mid_open: roundDec(midOpen, 2),
         mid_close: roundDec(midClose, 2),
         return_bps: roundDec(retBps, 2),
@@ -2988,11 +2990,176 @@
     throw new Error(`Unrecognized .npz structure in ${cleanName}`);
   }
 
+  const ZIP_FORBIDDEN_INNER_EXTS = [
+    ".pkl", ".pickle", ".dill", ".joblib", ".pt", ".pth", ".ckpt",
+    ".exe", ".dll", ".so", ".dylib", ".sh", ".bat", ".cmd", ".ps1", ".py", ".js",
+  ];
+  const ZIP_ALLOWED_INNER_EXTS = [
+    ".txt.gz", ".txt", ".csv.gz", ".csv", ".npz", ".json.gz", ".json", ".jsonl.gz", ".jsonl",
+  ];
+
+  function isZipNewsOnlyFilename(name) {
+    const lower = String(name || "").toLowerCase();
+    if (lower.includes("bitmex") || lower.includes("deribit") || lower.includes("binance") || lower.includes("xbtusd") || lower.includes("btc-perpetual")) {
+      return false;
+    }
+    return (
+      (lower.endsWith(".jsonl") || lower.endsWith(".jsonl.gz") || lower.endsWith(".json") || lower.endsWith(".txt")) &&
+      (lower.includes("news") || lower.includes("headline") || lower.includes("macro") || lower.includes("feed"))
+    );
+  }
+
+  function normalizeZipMemberName(rawName) {
+    const norm = String(rawName || "").replace(/\\/g, "/");
+    if (!norm || norm.endsWith("/")) return null;
+    if (norm.includes("\x00")) throw new Error(`Null byte in ZIP entry name: ${rawName}`);
+    if (norm.startsWith("/") || /^[A-Za-z]:/.test(norm)) {
+      throw new Error(`Absolute path forbidden inside ZIP archive: ${rawName}`);
+    }
+    const parts = norm.split("/").filter(Boolean);
+    if (!parts.length) return null;
+    if (parts.some((p) => p === "..")) {
+      throw new Error(`Path traversal forbidden inside ZIP archive: ${rawName}`);
+    }
+    if (parts[0] === "__MACOSX") return null;
+    const leaf = parts[parts.length - 1];
+    if (!leaf || leaf === ".DS_Store" || leaf.startsWith("._") || leaf.startsWith(".")) return null;
+    const lowerLeaf = leaf.toLowerCase();
+    if (ZIP_FORBIDDEN_INNER_EXTS.some((ext) => lowerLeaf.endsWith(ext))) {
+      throw new Error(`Forbidden unsafe file inside ZIP archive: ${leaf}`);
+    }
+    if (!ZIP_ALLOWED_INNER_EXTS.some((ext) => lowerLeaf.endsWith(ext))) return null;
+    const ownDay = inferDayCode(leaf, "");
+    if (!ownDay && parts.length > 1) {
+      const parentDay = inferDayCode(parts.slice(0, -1).join("_"), "");
+      if (parentDay) return `${parentDay}_${leaf}`;
+    }
+    return leaf;
+  }
+
+  function makeVirtualFileFromBytes(name, u8) {
+    const copy = new Uint8Array(u8.byteLength);
+    copy.set(u8);
+    const blob = new Blob([copy]);
+    blob.name = name;
+    return blob;
+  }
+
+  async function ingestZipArchiveFile(zipFile, cleanZipName) {
+    const ab = await zipFile.arrayBuffer();
+    const rawEntries = await readZipEntries(ab);
+    const marketEntries = [];
+    const newsChunks = [];
+    let totalBytes = 0;
+    let entryCount = 0;
+
+    for (const [rawKey, dataBytes] of rawEntries.entries()) {
+      entryCount += 1;
+      if (entryCount > 128) {
+        throw new Error(`ZIP archive ${cleanZipName} exceeds 128-file safety limit`);
+      }
+      const cleanLeaf = normalizeZipMemberName(rawKey);
+      if (!cleanLeaf) continue;
+      totalBytes += dataBytes.byteLength;
+      if (totalBytes > MAX_DECOMPRESSED_BYTES) {
+        throw new Error(`ZIP archive ${cleanZipName} exceeds 1 GiB decompressed safety limit`);
+      }
+      if (isZipNewsOnlyFilename(cleanLeaf)) {
+        try {
+          const txt = new TextDecoder("utf-8").decode(dataBytes).trim();
+          if (txt) newsChunks.push(txt);
+        } catch {
+          // Ignore unreadable sidecar
+        }
+        continue;
+      }
+      marketEntries.push({
+        name: cleanLeaf,
+        dayCode: inferDayCode(cleanLeaf, ""),
+        file: makeVirtualFileFromBytes(cleanLeaf, dataBytes),
+      });
+    }
+
+    if (!marketEntries.length) {
+      throw new Error(
+        `ZIP archive ${cleanZipName} contained no supported market tape files (.txt.gz, .txt, .csv, .npz, .json, .jsonl).`
+      );
+    }
+
+    const byDay = new Map();
+    const undated = [];
+    for (const item of marketEntries) {
+      if (item.dayCode) {
+        if (!byDay.has(item.dayCode)) byDay.set(item.dayCode, []);
+        byDay.get(item.dayCode).push(item);
+      } else {
+        undated.push(item);
+      }
+    }
+
+    const dayJobs = [];
+    const sortedDays = Array.from(byDay.keys()).sort();
+    for (const dCode of sortedDays) {
+      const grp = byDay.get(dCode);
+      const bx = grp.filter((it) => it.name.toLowerCase().includes("bitmex"));
+      const dr = grp.filter((it) => it.name.toLowerCase().includes("deribit"));
+      const other = grp.filter((it) => !bx.includes(it) && !dr.includes(it));
+      if (bx.length && dr.length) {
+        dayJobs.push([bx[0].file, dr[0].file]);
+        for (const extra of bx.slice(1).concat(dr.slice(1), other)) {
+          dayJobs.push([extra.file, null]);
+        }
+      } else {
+        for (const it of bx.concat(dr, other)) {
+          dayJobs.push([it.file, null]);
+        }
+      }
+    }
+    for (const u of undated) {
+      dayJobs.push([u.file, null]);
+    }
+
+    const extraNewsText = newsChunks.join("\n");
+    const ingestedDays = [];
+    const seenDates = new Set();
+    for (const [f1, f2] of dayJobs) {
+      const resOne = await ingestUploadedDayFiles(f1, f2);
+      const dayLbl = resOne.session.daySummary.day_label;
+      if (seenDates.has(dayLbl)) {
+        throw new Error(`ZIP archive ${cleanZipName} contains duplicate sessions for UTC date ${dayLbl}.`);
+      }
+      seenDates.add(dayLbl);
+      resOne.session.daySummary.source_kind = `zip_${resOne.session.daySummary.source_kind}`;
+      resOne.session.daySummary.diagnostic_badge = `ZIP archive (${cleanZipName}) · ${resOne.session.daySummary.diagnostic_badge}`;
+      resOne.session.marketFeatures.source_kind = resOne.session.daySummary.source_kind;
+      resOne.extraNewsText = [resOne.extraNewsText, extraNewsText].filter(Boolean).join("\n");
+      ingestedDays.push(resOne);
+    }
+
+    ingestedDays.sort((a, b) => a.session.daySummary.day_label.localeCompare(b.session.daySummary.day_label));
+    const active = ingestedDays[ingestedDays.length - 1];
+    if (ingestedDays.length > 1) {
+      const span = `${ingestedDays[0].session.daySummary.day_label}..${active.session.daySummary.day_label}`;
+      active.session.daySummary.diagnostic_badge = `Multi-day ZIP (${cleanZipName}, ${ingestedDays.length} days: ${span}) · active chart: ${active.session.daySummary.day_label}`;
+    }
+    return {
+      session: active.session,
+      companionLeadLagBp: active.companionLeadLagBp,
+      extraNewsText: active.extraNewsText,
+      allDays: ingestedDays,
+    };
+  }
+
   async function ingestUploadedDayFiles(primaryFile, auxFile) {
     const cleanPrimary = sanitizeUploadFilename(primaryFile.name || "day.txt.gz");
     validateUploadExtension(cleanPrimary);
-    const dayCode = inferDayCode(cleanPrimary, "20230201");
     const lower = cleanPrimary.toLowerCase();
+
+    if (lower.endsWith(".zip")) {
+      return ingestZipArchiveFile(primaryFile, cleanPrimary);
+    }
+
+    const dayCode = inferDayCode(cleanPrimary, "20230201");
 
     if (lower.endsWith(".npz")) {
       const session = await parseNpzDayFile(primaryFile, cleanPrimary, dayCode);
@@ -4849,159 +5016,198 @@
     );
 
     const tIng0 = performance.now();
-    const { session, companionLeadLagBp, extraNewsText } = await ingestUploadedDayFiles(primaryFile, auxFile);
+    const ingestedBundle = await ingestUploadedDayFiles(primaryFile, auxFile);
+    const allDays = Array.isArray(ingestedBundle.allDays) && ingestedBundle.allDays.length > 1
+      ? ingestedBundle.allDays
+      : [ingestedBundle];
     const ingestMs = Math.max(0.2, performance.now() - tIng0);
+
+    function runSingleBrowserSession(dayEntry, isPrimaryEmit) {
+      const { session, companionLeadLagBp, extraNewsText } = dayEntry;
+      const chosenModel = selectModelDetailed(modelId, {
+        session,
+        daySummary: session.daySummary,
+        latencyPreference: latencyPref,
+        sourceKind: session.daySummary.source_kind,
+      });
+
+      if (isPrimaryEmit) {
+        emitStage(
+          reqId,
+          "features",
+          2,
+          36,
+          `Computing causal microstructure features (${session.daySummary.n_events.toLocaleString("en-US")} snapshots)...`,
+          { ingest_ms: roundDec(ingestMs, 2) }
+        );
+      }
+
+      const combinedNotes = [textNotes, extraNewsText].filter(Boolean).join("\n");
+      const txtFeats = analyzeCurrentDayText(combinedNotes);
+
+      const tFeat0 = performance.now();
+      const signals = computeCausalModelSignals(session, companionLeadLagBp, chosenModel.id, txtFeats);
+      const featureAndInfMs = Math.max(0.4, performance.now() - tFeat0);
+      const featureMs = 0.45 * featureAndInfMs;
+      const inferenceMs = 0.55 * featureAndInfMs;
+
+      if (isPrimaryEmit) {
+        emitStage(
+          reqId,
+          "inference",
+          3,
+          62,
+          `Executing ${chosenModel.name} perception & online calibration...`,
+          { ingest_ms: roundDec(ingestMs, 2), feature_ms: roundDec(featureMs, 2) }
+        );
+        emitStage(
+          reqId,
+          "replay",
+          4,
+          84,
+          "Simulating 4-scenario inverse BTC accounts (±$1.0M cap, 23:50 UTC [0, 0] flat EOD)...",
+          {
+            ingest_ms: roundDec(ingestMs, 2),
+            feature_ms: roundDec(featureMs, 2),
+            inference_ms: roundDec(inferenceMs, 2),
+          }
+        );
+      }
+
+      const tRep0 = performance.now();
+      const accounts = {
+        base: simulateScenarioAccount(session, signals, chosenModel.id, 0.5, 5.0),
+        higher_fees: simulateScenarioAccount(session, signals, chosenModel.id, 1.75, 5.0),
+        delay_50ms: simulateScenarioAccount(session, signals, chosenModel.id, 0.5, 50.0),
+        combined: simulateScenarioAccount(session, signals, chosenModel.id, 1.75, 50.0),
+      };
+      const seriesPayload = downsampleSimulationSeries(session, signals.mids, accounts);
+      const replayMs = Math.max(0.3, performance.now() - tRep0);
+
+      const sum4Btc = roundDec(
+        accounts.base.pnlBtc +
+          accounts.higher_fees.pnlBtc +
+          accounts.delay_50ms.pnlBtc +
+          accounts.combined.pnlBtc,
+        6
+      );
+      const fillsTotal =
+        accounts.base.nFills +
+        accounts.higher_fees.nFills +
+        accounts.delay_50ms.nFills +
+        accounts.combined.nFills;
+      const flatAll =
+        accounts.base.flatAtCutoff &&
+        accounts.higher_fees.flatAtCutoff &&
+        accounts.delay_50ms.flatAtCutoff &&
+        accounts.combined.flatAtCutoff;
+      const peakAbsUsd = Math.max(
+        accounts.base.maxAbsPosUsd,
+        accounts.higher_fees.maxAbsPosUsd,
+        accounts.delay_50ms.maxAbsPosUsd,
+        accounts.combined.maxAbsPosUsd
+      );
+      const scenariosPayload = {
+        base: accounts.base.pnlBtc,
+        higher_fees: accounts.higher_fees.pnlBtc,
+        delay_50ms: accounts.delay_50ms.pnlBtc,
+        combined: accounts.combined.pnlBtc,
+        sum4: sum4Btc,
+        fills_count: fillsTotal,
+        flat_eod: flatAll,
+        peak_abs_usd: peakAbsUsd,
+      };
+      const maxFormulaRes = Math.max(
+        accounts.base.formulaResidualBtc,
+        accounts.higher_fees.formulaResidualBtc,
+        accounts.delay_50ms.formulaResidualBtc,
+        accounts.combined.formulaResidualBtc
+      );
+      const totalMsPre = Math.max(1.0, performance.now() - tTotal0);
+      const effEvents = Math.max(1, session.daySummary.n_events);
+      const telemetryPayload = {
+        ingest_ms: roundDec(ingestMs, 3),
+        feature_ms: roundDec(featureMs, 3),
+        inference_ms: roundDec(inferenceMs, 3),
+        replay_ms: roundDec(replayMs, 3),
+        total_ms: roundDec(totalMsPre, 3),
+        events_processed: effEvents,
+        events_per_sec: roundDec(effEvents / Math.max(totalMsPre * 1e-3, 1e-6), 1),
+        us_per_event: roundDec((totalMsPre * 1e3) / effEvents, 2),
+        warm_hit: true,
+      };
+      const nextDay = isPrimaryEmit
+        ? predictNextDayDistribution({
+            marketFeatures: session.marketFeatures,
+            textFeatures: txtFeats,
+            hasMarketDay: true,
+            hasTextStream: txtFeats.n_items > 0,
+            observedScenarios: scenariosPayload,
+          })
+        : null;
+      return {
+        job_id: `worker_${Date.now().toString(36)}`,
+        status: "completed",
+        selected_model: chosenModel,
+        backend_telemetry: telemetryPayload,
+        task_compliance: buildTaskCompliance({
+          flatEod: flatAll,
+          peakAbsUsd,
+          formulaResidualBtc: maxFormulaRes,
+        }),
+        day_summary: session.daySummary,
+        scenarios: scenariosPayload,
+        series: seriesPayload,
+        next_day_forecast: nextDay,
+        _marketFeatures: session.marketFeatures,
+      };
+    }
+
+    const perDayRuns = allDays.map((entry, idx) => runSingleBrowserSession(entry, idx === allDays.length - 1));
+    const primaryRes = perDayRuns[perDayRuns.length - 1];
     lastUploadedSessionCache = {
       fileName: primaryFile.name,
       fileSize: primaryFile.size,
-      marketFeatures: session.marketFeatures,
-      daySummary: session.daySummary,
+      marketFeatures: primaryRes._marketFeatures,
+      daySummary: primaryRes.day_summary,
+      scenarios: primaryRes.scenarios,
     };
+    delete primaryRes._marketFeatures;
 
-    const chosenModel = selectModelDetailed(modelId, {
-      session,
-      daySummary: session.daySummary,
-      latencyPreference: latencyPref,
-      sourceKind: session.daySummary.source_kind,
-    });
-
-    emitStage(
-      reqId,
-      "features",
-      2,
-      36,
-      `Computing causal microstructure features (${session.daySummary.n_events.toLocaleString("en-US")} snapshots)...`,
-      { ingest_ms: roundDec(ingestMs, 2) }
+    emitStage(reqId, "forecast", 5, 95, "Calibrating next-day probabilistic outlook...", primaryRes.backend_telemetry);
+    primaryRes.backend_telemetry.total_ms = roundDec(
+      Math.max(primaryRes.backend_telemetry.total_ms, performance.now() - tTotal0),
+      3
     );
 
-    const combinedNotes = [textNotes, extraNewsText].filter(Boolean).join("\n");
-    const txtFeats = analyzeCurrentDayText(combinedNotes);
-
-    const tFeat0 = performance.now();
-    const signals = computeCausalModelSignals(session, companionLeadLagBp, chosenModel.id, txtFeats);
-    const featureAndInfMs = Math.max(0.4, performance.now() - tFeat0);
-    const featureMs = 0.45 * featureAndInfMs;
-    const inferenceMs = 0.55 * featureAndInfMs;
-
-    emitStage(
-      reqId,
-      "inference",
-      3,
-      62,
-      `Executing ${chosenModel.name} perception & online calibration...`,
-      { ingest_ms: roundDec(ingestMs, 2), feature_ms: roundDec(featureMs, 2) }
-    );
-
-    emitStage(
-      reqId,
-      "replay",
-      4,
-      84,
-      "Simulating 4-scenario inverse BTC accounts (±$1.0M cap, 23:50 UTC [0, 0] flat EOD)...",
-      {
-        ingest_ms: roundDec(ingestMs, 2),
-        feature_ms: roundDec(featureMs, 2),
-        inference_ms: roundDec(inferenceMs, 2),
+    if (perDayRuns.length > 1) {
+      const aggKeys = ["base", "higher_fees", "delay_50ms", "combined", "sum4"];
+      const aggregateScenarios = {};
+      for (const k of aggKeys) {
+        aggregateScenarios[k] = roundDec(
+          perDayRuns.reduce((acc, r) => acc + Number(r.scenarios[k] || 0), 0),
+          6
+        );
       }
-    );
+      aggregateScenarios.fills_count = perDayRuns.reduce((acc, r) => acc + Number(r.scenarios.fills_count || 0), 0);
+      aggregateScenarios.flat_eod = perDayRuns.every((r) => Boolean(r.scenarios.flat_eod));
+      aggregateScenarios.peak_abs_usd = Math.max(...perDayRuns.map((r) => Number(r.scenarios.peak_abs_usd || 0)));
+      primaryRes.multi_day_batch = {
+        n_days: perDayRuns.length,
+        active_day_utc: primaryRes.day_summary.day_label,
+        aggregate_scenarios: aggregateScenarios,
+        days: perDayRuns.map((r) => ({
+          day_utc: r.day_summary.day_label,
+          day_summary: r.day_summary,
+          scenarios: r.scenarios,
+          series: r.series,
+          task_compliance: r.task_compliance,
+          selected_model: r.selected_model,
+        })),
+      };
+    }
 
-    const tRep0 = performance.now();
-    const accounts = {
-      base: simulateScenarioAccount(session, signals, chosenModel.id, 0.5, 5.0),
-      higher_fees: simulateScenarioAccount(session, signals, chosenModel.id, 1.75, 5.0),
-      delay_50ms: simulateScenarioAccount(session, signals, chosenModel.id, 0.5, 50.0),
-      combined: simulateScenarioAccount(session, signals, chosenModel.id, 1.75, 50.0),
-    };
-    const seriesPayload = downsampleSimulationSeries(session, signals.mids, accounts);
-    const replayMs = Math.max(0.3, performance.now() - tRep0);
-
-    const sum4Btc = roundDec(
-      accounts.base.pnlBtc +
-        accounts.higher_fees.pnlBtc +
-        accounts.delay_50ms.pnlBtc +
-        accounts.combined.pnlBtc,
-      6
-    );
-    const fillsTotal =
-      accounts.base.nFills +
-      accounts.higher_fees.nFills +
-      accounts.delay_50ms.nFills +
-      accounts.combined.nFills;
-    const flatAll =
-      accounts.base.flatAtCutoff &&
-      accounts.higher_fees.flatAtCutoff &&
-      accounts.delay_50ms.flatAtCutoff &&
-      accounts.combined.flatAtCutoff;
-    const peakAbsUsd = Math.max(
-      accounts.base.maxAbsPosUsd,
-      accounts.higher_fees.maxAbsPosUsd,
-      accounts.delay_50ms.maxAbsPosUsd,
-      accounts.combined.maxAbsPosUsd
-    );
-
-    const scenariosPayload = {
-      base: accounts.base.pnlBtc,
-      higher_fees: accounts.higher_fees.pnlBtc,
-      delay_50ms: accounts.delay_50ms.pnlBtc,
-      combined: accounts.combined.pnlBtc,
-      sum4: sum4Btc,
-      fills_count: fillsTotal,
-      flat_eod: flatAll,
-      peak_abs_usd: peakAbsUsd,
-    };
-
-    lastUploadedSessionCache.scenarios = scenariosPayload;
-
-    const totalMsPre = Math.max(1.0, performance.now() - tTotal0);
-    const effEvents = Math.max(1, session.daySummary.n_events);
-    const telemetryPayload = {
-      ingest_ms: roundDec(ingestMs, 3),
-      feature_ms: roundDec(featureMs, 3),
-      inference_ms: roundDec(inferenceMs, 3),
-      replay_ms: roundDec(replayMs, 3),
-      total_ms: roundDec(totalMsPre, 3),
-      events_processed: effEvents,
-      events_per_sec: roundDec(effEvents / Math.max(totalMsPre * 1e-3, 1e-6), 1),
-      us_per_event: roundDec((totalMsPre * 1e3) / effEvents, 2),
-      warm_hit: true,
-    };
-
-    emitStage(reqId, "forecast", 5, 95, "Calibrating next-day probabilistic outlook...", telemetryPayload);
-
-    const nextDay = predictNextDayDistribution({
-      marketFeatures: session.marketFeatures,
-      textFeatures: txtFeats,
-      hasMarketDay: true,
-      hasTextStream: txtFeats.n_items > 0,
-      observedScenarios: scenariosPayload,
-    });
-
-    telemetryPayload.total_ms = roundDec(Math.max(totalMsPre, performance.now() - tTotal0), 3);
-    telemetryPayload.events_per_sec = roundDec(effEvents / Math.max(telemetryPayload.total_ms * 1e-3, 1e-6), 1);
-    telemetryPayload.us_per_event = roundDec((telemetryPayload.total_ms * 1e3) / effEvents, 2);
-
-    const maxFormulaRes = Math.max(
-      accounts.base.formulaResidualBtc,
-      accounts.higher_fees.formulaResidualBtc,
-      accounts.delay_50ms.formulaResidualBtc,
-      accounts.combined.formulaResidualBtc
-    );
-
-    return {
-      job_id: `worker_${Date.now().toString(36)}`,
-      status: "completed",
-      selected_model: chosenModel,
-      backend_telemetry: telemetryPayload,
-      task_compliance: buildTaskCompliance({
-        flatEod: flatAll,
-        peakAbsUsd,
-        formulaResidualBtc: maxFormulaRes,
-      }),
-      day_summary: session.daySummary,
-      scenarios: scenariosPayload,
-      series: seriesPayload,
-      next_day_forecast: nextDay,
-    };
+    return primaryRes;
   }
 
   async function handlePredictNextDay(payload) {
@@ -5118,7 +5324,7 @@
           result: {
             ok: true,
             status: "ok",
-            engine: "olivie-webworker-v2.6.0",
+            engine: "olivie-webworker-v2.9.0",
             finetuneReady: Boolean(self.OlivieFinetuneNewsEngine),
           },
         });

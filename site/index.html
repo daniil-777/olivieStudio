@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="./static/i18n.css" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
-  <title>Olivie Quantitative Studio v2.6.0 · Fast LOB Replay, Online Fine-Tune &amp; News Lab</title>
+  <title>Olivie Quantitative Studio v2.9.0 · Fast LOB Replay, Online Fine-Tune &amp; News Lab</title>
   <script>
     (function () {
       try {
@@ -44,6 +44,7 @@
   <link rel="stylesheet" href="./static/method-pnl.css" />
   <link rel="stylesheet" href="./static/optimizer.css" />
   <link rel="stylesheet" href="./static/finetune-lab.css" />
+  <link rel="stylesheet" href="./static/agents-studio.css" />
 </head>
 <body>
   <!-- Google Material 3 Top Application Bar -->
@@ -233,7 +234,7 @@
             <span class="brand-suite">Quantitative Studio</span>
           </div>
         </a>
-        <span class="version-chip" id="app-version-chip" title="tradingOlivie v2.6.0 · safetensors + JSON · ONNX Opset-17 · C++20 · Browser WebWorker · Online Fine-Tune &amp; News Lab">v2.6.0</span>
+        <span class="version-chip" id="app-version-chip" title="tradingOlivie v2.9.0 · safetensors + JSON · ONNX Opset-17 · C++20 · Browser WebWorker · Online Fine-Tune &amp; News Lab">v2.9.0</span>
       </div>
 
       <!-- Global Omnibox / Instant Method & Command Filter -->
@@ -417,6 +418,26 @@
           </svg>
           <span>Model optimizer</span>
         </button>
+
+        <button
+          type="button"
+          role="tab"
+          id="tab-btn-agents"
+          class="m3-tab"
+          aria-selected="false"
+          aria-controls="panel-agents"
+          tabindex="-1"
+          data-tab="agents"
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="6" cy="7" r="2.5" />
+            <circle cx="6" cy="17" r="2.5" />
+            <circle cx="18" cy="12" r="2.5" />
+            <path d="M8.3 8.1 15.6 11M8.3 15.9 15.6 13" stroke-linecap="round" />
+          </svg>
+          <span>Multi-Agent Studio</span>
+          <span class="tab-count-badge" id="agents-tab-badge">DevUI</span>
+        </button>
         <span class="m3-tab-indicator" id="m3-tab-indicator" aria-hidden="true"></span>
       </div>
     </nav>
@@ -458,13 +479,13 @@
               id="primary-dropzone"
               tabindex="0"
               role="button"
-              aria-label="Upload primary day file (.txt.gz, .txt, .npz, .json)"
+              aria-label="Upload primary day file or .zip folder (.zip, .txt.gz, .txt, .npz, .json)"
             >
               <input
                 type="file"
                 id="day-file-input"
                 class="sr-only-input"
-                accept=".gz,.txt,.csv,.npz,.json,.jsonl,application/gzip,text/plain,application/json"
+                accept=".zip,.gz,.txt,.csv,.npz,.json,.jsonl,application/zip,application/gzip,text/plain,application/json"
               />
               <div class="dropzone-empty" id="primary-dropzone-empty">
                 <div class="dropzone-icon-badge" aria-hidden="true">
@@ -478,6 +499,7 @@
                   <span class="dropzone-subtitle">Streaming BitMEX &amp; Deribit depth-10 order book &amp; trade replay</span>
                 </div>
                 <div class="dropzone-format-pills" aria-label="Supported file formats">
+                  <span class="format-pill mono">.zip</span>
                   <span class="format-pill mono">.txt.gz</span>
                   <span class="format-pill mono">.txt</span>
                   <span class="format-pill mono">.npz</span>
@@ -567,7 +589,7 @@
                     type="file"
                     id="aux-file-input"
                     class="sr-only-input"
-                    accept=".gz,.txt,.jsonl,.json,.npz"
+                    accept=".zip,.gz,.txt,.jsonl,.json,.npz,application/zip"
                   />
                   <div class="aux-file-row">
                     <span class="m3-tonal-btn btn-sm aux-browse-pill">Select Companion File</span>
@@ -979,14 +1001,14 @@
               id="finetune-train-dropzone"
               tabindex="0"
               role="button"
-              aria-label="Upload training market day file or multi-day files (.npz, .gz, .txt.gz)"
+              aria-label="Upload training market day file or multi-day .zip folders (.zip, .npz, .gz, .txt.gz)"
             >
               <input
                 type="file"
                 id="finetune-train-files"
                 class="sr-only-input"
                 multiple
-                accept=".npz,.gz,.txt.gz,.txt,.csv,.json,.jsonl,application/gzip,application/octet-stream"
+                accept=".zip,.npz,.gz,.txt.gz,.txt,.csv,.json,.jsonl,application/zip,application/gzip,application/octet-stream"
               />
               <div class="dropzone-empty" id="finetune-train-dropzone-empty">
                 <div class="dropzone-icon-badge" aria-hidden="true">
@@ -1004,6 +1026,7 @@
                   </span>
                 </div>
                 <div class="dropzone-format-pills" aria-label="Supported training file formats">
+                  <span class="format-pill mono">.zip</span>
                   <span class="format-pill mono">.txt.gz</span>
                   <span class="format-pill mono">.npz</span>
                   <span class="format-pill mono">.gz</span>
@@ -1403,13 +1426,13 @@
                 id="finetune-eval-dropzone"
                 tabindex="0"
                 role="button"
-                aria-label="Upload target evaluation day file (.npz, .gz, .txt.gz) to predict with fine-tuned model"
+                aria-label="Upload target evaluation day file or .zip folder (.zip, .npz, .gz, .txt.gz) to predict with fine-tuned model"
               >
                 <input
                   type="file"
                   id="finetune-eval-file"
                   class="sr-only-input"
-                  accept=".npz,.gz,.txt.gz,.txt,.csv,.json,application/gzip,application/octet-stream"
+                  accept=".zip,.npz,.gz,.txt.gz,.txt,.csv,.json,application/zip,application/gzip,application/octet-stream"
                 />
                 <div class="dropzone-empty" id="finetune-eval-dropzone-empty">
                   <div class="dropzone-icon-badge" aria-hidden="true">
@@ -1427,6 +1450,7 @@
                     </span>
                   </div>
                   <div class="dropzone-format-pills">
+                    <span class="format-pill mono">.zip</span>
                     <span class="format-pill mono">.txt.gz</span>
                     <span class="format-pill mono">.npz</span>
                     <span class="format-pill format-pill-cap">Disjointness Checked</span>
@@ -1769,7 +1793,7 @@
                 <label class="m3-outlined-btn btn-sm" for="forecast-file-input" id="forecast-upload-label">
                   Attach Day File
                 </label>
-                <input type="file" id="forecast-file-input" class="sr-only-input" accept=".gz,.txt,.npz,.json" />
+                <input type="file" id="forecast-file-input" class="sr-only-input" accept=".zip,.gz,.txt,.npz,.json,application/zip" />
                 <span
                   class="forecast-source-pill mono"
                   id="forecast-active-day-pill"
@@ -2172,6 +2196,15 @@
         <div id="opt-results"></div>
       </div>
     </section>
+    <section
+      id="panel-agents"
+      class="tab-panel"
+      role="tabpanel"
+      aria-labelledby="tab-btn-agents"
+      tabindex="0"
+      data-agents-i18n
+      hidden
+    ></section>
   </main>
 
   <!-- Google Material 3 Sticky Mobile Bottom Navigation Bar (<= 768px) -->
@@ -2258,6 +2291,18 @@
         </svg>
       </span>
       <span class="mobile-nav-label">Optimizer</span>
+    </button>
+
+    <button type="button" class="mobile-nav-item" data-mobile-tab="agents" aria-label="Multi-Agent Studio">
+      <span class="mobile-nav-pill" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="6" cy="7" r="2.5" />
+          <circle cx="6" cy="17" r="2.5" />
+          <circle cx="18" cy="12" r="2.5" />
+          <path d="M8.3 8.1 15.6 11M8.3 15.9 15.6 13" stroke-linecap="round" />
+        </svg>
+      </span>
+      <span class="mobile-nav-label">Agents</span>
     </button>
   </nav>
 
@@ -2388,6 +2433,7 @@
   <script src="./static/finetune-ui.js" defer></script>
   <script src="./static/optimizer.js" defer></script>
   <script src="./static/optimizer-ui.js" defer></script>
+  <script src="./static/agents-ui.js" defer></script>
   <script src="./static/app.js" defer></script>
 </body>
 </html>

@@ -18,7 +18,7 @@
   if (valid(params.get("lang"))) persist(locale);
 
   const attributes = ["title", "alt", "placeholder", "aria-label", "aria-valuetext", "aria-description"];
-  const skip = 'script,style,pre,code,kbd,samp,textarea,math,[translate="no"],[contenteditable="true"],[data-optimizer-i18n],[data-olivie-language-picker],.math-inline,.math-display,.modal-equation-box,[class^="m-"],[class*=" m-"]';
+  const skip = 'script,style,pre,code,kbd,samp,textarea,math,[translate="no"],[contenteditable="true"],[data-optimizer-i18n],[data-agents-i18n],[data-olivie-language-picker],.math-inline,.math-display,.modal-equation-box,[class^="m-"],[class*=" m-"]';
   const originals = new WeakMap();
   const attrOriginals = new WeakMap();
   const formats = new Map();

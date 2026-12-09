@@ -400,6 +400,7 @@
     }
     window.OlivieFinetuneUI?.onRuntimeModeChanged?.(state.runtimeMode, state.apiBase);
     window.OlivieOptimizerUI?.runtimeChanged();
+    window.OlivieAgentsUI?.runtimeChanged();
   }
 
   // ---------------------------------------------------------------------------
@@ -511,14 +512,14 @@
 
   function formatVersionChip(rawVer) {
     const cleaned = cleanText(rawVer).trim().replace(/^v/i, "");
-    if (!cleaned) return "v2.6.0";
+    if (!cleaned) return "v2.9.0";
     const m = cleaned.match(/^(\d+)\.(\d+)(?:\.(\d+))?/);
     if (!m) return `v${cleaned}`;
     const maj = Number(m[1]);
     const min = Number(m[2]);
     const pat = Number(m[3] ?? "0");
-    if (maj < 2 || (maj === 2 && min < 6)) {
-      return "v2.6.0";
+    if (maj < 2 || (maj === 2 && min < 7)) {
+      return "v2.9.0";
     }
     return `v${maj}.${min}.${pat}`;
   }
@@ -799,6 +800,7 @@
         day_label: formatObservedDayLabel(ds.day_label ?? state.selectedPreset, state.selectedPreset),
         source_kind: cleanText(ds.source_kind ?? "preset"),
         n_events: numOrNull(ds.n_events ?? bt.events_processed),
+        tick_size_usd: numOrNull(ds.tick_size_usd),
         mid_open: numOrNull(ds.mid_open),
         mid_close: numOrNull(ds.mid_close),
         return_bps: numOrNull(ds.return_bps),
@@ -818,6 +820,13 @@
         timestamps_utc: timestamps.map(String),
         ...Object.fromEntries(seriesKeys.map((key) => [key, sr[key].map(Number)])),
       },
+      multi_day_batch:
+        raw.multi_day_batch &&
+        typeof raw.multi_day_batch === "object" &&
+        Array.isArray(raw.multi_day_batch.days) &&
+        raw.multi_day_batch.days.length > 1
+          ? raw.multi_day_batch
+          : null,
       next_day_forecast: normalizeForecast(
         raw.next_day_forecast,
         formatObservedDayLabel(ds.day_label ?? state.selectedPreset, state.selectedPreset)
@@ -873,7 +882,7 @@
     indicator.style.transform = `translateX(${left + 10}px)`;
   }
 
-  const validTabs = ["studio", "finetune", "benchmarks", "forecast", "architecture", "optimizer"];
+  const validTabs = ["studio", "finetune", "benchmarks", "forecast", "architecture", "optimizer", "agents"];
 
   function switchTab(tabId, { focusTab = false } = {}) {
     const next = validTabs.includes(tabId) ? tabId : "studio";
@@ -914,6 +923,7 @@
       window.OlivieFinetuneUI?.onTabActivated?.();
     }
     if (next === "optimizer") window.OlivieOptimizerUI?.activate();
+    if (next === "agents") window.OlivieAgentsUI?.activate();
     // Redraw high-DPI canvases & scroll shadows on next animation frame once layout is visible
     window.requestAnimationFrame(() => {
       if (next === "benchmarks") {
@@ -1454,6 +1464,7 @@
     setKpi("kpi-delay-50ms", sc.delay_50ms);
     setKpi("kpi-combined", sc.combined);
 
+    renderMultiDayZipBatchSwitcher(res);
     renderStudioOverallTable();
 
     // Inline Tomorrow Outlook Preview
@@ -1491,6 +1502,65 @@
     if (state.activeTab === "studio") {
       drawScenarioPnlCanvas(res);
     }
+  }
+
+  function renderMultiDayZipBatchSwitcher(res) {
+    const kpiGrid = document.getElementById("kpi-sum4")?.closest(".kpi-grid") || document.querySelector(".kpi-grid");
+    if (!kpiGrid || !kpiGrid.parentElement) return;
+    let bar = document.getElementById("studio-multiday-batch-bar");
+    const batch = res?.multi_day_batch;
+    if (!batch || !Array.isArray(batch.days) || batch.days.length < 2) {
+      if (bar) bar.hidden = true;
+      return;
+    }
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "studio-multiday-batch-bar";
+      bar.style.cssText =
+        "display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px 0;padding:10px 14px;" +
+        "border-radius:12px;border:1px solid var(--border-subtle,rgba(148,163,184,0.28));" +
+        "background:var(--surface-container-low,rgba(30,41,59,0.06));font-size:0.86rem;";
+      kpiGrid.parentElement.insertBefore(bar, kpiGrid);
+    }
+    bar.hidden = false;
+    const agg = batch.aggregate_scenarios || {};
+    const activeDay = res.day_summary?.day_label || batch.active_day_utc;
+    bar.innerHTML = "";
+    const titleSpan = document.createElement("span");
+    titleSpan.style.fontWeight = "600";
+    titleSpan.textContent = `Multi-Day ZIP (${batch.n_days} days · Aggregate Sum4: ${fmtSignedBtc(agg.sum4, 4)} BTC):`;
+    bar.appendChild(titleSpan);
+
+    batch.days.forEach((dayEntry) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      const isCur = dayEntry.day_utc === activeDay;
+      btn.className = isCur ? "m3-filled-btn btn-sm" : "m3-tonal-btn btn-sm";
+      btn.style.cssText = "padding:4px 10px;font-size:0.8rem;";
+      const dSum4 = numOrNull(dayEntry.scenarios?.sum4);
+      btn.textContent = `${dayEntry.day_utc} (${fmtSignedBtc(dSum4, 3)} BTC)`;
+      btn.addEventListener("click", () => {
+        const nextView = {
+          ...res,
+          day_summary: {
+            ...res.day_summary,
+            ...(dayEntry.day_summary || {}),
+            day_label: dayEntry.day_utc,
+          },
+          scenarios: {
+            ...res.scenarios,
+            ...(dayEntry.scenarios || {}),
+          },
+          series: dayEntry.series || res.series,
+          task_compliance: dayEntry.task_compliance || res.task_compliance,
+          selected_model: dayEntry.selected_model || res.selected_model,
+          multi_day_batch: { ...batch, active_day_utc: dayEntry.day_utc },
+        };
+        state.lastRun = nextView;
+        renderStudioResult(nextView);
+      });
+      bar.appendChild(btn);
+    });
   }
 
   function positionClampedTooltip(tipEl, stageEl, anchorX, anchorY, bounds = {}) {
@@ -3429,7 +3499,7 @@
     } else if (state.runtimeMode === "browser") {
       state.health = {
         status: "ok",
-        version: detectedVer || "2.6.0",
+        version: detectedVer || "2.9.0",
         server_engine: "olivie-browser-webworker-simd",
         warm_models: [
           "autodrive_xl_v40",
@@ -3854,6 +3924,7 @@
         { title: "Go to Next-Day Probabilistic Forecast", meta: "Tab 4", run: () => switchTab("forecast") },
         { title: "Go to Library Pipeline", meta: "Tab 5", run: () => switchTab("architecture") },
         { title: "Model optimizer", meta: "Tab 6", run: () => switchTab("optimizer") },
+        { title: "Multi-Agent Studio", meta: "Tab 7 · DevUI", run: () => switchTab("agents") },
         ...state.allBenchmarks.slice(0, 40).flatMap((m) => {
           const arch = resolveMethodArchitecture(m);
           return [
@@ -4043,20 +4114,34 @@
         dropzone.classList.add("is-dragover");
       });
       dropzone.addEventListener("dragleave", () => dropzone.classList.remove("is-dragover"));
+      const applyPrimaryFile = (f) => {
+        if (!f) return;
+        const extractDayDigits = (name) => {
+          const m = String(name || "").replace(/-/g, "").match(/(20\d{6})/);
+          return m ? m[1] : "";
+        };
+        const isZip = String(f.name || "").toLowerCase().endsWith(".zip");
+        const nextDay = extractDayDigits(f.name);
+        const auxDay = state.auxFile ? extractDayDigits(state.auxFile.name) : "";
+        if (state.auxFile && (isZip || (nextDay && auxDay && nextDay !== auxDay))) {
+          state.auxFile = null;
+          const auxEl = document.getElementById("aux-file-input");
+          if (auxEl) auxEl.value = "";
+        }
+        state.primaryFile = f;
+        updateSourceControlsUI();
+      };
       dropzone.addEventListener("drop", (ev) => {
         ev.preventDefault();
         dropzone.classList.remove("is-dragover");
         const f = ev.dataTransfer?.files?.[0];
-        if (f) {
-          state.primaryFile = f;
-          updateSourceControlsUI();
-        }
+        if (f) applyPrimaryFile(f);
       });
       fileInput.addEventListener("change", () => {
         const f = fileInput.files?.[0];
         if (f) {
-          state.primaryFile = f;
-          updateSourceControlsUI();
+          applyPrimaryFile(f);
+          fileInput.value = "";
         }
       });
     }
@@ -4104,7 +4189,11 @@
       });
     }
     auxInput?.addEventListener("change", () => {
-      state.auxFile = auxInput.files?.[0] ?? null;
+      const f = auxInput.files?.[0] ?? null;
+      if (f) {
+        state.auxFile = f;
+        auxInput.value = "";
+      }
       updateSourceControlsUI();
     });
     document.getElementById("clear-aux-file-btn")?.addEventListener("click", (ev) => {
@@ -4501,6 +4590,11 @@
     renderArchitectureTab();
     initEventListeners();
     window.OlivieOptimizerUI?.configure({
+      serverMode: () => state.runtimeMode === "server",
+      endpoint: resolveApiEndpoint,
+      connect: openServerTelemetry,
+    });
+    window.OlivieAgentsUI?.configure({
       serverMode: () => state.runtimeMode === "server",
       endpoint: resolveApiEndpoint,
       connect: openServerTelemetry,

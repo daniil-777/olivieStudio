@@ -1,5 +1,5 @@
 /**
- * Olivie Methods Model Card Book v2.6.0 — Interactive Reader, General Synthesis & Math Typesetter
+ * Olivie Methods Model Card Book v2.9.0 — Interactive Reader, General Synthesis & Math Typesetter
  * Zero external CDN dependencies · Offline & GitHub Pages safe · Shared M3 Theme & Text Scale
  */
 (() => {
@@ -335,6 +335,12 @@
     "task-trust": "chapter-g5-simplified-math-and-trust",
     "chapter-g5": "chapter-g5-simplified-math-and-trust",
     "g5": "chapter-g5-simplified-math-and-trust",
+    "agentic": "chapter-g6-agentic-architecture",
+    "agentic-architecture": "chapter-g6-agentic-architecture",
+    "multi-agent": "chapter-g6-agentic-architecture",
+    "agents": "chapter-g6-agentic-architecture",
+    "chapter-g6": "chapter-g6-agentic-architecture",
+    "g6": "chapter-g6-agentic-architecture",
     "part1": "part-1",
     "part2": "part-2",
     "part3": "part-3",
@@ -1168,6 +1174,9 @@
     }
     if (/general_ch5_simplified_math_and_task_trust\.md$/i.test(h)) {
       return "#chapter-g5-simplified-math-and-trust";
+    }
+    if (/general_ch6_agentic_architecture\.md$/i.test(h)) {
+      return "#chapter-g6-agentic-architecture";
     }
     if (/part1_families_1_to_3\.md$/i.test(h)) {
       return "#part-1";
@@ -2127,7 +2136,7 @@
     }
     const chCode = String(chapterObj.chapter_code || "G");
     const isPlaybook = chId === "chapter-g0-master-playbook-tables";
-    const chapterLabel = isPlaybook ? "Part G · Method tables" : `Part G · Synthesis Chapter ${chCode} / G5`;
+    const chapterLabel = isPlaybook ? "Part G · Method tables" : `Part G · Synthesis Chapter ${chCode} / G6`;
     const pillMod =
       chId === "chapter-g4-top-10-methods" || isPlaybook
         ? " is-gold"
@@ -3076,7 +3085,7 @@
 
         groupsHtml.push(`
           <div class="toc-group is-part-g">
-            <div class="toc-group-label">General Synthesis · Ch. G0–G5</div>
+            <div class="toc-group-label">General Synthesis · Ch. G0–G6</div>
             <ul class="toc-list">${gItemsHtml}</ul>
           </div>`);
       }
@@ -3234,9 +3243,9 @@
 
       if (visibleSummaryEl) {
         if (!hasActiveFilters) {
-          visibleSummaryEl.textContent = `Showing Chapter 0, General Chapters G1–G5, all ${visibleCards.length} / ${allCards.length} Model Cards, and Capstone`;
+          visibleSummaryEl.textContent = `Showing Chapter 0, General Chapters G1–G6, all ${visibleCards.length} / ${allCards.length} Model Cards, and Capstone`;
         } else if (appState.mode === "general_top10" && !trimmedQuery) {
-          visibleSummaryEl.textContent = `Showing General Synthesis Chapters G1–G5 + the ${visibleCards.length} Ranked Top-10 Model Cards`;
+          visibleSummaryEl.textContent = `Showing General Synthesis Chapters G1–G6 + the ${visibleCards.length} Ranked Top-10 Model Cards`;
         } else if (trimmedQuery) {
           visibleSummaryEl.textContent = `Showing ${visibleGeneralIdsSet.size} / ${generalChapters.length} General Chapters + ${visibleCards.length} / ${allCards.length} Model Cards matching "${trimmedQuery}"`;
         } else {

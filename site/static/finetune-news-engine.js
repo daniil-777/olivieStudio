@@ -1223,6 +1223,107 @@
       /type:\s*(OrderbookSnapshot|OrderbookClear|Trades)\b.*?receive_time:\s*(\d{2})-(\d{2})-(\d{2})\s+(\d{2}):(\d{2}):(\d{2})\.(\d{1,6})/;
     const CPP_TRD_RE = /\{\s*(Bid|Ask)\s+([+-]?\d+(?:\.\d+)?)\s+([+-]?\d+(?:\.\d+)?)\s*\}/g;
 
+    const ZIP_FORBIDDEN_EXTENSIONS = [
+      ".pkl", ".pickle", ".dill", ".joblib", ".pt", ".pth", ".ckpt",
+      ".exe", ".dll", ".so", ".dylib", ".sh", ".bat", ".cmd", ".ps1", ".py", ".js",
+    ];
+    const ZIP_ALLOWED_INNER_EXTENSIONS = [
+      ".txt.gz", ".txt", ".csv.gz", ".csv", ".npz", ".json.gz", ".json", ".jsonl.gz", ".jsonl",
+    ];
+    const MAX_ZIP_ENTRIES = 128;
+
+    function isNewsOnlyArchiveFilename(name) {
+      const lower = String(name || "").toLowerCase();
+      if (lower.includes("bitmex") || lower.includes("deribit") || lower.includes("binance") || lower.includes("xbtusd") || lower.includes("btc-perpetual")) {
+        return false;
+      }
+      return (
+        (lower.endsWith(".jsonl") || lower.endsWith(".jsonl.gz") || lower.endsWith(".json") || lower.endsWith(".txt")) &&
+        (lower.includes("news") || lower.includes("headline") || lower.includes("macro") || lower.includes("feed"))
+      );
+    }
+
+    function normalizeZipInnerFilename(rawName) {
+      const normalized = String(rawName || "").replace(/\\/g, "/");
+      if (!normalized || normalized.endsWith("/")) return null;
+      if (normalized.includes("\x00")) throw new Error(`Null byte in ZIP entry name: ${rawName}`);
+      if (normalized.startsWith("/") || /^[A-Za-z]:/.test(normalized)) {
+        throw new Error(`Absolute path forbidden inside ZIP archive: ${rawName}`);
+      }
+      const parts = normalized.split("/").filter(Boolean);
+      if (!parts.length) return null;
+      if (parts.some((p) => p === "..")) {
+        throw new Error(`Path traversal forbidden inside ZIP archive: ${rawName}`);
+      }
+      if (parts[0] === "__MACOSX") return null;
+      const leaf = parts[parts.length - 1];
+      if (!leaf || leaf === ".DS_Store" || leaf.startsWith("._") || leaf.startsWith(".")) return null;
+      const lowerLeaf = leaf.toLowerCase();
+      if (ZIP_FORBIDDEN_EXTENSIONS.some((ext) => lowerLeaf.endsWith(ext))) {
+        throw new Error(`Forbidden unsafe file inside ZIP archive: ${leaf}`);
+      }
+      if (!ZIP_ALLOWED_INNER_EXTENSIONS.some((ext) => lowerLeaf.endsWith(ext))) {
+        return null;
+      }
+      if (!inferDateUtcFromFilename(leaf) && parts.length > 1) {
+        const parentDay = inferDateUtcFromFilename(parts.slice(0, -1).join("_"));
+        if (parentDay) {
+          return `${parentDay.replace(/-/g, "")}_${leaf}`;
+        }
+      }
+      return leaf;
+    }
+
+    function expandZipArchivePayloadSync(archiveName, rawBuffer) {
+      const bytes =
+        rawBuffer instanceof Uint8Array
+          ? rawBuffer
+          : rawBuffer instanceof ArrayBuffer
+            ? new Uint8Array(rawBuffer)
+            : ArrayBuffer.isView(rawBuffer)
+              ? new Uint8Array(rawBuffer.buffer, rawBuffer.byteOffset, rawBuffer.byteLength)
+              : null;
+      if (!bytes || bytes.byteLength < 22) {
+        throw new Error(`Corrupted or empty .zip archive: ${archiveName}`);
+      }
+      const rawEntries = readZipEntriesSync(bytes);
+      const marketItems = [];
+      const newsChunks = [];
+      let totalUncomp = 0;
+      let count = 0;
+      for (const [rawEntryName, entryBytes] of rawEntries.entries()) {
+        count += 1;
+        if (count > MAX_ZIP_ENTRIES) {
+          throw new Error(`ZIP archive ${archiveName} exceeds ${MAX_ZIP_ENTRIES}-file safety limit`);
+        }
+        const cleanLeaf = normalizeZipInnerFilename(rawEntryName);
+        if (!cleanLeaf) continue;
+        totalUncomp += entryBytes.byteLength;
+        if (totalUncomp > MAX_DECOMPRESSED_BYTES) {
+          throw new Error(`ZIP archive ${archiveName} exceeds decompressed safety limit`);
+        }
+        if (isNewsOnlyArchiveFilename(cleanLeaf)) {
+          try {
+            const txt = new TextDecoder("utf-8").decode(entryBytes).trim();
+            if (txt) newsChunks.push(txt);
+          } catch {
+            // Skip unreadable news sidecar
+          }
+          continue;
+        }
+        marketItems.push({
+          filename: cleanLeaf,
+          buffer: entryBytes,
+        });
+      }
+      if (!marketItems.length) {
+        throw new Error(
+          `ZIP archive ${archiveName} contained no supported market tape files (.txt.gz, .txt, .csv, .npz, .json, .jsonl).`
+        );
+      }
+      return { marketItems, newsText: newsChunks.join("\n") };
+    }
+
     function parseSingleFileBufferSync(filenameRaw, rawBuffer, fallbackIndex = 0, declaredDay = null) {
       const filename = String(filenameRaw || `uploaded_day_${fallbackIndex + 1}.npz`)
         .trim()
@@ -1259,7 +1360,7 @@
       };
       const isCompanionVenue = lower.includes("binance") || lower.includes("deribit");
 
-      if (lower.endsWith(".npz") || (bytes.length >= 4 && bytes[0] === 0x50 && bytes[1] === 0x4b && bytes[2] === 0x03 && bytes[3] === 0x04)) {
+      if (lower.endsWith(".npz")) {
         const rawEntries = readZipEntriesSync(bytes);
         const parsed = new Map();
         for (const [k, b] of rawEntries.entries()) {
@@ -2055,13 +2156,28 @@
       const items = !filesPayload ? [] : Array.isArray(filesPayload) ? filesPayload : [filesPayload];
 
       if (items.length > 0) {
-        const rawParsedItems = items.map((item, idx) => {
+        const expandedItems = [];
+        for (let idx = 0; idx < items.length; idx += 1) {
+          const item = items[idx];
           if (!item) throw new Error("Uploaded tape data is missing.");
           const fname = item.filename || item.name || `day_${idx + 1}.npz`;
           const buf = item.buffer || item.data || item.bytes;
           if (!buf) {
             throw new Error(`File payload for ${fname} is missing binary buffer`);
           }
+          if (String(fname).toLowerCase().endsWith(".zip")) {
+            const unpacked = expandZipArchivePayloadSync(fname, buf);
+            for (const inner of unpacked.marketItems) {
+              expandedItems.push({ ...inner, day_utc: item.day_utc });
+            }
+          } else {
+            expandedItems.push(item);
+          }
+        }
+
+        const rawParsedItems = expandedItems.map((item, idx) => {
+          const fname = item.filename || item.name || `day_${idx + 1}.npz`;
+          const buf = item.buffer || item.data || item.bytes;
           return parseSingleFileBufferSync(fname, buf, idx, item.day_utc);
         });
 

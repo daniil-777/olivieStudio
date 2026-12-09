@@ -231,8 +231,8 @@
     select(f, "native-memory", "Later replay liquidity memory", "Память ликвидности при проверке",
       [[1,"1 second","1 секунда"],[3,"3 seconds","3 секунды"]], 1);
     const up = details(root, "Attach recordings", "Прикрепить записи"); const ff = fields(up);
-    for (const [id,en,russian] of [["fit-file","Fit tape","Запись для обучения"],["validation-file","Later tape","Запись для проверки"]]) {
-      const input = node("input"); input.type = "file"; input.multiple = true; input.accept = ".npz,.txt.gz";
+    for (const [id,en,russian] of [["fit-file","Fit tape (.zip / .npz / .txt.gz)","Запись для обучения (.zip / .npz / .txt.gz)"],["validation-file","Later tape (.zip / .npz / .txt.gz)","Запись для проверки (.zip / .npz / .txt.gz)"]]) {
+      const input = node("input"); input.type = "file"; input.multiple = true; input.accept = ".zip,.npz,.txt.gz,application/zip";
       field(ff, id, en, russian, input);
     }
     paragraph(up, "Use one ctape NPZ or up to two recorder .txt.gz files (BitMEX and Deribit) per date. Include the UTC date in their filenames. Without attachments the SDK opens that date from its local tape cache.",

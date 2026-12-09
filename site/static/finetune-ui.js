@@ -1,5 +1,5 @@
 /**
- * Olivie Quantitative Studio v2.6.0 — Online Fine-Tuning & Multimodal News Lab Controller
+ * Olivie Quantitative Studio v2.9.0 — Online Fine-Tuning & Multimodal News Lab Controller
  *
  * Coordinates all 4 synchronous online adaptation modes (`#panel-finetune`):
  *   1. `1_single_day`:      Single-day warm-started LOB fine-tuning (70/10/20 chronological split + EB shrinkage)
@@ -1753,6 +1753,47 @@
 
   }
 
+  async function inspectZipArchiveDaysClient(file) {
+    try {
+      const ab = await file.arrayBuffer();
+      const bytes = new Uint8Array(ab);
+      const dv = new DataView(ab);
+      if (bytes.byteLength < 22 || dv.getUint32(0, true) !== 0x04034b50) return [];
+      const minSearch = Math.max(0, bytes.byteLength - 65558);
+      let eocdPos = -1;
+      for (let pos = bytes.byteLength - 22; pos >= minSearch; pos -= 1) {
+        if (dv.getUint32(pos, true) === 0x06054b50) {
+          eocdPos = pos;
+          break;
+        }
+      }
+      if (eocdPos < 0) return [];
+      const cdCount = dv.getUint16(eocdPos + 10, true);
+      const cdOffset = dv.getUint32(eocdPos + 16, true);
+      const decoder = new TextDecoder("utf-8");
+      const foundDays = new Set();
+      let ptr = cdOffset;
+      for (let i = 0; i < cdCount && ptr + 46 <= bytes.byteLength; i += 1) {
+        if (dv.getUint32(ptr, true) !== 0x02014b50) break;
+        const nameLen = dv.getUint16(ptr + 28, true);
+        const extraLen = dv.getUint16(ptr + 30, true);
+        const commentLen = dv.getUint16(ptr + 32, true);
+        const entryName = decoder.decode(bytes.subarray(ptr + 46, ptr + 46 + nameLen));
+        ptr += 46 + nameLen + extraLen + commentLen;
+        if (entryName.endsWith("/") || entryName.startsWith("__MACOSX/")) continue;
+        const leaf = entryName.split("/").pop() || "";
+        if (!leaf || leaf.startsWith(".") || leaf.startsWith("._")) continue;
+        const lower = leaf.toLowerCase();
+        if (lower.includes("news") || lower.includes("headline")) continue;
+        const d = inferDayUtcFromFilename(entryName, -1);
+        if (d) foundDays.add(d);
+      }
+      return Array.from(foundDays).sort();
+    } catch {
+      return [];
+    }
+  }
+
   function handleTrainFilesAdded(fileList, { append = false } = {}) {
     const incoming = Array.from(fileList || []).filter(Boolean);
     if (!incoming.length) return;
@@ -1761,6 +1802,7 @@
     const baseItems = append ? [...ftState.trainFiles] : [];
     const seenKeys = new Set(baseItems.map((it) => fileIdentity(it.file || { name: it.filename, size: it.size, lastModified: 0 })));
     let skippedDuplicates = 0;
+    const newlyAddedZips = [];
 
     for (let idx = 0; idx < incoming.length; idx += 1) {
       const f = incoming[idx];
@@ -1770,12 +1812,17 @@
         continue;
       }
       seenKeys.add(key);
-      baseItems.push({
+      const itemObj = {
         file: f,
         filename: f.name,
         size: f.size,
         day_utc: inferDayUtcFromFilename(f.name, baseItems.length),
-      });
+        zip_days_utc: null,
+      };
+      baseItems.push(itemObj);
+      if (String(f.name || "").toLowerCase().endsWith(".zip")) {
+        newlyAddedZips.push(itemObj);
+      }
     }
 
     if (skippedDuplicates > 0 && baseItems.length === ftState.trainFiles.length && append) {
@@ -1790,10 +1837,22 @@
     invalidateFit();
     ftState.trainFiles = sortTrainFilesChronologically(baseItems);
 
-    if (new Set(ftState.trainFiles.map(it => it.day_utc).filter(Boolean)).size >= 2 && !MODE_SPECS[ftState.mode].isMultiDay) {
+    const collectDistinctDays = () => {
+      const ds = new Set();
+      for (const it of ftState.trainFiles) {
+        if (Array.isArray(it.zip_days_utc) && it.zip_days_utc.length) {
+          it.zip_days_utc.forEach((d) => ds.add(d));
+        } else if (it.day_utc) {
+          ds.add(it.day_utc);
+        }
+      }
+      return ds;
+    };
+
+    if (collectDistinctDays().size >= 2 && !MODE_SPECS[ftState.mode].isMultiDay) {
       ftState.mode = ftState.mode === "3_single_day_news" ? "4_multi_day_news" : "2_multi_day";
       ftState.bridge?.showToast?.(
-        `Sorted ${ftState.trainFiles.length} uploaded days chronologically and switched to ${MODE_SPECS[ftState.mode].shortBadge}.`,
+        `Sorted ${collectDistinctDays().size} uploaded days chronologically and switched to ${MODE_SPECS[ftState.mode].shortBadge}.`,
         "info",
         3800
       );
@@ -1805,6 +1864,31 @@
       );
     }
     renderModesAndDropzoneUI();
+
+    // Inspect any uploaded .zip archives asynchronously to discover multi-day packs inside a single .zip
+    if (newlyAddedZips.length > 0) {
+      Promise.all(
+        newlyAddedZips.map(async (itemObj) => {
+          const daysInside = await inspectZipArchiveDaysClient(itemObj.file);
+          if (daysInside.length > 0) {
+            itemObj.zip_days_utc = daysInside;
+            itemObj.day_utc = daysInside[0];
+          }
+        })
+      ).then(() => {
+        ftState.trainFiles = sortTrainFilesChronologically(ftState.trainFiles);
+        const totalDistinct = collectDistinctDays().size;
+        if (totalDistinct >= 2 && !MODE_SPECS[ftState.mode].isMultiDay) {
+          ftState.mode = ftState.mode === "3_single_day_news" ? "4_multi_day_news" : "2_multi_day";
+          ftState.bridge?.showToast?.(
+            `Detected ${totalDistinct} chronological days inside uploaded .zip folder(s) and switched to ${MODE_SPECS[ftState.mode].shortBadge}.`,
+            "info",
+            4200
+          );
+        }
+        renderModesAndDropzoneUI();
+      });
+    }
   }
 
   function bindEvents() {
