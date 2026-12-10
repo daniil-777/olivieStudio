@@ -10,6 +10,7 @@
 
 <p align="center">
   <a href="https://daniil-777.github.io/olivieStudio/"><strong>Open Studio</strong></a> ·
+  <a href="https://daniil-777.github.io/olivieStudio/docs.html">Documentation</a> ·
   <a href="https://daniil-777.github.io/olivieStudio/index.html#architecture">Library pipeline</a> ·
   <a href="https://daniil-777.github.io/olivieStudio/index.html#benchmarks">Compare methods</a> ·
   <a href="https://daniil-777.github.io/olivieStudio/index.html#optimizer">Model optimizer</a> ·
@@ -34,7 +35,7 @@ python -c "import tradingOlivie; print(tradingOlivie.__name__, tradingOlivie.__v
 **Output (last line)**
 
 ```text
-tradingOlivie 2.6.0
+tradingOlivie 3.1.0
 ```
 
 Set `OLIVIE_RAW_S3_BASE_URL` to the download directory from your task’s **Market data** section, or set `OLIVIE_RAW_TAPES_DIR` to a folder containing its two daily recording pairs. This CPU example opens the original text, fits and fine-tunes on two chronological portions of January 30, then predicts February 1. [Full recorded-data quickstart](https://github.com/daniil-777/tradingOlivie#quickstart)

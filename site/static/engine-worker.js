@@ -5324,7 +5324,7 @@
           result: {
             ok: true,
             status: "ok",
-            engine: "olivie-webworker-v2.9.0",
+            engine: "olivie-webworker-v3.1.0",
             finetuneReady: Boolean(self.OlivieFinetuneNewsEngine),
           },
         });

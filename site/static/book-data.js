@@ -4,8 +4,8 @@
  * all 50 Google-Style Method Model Cards, and the Capstone Chapter.
  */
 globalThis.OLIVIE_METHODS_BOOK_DATA = {
-  "schema_version": "2.9.0",
-  "version": "2.9.0",
+  "schema_version": "3.1.0",
+  "version": "3.1.0",
   "book_title": "The tradingOlivie Methods Model Card Book",
   "book_subtitle": "What Worked, What Failed, the Top 10 Best Methods & All 50 Google-Style Quantitative Model Cards — Queue Physics, Differential Equations, Multimodal News, Distributional RL, Symmetric Trees & Adaptive Execution Stacks",
   "total_cards": 50,

@@ -1,5 +1,5 @@
 /**
- * Olivie Methods Model Card Book v2.9.0 — Interactive Reader, General Synthesis & Math Typesetter
+ * Olivie Methods Model Card Book v3.1.0 — Interactive Reader, General Synthesis & Math Typesetter
  * Zero external CDN dependencies · Offline & GitHub Pages safe · Shared M3 Theme & Text Scale
  */
 (() => {

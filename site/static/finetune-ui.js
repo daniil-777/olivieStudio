@@ -1,5 +1,5 @@
 /**
- * Olivie Quantitative Studio v2.9.0 — Online Fine-Tuning & Multimodal News Lab Controller
+ * Olivie Quantitative Studio v3.1.0 — Online Fine-Tuning & Multimodal News Lab Controller
  *
  * Coordinates all 4 synchronous online adaptation modes (`#panel-finetune`):
  *   1. `1_single_day`:      Single-day warm-started LOB fine-tuning (70/10/20 chronological split + EB shrinkage)
