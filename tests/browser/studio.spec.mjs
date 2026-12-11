@@ -43,7 +43,7 @@ async function downloadFrom(page, selector) {
 
 test('original navigation, two-column dashboard, text size and theme', async ({ page }, info) => {
   await openStudio(page);
-  await expect(page.locator('#app-version-chip')).toHaveText('v2.9.0');
+  await expect(page.locator('#app-version-chip')).toHaveText('v3.1.0');
   expect(await page.locator('[id^="tab-btn-"]').evaluateAll(nodes => nodes.map(n => n.dataset.tab))).toEqual(tabs);
   expect(await page.locator('[data-mobile-tab]').evaluateAll(nodes => nodes.map(n => n.dataset.mobileTab))).toEqual(tabs);
   await expect(page.locator('#studio-stepper .stepper-node')).toHaveCount(5);
