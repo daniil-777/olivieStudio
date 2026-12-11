@@ -2702,6 +2702,26 @@
     URL.revokeObjectURL(url);
   }
 
+  let lastTaxonomyTrigger = null;
+  function openStudioTaxonomyLightbox(triggerEl = null) {
+    const lb = document.getElementById("studio-taxonomy-lightbox-backdrop");
+    if (!lb) return;
+    lastTaxonomyTrigger = triggerEl || document.activeElement;
+    lb.hidden = false;
+    document.getElementById("close-studio-taxonomy-lightbox-btn")?.focus();
+  }
+
+  function closeStudioTaxonomyLightbox() {
+    const lb = document.getElementById("studio-taxonomy-lightbox-backdrop");
+    if (!lb || lb.hidden) return;
+    lb.hidden = true;
+    const prevFocus = lastTaxonomyTrigger;
+    lastTaxonomyTrigger = null;
+    if (prevFocus && typeof prevFocus.focus === "function" && document.contains(prevFocus)) {
+      prevFocus.focus();
+    }
+  }
+
   function closeCaveatModal() {
     const backdrop = document.getElementById("caveat-modal-backdrop");
     if (!backdrop || backdrop.hidden) return;
@@ -4021,6 +4041,11 @@
           }
         }
       } else if (ev.key === "Escape") {
+        const taxLightbox = document.getElementById("studio-taxonomy-lightbox-backdrop");
+        if (taxLightbox && !taxLightbox.hidden) {
+          closeStudioTaxonomyLightbox();
+          return;
+        }
         const backdrop = document.getElementById("caveat-modal-backdrop");
         if (backdrop && !backdrop.hidden) {
           closeCaveatModal();
@@ -4545,6 +4570,20 @@
     });
     backdrop?.addEventListener("click", (ev) => {
       if (ev.target === backdrop) closeCaveatModal();
+    });
+
+    // High-Resolution Methods Taxonomy Lightbox
+    document.getElementById("studio-taxonomy-zoom-btn")?.addEventListener("click", (ev) => {
+      openStudioTaxonomyLightbox(ev.currentTarget);
+    });
+    document.getElementById("studio-taxonomy-zoom-pill-btn")?.addEventListener("click", (ev) => {
+      openStudioTaxonomyLightbox(ev.currentTarget);
+    });
+    document.getElementById("close-studio-taxonomy-lightbox-btn")?.addEventListener("click", () => {
+      closeStudioTaxonomyLightbox();
+    });
+    document.getElementById("studio-taxonomy-lightbox-backdrop")?.addEventListener("click", (ev) => {
+      if (ev.target === ev.currentTarget) closeStudioTaxonomyLightbox();
     });
 
     // Responsive Resize Handler & ResizeObserver on all Canvas Stages

@@ -187,6 +187,16 @@
       return stash(`<img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" class="${cls}" loading="lazy" />`);
     });
 
+    // 4b. Defense-in-depth: safely render any sanitized inline <a href="...">...</a> links
+    s = s.replace(/<a\s+[^>]*href=(?:"([^"]+)"|'([^']+)')[^>]*>([\s\S]*?)<\/a>/gi, function (_m, h1, h2, inner) {
+      const href = String(h1 || h2 || "").trim();
+      if (!/^(?:https?:\/\/|\.?\/|#)/i.test(href)) return escapeHtml(inner);
+      const isExt = /^https?:\/\//i.test(href);
+      const extra = isExt ? ' target="_blank" rel="noopener noreferrer"' : "";
+      const renderedLabel = formatEmphasis(escapeHtml(inner));
+      return stash(`<a href="${escapeHtml(href)}"${extra}>${renderedLabel}</a>`);
+    });
+
     // 5. Preserve Markdown links [label](href)
     s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (_m, label, href) {
       const isExt = /^https?:\/\//i.test(href);

@@ -17,18 +17,18 @@ globalThis.OLIVIE_DOCS_DATA = {
   },
   "stats": {
     "chapter_count": 6,
-    "subsection_count": 36,
-    "code_block_count": 35,
-    "table_count": 8,
-    "figure_count": 8,
-    "total_words": 13638,
-    "est_read_minutes": 62,
+    "subsection_count": 37,
+    "code_block_count": 36,
+    "table_count": 19,
+    "figure_count": 9,
+    "total_words": 13709,
+    "est_read_minutes": 63,
     "method_family_count": 6,
     "notebook_count": 5,
-    "api_count": 50,
+    "api_count": 51,
     "api_group_count": 7,
-    "api_param_count": 296,
-    "api_runnable_count": 44
+    "api_param_count": 304,
+    "api_runnable_count": 45
   },
   "kpis": [
     {
@@ -42,8 +42,8 @@ globalThis.OLIVIE_DOCS_DATA = {
       "sub": "to.methods_table() · literal None"
     },
     {
-      "value": "50 APIs",
-      "label": "296 Explained Args",
+      "value": "51 APIs",
+      "label": "304 Explained Args",
       "sub": "live-audited signatures"
     },
     {
@@ -69,8 +69,8 @@ globalThis.OLIVIE_DOCS_DATA = {
     },
     {
       "title": "Complete API Reference",
-      "desc": "All 50 main functions & classes with every single argument explained simply + runnable code.",
-      "badge": "296 Args",
+      "desc": "All 51 main functions & classes with every single argument explained simply + runnable code.",
+      "badge": "304 Args",
       "view": "api",
       "target_id": "api-methods_table"
     },
@@ -105,6 +105,12 @@ globalThis.OLIVIE_DOCS_DATA = {
       "symbol": "get_method",
       "description": "Single-method audited lookup",
       "target_id": "api-get_method",
+      "view": "api"
+    },
+    {
+      "symbol": "extract_news",
+      "description": "Point-in-time news & valuable links",
+      "target_id": "api-extract_news",
       "view": "api"
     },
     {
@@ -541,7 +547,7 @@ globalThis.OLIVIE_DOCS_DATA = {
         "label": "Data & Splits",
         "short_label": "Data",
         "description": "Load exchange recordings, build training datasets, generate synthetic tapes, and split time series without peeking into the future.",
-        "count": 6
+        "count": 7
       },
       {
         "id": "models",
@@ -798,6 +804,97 @@ globalThis.OLIVIE_DOCS_DATA = {
         "requires_external_data": false,
         "example_code": "import tradingOlivie as to\n\n_, tapes_map = to.generate_synthetic_market_dataset(days=('20230130',), n_snapshots=180, seed=7)\nds = to.MarketDataset.from_tapes([tapes_map['20230130']], include_labels=True, include_multimodal=True)\nprint('days:', ds.days, 'total_rows:', ds.total_rows, 'features:', ds[0].features.shape)",
         "example_output": "days: ('20230130',) total_rows: 176 features: (176, 96)"
+      },
+      {
+        "id": "api-extract_news",
+        "aliases": [],
+        "group": "data",
+        "name": "extract_news",
+        "module": "tradingOlivie",
+        "import_stmt": "import tradingOlivie as to",
+        "signature": "extract_news(days='2023-02-01', sources=None, fetch_live=False, include_archive=True, domains=None, max_tier=4, causal_only=False, top=None) -> NewsExtractionReport",
+        "return_type": "NewsExtractionReport",
+        "what_it_does": "Extracts point-in-time financial, macro, regulatory, and crypto news for one or more trading days, enforces strict causal receipt clocks (excluding post-23:50 UTC articles), ranks the most valuable institutional links on a transparent 0-100 score, and exports headlines ready for multimodal LOB+News datasets and next-day forecasting.",
+        "returns": "NewsExtractionReport with ranked .links (ValuableNewsLink with clickable https:// URLs), .top_links(), .to_dataframe(), .to_headlines_by_day(), .to_records(), .encode_for_tape(), and .summary().",
+        "params": [
+          {
+            "name": "days",
+            "raw_name": "days",
+            "default": "'2023-02-01'",
+            "type": "str | DayTapes | Mapping[str, Any] | Sequence[str | DayTapes | Mapping[str, Any]]",
+            "required": false,
+            "kind": "positional_or_keyword",
+            "description": "Single date string ('2023-02-01' or '20230201'), DayTapes object, clock-window dict, or a sequence of days to analyze chronologically."
+          },
+          {
+            "name": "sources",
+            "raw_name": "sources",
+            "default": "None",
+            "type": "str | Path | Mapping[str, Any] | Sequence[Mapping[str, Any] | str] | None",
+            "required": false,
+            "kind": "keyword_only",
+            "description": "Optional custom news input: a local file path (.jsonl, .json, .csv, .xml RSS/Atom, or 'URL | Title' text), a raw text string, a single headline dict, or a Python list of headline dicts/strings."
+          },
+          {
+            "name": "fetch_live",
+            "raw_name": "fetch_live",
+            "default": "False",
+            "type": "bool",
+            "required": false,
+            "kind": "keyword_only",
+            "description": "If True, polls official Federal Reserve, SEC, and CoinDesk RSS feeds with a short timeout and falls back cleanly offline. Keep False (default) for deterministic offline runs."
+          },
+          {
+            "name": "include_archive",
+            "raw_name": "include_archive",
+            "default": "True",
+            "type": "bool",
+            "required": false,
+            "kind": "keyword_only",
+            "description": "If True, includes Olivie's bundled curated historical institutional news archive for matching sessions. Set False to score strictly on custom sources."
+          },
+          {
+            "name": "domains",
+            "raw_name": "domains",
+            "default": "None",
+            "type": "Sequence[str] | str | None",
+            "required": false,
+            "kind": "keyword_only",
+            "description": "Optional domain or category filter (for example 'central_banks' or ['central_banks', 'sec/etf']) to keep only matching catalysts."
+          },
+          {
+            "name": "max_tier",
+            "raw_name": "max_tier",
+            "default": "4",
+            "type": "int",
+            "required": false,
+            "kind": "keyword_only",
+            "description": "Highest publisher credibility tier to keep (1 = official/wire only, 2 = specialist desk, up to 4 = all sources)."
+          },
+          {
+            "name": "causal_only",
+            "raw_name": "causal_only",
+            "default": "False",
+            "type": "bool",
+            "required": false,
+            "kind": "keyword_only",
+            "description": "If True, removes post-close excluded articles (arriving after the 23:50 UTC cutoff) from report.links."
+          },
+          {
+            "name": "top",
+            "raw_name": "top",
+            "default": "None",
+            "type": "int | None",
+            "required": false,
+            "kind": "keyword_only",
+            "description": "Optional cap on how many top-ranked links to retain in report.links (None keeps all matching links)."
+          }
+        ],
+        "param_count": 8,
+        "runnable": true,
+        "requires_external_data": false,
+        "example_code": "import tradingOlivie as to\n\nnews = to.extract_news('2023-02-01', max_tier=2)\ntop3 = news.top_links(3)\ndf = news.to_dataframe(top=3)\nprint(f'days={news.days} causal={news.n_causal} excluded={news.n_excluded_post_close}')\nprint(f'top1={top3[0].value_score:.1f}/100 T{top3[0].credibility_tier} {top3[0].publisher} | {top3[0].url}')\nprint('df_cols:', list(df.columns[:6]))",
+        "example_output": "days=('2023-02-01',) causal=4 excluded=1\ntop1=94.9/100 T1 Federal Reserve Board | https://www.federalreserve.gov/newsevents/pressreleases/monetary20230201a.htm\ndf_cols: ['rank', 'value_score', 'tier', 'day', 'causal_status', 'category']"
       },
       {
         "id": "api-generate_synthetic_market_dataset",
@@ -4262,10 +4359,10 @@ globalThis.OLIVIE_DOCS_DATA = {
       }
     ],
     "stats": {
-      "api_count": 50,
+      "api_count": 51,
       "group_count": 7,
-      "param_count": 296,
-      "runnable_count": 44
+      "param_count": 304,
+      "runnable_count": 45
     }
   },
   "chapters": [
@@ -4650,6 +4747,28 @@ globalThis.OLIVIE_DOCS_DATA = {
           ]
         },
         {
+          "id": "work-with-multimodal-models--news-extract-news--most-valuable-links",
+          "aliases": [],
+          "title": "Work with Multimodal Models & News (Extract News & Most Valuable Links)",
+          "title_text": "Work with Multimodal Models & News (Extract News & Most Valuable Links)",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "md": "`to.extract_news(...)` enforces point-in-time receipt clocks (`avail_ts_ns = max(published, receipt)`, excluding post-23:50 UTC articles), ranks the most valuable institutional links (`Federal Reserve`, `SEC`, `BLS`, `Reuters`, `CoinDesk`, or custom `sources=\"news.jsonl\"` / `fetch_live=True`), and aligns them to order-book timestamps for multimodal LOB+News models. Across our historical audits, point-in-time news is strongest as a bounded volatility/regime gate (`zerogate_film_multimodal`, `domain_grouped_multimodal`) rather than an uncapped directional signal."
+            },
+            {
+              "type": "code",
+              "language": "python",
+              "code": "import torch, tradingOlivie as to\n\nnews = to.extract_news(\"2023-02-01\")  # also supports sources=\"news.jsonl\" or fetch_live=True\nprint(news.summary(top=4))\nlinks = news.to_dataframe(top=4)\n\nhl = to.extract_news([train_tape, test_tape]).to_headlines_by_day()\nmm_train = to.MarketDataset.from_tapes([train_tape], include_multimodal=True, mm_dim=40, headlines_by_day=hl)\nmm_test = to.MarketDataset.from_tapes([test_tape], include_labels=False, include_multimodal=True, mm_dim=40, headlines_by_day=hl)\ntorch.manual_seed(7)\nmm_cfg = to.AutoConfig.for_model(\"zerogate_film_multimodal\", in_dim=mm_train.in_dim, mm_dim=40, preset=mm_train[0].preset, width=24, depth=1)\nmm_model = to.AutoModelForMultimodalTrading.from_config(mm_cfg)\nmm_model.fit(mm_train, regime=\"oneday_multimodal\", epochs=2, batch_size=64, cv_mode=\"none\", seed=7)\nmm_dec = mm_model.predict(mm_test).to_decisions(scenario=\"base\")\nfc = to.forecast_next_day(\"2023-02-01\", headlines=news.to_records())\nprint(f\"Top links={len(links)} | decisions={len(mm_dec)} | next={fc.target_day} {fc.regime} P(base>0)={fc.p_positive_base:.1%}\")",
+              "output": {
+                "label": "Output",
+                "text": "Olivie News Extraction | days=2023-02-01 | total=5 | causal=4 | excluded_post_close=1\n  #1 [ 94.9/100] T1 [Fed/Macro] Federal Reserve Hikes Rates 25 bps to 4.50%-4.75%, Notes Inflation Has Eased Somewhat (Federal Reserve Board, 19:00 UTC)\n     https://www.federalreserve.gov/newsevents/pressreleases/monetary20230201a.htm\n  #2 [ 80.0/100] T1 [Fed/Macro] US JOLTS Job Openings and ISM Manufacturing Data Signal Mixed Macro Momentum (Bureau of Labor Statistics, 15:00 UTC)\n     https://www.bls.gov/jlt/\n  #3 [ 80.0/100] T1 [Fed/Macro] Chair Powell Press Conference: Disinflationary Process Has Started in Goods Sector (Federal Reserve Board, 19:35 UTC)\n     https://www.federalreserve.gov/monetarypolicy/fomcpresconf20230201.htm\n  #4 [ 78.0/100] T1 [Fed/Macro] US Private Payrolls Growth Slows in January Amid Weather Disruptions (Reuters, 13:15 UTC)\n     https://www.reuters.com/markets/us/\nTop links=4 | decisions=4003 | next=2023-02-02 balanced_two_sided P(base>0)=62.9%",
+                "default_open": true
+              }
+            }
+          ]
+        },
+        {
           "id": "train-on-one-day-or-several-with-or-without-news",
           "aliases": [],
           "title": "Train on one day or several, with or without news",
@@ -4912,7 +5031,7 @@ globalThis.OLIVIE_DOCS_DATA = {
       "title": "5. Additional Capabilities, Tools & Reference",
       "title_text": "5. Additional Capabilities, Tools & Reference",
       "short_title": "Additional Capabilities, Tools & Reference",
-      "est_minutes": 23,
+      "est_minutes": 22,
       "plain_english": {
         "summary": "Beyond day-to-day forecasting, tradingOlivie lets you build custom PyTorch or physics-inspired differential-equation models, export them to ONNX (a fast portable model format) and C++20 for sub-millisecond inference, and launch the interactive Olivie Studio web app.",
         "takeaway": "Reference section for custom models, Adaptive Execution tiers, ONNX/C++20 deployment, CLI commands, the full method taxonomy, and architecture diagrams."
@@ -5018,8 +5137,11 @@ globalThis.OLIVIE_DOCS_DATA = {
               "md": "Studio provides **Run Day**, browser **Online Fine-Tune & News Lab**, **Model optimizer**, and **Multi-Agent Studio** (`#agents`), with English/Russian toggle:"
             },
             {
-              "type": "paragraph",
-              "md": "<a href=\"./index.html#architecture\"><picture><source media=\"(max-width: 740px)\" srcset=\"src/trading_olivie/webapp/static/overview-figures/en/sdk-architecture-mobile.svg\"><img src=\"./static/overview-figures/en/sdk-architecture.svg\" alt=\"Open the interactive tradingOlivie library pipeline from market recordings to net BTC\" /></picture></a>"
+              "type": "figure",
+              "src": "./static/overview-figures/en/sdk-architecture.svg",
+              "alt": "Open the interactive tradingOlivie library pipeline from market recordings to net BTC",
+              "caption": "Open the interactive tradingOlivie library pipeline from market recordings to net BTC",
+              "caption_md": "[Open the interactive tradingOlivie library pipeline from market recordings to net BTC](./index.html#architecture)"
             },
             {
               "type": "paragraph",
@@ -5283,8 +5405,71 @@ globalThis.OLIVIE_DOCS_DATA = {
               "md": "[Download Hi-Res PNG (300 DPI)](./static/docs-figures/methods_taxonomy_hires.png) · [Download Vector PDF](./static/docs-figures/methods_taxonomy_hires.pdf)"
             },
             {
-              "type": "paragraph",
-              "md": "<table> <thead><tr><th scope=\"col\">Method type</th><th scope=\"col\">How it works</th><th scope=\"col\">Architectures and methods</th></tr></thead> <tbody> <tr><th scope=\"row\"><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_TAXONOMY.md#type-linear\">Linear models and boosted trees</a></th><td>Fit regularized coefficients or combine trees with constant or linear leaf predictions.</td><td>9</td></tr> <tr><th scope=\"row\"><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_TAXONOMY.md#type-dynamics\">Differential equations and state-space models</a></th><td>Advance a physical or learned state using the actual time between book events.</td><td>22</td></tr> <tr><th scope=\"row\"><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_TAXONOMY.md#type-neural\">Neural sequence and depth models</a></th><td>Learn nonlinear features from ordered price levels, short histories or long event sequences.</td><td>8</td></tr> <tr><th scope=\"row\"><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_TAXONOMY.md#type-flow\">Order flow, trends and cross-venue pricing</a></th><td>Measure queue pressure, signed trades and the relative price of the two contracts.</td><td>12</td></tr> <tr><th scope=\"row\"><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_TAXONOMY.md#type-ensemble\">Market ensembles and distillation</a></th><td>Combine complementary forecasts across families or horizons, or train students to reproduce them.</td><td>18</td></tr> <tr><th scope=\"row\"><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_TAXONOMY.md#type-news\">News and multimodal forecasting</a></th><td>Combine the order book with text available at decision time through attention, residuals or learned gates.</td><td>28</td></tr> <tr><th scope=\"row\"><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_TAXONOMY.md#type-regime\">Regimes and probabilistic forecasts</a></th><td>Estimate a changing market state, forecast distribution or probability of a favorable outcome.</td><td>10</td></tr> <tr><th scope=\"row\"><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_TAXONOMY.md#type-control\">Dynamic programming and reinforcement learning</a></th><td>Choose inventory or an execution action under costs, fill uncertainty and position limits.</td><td>13</td></tr> <tr><th scope=\"row\"><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_TAXONOMY.md#type-selection\">Model selection, calibration and adaptive execution</a></th><td>Update model weights, calibration or a policy choice using completed validation blocks or matured feedback.</td><td>20</td></tr> <tr><th scope=\"row\"><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_TAXONOMY.md#type-runtime\">Execution runtime and parity</a></th><td>Compare independent implementations and measure latency on the same signals.</td><td>2</td></tr> </tbody> </table>"
+              "type": "table",
+              "headers": [
+                "Method type",
+                "How it works",
+                "Architectures and methods"
+              ],
+              "alignments": [
+                "left",
+                "left",
+                "left"
+              ],
+              "rows": [
+                [
+                  "[Linear models and boosted trees](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_TAXONOMY.md#type-linear)",
+                  "Fit regularized coefficients or combine trees with constant or linear leaf predictions.",
+                  "9"
+                ],
+                [
+                  "[Differential equations and state-space models](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_TAXONOMY.md#type-dynamics)",
+                  "Advance a physical or learned state using the actual time between book events.",
+                  "22"
+                ],
+                [
+                  "[Neural sequence and depth models](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_TAXONOMY.md#type-neural)",
+                  "Learn nonlinear features from ordered price levels, short histories or long event sequences.",
+                  "8"
+                ],
+                [
+                  "[Order flow, trends and cross-venue pricing](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_TAXONOMY.md#type-flow)",
+                  "Measure queue pressure, signed trades and the relative price of the two contracts.",
+                  "12"
+                ],
+                [
+                  "[Market ensembles and distillation](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_TAXONOMY.md#type-ensemble)",
+                  "Combine complementary forecasts across families or horizons, or train students to reproduce them.",
+                  "18"
+                ],
+                [
+                  "[News and multimodal forecasting](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_TAXONOMY.md#type-news)",
+                  "Combine the order book with text available at decision time through attention, residuals or learned gates.",
+                  "28"
+                ],
+                [
+                  "[Regimes and probabilistic forecasts](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_TAXONOMY.md#type-regime)",
+                  "Estimate a changing market state, forecast distribution or probability of a favorable outcome.",
+                  "10"
+                ],
+                [
+                  "[Dynamic programming and reinforcement learning](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_TAXONOMY.md#type-control)",
+                  "Choose inventory or an execution action under costs, fill uncertainty and position limits.",
+                  "13"
+                ],
+                [
+                  "[Model selection, calibration and adaptive execution](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_TAXONOMY.md#type-selection)",
+                  "Update model weights, calibration or a policy choice using completed validation blocks or matured feedback.",
+                  "20"
+                ],
+                [
+                  "[Execution runtime and parity](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_TAXONOMY.md#type-runtime)",
+                  "Compare independent implementations and measure latency on the same signals.",
+                  "2"
+                ]
+              ],
+              "is_executive": false,
+              "filterable": true
             },
             {
               "type": "details",
@@ -5298,8 +5483,66 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "title_text": "Linear models and boosted trees"
                 },
                 {
-                  "type": "paragraph",
-                  "md": "<table> <thead><tr><th scope=\"col\">Method</th><th scope=\"col\">Names and variants</th><th scope=\"col\">Implementation</th></tr></thead> <tbody> <tr><th scope=\"row\">Mirror-balanced, fill-weighted ridge</th><td>Book <a href=\"./book.html#ridge\"><code>ridge</code></a><br>Study <a href=\"./book.html?architecture=ridge#chapter-0-foundations\"><code>compare_ridge_langevin</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/timeseries.py\">timeseries</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/scale_free_ridge.py\">scale_free_ridge</a></td></tr> <tr><th scope=\"row\">Scale-free ridge with online gain</th><td>Benchmark <a href=\"./book.html?method=scale_free_ridge_gain_v37#ridge\"><code>scale_free_ridge_gain_v37</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/experiments/scale_free_gain/study.py\">study</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/calibration/online_gain.py\">online_gain</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/scale_free_ridge.py\">scale_free_ridge</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/timeseries.py\">timeseries</a></td></tr> <tr><th scope=\"row\">Sign-symmetric bagged trees with linear leaves</th><td>Book <a href=\"./book.html#tree\"><code>tree</code></a><br>Benchmark <a href=\"./book.html?method=tree_lin_v38#tree\"><code>tree_lin_v38</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/tree_ensembles.py\">tree_ensembles</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/data/block_bagging.py\">block_bagging</a></td></tr> <tr><th scope=\"row\">Optimizer · scale-free ridge</th><td>Optimizer <a href=\"./book.html?architecture=opt-scale-free-ridge#chapter-0-foundations\"><code>scale_free_ridge</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/scale_free_ridge.py\">scale_free_ridge</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/selection/catalog.py\">catalog</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/timeseries.py\">timeseries</a></td></tr> <tr><th scope=\"row\">Optimizer · bagged constant-leaf trees</th><td>Optimizer <a href=\"./book.html?architecture=opt-constant-leaf-trees#chapter-0-foundations\"><code>z2_bagged_trees_const</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/tree_ensembles.py\">tree_ensembles</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/selection/catalog.py\">catalog</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/data/block_bagging.py\">block_bagging</a></td></tr> <tr><th scope=\"row\">Optimizer · bagged linear-leaf trees</th><td>Optimizer <a href=\"./book.html?architecture=opt-linear-leaf-trees#chapter-0-foundations\"><code>z2_bagged_trees</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/tree_ensembles.py\">tree_ensembles</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/selection/catalog.py\">catalog</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/data/block_bagging.py\">block_bagging</a></td></tr> <tr><th scope=\"row\">Mirror-paired ridge regression</th><td>Benchmark <a href=\"./book.html?method=lb1d_ridge_langevin#ridge\"><code>lb1d_ridge_langevin</code></a><br>SDK <a href=\"./book.html?architecture=sdk-ridge-langevin#chapter-0-foundations\"><code>ridge_langevin</code></a><br>Optimizer <a href=\"./book.html?architecture=sdk-ridge-langevin#chapter-0-foundations\"><code>ridge_langevin</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/timeseries.py\">timeseries</a></td></tr> <tr><th scope=\"row\">Mirror-paired boosted trees</th><td>Benchmark <a href=\"./book.html?method=lb1d_z2_antisym_gbdt#tree\"><code>lb1d_z2_antisym_gbdt</code></a><br>SDK <a href=\"./book.html?architecture=sdk-z2-antisym-gbdt#chapter-0-foundations\"><code>z2_antisym_gbdt</code></a><br>Optimizer <a href=\"./book.html?architecture=sdk-z2-antisym-gbdt#chapter-0-foundations\"><code>z2_antisym_gbdt</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/timeseries.py\">timeseries</a></td></tr> <tr><th scope=\"row\">Payoff regression</th><td>Research module</td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/payoff_regression.py\">payoff_regression</a></td></tr> </tbody> </table>"
+                  "type": "table",
+                  "headers": [
+                    "Method",
+                    "Names and variants",
+                    "Implementation"
+                  ],
+                  "alignments": [
+                    "left",
+                    "left",
+                    "left"
+                  ],
+                  "rows": [
+                    [
+                      "Mirror-balanced, fill-weighted ridge",
+                      "Book [`ridge`](./book.html#ridge)<br>Study [`compare_ridge_langevin`](./book.html?architecture=ridge#chapter-0-foundations)",
+                      "[timeseries](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/timeseries.py) · [scale_free_ridge](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/scale_free_ridge.py)"
+                    ],
+                    [
+                      "Scale-free ridge with online gain",
+                      "Benchmark [`scale_free_ridge_gain_v37`](./book.html?method=scale_free_ridge_gain_v37#ridge)",
+                      "[study](https://github.com/daniil-777/tradingOlivie/blob/main/experiments/scale_free_gain/study.py) · [online_gain](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/calibration/online_gain.py) · [scale_free_ridge](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/scale_free_ridge.py) · [timeseries](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/timeseries.py)"
+                    ],
+                    [
+                      "Sign-symmetric bagged trees with linear leaves",
+                      "Book [`tree`](./book.html#tree)<br>Benchmark [`tree_lin_v38`](./book.html?method=tree_lin_v38#tree)",
+                      "[tree_ensembles](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/tree_ensembles.py) · [block_bagging](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/data/block_bagging.py)"
+                    ],
+                    [
+                      "Optimizer · scale-free ridge",
+                      "Optimizer [`scale_free_ridge`](./book.html?architecture=opt-scale-free-ridge#chapter-0-foundations)",
+                      "[scale_free_ridge](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/scale_free_ridge.py) · [catalog](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/selection/catalog.py) · [timeseries](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/timeseries.py)"
+                    ],
+                    [
+                      "Optimizer · bagged constant-leaf trees",
+                      "Optimizer [`z2_bagged_trees_const`](./book.html?architecture=opt-constant-leaf-trees#chapter-0-foundations)",
+                      "[tree_ensembles](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/tree_ensembles.py) · [catalog](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/selection/catalog.py) · [block_bagging](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/data/block_bagging.py)"
+                    ],
+                    [
+                      "Optimizer · bagged linear-leaf trees",
+                      "Optimizer [`z2_bagged_trees`](./book.html?architecture=opt-linear-leaf-trees#chapter-0-foundations)",
+                      "[tree_ensembles](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/tree_ensembles.py) · [catalog](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/selection/catalog.py) · [block_bagging](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/data/block_bagging.py)"
+                    ],
+                    [
+                      "Mirror-paired ridge regression",
+                      "Benchmark [`lb1d_ridge_langevin`](./book.html?method=lb1d_ridge_langevin#ridge)<br>SDK [`ridge_langevin`](./book.html?architecture=sdk-ridge-langevin#chapter-0-foundations)<br>Optimizer [`ridge_langevin`](./book.html?architecture=sdk-ridge-langevin#chapter-0-foundations)",
+                      "[timeseries](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/timeseries.py)"
+                    ],
+                    [
+                      "Mirror-paired boosted trees",
+                      "Benchmark [`lb1d_z2_antisym_gbdt`](./book.html?method=lb1d_z2_antisym_gbdt#tree)<br>SDK [`z2_antisym_gbdt`](./book.html?architecture=sdk-z2-antisym-gbdt#chapter-0-foundations)<br>Optimizer [`z2_antisym_gbdt`](./book.html?architecture=sdk-z2-antisym-gbdt#chapter-0-foundations)",
+                      "[timeseries](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/timeseries.py)"
+                    ],
+                    [
+                      "Payoff regression",
+                      "Research module",
+                      "[payoff_regression](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/payoff_regression.py)"
+                    ]
+                  ],
+                  "is_executive": false,
+                  "filterable": true
                 },
                 {
                   "type": "subheading",
@@ -5308,8 +5551,131 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "title_text": "Differential equations and state-space models"
                 },
                 {
-                  "type": "paragraph",
-                  "md": "<table> <thead><tr><th scope=\"col\">Method</th><th scope=\"col\">Names and variants</th><th scope=\"col\">Implementation</th></tr></thead> <tbody> <tr><th scope=\"row\">Kramers–Langevin phase-space model</th><td>Book <a href=\"./book.html#kramers\"><code>kramers</code></a><br>Study <a href=\"./book.html?architecture=kramers#chapter-0-foundations\"><code>compare_kramers_langevin_de</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/de_physics.py\">de_physics</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/cpp/include/trading_olivie/onnx_model_runner.hpp\">onnx_model_runner</a></td></tr> <tr><th scope=\"row\">Telegrapher wave and advection model</th><td>Book <a href=\"./book.html#telegraph\"><code>telegraph</code></a><br>Study <a href=\"./book.html?architecture=telegraph#chapter-0-foundations\"><code>compare_telegrapher_advection_pde</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/de_physics.py\">de_physics</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/modeling_utils.py\">modeling_utils</a></td></tr> <tr><th scope=\"row\">One-day DE8 · eight dynamics models</th><td>Benchmark <a href=\"./book.html?method=Pure_HomogDE8_1Day_SV#book-homog\"><code>Pure_HomogDE8_1Day_SV</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/benchmarks/results/postfix_26systems_reconciliation.json\">postfix_26systems_reconciliation</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/de_physics.py\">de_physics</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/timeseries.py\">timeseries</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/ensembles.py\">ensembles</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py\">dp_bellman</a></td></tr> <tr><th scope=\"row\">Multi-day DE8 · eight dynamics models</th><td>Benchmark <a href=\"./book.html?method=Pure_HomogDE8_MultiDay_SV#lob9-de4\"><code>Pure_HomogDE8_MultiDay_SV</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/benchmarks/results/postfix_26systems_reconciliation.json\">postfix_26systems_reconciliation</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/de_physics.py\">de_physics</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/timeseries.py\">timeseries</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/ensembles.py\">ensembles</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py\">dp_bellman</a></td></tr> <tr><th scope=\"row\">ADI–Prony spectral operator</th><td>Benchmark <a href=\"./book.html?method=lb1d_adi_prony#rung1\"><code>lb1d_adi_prony</code></a><br>SDK <a href=\"./book.html?architecture=sdk-adi-prony#chapter-0-foundations\"><code>adi_prony</code></a><br>Optimizer <a href=\"./book.html?architecture=sdk-adi-prony#chapter-0-foundations\"><code>adi_prony</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/de_physics.py\">de_physics</a></td></tr> <tr><th scope=\"row\">Rational Chebyshev network</th><td>Benchmark <a href=\"./book.html?method=lb1d_chebyshev_rational_kan#rung1\"><code>lb1d_chebyshev_rational_kan</code></a><br>SDK <a href=\"./book.html?architecture=sdk-chebyshev-rational-kan#chapter-0-foundations\"><code>chebyshev_rational_kan</code></a><br>Optimizer <a href=\"./book.html?architecture=sdk-chebyshev-rational-kan#chapter-0-foundations\"><code>chebyshev_rational_kan</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/ssm_kan.py\">ssm_kan</a></td></tr> <tr><th scope=\"row\">Fokker–Planck moment operator</th><td>Benchmark <a href=\"./book.html?method=lb1d_fokker_planck_km#kramers\"><code>lb1d_fokker_planck_km</code></a><br>SDK <a href=\"./book.html?architecture=sdk-fokker-planck-km#chapter-0-foundations\"><code>fokker_planck_km</code></a><br>Optimizer <a href=\"./book.html?architecture=sdk-fokker-planck-km#chapter-0-foundations\"><code>fokker_planck_km</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/de_physics.py\">de_physics</a></td></tr> <tr><th scope=\"row\">Homogeneous liquid state-space model</th><td>Benchmark <a href=\"./book.html?method=lb1d_homog_liquid_ssm#rung1\"><code>lb1d_homog_liquid_ssm</code></a><br>SDK <a href=\"./book.html?architecture=sdk-homog-liquid-ssm#chapter-0-foundations\"><code>homog_liquid_ssm</code></a><br>Optimizer <a href=\"./book.html?architecture=sdk-homog-liquid-ssm#chapter-0-foundations\"><code>homog_liquid_ssm</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/ssm_kan.py\">ssm_kan</a></td></tr> <tr><th scope=\"row\">Kramers–Langevin encoder</th><td>SDK <a href=\"./book.html?architecture=sdk-kramers-langevin-de#chapter-0-foundations\"><code>kramers_langevin_de</code></a><br>Optimizer <a href=\"./book.html?architecture=sdk-kramers-langevin-de#chapter-0-foundations\"><code>kramers_langevin_de</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/de_physics.py\">de_physics</a></td></tr> <tr><th scope=\"row\">Lorentz-normalized liquid model</th><td>Benchmark <a href=\"./book.html?method=lb1d_lorentz_liquid_ssm#rung1\"><code>lb1d_lorentz_liquid_ssm</code></a><br>SDK <a href=\"./book.html?architecture=sdk-lorentz-liquid-ssm#chapter-0-foundations\"><code>lorentz_liquid_ssm</code></a><br>Optimizer <a href=\"./book.html?architecture=sdk-lorentz-liquid-ssm#chapter-0-foundations\"><code>lorentz_liquid_ssm</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/ssm_kan.py\">ssm_kan</a></td></tr> <tr><th scope=\"row\">Mori–Zwanzig memory operator</th><td>Benchmark <a href=\"./book.html?method=lb1d_mori_zwanzig#kramers\"><code>lb1d_mori_zwanzig</code></a><br>SDK <a href=\"./book.html?architecture=sdk-mori-zwanzig#chapter-0-foundations\"><code>mori_zwanzig</code></a><br>Optimizer <a href=\"./book.html?architecture=sdk-mori-zwanzig#chapter-0-foundations\"><code>mori_zwanzig</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/de_physics.py\">de_physics</a></td></tr> <tr><th scope=\"row\">Port-Hamiltonian dynamics</th><td>Benchmark <a href=\"./book.html?method=lb1d_port_hamiltonian#kramers\"><code>lb1d_port_hamiltonian</code></a><br>SDK <a href=\"./book.html?architecture=sdk-port-hamiltonian#chapter-0-foundations\"><code>port_hamiltonian</code></a><br>Optimizer <a href=\"./book.html?architecture=sdk-port-hamiltonian#chapter-0-foundations\"><code>port_hamiltonian</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/de_physics.py\">de_physics</a></td></tr> <tr><th scope=\"row\">Telegrapher wave operator</th><td>SDK <a href=\"./book.html?architecture=sdk-telegrapher-advection-pde#chapter-0-foundations\"><code>telegrapher_advection_pde</code></a><br>Optimizer <a href=\"./book.html?architecture=sdk-telegrapher-advection-pde#chapter-0-foundations\"><code>telegrapher_advection_pde</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/de_physics.py\">de_physics</a></td></tr> <tr><th scope=\"row\">Underdamped oscillator</th><td>Benchmark <a href=\"./book.html?method=lb1d_uddo_physres#kramers\"><code>lb1d_uddo_physres</code></a><br>SDK <a href=\"./book.html?architecture=sdk-uddo-physres#chapter-0-foundations\"><code>uddo_physres</code></a><br>Optimizer <a href=\"./book.html?architecture=sdk-uddo-physres#chapter-0-foundations\"><code>uddo_physres</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/de_physics.py\">de_physics</a></td></tr> <tr><th scope=\"row\">Lead–lag controlled state model</th><td>Benchmark <a href=\"./book.html?method=lb1d_zoh_cde_leadlag_ssm#rung1\"><code>lb1d_zoh_cde_leadlag_ssm</code></a><br>SDK <a href=\"./book.html?architecture=sdk-zoh-cde-leadlag-ssm#chapter-0-foundations\"><code>zoh_cde_leadlag_ssm</code></a><br>Optimizer <a href=\"./book.html?architecture=sdk-zoh-cde-leadlag-ssm#chapter-0-foundations\"><code>zoh_cde_leadlag_ssm</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/ssm_kan.py\">ssm_kan</a></td></tr> <tr><th scope=\"row\">Activity-clock pressure filters</th><td>Research module</td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/activity_clock.py\">activity_clock</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/activity_readout.py\">activity_readout</a></td></tr> <tr><th scope=\"row\">Controlled order-flow dynamics</th><td>Research module</td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/controlled_dynamics.py\">controlled_dynamics</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/controlled_stream.py\">controlled_stream</a></td></tr> <tr><th scope=\"row\">Depth reaction–diffusion</th><td>Research module</td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/depth_diffusion.py\">depth_diffusion</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/depth_diffusion_stream.py\">depth_diffusion_stream</a></td></tr> <tr><th scope=\"row\">Receipt-time ODE forecast bank</th><td>Research module</td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/temporal_de.py\">temporal_de</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/temporal_de_online.py\">temporal_de_online</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/temporal_de_types.py\">temporal_de_types</a></td></tr> <tr><th scope=\"row\">Marked book transport</th><td>Research module</td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/marked_transport.py\">marked_transport</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/transport_forecast.py\">transport_forecast</a></td></tr> <tr><th scope=\"row\">Queue excitation and refill hazards</th><td>Research module</td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/queue_physics/model.py\">model</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/queue_physics/excitation.py\">excitation</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/queue_physics/clock_model.py\">clock_model</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/queue_physics/hazard_history.py\">hazard_history</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/online_hazard.py\">online_hazard</a></td></tr> <tr><th scope=\"row\">Finite-history sensor observers</th><td>Research module</td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/sensor_observer.py\">sensor_observer</a></td></tr> </tbody> </table>"
+                  "type": "table",
+                  "headers": [
+                    "Method",
+                    "Names and variants",
+                    "Implementation"
+                  ],
+                  "alignments": [
+                    "left",
+                    "left",
+                    "left"
+                  ],
+                  "rows": [
+                    [
+                      "Kramers–Langevin phase-space model",
+                      "Book [`kramers`](./book.html#kramers)<br>Study [`compare_kramers_langevin_de`](./book.html?architecture=kramers#chapter-0-foundations)",
+                      "[de_physics](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/de_physics.py) · [onnx_model_runner](https://github.com/daniil-777/tradingOlivie/blob/main/cpp/include/trading_olivie/onnx_model_runner.hpp)"
+                    ],
+                    [
+                      "Telegrapher wave and advection model",
+                      "Book [`telegraph`](./book.html#telegraph)<br>Study [`compare_telegrapher_advection_pde`](./book.html?architecture=telegraph#chapter-0-foundations)",
+                      "[de_physics](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/de_physics.py) · [modeling_utils](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/modeling_utils.py)"
+                    ],
+                    [
+                      "One-day DE8 · eight dynamics models",
+                      "Benchmark [`Pure_HomogDE8_1Day_SV`](./book.html?method=Pure_HomogDE8_1Day_SV#book-homog)",
+                      "[postfix_26systems_reconciliation](https://github.com/daniil-777/tradingOlivie/blob/main/benchmarks/results/postfix_26systems_reconciliation.json) · [de_physics](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/de_physics.py) · [timeseries](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/timeseries.py) · [ensembles](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/ensembles.py) · [dp_bellman](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py)"
+                    ],
+                    [
+                      "Multi-day DE8 · eight dynamics models",
+                      "Benchmark [`Pure_HomogDE8_MultiDay_SV`](./book.html?method=Pure_HomogDE8_MultiDay_SV#lob9-de4)",
+                      "[postfix_26systems_reconciliation](https://github.com/daniil-777/tradingOlivie/blob/main/benchmarks/results/postfix_26systems_reconciliation.json) · [de_physics](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/de_physics.py) · [timeseries](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/timeseries.py) · [ensembles](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/ensembles.py) · [dp_bellman](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py)"
+                    ],
+                    [
+                      "ADI–Prony spectral operator",
+                      "Benchmark [`lb1d_adi_prony`](./book.html?method=lb1d_adi_prony#rung1)<br>SDK [`adi_prony`](./book.html?architecture=sdk-adi-prony#chapter-0-foundations)<br>Optimizer [`adi_prony`](./book.html?architecture=sdk-adi-prony#chapter-0-foundations)",
+                      "[de_physics](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/de_physics.py)"
+                    ],
+                    [
+                      "Rational Chebyshev network",
+                      "Benchmark [`lb1d_chebyshev_rational_kan`](./book.html?method=lb1d_chebyshev_rational_kan#rung1)<br>SDK [`chebyshev_rational_kan`](./book.html?architecture=sdk-chebyshev-rational-kan#chapter-0-foundations)<br>Optimizer [`chebyshev_rational_kan`](./book.html?architecture=sdk-chebyshev-rational-kan#chapter-0-foundations)",
+                      "[ssm_kan](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/ssm_kan.py)"
+                    ],
+                    [
+                      "Fokker–Planck moment operator",
+                      "Benchmark [`lb1d_fokker_planck_km`](./book.html?method=lb1d_fokker_planck_km#kramers)<br>SDK [`fokker_planck_km`](./book.html?architecture=sdk-fokker-planck-km#chapter-0-foundations)<br>Optimizer [`fokker_planck_km`](./book.html?architecture=sdk-fokker-planck-km#chapter-0-foundations)",
+                      "[de_physics](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/de_physics.py)"
+                    ],
+                    [
+                      "Homogeneous liquid state-space model",
+                      "Benchmark [`lb1d_homog_liquid_ssm`](./book.html?method=lb1d_homog_liquid_ssm#rung1)<br>SDK [`homog_liquid_ssm`](./book.html?architecture=sdk-homog-liquid-ssm#chapter-0-foundations)<br>Optimizer [`homog_liquid_ssm`](./book.html?architecture=sdk-homog-liquid-ssm#chapter-0-foundations)",
+                      "[ssm_kan](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/ssm_kan.py)"
+                    ],
+                    [
+                      "Kramers–Langevin encoder",
+                      "SDK [`kramers_langevin_de`](./book.html?architecture=sdk-kramers-langevin-de#chapter-0-foundations)<br>Optimizer [`kramers_langevin_de`](./book.html?architecture=sdk-kramers-langevin-de#chapter-0-foundations)",
+                      "[de_physics](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/de_physics.py)"
+                    ],
+                    [
+                      "Lorentz-normalized liquid model",
+                      "Benchmark [`lb1d_lorentz_liquid_ssm`](./book.html?method=lb1d_lorentz_liquid_ssm#rung1)<br>SDK [`lorentz_liquid_ssm`](./book.html?architecture=sdk-lorentz-liquid-ssm#chapter-0-foundations)<br>Optimizer [`lorentz_liquid_ssm`](./book.html?architecture=sdk-lorentz-liquid-ssm#chapter-0-foundations)",
+                      "[ssm_kan](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/ssm_kan.py)"
+                    ],
+                    [
+                      "Mori–Zwanzig memory operator",
+                      "Benchmark [`lb1d_mori_zwanzig`](./book.html?method=lb1d_mori_zwanzig#kramers)<br>SDK [`mori_zwanzig`](./book.html?architecture=sdk-mori-zwanzig#chapter-0-foundations)<br>Optimizer [`mori_zwanzig`](./book.html?architecture=sdk-mori-zwanzig#chapter-0-foundations)",
+                      "[de_physics](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/de_physics.py)"
+                    ],
+                    [
+                      "Port-Hamiltonian dynamics",
+                      "Benchmark [`lb1d_port_hamiltonian`](./book.html?method=lb1d_port_hamiltonian#kramers)<br>SDK [`port_hamiltonian`](./book.html?architecture=sdk-port-hamiltonian#chapter-0-foundations)<br>Optimizer [`port_hamiltonian`](./book.html?architecture=sdk-port-hamiltonian#chapter-0-foundations)",
+                      "[de_physics](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/de_physics.py)"
+                    ],
+                    [
+                      "Telegrapher wave operator",
+                      "SDK [`telegrapher_advection_pde`](./book.html?architecture=sdk-telegrapher-advection-pde#chapter-0-foundations)<br>Optimizer [`telegrapher_advection_pde`](./book.html?architecture=sdk-telegrapher-advection-pde#chapter-0-foundations)",
+                      "[de_physics](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/de_physics.py)"
+                    ],
+                    [
+                      "Underdamped oscillator",
+                      "Benchmark [`lb1d_uddo_physres`](./book.html?method=lb1d_uddo_physres#kramers)<br>SDK [`uddo_physres`](./book.html?architecture=sdk-uddo-physres#chapter-0-foundations)<br>Optimizer [`uddo_physres`](./book.html?architecture=sdk-uddo-physres#chapter-0-foundations)",
+                      "[de_physics](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/de_physics.py)"
+                    ],
+                    [
+                      "Lead–lag controlled state model",
+                      "Benchmark [`lb1d_zoh_cde_leadlag_ssm`](./book.html?method=lb1d_zoh_cde_leadlag_ssm#rung1)<br>SDK [`zoh_cde_leadlag_ssm`](./book.html?architecture=sdk-zoh-cde-leadlag-ssm#chapter-0-foundations)<br>Optimizer [`zoh_cde_leadlag_ssm`](./book.html?architecture=sdk-zoh-cde-leadlag-ssm#chapter-0-foundations)",
+                      "[ssm_kan](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/ssm_kan.py)"
+                    ],
+                    [
+                      "Activity-clock pressure filters",
+                      "Research module",
+                      "[activity_clock](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/activity_clock.py) · [activity_readout](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/activity_readout.py)"
+                    ],
+                    [
+                      "Controlled order-flow dynamics",
+                      "Research module",
+                      "[controlled_dynamics](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/controlled_dynamics.py) · [controlled_stream](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/controlled_stream.py)"
+                    ],
+                    [
+                      "Depth reaction–diffusion",
+                      "Research module",
+                      "[depth_diffusion](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/depth_diffusion.py) · [depth_diffusion_stream](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/depth_diffusion_stream.py)"
+                    ],
+                    [
+                      "Receipt-time ODE forecast bank",
+                      "Research module",
+                      "[temporal_de](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/temporal_de.py) · [temporal_de_online](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/temporal_de_online.py) · [temporal_de_types](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/temporal_de_types.py)"
+                    ],
+                    [
+                      "Marked book transport",
+                      "Research module",
+                      "[marked_transport](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/marked_transport.py) · [transport_forecast](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/transport_forecast.py)"
+                    ],
+                    [
+                      "Queue excitation and refill hazards",
+                      "Research module",
+                      "[model](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/queue_physics/model.py) · [excitation](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/queue_physics/excitation.py) · [clock_model](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/queue_physics/clock_model.py) · [hazard_history](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/queue_physics/hazard_history.py) · [online_hazard](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/online_hazard.py)"
+                    ],
+                    [
+                      "Finite-history sensor observers",
+                      "Research module",
+                      "[sensor_observer](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/sensor_observer.py)"
+                    ]
+                  ],
+                  "is_executive": false,
+                  "filterable": true
                 },
                 {
                   "type": "subheading",
@@ -5318,8 +5684,61 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "title_text": "Neural sequence and depth models"
                 },
                 {
-                  "type": "paragraph",
-                  "md": "<table> <thead><tr><th scope=\"col\">Method</th><th scope=\"col\">Names and variants</th><th scope=\"col\">Implementation</th></tr></thead> <tbody> <tr><th scope=\"row\">TiDE dense time-series encoder</th><td>Benchmark <a href=\"./book.html?method=lb1d_google_tide#rung1\"><code>lb1d_google_tide</code></a><br>SDK <a href=\"./book.html?architecture=sdk-google-tide#chapter-0-foundations\"><code>google_tide</code></a><br>Optimizer <a href=\"./book.html?architecture=sdk-google-tide#chapter-0-foundations\"><code>google_tide</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/timeseries.py\">timeseries</a></td></tr> <tr><th scope=\"row\">Griffin temporal encoder</th><td>Benchmark <a href=\"./book.html?method=lb1d_griffin_fdt#rung1\"><code>lb1d_griffin_fdt</code></a><br>SDK <a href=\"./book.html?architecture=sdk-griffin-fdt#chapter-0-foundations\"><code>griffin_fdt</code></a><br>Optimizer <a href=\"./book.html?architecture=sdk-griffin-fdt#chapter-0-foundations\"><code>griffin_fdt</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/de_physics.py\">de_physics</a></td></tr> <tr><th scope=\"row\">Homogeneous SwiGLU perceptron</th><td>Benchmark <a href=\"./book.html?method=lb1d_homog_swiglu_mlp#rung1\"><code>lb1d_homog_swiglu_mlp</code></a><br>SDK <a href=\"./book.html?architecture=sdk-homog-swiglu-mlp#chapter-0-foundations\"><code>homog_swiglu_mlp</code></a><br>Optimizer <a href=\"./book.html?architecture=sdk-homog-swiglu-mlp#chapter-0-foundations\"><code>homog_swiglu_mlp</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/timeseries.py\">timeseries</a></td></tr> <tr><th scope=\"row\">Causal patch mixer</th><td>Benchmark <a href=\"./book.html?method=lb1d_patch_tsmixer#rung1\"><code>lb1d_patch_tsmixer</code></a><br>SDK <a href=\"./book.html?architecture=sdk-patch-tsmixer#chapter-0-foundations\"><code>patch_tsmixer</code></a><br>Optimizer <a href=\"./book.html?architecture=sdk-patch-tsmixer#chapter-0-foundations\"><code>patch_tsmixer</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/timeseries.py\">timeseries</a></td></tr> <tr><th scope=\"row\">Causal dilated WaveNet</th><td>Benchmark <a href=\"./book.html?method=lb1d_rough_hawkes_wavenet#flow-pillar\"><code>lb1d_rough_hawkes_wavenet</code></a><br>SDK <a href=\"./book.html?architecture=sdk-rough-hawkes-wavenet#chapter-0-foundations\"><code>rough_hawkes_wavenet</code></a><br>Optimizer <a href=\"./book.html?architecture=sdk-rough-hawkes-wavenet#chapter-0-foundations\"><code>rough_hawkes_wavenet</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/ssm_kan.py\">ssm_kan</a></td></tr> <tr><th scope=\"row\">Gated variable selection</th><td>Benchmark <a href=\"./book.html?method=lb1d_tft_varsel#rung1\"><code>lb1d_tft_varsel</code></a><br>SDK <a href=\"./book.html?architecture=sdk-tft-varsel#chapter-0-foundations\"><code>tft_varsel</code></a><br>Optimizer <a href=\"./book.html?architecture=sdk-tft-varsel#chapter-0-foundations\"><code>tft_varsel</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/timeseries.py\">timeseries</a></td></tr> <tr><th scope=\"row\">Depth vision on book images</th><td>Research module</td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/depth_vision.py\">depth_vision</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/depth_vision_cpu.py\">depth_vision_cpu</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/depth_vision_stream.py\">depth_vision_stream</a></td></tr> <tr><th scope=\"row\">Residual LSTM on synchronized book windows</th><td>Research module</td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/residual_lstm.py\">residual_lstm</a></td></tr> </tbody> </table>"
+                  "type": "table",
+                  "headers": [
+                    "Method",
+                    "Names and variants",
+                    "Implementation"
+                  ],
+                  "alignments": [
+                    "left",
+                    "left",
+                    "left"
+                  ],
+                  "rows": [
+                    [
+                      "TiDE dense time-series encoder",
+                      "Benchmark [`lb1d_google_tide`](./book.html?method=lb1d_google_tide#rung1)<br>SDK [`google_tide`](./book.html?architecture=sdk-google-tide#chapter-0-foundations)<br>Optimizer [`google_tide`](./book.html?architecture=sdk-google-tide#chapter-0-foundations)",
+                      "[timeseries](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/timeseries.py)"
+                    ],
+                    [
+                      "Griffin temporal encoder",
+                      "Benchmark [`lb1d_griffin_fdt`](./book.html?method=lb1d_griffin_fdt#rung1)<br>SDK [`griffin_fdt`](./book.html?architecture=sdk-griffin-fdt#chapter-0-foundations)<br>Optimizer [`griffin_fdt`](./book.html?architecture=sdk-griffin-fdt#chapter-0-foundations)",
+                      "[de_physics](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/de_physics.py)"
+                    ],
+                    [
+                      "Homogeneous SwiGLU perceptron",
+                      "Benchmark [`lb1d_homog_swiglu_mlp`](./book.html?method=lb1d_homog_swiglu_mlp#rung1)<br>SDK [`homog_swiglu_mlp`](./book.html?architecture=sdk-homog-swiglu-mlp#chapter-0-foundations)<br>Optimizer [`homog_swiglu_mlp`](./book.html?architecture=sdk-homog-swiglu-mlp#chapter-0-foundations)",
+                      "[timeseries](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/timeseries.py)"
+                    ],
+                    [
+                      "Causal patch mixer",
+                      "Benchmark [`lb1d_patch_tsmixer`](./book.html?method=lb1d_patch_tsmixer#rung1)<br>SDK [`patch_tsmixer`](./book.html?architecture=sdk-patch-tsmixer#chapter-0-foundations)<br>Optimizer [`patch_tsmixer`](./book.html?architecture=sdk-patch-tsmixer#chapter-0-foundations)",
+                      "[timeseries](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/timeseries.py)"
+                    ],
+                    [
+                      "Causal dilated WaveNet",
+                      "Benchmark [`lb1d_rough_hawkes_wavenet`](./book.html?method=lb1d_rough_hawkes_wavenet#flow-pillar)<br>SDK [`rough_hawkes_wavenet`](./book.html?architecture=sdk-rough-hawkes-wavenet#chapter-0-foundations)<br>Optimizer [`rough_hawkes_wavenet`](./book.html?architecture=sdk-rough-hawkes-wavenet#chapter-0-foundations)",
+                      "[ssm_kan](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/ssm_kan.py)"
+                    ],
+                    [
+                      "Gated variable selection",
+                      "Benchmark [`lb1d_tft_varsel`](./book.html?method=lb1d_tft_varsel#rung1)<br>SDK [`tft_varsel`](./book.html?architecture=sdk-tft-varsel#chapter-0-foundations)<br>Optimizer [`tft_varsel`](./book.html?architecture=sdk-tft-varsel#chapter-0-foundations)",
+                      "[timeseries](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/timeseries.py)"
+                    ],
+                    [
+                      "Depth vision on book images",
+                      "Research module",
+                      "[depth_vision](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/depth_vision.py) · [depth_vision_cpu](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/depth_vision_cpu.py) · [depth_vision_stream](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/depth_vision_stream.py)"
+                    ],
+                    [
+                      "Residual LSTM on synchronized book windows",
+                      "Research module",
+                      "[residual_lstm](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/residual_lstm.py)"
+                    ]
+                  ],
+                  "is_executive": false,
+                  "filterable": true
                 },
                 {
                   "type": "subheading",
@@ -5328,8 +5747,81 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "title_text": "Order flow, trends and cross-venue pricing"
                 },
                 {
-                  "type": "paragraph",
-                  "md": "<table> <thead><tr><th scope=\"col\">Method</th><th scope=\"col\">Names and variants</th><th scope=\"col\">Implementation</th></tr></thead> <tbody> <tr><th scope=\"row\">Laconic v14 · five one-second flow rules</th><td>Benchmark <a href=\"./book.html?method=v22_laconic_v14#flow-rule\"><code>v22_laconic_v14</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/benchmarks/results/v22_flow_rl_mood_cpp_summary.json\">v22_flow_rl_mood_cpp_summary</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/flow_cascade.py\">flow_cascade</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/order_flow.py\">order_flow</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/cpp/include/trading_olivie/flow_and_kinematics.hpp\">flow_and_kinematics</a></td></tr> <tr><th scope=\"row\">Learned cross-venue flow and execution</th><td>Book <a href=\"./book.html#flow-pillar\"><code>flow-pillar</code></a><br>Study <a href=\"./book.html?architecture=flow-pillar#chapter-0-foundations\"><code>v22_olivie_flow_v2_neural</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/order_flow.py\">order_flow</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/flow_cascade.py\">flow_cascade</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/adaptive/refill_guard.py\">refill_guard</a></td></tr> <tr><th scope=\"row\">Order-Flow v2 · rule-based execution</th><td>Book <a href=\"./book.html#flow-rule\"><code>flow-rule</code></a><br>Benchmark <a href=\"./book.html?method=v22_olivie_flow_v2#flow-rule\"><code>v22_olivie_flow_v2</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/flow_cascade.py\">flow_cascade</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/order_flow.py\">order_flow</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/cpp/include/trading_olivie/flow_and_kinematics.hpp\">flow_and_kinematics</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/cpp/src/flow_and_kinematics.cpp\">flow_and_kinematics</a></td></tr> <tr><th scope=\"row\">Staged asymmetric flow strategy · two venues</th><td>Benchmark <a href=\"./book.html?method=v22_nextgen_v4_dual_attn#flow-pillar\"><code>v22_nextgen_v4_dual_attn</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/benchmarks/results/v22_flow_rl_mood_cpp_summary.json\">v22_flow_rl_mood_cpp_summary</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/flow_cascade.py\">flow_cascade</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/order_flow.py\">order_flow</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/adaptive/refill_guard.py\">refill_guard</a></td></tr> <tr><th scope=\"row\">Order book with 28 slow time-series features</th><td>Book <a href=\"./book.html#lob-ts28\"><code>lob-ts28</code></a><br>Benchmark <a href=\"./book.html?method=Rung3_MultiDay_LOB_TS28_SingleVenue#lob-ts28\"><code>Rung3_MultiDay_LOB_TS28_SingleVenue</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/processors/orderbook.py\">orderbook</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/ssm_kan.py\">ssm_kan</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/timeseries.py\">timeseries</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/processors/raw_financial.py\">raw_financial</a></td></tr> <tr><th scope=\"row\">Multi-scale cross-venue flow</th><td>SDK <a href=\"./book.html?architecture=sdk-multiscale-cross-venue-flow#chapter-0-foundations\"><code>multiscale_cross_venue_flow</code></a><br>Optimizer <a href=\"./book.html?architecture=sdk-multiscale-cross-venue-flow#chapter-0-foundations\"><code>multiscale_cross_venue_flow</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/order_flow.py\">order_flow</a></td></tr> <tr><th scope=\"row\">Two-venue basis and price discovery</th><td>Research module</td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/coupled_basis.py\">coupled_basis</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/basis_stream.py\">basis_stream</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/price_discovery.py\">price_discovery</a></td></tr> <tr><th scope=\"row\">Transient cross-venue price impact</th><td>Research module</td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/transient_impact.py\">transient_impact</a></td></tr> <tr><th scope=\"row\">Signed-flow trend correction and calibration</th><td>Research module</td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/learned_trend.py\">learned_trend</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/trend_flow.py\">trend_flow</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/trend_calibration.py\">trend_calibration</a></td></tr> <tr><th scope=\"row\">Spread-constrained trend and entry timing</th><td>Research module</td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/spread_play.py\">spread_play</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/trend_timing.py\">trend_timing</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/trend_timing.py\">trend_timing</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/stable_trend.py\">stable_trend</a></td></tr> <tr><th scope=\"row\">Finite-impulse and change detectors</th><td>Research module</td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/signal_filter.py\">signal_filter</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/sensor_detector.py\">sensor_detector</a></td></tr> <tr><th scope=\"row\">Four-second inverse-return signals</th><td>Research module</td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/market_signals.py\">market_signals</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/streaming_markout.py\">streaming_markout</a></td></tr> </tbody> </table>"
+                  "type": "table",
+                  "headers": [
+                    "Method",
+                    "Names and variants",
+                    "Implementation"
+                  ],
+                  "alignments": [
+                    "left",
+                    "left",
+                    "left"
+                  ],
+                  "rows": [
+                    [
+                      "Laconic v14 · five one-second flow rules",
+                      "Benchmark [`v22_laconic_v14`](./book.html?method=v22_laconic_v14#flow-rule)",
+                      "[v22_flow_rl_mood_cpp_summary](https://github.com/daniil-777/tradingOlivie/blob/main/benchmarks/results/v22_flow_rl_mood_cpp_summary.json) · [flow_cascade](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/flow_cascade.py) · [order_flow](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/order_flow.py) · [flow_and_kinematics](https://github.com/daniil-777/tradingOlivie/blob/main/cpp/include/trading_olivie/flow_and_kinematics.hpp)"
+                    ],
+                    [
+                      "Learned cross-venue flow and execution",
+                      "Book [`flow-pillar`](./book.html#flow-pillar)<br>Study [`v22_olivie_flow_v2_neural`](./book.html?architecture=flow-pillar#chapter-0-foundations)",
+                      "[order_flow](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/order_flow.py) · [flow_cascade](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/flow_cascade.py) · [refill_guard](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/adaptive/refill_guard.py)"
+                    ],
+                    [
+                      "Order-Flow v2 · rule-based execution",
+                      "Book [`flow-rule`](./book.html#flow-rule)<br>Benchmark [`v22_olivie_flow_v2`](./book.html?method=v22_olivie_flow_v2#flow-rule)",
+                      "[flow_cascade](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/flow_cascade.py) · [order_flow](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/order_flow.py) · [flow_and_kinematics](https://github.com/daniil-777/tradingOlivie/blob/main/cpp/include/trading_olivie/flow_and_kinematics.hpp) · [flow_and_kinematics](https://github.com/daniil-777/tradingOlivie/blob/main/cpp/src/flow_and_kinematics.cpp)"
+                    ],
+                    [
+                      "Staged asymmetric flow strategy · two venues",
+                      "Benchmark [`v22_nextgen_v4_dual_attn`](./book.html?method=v22_nextgen_v4_dual_attn#flow-pillar)",
+                      "[v22_flow_rl_mood_cpp_summary](https://github.com/daniil-777/tradingOlivie/blob/main/benchmarks/results/v22_flow_rl_mood_cpp_summary.json) · [flow_cascade](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/flow_cascade.py) · [order_flow](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/order_flow.py) · [refill_guard](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/adaptive/refill_guard.py)"
+                    ],
+                    [
+                      "Order book with 28 slow time-series features",
+                      "Book [`lob-ts28`](./book.html#lob-ts28)<br>Benchmark [`Rung3_MultiDay_LOB_TS28_SingleVenue`](./book.html?method=Rung3_MultiDay_LOB_TS28_SingleVenue#lob-ts28)",
+                      "[orderbook](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/processors/orderbook.py) · [ssm_kan](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/ssm_kan.py) · [timeseries](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/timeseries.py) · [raw_financial](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/processors/raw_financial.py)"
+                    ],
+                    [
+                      "Multi-scale cross-venue flow",
+                      "SDK [`multiscale_cross_venue_flow`](./book.html?architecture=sdk-multiscale-cross-venue-flow#chapter-0-foundations)<br>Optimizer [`multiscale_cross_venue_flow`](./book.html?architecture=sdk-multiscale-cross-venue-flow#chapter-0-foundations)",
+                      "[order_flow](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/order_flow.py)"
+                    ],
+                    [
+                      "Two-venue basis and price discovery",
+                      "Research module",
+                      "[coupled_basis](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/coupled_basis.py) · [basis_stream](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/basis_stream.py) · [price_discovery](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/price_discovery.py)"
+                    ],
+                    [
+                      "Transient cross-venue price impact",
+                      "Research module",
+                      "[transient_impact](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/transient_impact.py)"
+                    ],
+                    [
+                      "Signed-flow trend correction and calibration",
+                      "Research module",
+                      "[learned_trend](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/learned_trend.py) · [trend_flow](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/trend_flow.py) · [trend_calibration](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/trend_calibration.py)"
+                    ],
+                    [
+                      "Spread-constrained trend and entry timing",
+                      "Research module",
+                      "[spread_play](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/spread_play.py) · [trend_timing](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/trend_timing.py) · [trend_timing](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/trend_timing.py) · [stable_trend](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/stable_trend.py)"
+                    ],
+                    [
+                      "Finite-impulse and change detectors",
+                      "Research module",
+                      "[signal_filter](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/signal_filter.py) · [sensor_detector](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/sensor_detector.py)"
+                    ],
+                    [
+                      "Four-second inverse-return signals",
+                      "Research module",
+                      "[market_signals](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/market_signals.py) · [streaming_markout](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/streaming_markout.py)"
+                    ]
+                  ],
+                  "is_executive": false,
+                  "filterable": true
                 },
                 {
                   "type": "subheading",
@@ -5338,8 +5830,111 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "title_text": "Market ensembles and distillation"
                 },
                 {
-                  "type": "paragraph",
-                  "md": "<table> <thead><tr><th scope=\"col\">Method</th><th scope=\"col\">Names and variants</th><th scope=\"col\">Implementation</th></tr></thead> <tbody> <tr><th scope=\"row\">One-day homogeneous order-book model</th><td>Book <a href=\"./book.html#book-homog\"><code>book-homog</code></a><br>Benchmark <a href=\"./book.html?method=TrackA_1Day_LOB_HomogDE_SV#book-homog\"><code>TrackA_1Day_LOB_HomogDE_SV</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/de_physics.py\">de_physics</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/calibration/calibrator.py\">calibrator</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py\">dp_bellman</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/cpp/include/trading_olivie/calibrator_and_dp.hpp\">calibrator_and_dp</a></td></tr> <tr><th scope=\"row\">Equal10 · ten equally weighted families</th><td>Book <a href=\"./book.html#equal10\"><code>equal10</code></a><br>Benchmark <a href=\"./book.html?method=equal10_v39#equal10\"><code>equal10_v39</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autodrive/scores.py\">scores</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autodrive/pipeline.py\">pipeline</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autodrive/bundle.py\">bundle</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/calibration/calibrator.py\">calibrator</a></td></tr> <tr><th scope=\"row\">Five-day book and dynamics ensemble</th><td>Book <a href=\"./book.html#five-day\"><code>five-day</code></a><br>Benchmark <a href=\"./book.html?method=Rung2_5Day_FewDays_LOB_SingleVenue#five-day\"><code>Rung2_5Day_FewDays_LOB_SingleVenue</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/data/splits.py\">splits</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/de_physics.py\">de_physics</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/rational_hjb.py\">rational_hjb</a></td></tr> <tr><th scope=\"row\">One-day and multi-day forecast fusion</th><td>Book <a href=\"./book.html#fusion\"><code>fusion</code></a><br>Benchmark <a href=\"./book.html?method=fusion_fork_f_v42#fusion\"><code>fusion_fork_f_v42</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/docs/AUTODRIVE_METHODS_AND_METRICS_ANALYSIS.md\">AUTODRIVE_METHODS_AND_METRICS_ANALYSIS</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/benchmarks/results/autodrive_v39_v43_audited_summary.json\">autodrive_v39_v43_audited_summary</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/forecast_fusion.py\">forecast_fusion</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autonomy/scheduled.py\">scheduled</a></td></tr> <tr><th scope=\"row\">Track A · homogeneous dynamics on two venues</th><td>Benchmark <a href=\"./book.html?method=TrackA_1Day_LOB_HomogDE_DV#rung1-dv\"><code>TrackA_1Day_LOB_HomogDE_DV</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/de_physics.py\">de_physics</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py\">dp_bellman</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/multimodal_dual_hjb.py\">multimodal_dual_hjb</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/engine/session.py\">session</a></td></tr> <tr><th scope=\"row\">Nine book models plus four dynamics models</th><td>Book <a href=\"./book.html#lob9-de4\"><code>lob9-de4</code></a><br>Benchmark <a href=\"./book.html?method=MultiDay_LOB9_Plus_HomogDE4_SV#lob9-de4\"><code>MultiDay_LOB9_Plus_HomogDE4_SV</code></a><br>Benchmark <a href=\"./book.html?method=multiday_lob9_m0_recorded_tick#lob9-de4\"><code>multiday_lob9_m0_recorded_tick</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/ensembles.py\">ensembles</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/de_physics.py\">de_physics</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/timeseries.py\">timeseries</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py\">dp_bellman</a></td></tr> <tr><th scope=\"row\">Nine book and four dynamics models · two venues</th><td>Benchmark <a href=\"./book.html?method=multiday_lob9_dv_m0d_recorded_tick#lob9-de4\"><code>multiday_lob9_dv_m0d_recorded_tick</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py\">dp_bellman</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/ensembles.py\">ensembles</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/de_physics.py\">de_physics</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/timeseries.py\">timeseries</a></td></tr> <tr><th scope=\"row\">Reference plus linear-leaf trees</th><td>Book <a href=\"./book.html#ref-tree\"><code>ref-tree</code></a><br>Benchmark <a href=\"./book.html?method=champion_plus_tree_lin_v38#ref-tree\"><code>champion_plus_tree_lin_v38</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/family_ensemble.py\">family_ensemble</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/tree_ensembles.py\">tree_ensembles</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autodrive/scores.py\">scores</a></td></tr> <tr><th scope=\"row\">Nine-family one-day reference</th><td>Book <a href=\"./book.html#ref9\"><code>ref9</code></a><br>Benchmark <a href=\"./book.html?method=published_champion_recorded_tick#ref9\"><code>published_champion_recorded_tick</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autodrive/forecasts.py\">forecasts</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/selection/catalog.py\">catalog</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autodrive/scores.py\">scores</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/family_ensemble.py\">family_ensemble</a></td></tr> <tr><th scope=\"row\">Rung 1 · seven one-day market models</th><td>Book <a href=\"./book.html#rung1\"><code>rung1</code></a><br>Benchmark <a href=\"./book.html?method=Rung1_1Day_LOB_SingleVenue#rung1\"><code>Rung1_1Day_LOB_SingleVenue</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/ensembles.py\">ensembles</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/de_physics.py\">de_physics</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/rational_hjb.py\">rational_hjb</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/strategy.py\">strategy</a></td></tr> <tr><th scope=\"row\">Two-venue market model and inventory control</th><td>Book <a href=\"./book.html#rung1-dv\"><code>rung1-dv</code></a><br>Benchmark <a href=\"./book.html?method=TrackA_1Day_LOB_DualVenue#rung1-dv\"><code>TrackA_1Day_LOB_DualVenue</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py\">dp_bellman</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/multimodal_dual_hjb.py\">multimodal_dual_hjb</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/engine/session.py\">session</a></td></tr> <tr><th scope=\"row\">Horizon-decoupled model ensemble</th><td>Benchmark <a href=\"./book.html?method=lb1d_horizon_decoupled_ensemble#rung1\"><code>lb1d_horizon_decoupled_ensemble</code></a><br>SDK <a href=\"./book.html?architecture=sdk-horizon-decoupled-ensemble#chapter-0-foundations\"><code>horizon_decoupled_ensemble</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/ensembles.py\">ensembles</a></td></tr> <tr><th scope=\"row\">XL teacher distilled into one neural model</th><td>Book <a href=\"./book.html#stu1\"><code>stu1</code></a><br>Benchmark <a href=\"./book.html?method=tstu_xl_distilled_v41#stu1\"><code>tstu_xl_distilled_v41</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/experiments/probabilistic_gate/scripts/student.py\">student</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autodrive/pipeline.py\">pipeline</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/selection/monotone.py\">monotone</a></td></tr> <tr><th scope=\"row\">Four-student distillation ensemble</th><td>Book <a href=\"./book.html#stu4\"><code>stu4</code></a><br>Benchmark <a href=\"./book.html?method=tstus4_distilled_v41#stu4\"><code>tstus4_distilled_v41</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/experiments/probabilistic_gate/scripts/student.py\">student</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autodrive/pipeline.py\">pipeline</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/selection/monotone.py\">monotone</a></td></tr> <tr><th scope=\"row\">Family weighting and causal signal fusion</th><td>Research module</td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/family_ensemble.py\">family_ensemble</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/causal_signal_fusion.py\">causal_signal_fusion</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/streaming_signal_fusion.py\">streaming_signal_fusion</a></td></tr> <tr><th scope=\"row\">Forecast fusion from matured errors</th><td>Research module</td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/forecast_fusion.py\">forecast_fusion</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/streaming_fusion.py\">streaming_fusion</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/adaptive_transport.py\">adaptive_transport</a></td></tr> <tr><th scope=\"row\">Frozen market, depth and publisher specialists</th><td>Research module</td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/market_dynamics.py\">market_dynamics</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/market_dynamics_worker.py\">market_dynamics_worker</a></td></tr> <tr><th scope=\"row\">Historical inverse-contract inventory models</th><td>Research module</td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/historical_inventory.py\">historical_inventory</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/jump_inventory.py\">jump_inventory</a></td></tr> </tbody> </table>"
+                  "type": "table",
+                  "headers": [
+                    "Method",
+                    "Names and variants",
+                    "Implementation"
+                  ],
+                  "alignments": [
+                    "left",
+                    "left",
+                    "left"
+                  ],
+                  "rows": [
+                    [
+                      "One-day homogeneous order-book model",
+                      "Book [`book-homog`](./book.html#book-homog)<br>Benchmark [`TrackA_1Day_LOB_HomogDE_SV`](./book.html?method=TrackA_1Day_LOB_HomogDE_SV#book-homog)",
+                      "[de_physics](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/de_physics.py) · [calibrator](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/calibration/calibrator.py) · [dp_bellman](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py) · [calibrator_and_dp](https://github.com/daniil-777/tradingOlivie/blob/main/cpp/include/trading_olivie/calibrator_and_dp.hpp)"
+                    ],
+                    [
+                      "Equal10 · ten equally weighted families",
+                      "Book [`equal10`](./book.html#equal10)<br>Benchmark [`equal10_v39`](./book.html?method=equal10_v39#equal10)",
+                      "[scores](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autodrive/scores.py) · [pipeline](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autodrive/pipeline.py) · [bundle](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autodrive/bundle.py) · [calibrator](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/calibration/calibrator.py)"
+                    ],
+                    [
+                      "Five-day book and dynamics ensemble",
+                      "Book [`five-day`](./book.html#five-day)<br>Benchmark [`Rung2_5Day_FewDays_LOB_SingleVenue`](./book.html?method=Rung2_5Day_FewDays_LOB_SingleVenue#five-day)",
+                      "[splits](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/data/splits.py) · [de_physics](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/de_physics.py) · [rational_hjb](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/rational_hjb.py)"
+                    ],
+                    [
+                      "One-day and multi-day forecast fusion",
+                      "Book [`fusion`](./book.html#fusion)<br>Benchmark [`fusion_fork_f_v42`](./book.html?method=fusion_fork_f_v42#fusion)",
+                      "[AUTODRIVE_METHODS_AND_METRICS_ANALYSIS](https://github.com/daniil-777/tradingOlivie/blob/main/docs/AUTODRIVE_METHODS_AND_METRICS_ANALYSIS.md) · [autodrive_v39_v43_audited_summary](https://github.com/daniil-777/tradingOlivie/blob/main/benchmarks/results/autodrive_v39_v43_audited_summary.json) · [forecast_fusion](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/forecast_fusion.py) · [scheduled](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autonomy/scheduled.py)"
+                    ],
+                    [
+                      "Track A · homogeneous dynamics on two venues",
+                      "Benchmark [`TrackA_1Day_LOB_HomogDE_DV`](./book.html?method=TrackA_1Day_LOB_HomogDE_DV#rung1-dv)",
+                      "[de_physics](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/de_physics.py) · [dp_bellman](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py) · [multimodal_dual_hjb](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/multimodal_dual_hjb.py) · [session](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/engine/session.py)"
+                    ],
+                    [
+                      "Nine book models plus four dynamics models",
+                      "Book [`lob9-de4`](./book.html#lob9-de4)<br>Benchmark [`MultiDay_LOB9_Plus_HomogDE4_SV`](./book.html?method=MultiDay_LOB9_Plus_HomogDE4_SV#lob9-de4)<br>Benchmark [`multiday_lob9_m0_recorded_tick`](./book.html?method=multiday_lob9_m0_recorded_tick#lob9-de4)",
+                      "[ensembles](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/ensembles.py) · [de_physics](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/de_physics.py) · [timeseries](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/timeseries.py) · [dp_bellman](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py)"
+                    ],
+                    [
+                      "Nine book and four dynamics models · two venues",
+                      "Benchmark [`multiday_lob9_dv_m0d_recorded_tick`](./book.html?method=multiday_lob9_dv_m0d_recorded_tick#lob9-de4)",
+                      "[dp_bellman](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py) · [ensembles](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/ensembles.py) · [de_physics](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/de_physics.py) · [timeseries](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/timeseries.py)"
+                    ],
+                    [
+                      "Reference plus linear-leaf trees",
+                      "Book [`ref-tree`](./book.html#ref-tree)<br>Benchmark [`champion_plus_tree_lin_v38`](./book.html?method=champion_plus_tree_lin_v38#ref-tree)",
+                      "[family_ensemble](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/family_ensemble.py) · [tree_ensembles](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/tree_ensembles.py) · [scores](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autodrive/scores.py)"
+                    ],
+                    [
+                      "Nine-family one-day reference",
+                      "Book [`ref9`](./book.html#ref9)<br>Benchmark [`published_champion_recorded_tick`](./book.html?method=published_champion_recorded_tick#ref9)",
+                      "[forecasts](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autodrive/forecasts.py) · [catalog](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/selection/catalog.py) · [scores](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autodrive/scores.py) · [family_ensemble](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/family_ensemble.py)"
+                    ],
+                    [
+                      "Rung 1 · seven one-day market models",
+                      "Book [`rung1`](./book.html#rung1)<br>Benchmark [`Rung1_1Day_LOB_SingleVenue`](./book.html?method=Rung1_1Day_LOB_SingleVenue#rung1)",
+                      "[ensembles](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/ensembles.py) · [de_physics](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/de_physics.py) · [rational_hjb](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/rational_hjb.py) · [strategy](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/strategy.py)"
+                    ],
+                    [
+                      "Two-venue market model and inventory control",
+                      "Book [`rung1-dv`](./book.html#rung1-dv)<br>Benchmark [`TrackA_1Day_LOB_DualVenue`](./book.html?method=TrackA_1Day_LOB_DualVenue#rung1-dv)",
+                      "[dp_bellman](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py) · [multimodal_dual_hjb](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/multimodal_dual_hjb.py) · [session](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/engine/session.py)"
+                    ],
+                    [
+                      "Horizon-decoupled model ensemble",
+                      "Benchmark [`lb1d_horizon_decoupled_ensemble`](./book.html?method=lb1d_horizon_decoupled_ensemble#rung1)<br>SDK [`horizon_decoupled_ensemble`](./book.html?architecture=sdk-horizon-decoupled-ensemble#chapter-0-foundations)",
+                      "[ensembles](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/ensembles.py)"
+                    ],
+                    [
+                      "XL teacher distilled into one neural model",
+                      "Book [`stu1`](./book.html#stu1)<br>Benchmark [`tstu_xl_distilled_v41`](./book.html?method=tstu_xl_distilled_v41#stu1)",
+                      "[student](https://github.com/daniil-777/tradingOlivie/blob/main/experiments/probabilistic_gate/scripts/student.py) · [pipeline](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autodrive/pipeline.py) · [monotone](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/selection/monotone.py)"
+                    ],
+                    [
+                      "Four-student distillation ensemble",
+                      "Book [`stu4`](./book.html#stu4)<br>Benchmark [`tstus4_distilled_v41`](./book.html?method=tstus4_distilled_v41#stu4)",
+                      "[student](https://github.com/daniil-777/tradingOlivie/blob/main/experiments/probabilistic_gate/scripts/student.py) · [pipeline](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autodrive/pipeline.py) · [monotone](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/selection/monotone.py)"
+                    ],
+                    [
+                      "Family weighting and causal signal fusion",
+                      "Research module",
+                      "[family_ensemble](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/family_ensemble.py) · [causal_signal_fusion](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/causal_signal_fusion.py) · [streaming_signal_fusion](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/streaming_signal_fusion.py)"
+                    ],
+                    [
+                      "Forecast fusion from matured errors",
+                      "Research module",
+                      "[forecast_fusion](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/forecast_fusion.py) · [streaming_fusion](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/streaming_fusion.py) · [adaptive_transport](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/adaptive_transport.py)"
+                    ],
+                    [
+                      "Frozen market, depth and publisher specialists",
+                      "Research module",
+                      "[market_dynamics](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/market_dynamics.py) · [market_dynamics_worker](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/market_dynamics_worker.py)"
+                    ],
+                    [
+                      "Historical inverse-contract inventory models",
+                      "Research module",
+                      "[historical_inventory](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/historical_inventory.py) · [jump_inventory](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/jump_inventory.py)"
+                    ]
+                  ],
+                  "is_executive": false,
+                  "filterable": true
                 },
                 {
                   "type": "subheading",
@@ -5348,8 +5943,161 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "title_text": "News and multimodal forecasting"
                 },
                 {
-                  "type": "paragraph",
-                  "md": "<table> <thead><tr><th scope=\"col\">Method</th><th scope=\"col\">Names and variants</th><th scope=\"col\">Implementation</th></tr></thead> <tbody> <tr><th scope=\"row\">Five-day news and regime controller · BitMEX + Deribit</th><td>Benchmark <a href=\"./book.html?method=FewDays5_Multimodal_DP_Mood_DV#intraday-mood\"><code>FewDays5_Multimodal_DP_Mood_DV</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/benchmarks/results/postfix_26systems_reconciliation.json\">postfix_26systems_reconciliation</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py\">dp_bellman</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/processors/news_domains.py\">news_domains</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/market_mood.py\">market_mood</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/multimodal.py\">multimodal</a></td></tr> <tr><th scope=\"row\">Five-day news and regime controller · BitMEX</th><td>Benchmark <a href=\"./book.html?method=FewDays5_Multimodal_DP_Mood_SV#intraday-mood\"><code>FewDays5_Multimodal_DP_Mood_SV</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/benchmarks/results/postfix_26systems_reconciliation.json\">postfix_26systems_reconciliation</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py\">dp_bellman</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/processors/news_domains.py\">news_domains</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/market_mood.py\">market_mood</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/multimodal.py\">multimodal</a></td></tr> <tr><th scope=\"row\">Intraday news, market regimes and control</th><td>Book <a href=\"./book.html#intraday-mood\"><code>intraday-mood</code></a><br>Benchmark <a href=\"./book.html?method=OneDay_Multimodal_DP_Mood_SV#intraday-mood\"><code>OneDay_Multimodal_DP_Mood_SV</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/processors/news_domains.py\">news_domains</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/market_mood.py\">market_mood</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/multimodal.py\">multimodal</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/dp/bellman_solvers.py\">bellman_solvers</a></td></tr> <tr><th scope=\"row\">N0 · muted-news market baseline</th><td>Benchmark <a href=\"./book.html?method=OneDay_Pure_Improved_LOB_HomogDE_SV#book-homog\"><code>OneDay_Pure_Improved_LOB_HomogDE_SV</code></a><br>Benchmark <a href=\"./book.html?method=OneDay_Pure_Improved_LOB_HomogDE_SV__recorded_asof#book-homog\"><code>OneDay_Pure_Improved_LOB_HomogDE_SV__recorded_asof</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/lob_de_news_fusion.py\">lob_de_news_fusion</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/benchmarks/results/postfix_26systems_reconciliation.json\">postfix_26systems_reconciliation</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/processors/multimodal_sync.py\">multimodal_sync</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py\">dp_bellman</a></td></tr> <tr><th scope=\"row\">First-generation MM64 · BitMEX + Deribit</th><td>Benchmark <a href=\"./book.html?method=Prior_v1_MultiDay_MM64_DV#rung5\"><code>Prior_v1_MultiDay_MM64_DV</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/tests/test_mm64_cache_layout.py\">test_mm64_cache_layout</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/benchmarks/results/postfix_26systems_reconciliation.json\">postfix_26systems_reconciliation</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/ensembles.py\">ensembles</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/multimodal.py\">multimodal</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/processors/news_domains.py\">news_domains</a></td></tr> <tr><th scope=\"row\">First-generation MM64 · BitMEX</th><td>Benchmark <a href=\"./book.html?method=Prior_v1_MultiDay_MM64_SV#rung4\"><code>Prior_v1_MultiDay_MM64_SV</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/tests/test_mm64_cache_layout.py\">test_mm64_cache_layout</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/benchmarks/results/postfix_26systems_reconciliation.json\">postfix_26systems_reconciliation</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/ensembles.py\">ensembles</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/multimodal.py\">multimodal</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/processors/news_domains.py\">news_domains</a></td></tr> <tr><th scope=\"row\">Multi-day MM96 and dynamics · two venues</th><td>Book <a href=\"./book.html#mm96-de-dv\"><code>mm96-de-dv</code></a><br>Benchmark <a href=\"./book.html?method=MultiDay_MM96_HomogDE_DP_DV#mm96-de-dv\"><code>MultiDay_MM96_HomogDE_DP_DV</code></a><br>Benchmark <a href=\"./book.html?method=MultiDay_MM96_HomogDE_DP_DV__recorded_asof#mm96-de-dv\"><code>MultiDay_MM96_HomogDE_DP_DV__recorded_asof</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/processors/news_domains.py\">news_domains</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/multimodal.py\">multimodal</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py\">dp_bellman</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/dp/bellman_solvers.py\">bellman_solvers</a></td></tr> <tr><th scope=\"row\">Multi-day MM96 and dynamics · one venue</th><td>Book <a href=\"./book.html#mm96-de-sv\"><code>mm96-de-sv</code></a><br>Benchmark <a href=\"./book.html?method=MultiDay_MM96_HomogDE_DP_SV#mm96-de-sv\"><code>MultiDay_MM96_HomogDE_DP_SV</code></a><br>Benchmark <a href=\"./book.html?method=MultiDay_MM96_HomogDE_DP_SV__recorded_asof#mm96-de-sv\"><code>MultiDay_MM96_HomogDE_DP_SV__recorded_asof</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/processors/news_domains.py\">news_domains</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/multimodal.py\">multimodal</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py\">dp_bellman</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/dp/bellman_solvers.py\">bellman_solvers</a></td></tr> <tr><th scope=\"row\">Multi-day residual news attention · BitMEX</th><td>Benchmark <a href=\"./book.html?method=MultiDay_ResAttnHomogMM_SV#resattn-multi-dv\"><code>MultiDay_ResAttnHomogMM_SV</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/multimodal.py\">multimodal</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/processors/news_domains.py\">news_domains</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py\">dp_bellman</a></td></tr> <tr><th scope=\"row\">N6 · news modulation on two venues</th><td>Book <a href=\"./book.html#n6-dv\"><code>n6-dv</code></a><br>Benchmark <a href=\"./book.html?method=OneDay_LOB_HomogDE_ResAttnNews_DV#n6-dv\"><code>OneDay_LOB_HomogDE_ResAttnNews_DV</code></a><br>Benchmark <a href=\"./book.html?method=OneDay_LOB_HomogDE_ResAttnNews_DV__recorded_asof#n6-dv\"><code>OneDay_LOB_HomogDE_ResAttnNews_DV__recorded_asof</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/lob_de_news_fusion.py\">lob_de_news_fusion</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/multimodal.py\">multimodal</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py\">dp_bellman</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/multimodal_dual_hjb.py\">multimodal_dual_hjb</a></td></tr> <tr><th scope=\"row\">N6 · forward-only intraday refits</th><td>Book <a href=\"./book.html#n6-forward\"><code>n6-forward</code></a><br>Study <a href=\"./book.html?architecture=n6-forward#chapter-0-foundations\"><code>1-day-n6-forward-only-jan-0400-utc</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/data/splits.py\">splits</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/lob_de_news_fusion.py\">lob_de_news_fusion</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py\">dp_bellman</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/benchmarks/run_forward_january_n6_experiment.py\">run_forward_january_n6_experiment</a></td></tr> <tr><th scope=\"row\">N6 · nested six-by-five training</th><td>Book <a href=\"./book.html#n6-nested\"><code>n6-nested</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/data/splits.py\">splits</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/lob_de_news_fusion.py\">lob_de_news_fusion</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py\">dp_bellman</a></td></tr> <tr><th scope=\"row\">N6 · news modulation on one venue</th><td>Book <a href=\"./book.html#n6-sv\"><code>n6-sv</code></a><br>Benchmark <a href=\"./book.html?method=OneDay_LOB_HomogDE_ResAttnNews_SV#n6-sv\"><code>OneDay_LOB_HomogDE_ResAttnNews_SV</code></a><br>Benchmark <a href=\"./book.html?method=OneDay_LOB_HomogDE_ResAttnNews_SV__recorded_asof#n6-sv\"><code>OneDay_LOB_HomogDE_ResAttnNews_SV__recorded_asof</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/lob_de_news_fusion.py\">lob_de_news_fusion</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/processors/multimodal_sync.py\">multimodal_sync</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py\">dp_bellman</a></td></tr> <tr><th scope=\"row\">Nested N6 with locked single-venue execution</th><td>Benchmark <a href=\"./book.html?method=v22_january_nested_6x5_locked_sv0#n6-nested\"><code>v22_january_nested_6x5_locked_sv0</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/benchmarks/results/v22_flow_rl_mood_cpp_summary.json\">v22_flow_rl_mood_cpp_summary</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/data/splits.py\">splits</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/lob_de_news_fusion.py\">lob_de_news_fusion</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py\">dp_bellman</a></td></tr> <tr><th scope=\"row\">Nested N6 with standard Bellman execution</th><td>Benchmark <a href=\"./book.html?method=v22_january_nested_6x5_stock_dp#n6-nested\"><code>v22_january_nested_6x5_stock_dp</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py\">dp_bellman</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/data/splits.py\">splits</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/lob_de_news_fusion.py\">lob_de_news_fusion</a></td></tr> <tr><th scope=\"row\">One-day intraday news and mood · two venues</th><td>Benchmark <a href=\"./book.html?method=OneDay_Multimodal_DP_Mood_DV#intraday-mood\"><code>OneDay_Multimodal_DP_Mood_DV</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py\">dp_bellman</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/processors/news_domains.py\">news_domains</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/market_mood.py\">market_mood</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/multimodal.py\">multimodal</a></td></tr> <tr><th scope=\"row\">One-day residual news attention · two venues</th><td>Benchmark <a href=\"./book.html?method=OneDay_ResAttnHomogMM_DV#resattn-sv\"><code>OneDay_ResAttnHomogMM_DV</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py\">dp_bellman</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/multimodal.py\">multimodal</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/news_attention.py\">news_attention</a></td></tr> <tr><th scope=\"row\">Multi-day residual news attention · two venues</th><td>Book <a href=\"./book.html#resattn-multi-dv\"><code>resattn-multi-dv</code></a><br>Benchmark <a href=\"./book.html?method=MultiDay_ResAttnHomogMM_DV#resattn-multi-dv\"><code>MultiDay_ResAttnHomogMM_DV</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/multimodal.py\">multimodal</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/processors/news_domains.py\">news_domains</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py\">dp_bellman</a></td></tr> <tr><th scope=\"row\">Book-queried news attention · one venue</th><td>Book <a href=\"./book.html#resattn-sv\"><code>resattn-sv</code></a><br>Benchmark <a href=\"./book.html?method=OneDay_ResAttnHomogMM_SV#resattn-sv\"><code>OneDay_ResAttnHomogMM_SV</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/multimodal.py\">multimodal</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/news_attention.py\">news_attention</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py\">dp_bellman</a></td></tr> <tr><th scope=\"row\">Rung 4 · multi-day mood on one venue</th><td>Book <a href=\"./book.html#rung4\"><code>rung4</code></a><br>Benchmark <a href=\"./book.html?method=Rung4_MultiDay_Multimodal_MM96_DP_Mood_SingleVenue#rung4\"><code>Rung4_MultiDay_Multimodal_MM96_DP_Mood_SingleVenue</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/ensembles.py\">ensembles</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/multimodal.py\">multimodal</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/processors/news_domains.py\">news_domains</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py\">dp_bellman</a></td></tr> <tr><th scope=\"row\">Rung 5 · multi-day mood on two venues</th><td>Book <a href=\"./book.html#rung5\"><code>rung5</code></a><br>Benchmark <a href=\"./book.html?method=Rung5_MultiDay_Multimodal_MM96_DP_Mood_DualVenue#rung5\"><code>Rung5_MultiDay_Multimodal_MM96_DP_Mood_DualVenue</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/ensembles.py\">ensembles</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/multimodal.py\">multimodal</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/dp/bellman_solvers.py\">bellman_solvers</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py\">dp_bellman</a></td></tr> <tr><th scope=\"row\">Low-rank Tucker fusion</th><td>Benchmark <a href=\"./book.html?method=lb1d_bilinear_tucker_multimodal#resattn-sv\"><code>lb1d_bilinear_tucker_multimodal</code></a><br>SDK <a href=\"./book.html?architecture=sdk-bilinear-tucker-multimodal#chapter-0-foundations\"><code>bilinear_tucker_multimodal</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/multimodal.py\">multimodal</a></td></tr> <tr><th scope=\"row\">Book-to-news cross-attention</th><td>Benchmark <a href=\"./book.html?method=lb1d_cross_attn_multimodal#resattn-sv\"><code>lb1d_cross_attn_multimodal</code></a><br>SDK <a href=\"./book.html?architecture=sdk-cross-attn-multimodal#chapter-0-foundations\"><code>cross_attn_multimodal</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/multimodal.py\">multimodal</a></td></tr> <tr><th scope=\"row\">Domain-grouped news fusion</th><td>Benchmark <a href=\"./book.html?method=lb1d_domain_grouped_multimodal#intraday-mood\"><code>lb1d_domain_grouped_multimodal</code></a><br>SDK <a href=\"./book.html?architecture=sdk-domain-grouped-multimodal#chapter-0-foundations\"><code>domain_grouped_multimodal</code></a><br>Optimizer <a href=\"./book.html?architecture=sdk-domain-grouped-multimodal#chapter-0-foundations\"><code>domain_grouped_multimodal</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/multimodal.py\">multimodal</a></td></tr> <tr><th scope=\"row\">News correction to a book forecast</th><td>SDK <a href=\"./book.html?architecture=sdk-lob-de-news-residual-fusion#chapter-0-foundations\"><code>lob_de_news_residual_fusion</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/lob_de_news_fusion.py\">lob_de_news_fusion</a></td></tr> <tr><th scope=\"row\">Residual homogeneous news attention</th><td>SDK <a href=\"./book.html?architecture=sdk-res-attn-homog-multimodal#chapter-0-foundations\"><code>res_attn_homog_multimodal</code></a><br>Optimizer <a href=\"./book.html?architecture=sdk-res-attn-homog-multimodal#chapter-0-foundations\"><code>res_attn_homog_multimodal</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/multimodal.py\">multimodal</a></td></tr> <tr><th scope=\"row\">Zero-gated FiLM fusion</th><td>Benchmark <a href=\"./book.html?method=lb1d_zerogate_film_multimodal#n6-sv\"><code>lb1d_zerogate_film_multimodal</code></a><br>SDK <a href=\"./book.html?architecture=sdk-zerogate-film-multimodal#chapter-0-foundations\"><code>zerogate_film_multimodal</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/multimodal.py\">multimodal</a></td></tr> <tr><th scope=\"row\">Publisher-conditioned forecasts and inventory</th><td>Research module</td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/news_attention.py\">news_attention</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/news_inventory.py\">news_inventory</a></td></tr> </tbody> </table>"
+                  "type": "table",
+                  "headers": [
+                    "Method",
+                    "Names and variants",
+                    "Implementation"
+                  ],
+                  "alignments": [
+                    "left",
+                    "left",
+                    "left"
+                  ],
+                  "rows": [
+                    [
+                      "Five-day news and regime controller · BitMEX + Deribit",
+                      "Benchmark [`FewDays5_Multimodal_DP_Mood_DV`](./book.html?method=FewDays5_Multimodal_DP_Mood_DV#intraday-mood)",
+                      "[postfix_26systems_reconciliation](https://github.com/daniil-777/tradingOlivie/blob/main/benchmarks/results/postfix_26systems_reconciliation.json) · [dp_bellman](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py) · [news_domains](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/processors/news_domains.py) · [market_mood](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/market_mood.py) · [multimodal](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/multimodal.py)"
+                    ],
+                    [
+                      "Five-day news and regime controller · BitMEX",
+                      "Benchmark [`FewDays5_Multimodal_DP_Mood_SV`](./book.html?method=FewDays5_Multimodal_DP_Mood_SV#intraday-mood)",
+                      "[postfix_26systems_reconciliation](https://github.com/daniil-777/tradingOlivie/blob/main/benchmarks/results/postfix_26systems_reconciliation.json) · [dp_bellman](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py) · [news_domains](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/processors/news_domains.py) · [market_mood](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/market_mood.py) · [multimodal](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/multimodal.py)"
+                    ],
+                    [
+                      "Intraday news, market regimes and control",
+                      "Book [`intraday-mood`](./book.html#intraday-mood)<br>Benchmark [`OneDay_Multimodal_DP_Mood_SV`](./book.html?method=OneDay_Multimodal_DP_Mood_SV#intraday-mood)",
+                      "[news_domains](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/processors/news_domains.py) · [market_mood](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/market_mood.py) · [multimodal](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/multimodal.py) · [bellman_solvers](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/dp/bellman_solvers.py)"
+                    ],
+                    [
+                      "N0 · muted-news market baseline",
+                      "Benchmark [`OneDay_Pure_Improved_LOB_HomogDE_SV`](./book.html?method=OneDay_Pure_Improved_LOB_HomogDE_SV#book-homog)<br>Benchmark [`OneDay_Pure_Improved_LOB_HomogDE_SV__recorded_asof`](./book.html?method=OneDay_Pure_Improved_LOB_HomogDE_SV__recorded_asof#book-homog)",
+                      "[lob_de_news_fusion](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/lob_de_news_fusion.py) · [postfix_26systems_reconciliation](https://github.com/daniil-777/tradingOlivie/blob/main/benchmarks/results/postfix_26systems_reconciliation.json) · [multimodal_sync](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/processors/multimodal_sync.py) · [dp_bellman](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py)"
+                    ],
+                    [
+                      "First-generation MM64 · BitMEX + Deribit",
+                      "Benchmark [`Prior_v1_MultiDay_MM64_DV`](./book.html?method=Prior_v1_MultiDay_MM64_DV#rung5)",
+                      "[test_mm64_cache_layout](https://github.com/daniil-777/tradingOlivie/blob/main/tests/test_mm64_cache_layout.py) · [postfix_26systems_reconciliation](https://github.com/daniil-777/tradingOlivie/blob/main/benchmarks/results/postfix_26systems_reconciliation.json) · [ensembles](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/ensembles.py) · [multimodal](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/multimodal.py) · [news_domains](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/processors/news_domains.py)"
+                    ],
+                    [
+                      "First-generation MM64 · BitMEX",
+                      "Benchmark [`Prior_v1_MultiDay_MM64_SV`](./book.html?method=Prior_v1_MultiDay_MM64_SV#rung4)",
+                      "[test_mm64_cache_layout](https://github.com/daniil-777/tradingOlivie/blob/main/tests/test_mm64_cache_layout.py) · [postfix_26systems_reconciliation](https://github.com/daniil-777/tradingOlivie/blob/main/benchmarks/results/postfix_26systems_reconciliation.json) · [ensembles](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/ensembles.py) · [multimodal](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/multimodal.py) · [news_domains](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/processors/news_domains.py)"
+                    ],
+                    [
+                      "Multi-day MM96 and dynamics · two venues",
+                      "Book [`mm96-de-dv`](./book.html#mm96-de-dv)<br>Benchmark [`MultiDay_MM96_HomogDE_DP_DV`](./book.html?method=MultiDay_MM96_HomogDE_DP_DV#mm96-de-dv)<br>Benchmark [`MultiDay_MM96_HomogDE_DP_DV__recorded_asof`](./book.html?method=MultiDay_MM96_HomogDE_DP_DV__recorded_asof#mm96-de-dv)",
+                      "[news_domains](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/processors/news_domains.py) · [multimodal](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/multimodal.py) · [dp_bellman](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py) · [bellman_solvers](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/dp/bellman_solvers.py)"
+                    ],
+                    [
+                      "Multi-day MM96 and dynamics · one venue",
+                      "Book [`mm96-de-sv`](./book.html#mm96-de-sv)<br>Benchmark [`MultiDay_MM96_HomogDE_DP_SV`](./book.html?method=MultiDay_MM96_HomogDE_DP_SV#mm96-de-sv)<br>Benchmark [`MultiDay_MM96_HomogDE_DP_SV__recorded_asof`](./book.html?method=MultiDay_MM96_HomogDE_DP_SV__recorded_asof#mm96-de-sv)",
+                      "[news_domains](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/processors/news_domains.py) · [multimodal](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/multimodal.py) · [dp_bellman](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py) · [bellman_solvers](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/dp/bellman_solvers.py)"
+                    ],
+                    [
+                      "Multi-day residual news attention · BitMEX",
+                      "Benchmark [`MultiDay_ResAttnHomogMM_SV`](./book.html?method=MultiDay_ResAttnHomogMM_SV#resattn-multi-dv)",
+                      "[multimodal](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/multimodal.py) · [news_domains](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/processors/news_domains.py) · [dp_bellman](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py)"
+                    ],
+                    [
+                      "N6 · news modulation on two venues",
+                      "Book [`n6-dv`](./book.html#n6-dv)<br>Benchmark [`OneDay_LOB_HomogDE_ResAttnNews_DV`](./book.html?method=OneDay_LOB_HomogDE_ResAttnNews_DV#n6-dv)<br>Benchmark [`OneDay_LOB_HomogDE_ResAttnNews_DV__recorded_asof`](./book.html?method=OneDay_LOB_HomogDE_ResAttnNews_DV__recorded_asof#n6-dv)",
+                      "[lob_de_news_fusion](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/lob_de_news_fusion.py) · [multimodal](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/multimodal.py) · [dp_bellman](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py) · [multimodal_dual_hjb](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/multimodal_dual_hjb.py)"
+                    ],
+                    [
+                      "N6 · forward-only intraday refits",
+                      "Book [`n6-forward`](./book.html#n6-forward)<br>Study [`1-day-n6-forward-only-jan-0400-utc`](./book.html?architecture=n6-forward#chapter-0-foundations)",
+                      "[splits](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/data/splits.py) · [lob_de_news_fusion](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/lob_de_news_fusion.py) · [dp_bellman](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py) · [run_forward_january_n6_experiment](https://github.com/daniil-777/tradingOlivie/blob/main/benchmarks/run_forward_january_n6_experiment.py)"
+                    ],
+                    [
+                      "N6 · nested six-by-five training",
+                      "Book [`n6-nested`](./book.html#n6-nested)",
+                      "[splits](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/data/splits.py) · [lob_de_news_fusion](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/lob_de_news_fusion.py) · [dp_bellman](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py)"
+                    ],
+                    [
+                      "N6 · news modulation on one venue",
+                      "Book [`n6-sv`](./book.html#n6-sv)<br>Benchmark [`OneDay_LOB_HomogDE_ResAttnNews_SV`](./book.html?method=OneDay_LOB_HomogDE_ResAttnNews_SV#n6-sv)<br>Benchmark [`OneDay_LOB_HomogDE_ResAttnNews_SV__recorded_asof`](./book.html?method=OneDay_LOB_HomogDE_ResAttnNews_SV__recorded_asof#n6-sv)",
+                      "[lob_de_news_fusion](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/lob_de_news_fusion.py) · [multimodal_sync](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/processors/multimodal_sync.py) · [dp_bellman](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py)"
+                    ],
+                    [
+                      "Nested N6 with locked single-venue execution",
+                      "Benchmark [`v22_january_nested_6x5_locked_sv0`](./book.html?method=v22_january_nested_6x5_locked_sv0#n6-nested)",
+                      "[v22_flow_rl_mood_cpp_summary](https://github.com/daniil-777/tradingOlivie/blob/main/benchmarks/results/v22_flow_rl_mood_cpp_summary.json) · [splits](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/data/splits.py) · [lob_de_news_fusion](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/lob_de_news_fusion.py) · [dp_bellman](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py)"
+                    ],
+                    [
+                      "Nested N6 with standard Bellman execution",
+                      "Benchmark [`v22_january_nested_6x5_stock_dp`](./book.html?method=v22_january_nested_6x5_stock_dp#n6-nested)",
+                      "[dp_bellman](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py) · [splits](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/data/splits.py) · [lob_de_news_fusion](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/lob_de_news_fusion.py)"
+                    ],
+                    [
+                      "One-day intraday news and mood · two venues",
+                      "Benchmark [`OneDay_Multimodal_DP_Mood_DV`](./book.html?method=OneDay_Multimodal_DP_Mood_DV#intraday-mood)",
+                      "[dp_bellman](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py) · [news_domains](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/processors/news_domains.py) · [market_mood](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/market_mood.py) · [multimodal](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/multimodal.py)"
+                    ],
+                    [
+                      "One-day residual news attention · two venues",
+                      "Benchmark [`OneDay_ResAttnHomogMM_DV`](./book.html?method=OneDay_ResAttnHomogMM_DV#resattn-sv)",
+                      "[dp_bellman](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py) · [multimodal](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/multimodal.py) · [news_attention](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/news_attention.py)"
+                    ],
+                    [
+                      "Multi-day residual news attention · two venues",
+                      "Book [`resattn-multi-dv`](./book.html#resattn-multi-dv)<br>Benchmark [`MultiDay_ResAttnHomogMM_DV`](./book.html?method=MultiDay_ResAttnHomogMM_DV#resattn-multi-dv)",
+                      "[multimodal](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/multimodal.py) · [news_domains](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/processors/news_domains.py) · [dp_bellman](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py)"
+                    ],
+                    [
+                      "Book-queried news attention · one venue",
+                      "Book [`resattn-sv`](./book.html#resattn-sv)<br>Benchmark [`OneDay_ResAttnHomogMM_SV`](./book.html?method=OneDay_ResAttnHomogMM_SV#resattn-sv)",
+                      "[multimodal](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/multimodal.py) · [news_attention](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/news_attention.py) · [dp_bellman](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py)"
+                    ],
+                    [
+                      "Rung 4 · multi-day mood on one venue",
+                      "Book [`rung4`](./book.html#rung4)<br>Benchmark [`Rung4_MultiDay_Multimodal_MM96_DP_Mood_SingleVenue`](./book.html?method=Rung4_MultiDay_Multimodal_MM96_DP_Mood_SingleVenue#rung4)",
+                      "[ensembles](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/ensembles.py) · [multimodal](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/multimodal.py) · [news_domains](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/processors/news_domains.py) · [dp_bellman](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py)"
+                    ],
+                    [
+                      "Rung 5 · multi-day mood on two venues",
+                      "Book [`rung5`](./book.html#rung5)<br>Benchmark [`Rung5_MultiDay_Multimodal_MM96_DP_Mood_DualVenue`](./book.html?method=Rung5_MultiDay_Multimodal_MM96_DP_Mood_DualVenue#rung5)",
+                      "[ensembles](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/ensembles.py) · [multimodal](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/multimodal.py) · [bellman_solvers](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/dp/bellman_solvers.py) · [dp_bellman](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py)"
+                    ],
+                    [
+                      "Low-rank Tucker fusion",
+                      "Benchmark [`lb1d_bilinear_tucker_multimodal`](./book.html?method=lb1d_bilinear_tucker_multimodal#resattn-sv)<br>SDK [`bilinear_tucker_multimodal`](./book.html?architecture=sdk-bilinear-tucker-multimodal#chapter-0-foundations)",
+                      "[multimodal](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/multimodal.py)"
+                    ],
+                    [
+                      "Book-to-news cross-attention",
+                      "Benchmark [`lb1d_cross_attn_multimodal`](./book.html?method=lb1d_cross_attn_multimodal#resattn-sv)<br>SDK [`cross_attn_multimodal`](./book.html?architecture=sdk-cross-attn-multimodal#chapter-0-foundations)",
+                      "[multimodal](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/multimodal.py)"
+                    ],
+                    [
+                      "Domain-grouped news fusion",
+                      "Benchmark [`lb1d_domain_grouped_multimodal`](./book.html?method=lb1d_domain_grouped_multimodal#intraday-mood)<br>SDK [`domain_grouped_multimodal`](./book.html?architecture=sdk-domain-grouped-multimodal#chapter-0-foundations)<br>Optimizer [`domain_grouped_multimodal`](./book.html?architecture=sdk-domain-grouped-multimodal#chapter-0-foundations)",
+                      "[multimodal](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/multimodal.py)"
+                    ],
+                    [
+                      "News correction to a book forecast",
+                      "SDK [`lob_de_news_residual_fusion`](./book.html?architecture=sdk-lob-de-news-residual-fusion#chapter-0-foundations)",
+                      "[lob_de_news_fusion](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/lob_de_news_fusion.py)"
+                    ],
+                    [
+                      "Residual homogeneous news attention",
+                      "SDK [`res_attn_homog_multimodal`](./book.html?architecture=sdk-res-attn-homog-multimodal#chapter-0-foundations)<br>Optimizer [`res_attn_homog_multimodal`](./book.html?architecture=sdk-res-attn-homog-multimodal#chapter-0-foundations)",
+                      "[multimodal](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/multimodal.py)"
+                    ],
+                    [
+                      "Zero-gated FiLM fusion",
+                      "Benchmark [`lb1d_zerogate_film_multimodal`](./book.html?method=lb1d_zerogate_film_multimodal#n6-sv)<br>SDK [`zerogate_film_multimodal`](./book.html?architecture=sdk-zerogate-film-multimodal#chapter-0-foundations)",
+                      "[multimodal](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/multimodal.py)"
+                    ],
+                    [
+                      "Publisher-conditioned forecasts and inventory",
+                      "Research module",
+                      "[news_attention](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/news_attention.py) · [news_inventory](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/news_inventory.py)"
+                    ]
+                  ],
+                  "is_executive": false,
+                  "filterable": true
                 },
                 {
                   "type": "subheading",
@@ -5358,8 +6106,71 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "title_text": "Regimes and probabilistic forecasts"
                 },
                 {
-                  "type": "paragraph",
-                  "md": "<table> <thead><tr><th scope=\"col\">Method</th><th scope=\"col\">Names and variants</th><th scope=\"col\">Implementation</th></tr></thead> <tbody> <tr><th scope=\"row\">Regime detection and trajectory forecasting</th><td>Book <a href=\"./book.html#market-mood\"><code>market-mood</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/market_mood.py\">market_mood</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/processors/market_mood.py\">market_mood</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/mood_trajectory_hjb.py\">mood_trajectory_hjb</a></td></tr> <tr><th scope=\"row\">Tier L with an 84% probability threshold</th><td>Book <a href=\"./book.html#probgate\"><code>probgate</code></a><br>Benchmark <a href=\"./book.html?method=prob_gate84_on_l_v41#probgate\"><code>prob_gate84_on_l_v41</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/probabilistic/guard.py\">guard</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/selection/monotone.py\">monotone</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/experiments/probabilistic_gate/README.md\">README</a></td></tr> <tr><th scope=\"row\">ProbNet M · distributional forecast stacker</th><td>Book <a href=\"./book.html#probnet\"><code>probnet</code></a><br>Benchmark <a href=\"./book.html?method=probnet_m_v41#probnet\"><code>probnet_m_v41</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/probabilistic/network.py\">network</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/probabilistic/fit.py\">fit</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/probabilistic/scores.py\">scores</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/experiments/probabilistic_gate/README.md\">README</a></td></tr> <tr><th scope=\"row\">Regime-gated mixture of experts</th><td>Benchmark <a href=\"./book.html?method=lb1d_gauge_regime_moe#market-mood\"><code>lb1d_gauge_regime_moe</code></a><br>SDK <a href=\"./book.html?architecture=sdk-gauge-regime-moe#chapter-0-foundations\"><code>gauge_regime_moe</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/multimodal.py\">multimodal</a></td></tr> <tr><th scope=\"row\">Multi-horizon mood forecaster</th><td>Benchmark <a href=\"./book.html?method=lb1d_multihorizon_mood_forecaster#mood-hjb\"><code>lb1d_multihorizon_mood_forecaster</code></a><br>SDK <a href=\"./book.html?architecture=sdk-multihorizon-mood-forecaster#chapter-0-foundations\"><code>multihorizon_mood_forecaster</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/market_mood.py\">market_mood</a></td></tr> <tr><th scope=\"row\">Persistence-anchored regime forecast</th><td>SDK <a href=\"./book.html?architecture=sdk-residual-persistence-mood-forecaster#chapter-0-foundations\"><code>residual_persistence_mood_forecaster</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/market_mood.py\">market_mood</a></td></tr> <tr><th scope=\"row\">Sparse-jump and skill detector</th><td>SDK <a href=\"./book.html?architecture=sdk-sparse-jump-skill-mood-detector#chapter-0-foundations\"><code>sparse_jump_skill_mood_detector</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/market_mood.py\">market_mood</a></td></tr> <tr><th scope=\"row\">Unsupervised regime consensus</th><td>Benchmark <a href=\"./book.html?method=lb1d_unsupervised_mood_consensus#market-mood\"><code>lb1d_unsupervised_mood_consensus</code></a><br>SDK <a href=\"./book.html?architecture=sdk-unsupervised-mood-consensus#chapter-0-foundations\"><code>unsupervised_mood_consensus</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/market_mood.py\">market_mood</a></td></tr> <tr><th scope=\"row\">Conditional jump response</th><td>Research module</td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/jump_response.py\">jump_response</a></td></tr> <tr><th scope=\"row\">Probabilistic next-day forecasts</th><td>Research module</td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/probabilistic/next_day.py\">next_day</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/probabilistic/network.py\">network</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/probabilistic/guard.py\">guard</a></td></tr> </tbody> </table>"
+                  "type": "table",
+                  "headers": [
+                    "Method",
+                    "Names and variants",
+                    "Implementation"
+                  ],
+                  "alignments": [
+                    "left",
+                    "left",
+                    "left"
+                  ],
+                  "rows": [
+                    [
+                      "Regime detection and trajectory forecasting",
+                      "Book [`market-mood`](./book.html#market-mood)",
+                      "[market_mood](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/market_mood.py) · [market_mood](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/processors/market_mood.py) · [mood_trajectory_hjb](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/mood_trajectory_hjb.py)"
+                    ],
+                    [
+                      "Tier L with an 84% probability threshold",
+                      "Book [`probgate`](./book.html#probgate)<br>Benchmark [`prob_gate84_on_l_v41`](./book.html?method=prob_gate84_on_l_v41#probgate)",
+                      "[guard](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/probabilistic/guard.py) · [monotone](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/selection/monotone.py) · [README](https://github.com/daniil-777/tradingOlivie/blob/main/experiments/probabilistic_gate/README.md)"
+                    ],
+                    [
+                      "ProbNet M · distributional forecast stacker",
+                      "Book [`probnet`](./book.html#probnet)<br>Benchmark [`probnet_m_v41`](./book.html?method=probnet_m_v41#probnet)",
+                      "[network](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/probabilistic/network.py) · [fit](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/probabilistic/fit.py) · [scores](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/probabilistic/scores.py) · [README](https://github.com/daniil-777/tradingOlivie/blob/main/experiments/probabilistic_gate/README.md)"
+                    ],
+                    [
+                      "Regime-gated mixture of experts",
+                      "Benchmark [`lb1d_gauge_regime_moe`](./book.html?method=lb1d_gauge_regime_moe#market-mood)<br>SDK [`gauge_regime_moe`](./book.html?architecture=sdk-gauge-regime-moe#chapter-0-foundations)",
+                      "[multimodal](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/multimodal.py)"
+                    ],
+                    [
+                      "Multi-horizon mood forecaster",
+                      "Benchmark [`lb1d_multihorizon_mood_forecaster`](./book.html?method=lb1d_multihorizon_mood_forecaster#mood-hjb)<br>SDK [`multihorizon_mood_forecaster`](./book.html?architecture=sdk-multihorizon-mood-forecaster#chapter-0-foundations)",
+                      "[market_mood](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/market_mood.py)"
+                    ],
+                    [
+                      "Persistence-anchored regime forecast",
+                      "SDK [`residual_persistence_mood_forecaster`](./book.html?architecture=sdk-residual-persistence-mood-forecaster#chapter-0-foundations)",
+                      "[market_mood](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/market_mood.py)"
+                    ],
+                    [
+                      "Sparse-jump and skill detector",
+                      "SDK [`sparse_jump_skill_mood_detector`](./book.html?architecture=sdk-sparse-jump-skill-mood-detector#chapter-0-foundations)",
+                      "[market_mood](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/market_mood.py)"
+                    ],
+                    [
+                      "Unsupervised regime consensus",
+                      "Benchmark [`lb1d_unsupervised_mood_consensus`](./book.html?method=lb1d_unsupervised_mood_consensus#market-mood)<br>SDK [`unsupervised_mood_consensus`](./book.html?architecture=sdk-unsupervised-mood-consensus#chapter-0-foundations)",
+                      "[market_mood](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/market_mood.py)"
+                    ],
+                    [
+                      "Conditional jump response",
+                      "Research module",
+                      "[jump_response](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/jump_response.py)"
+                    ],
+                    [
+                      "Probabilistic next-day forecasts",
+                      "Research module",
+                      "[next_day](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/probabilistic/next_day.py) · [network](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/probabilistic/network.py) · [guard](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/probabilistic/guard.py)"
+                    ]
+                  ],
+                  "is_executive": false,
+                  "filterable": true
                 },
                 {
                   "type": "subheading",
@@ -5368,8 +6179,86 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "title_text": "Dynamic programming and reinforcement learning"
                 },
                 {
-                  "type": "paragraph",
-                  "md": "<table> <thead><tr><th scope=\"col\">Method</th><th scope=\"col\">Names and variants</th><th scope=\"col\">Implementation</th></tr></thead> <tbody> <tr><th scope=\"row\">Matched Bellman baseline with patient closing</th><td>Benchmark <a href=\"./book.html?method=v22_rl_matched_teacher_base#rl-pillar\"><code>v22_rl_matched_teacher_base</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py\">dp_bellman</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/benchmarks/results/v22_flow_rl_mood_cpp_summary.json\">v22_flow_rl_mood_cpp_summary</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/distributional_rl.py\">distributional_rl</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/scpi_rl.py\">scpi_rl</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/cpp/include/trading_olivie/flow_and_kinematics.hpp\">flow_and_kinematics</a></td></tr> <tr><th scope=\"row\">Offline expectile action-value learning</th><td>Book <a href=\"./book.html#iql\"><code>iql</code></a><br>Benchmark <a href=\"./book.html?method=v22_expectile_iql#iql\"><code>v22_expectile_iql</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/distributional_rl.py\">distributional_rl</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/scpi_rl.py\">scpi_rl</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/cpp/include/trading_olivie/flow_and_kinematics.hpp\">flow_and_kinematics</a></td></tr> <tr><th scope=\"row\">Regime trajectories in two-venue inventory control</th><td>Book <a href=\"./book.html#mood-hjb\"><code>mood-hjb</code></a><br>Benchmark <a href=\"./book.html?method=v22_homogde_mood_trajectory_hjb_v2_dv#mood-hjb\"><code>v22_homogde_mood_trajectory_hjb_v2_dv</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/mood_trajectory_hjb.py\">mood_trajectory_hjb</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/market_mood.py\">market_mood</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py\">dp_bellman</a></td></tr> <tr><th scope=\"row\">Distributional execution and supported actions</th><td>Book <a href=\"./book.html#rl-pillar\"><code>rl-pillar</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/distributional_rl.py\">distributional_rl</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/scpi_rl.py\">scpi_rl</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/cpp/include/trading_olivie/flow_and_kinematics.hpp\">flow_and_kinematics</a></td></tr> <tr><th scope=\"row\">Supported counterfactual policy improvement</th><td>Book <a href=\"./book.html#scpi\"><code>scpi</code></a><br>Benchmark <a href=\"./book.html?method=v22_scpi_qr_recourse_v2#scpi\"><code>v22_scpi_qr_recourse_v2</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/scpi_rl.py\">scpi_rl</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/distributional_rl.py\">distributional_rl</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/cpp/include/trading_olivie/flow_and_kinematics.hpp\">flow_and_kinematics</a></td></tr> <tr><th scope=\"row\">Bellman target-position student</th><td>Benchmark <a href=\"./book.html?method=lb1d_bellman_aim_distiller#rl-pillar\"><code>lb1d_bellman_aim_distiller</code></a><br>SDK <a href=\"./book.html?architecture=sdk-bellman-aim-distiller#chapter-0-foundations\"><code>bellman_aim_distiller</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/market_mood.py\">market_mood</a></td></tr> <tr><th scope=\"row\">Distributional action-value model</th><td>SDK <a href=\"./book.html?architecture=sdk-distributional-quantile-rl#chapter-0-foundations\"><code>distributional_quantile_rl</code></a><br>Optimizer <a href=\"./book.html?architecture=sdk-distributional-quantile-rl#chapter-0-foundations\"><code>distributional_quantile_rl</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/distributional_rl.py\">distributional_rl</a></td></tr> <tr><th scope=\"row\">XL with a volume-participation pacer</th><td>Book <a href=\"./book.html#v43p\"><code>v43p</code></a><br>Benchmark <a href=\"./book.html?method=v43_p_honest_exit#v43p\"><code>v43_p_honest_exit</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/experiments/deep_research_v43/src/v43_pacer.py\">v43_pacer</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/participation.py\">participation</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autonomy/tiers.py\">tiers</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/experiments/deep_research_v43/README.md\">README</a></td></tr> <tr><th scope=\"row\">Neural Bellman planner and delayed-feedback actor–critic</th><td>Research module</td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/neural_bellman.py\">neural_bellman</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/online_actor.py\">online_actor</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/online_bellman.py\">online_bellman</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/online_execution.py\">online_execution</a></td></tr> <tr><th scope=\"row\">Counterfactual entry, proposal value and cash payoff</th><td>Research module</td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/counterfactual_entry.py\">counterfactual_entry</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/proposal_value.py\">proposal_value</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/executable_payoff.py\">executable_payoff</a></td></tr> <tr><th scope=\"row\">Risk-sensitive and risk-neutral inventory planning</th><td>Research module</td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/dp/bellman_solvers.py\">bellman_solvers</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/dp/entropic_inventory.py\">entropic_inventory</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/dp/inventory_grid.py\">inventory_grid</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/dp/inventory_wake.py\">inventory_wake</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/dp/inverse_inventory.py\">inverse_inventory</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/dp/risk_neutral_inventory.py\">risk_neutral_inventory</a></td></tr> <tr><th scope=\"row\">Refill-aware execution planning</th><td>Research module</td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/dp/neural_refill.py\">neural_refill</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/dp/refill_planner.py\">refill_planner</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/adaptive/refill_guard.py\">refill_guard</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/adaptive/queue_entry.py\">queue_entry</a></td></tr> <tr><th scope=\"row\">Venue capacity and paired inventory decisions</th><td>Research module</td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/adaptive/capacity_inventory.py\">capacity_inventory</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/adaptive/deribit_capacity.py\">deribit_capacity</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/adaptive/deribit_inventory.py\">deribit_inventory</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/adaptive/paired_inventory.py\">paired_inventory</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/adaptive/current_quote_exit.py\">current_quote_exit</a></td></tr> </tbody> </table>"
+                  "type": "table",
+                  "headers": [
+                    "Method",
+                    "Names and variants",
+                    "Implementation"
+                  ],
+                  "alignments": [
+                    "left",
+                    "left",
+                    "left"
+                  ],
+                  "rows": [
+                    [
+                      "Matched Bellman baseline with patient closing",
+                      "Benchmark [`v22_rl_matched_teacher_base`](./book.html?method=v22_rl_matched_teacher_base#rl-pillar)",
+                      "[dp_bellman](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py) · [v22_flow_rl_mood_cpp_summary](https://github.com/daniil-777/tradingOlivie/blob/main/benchmarks/results/v22_flow_rl_mood_cpp_summary.json) · [distributional_rl](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/distributional_rl.py) · [scpi_rl](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/scpi_rl.py) · [flow_and_kinematics](https://github.com/daniil-777/tradingOlivie/blob/main/cpp/include/trading_olivie/flow_and_kinematics.hpp)"
+                    ],
+                    [
+                      "Offline expectile action-value learning",
+                      "Book [`iql`](./book.html#iql)<br>Benchmark [`v22_expectile_iql`](./book.html?method=v22_expectile_iql#iql)",
+                      "[distributional_rl](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/distributional_rl.py) · [scpi_rl](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/scpi_rl.py) · [flow_and_kinematics](https://github.com/daniil-777/tradingOlivie/blob/main/cpp/include/trading_olivie/flow_and_kinematics.hpp)"
+                    ],
+                    [
+                      "Regime trajectories in two-venue inventory control",
+                      "Book [`mood-hjb`](./book.html#mood-hjb)<br>Benchmark [`v22_homogde_mood_trajectory_hjb_v2_dv`](./book.html?method=v22_homogde_mood_trajectory_hjb_v2_dv#mood-hjb)",
+                      "[mood_trajectory_hjb](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/mood_trajectory_hjb.py) · [market_mood](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/market_mood.py) · [dp_bellman](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/dp_bellman.py)"
+                    ],
+                    [
+                      "Distributional execution and supported actions",
+                      "Book [`rl-pillar`](./book.html#rl-pillar)",
+                      "[distributional_rl](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/distributional_rl.py) · [scpi_rl](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/scpi_rl.py) · [flow_and_kinematics](https://github.com/daniil-777/tradingOlivie/blob/main/cpp/include/trading_olivie/flow_and_kinematics.hpp)"
+                    ],
+                    [
+                      "Supported counterfactual policy improvement",
+                      "Book [`scpi`](./book.html#scpi)<br>Benchmark [`v22_scpi_qr_recourse_v2`](./book.html?method=v22_scpi_qr_recourse_v2#scpi)",
+                      "[scpi_rl](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/scpi_rl.py) · [distributional_rl](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/distributional_rl.py) · [flow_and_kinematics](https://github.com/daniil-777/tradingOlivie/blob/main/cpp/include/trading_olivie/flow_and_kinematics.hpp)"
+                    ],
+                    [
+                      "Bellman target-position student",
+                      "Benchmark [`lb1d_bellman_aim_distiller`](./book.html?method=lb1d_bellman_aim_distiller#rl-pillar)<br>SDK [`bellman_aim_distiller`](./book.html?architecture=sdk-bellman-aim-distiller#chapter-0-foundations)",
+                      "[market_mood](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/market_mood.py)"
+                    ],
+                    [
+                      "Distributional action-value model",
+                      "SDK [`distributional_quantile_rl`](./book.html?architecture=sdk-distributional-quantile-rl#chapter-0-foundations)<br>Optimizer [`distributional_quantile_rl`](./book.html?architecture=sdk-distributional-quantile-rl#chapter-0-foundations)",
+                      "[distributional_rl](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/distributional_rl.py)"
+                    ],
+                    [
+                      "XL with a volume-participation pacer",
+                      "Book [`v43p`](./book.html#v43p)<br>Benchmark [`v43_p_honest_exit`](./book.html?method=v43_p_honest_exit#v43p)",
+                      "[v43_pacer](https://github.com/daniil-777/tradingOlivie/blob/main/experiments/deep_research_v43/src/v43_pacer.py) · [participation](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/controllers/participation.py) · [tiers](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autonomy/tiers.py) · [README](https://github.com/daniil-777/tradingOlivie/blob/main/experiments/deep_research_v43/README.md)"
+                    ],
+                    [
+                      "Neural Bellman planner and delayed-feedback actor–critic",
+                      "Research module",
+                      "[neural_bellman](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/neural_bellman.py) · [online_actor](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/online_actor.py) · [online_bellman](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/online_bellman.py) · [online_execution](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/online_execution.py)"
+                    ],
+                    [
+                      "Counterfactual entry, proposal value and cash payoff",
+                      "Research module",
+                      "[counterfactual_entry](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/counterfactual_entry.py) · [proposal_value](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/proposal_value.py) · [executable_payoff](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/executable_payoff.py)"
+                    ],
+                    [
+                      "Risk-sensitive and risk-neutral inventory planning",
+                      "Research module",
+                      "[bellman_solvers](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/dp/bellman_solvers.py) · [entropic_inventory](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/dp/entropic_inventory.py) · [inventory_grid](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/dp/inventory_grid.py) · [inventory_wake](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/dp/inventory_wake.py) · [inverse_inventory](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/dp/inverse_inventory.py) · [risk_neutral_inventory](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/dp/risk_neutral_inventory.py)"
+                    ],
+                    [
+                      "Refill-aware execution planning",
+                      "Research module",
+                      "[neural_refill](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/dp/neural_refill.py) · [refill_planner](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/dp/refill_planner.py) · [refill_guard](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/adaptive/refill_guard.py) · [queue_entry](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/adaptive/queue_entry.py)"
+                    ],
+                    [
+                      "Venue capacity and paired inventory decisions",
+                      "Research module",
+                      "[capacity_inventory](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/adaptive/capacity_inventory.py) · [deribit_capacity](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/adaptive/deribit_capacity.py) · [deribit_inventory](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/adaptive/deribit_inventory.py) · [paired_inventory](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/adaptive/paired_inventory.py) · [current_quote_exit](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/adaptive/current_quote_exit.py)"
+                    ]
+                  ],
+                  "is_executive": false,
+                  "filterable": true
                 },
                 {
                   "type": "subheading",
@@ -5378,8 +6267,121 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "title_text": "Model selection, calibration and adaptive execution"
                 },
                 {
-                  "type": "paragraph",
-                  "md": "<table> <thead><tr><th scope=\"col\">Method</th><th scope=\"col\">Names and variants</th><th scope=\"col\">Implementation</th></tr></thead> <tbody> <tr><th scope=\"row\">Bayesian online final-layer correction</th><td>Book <a href=\"./book.html#fam03q\"><code>fam03q</code></a><br>Benchmark <a href=\"./book.html?method=live_readout_fam03q_v41#fam03q\"><code>live_readout_fam03q_v41</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/probabilistic/live.py\">live</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autonomy/clock.py\">clock</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/experiments/live_readout/README.md\">README</a></td></tr> <tr><th scope=\"row\">Adaptive Execution L · a fixed policy</th><td>Book <a href=\"./book.html#l\"><code>l</code></a><br>Benchmark <a href=\"./book.html?method=autodrive_l_v40#l\"><code>autodrive_l_v40</code></a><br>Benchmark <a href=\"./book.html?method=remix0_retrained_l_v41#l\"><code>remix0_retrained_l_v41</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autodrive/scores.py\">scores</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autonomy/tiers.py\">tiers</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/selection/monotone.py\">monotone</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autonomy/clock.py\">clock</a></td></tr> <tr><th scope=\"row\">XL with a low-fee disagreement hurdle</th><td>Book <a href=\"./book.html#lowcharge\"><code>lowcharge</code></a><br>Benchmark <a href=\"./book.html?method=shadow_lowcharge_v40#lowcharge\"><code>shadow_lowcharge_v40</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autonomy/tiers.py\">tiers</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/experiments/autonomy_shadow/outputs/FINAL_shadow_lowcharge.md\">FINAL_shadow_lowcharge</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autonomy/shadow.py\">shadow</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autodrive/scores.py\">scores</a></td></tr> <tr><th scope=\"row\">Adaptive Execution M · distilled linear and tree models</th><td>Book <a href=\"./book.html#m\"><code>m</code></a><br>Benchmark <a href=\"./book.html?method=autodrive_m_v40#m\"><code>autodrive_m_v40</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/experiments/autonomy_shadow/scripts/tier_scores.py\">tier_scores</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/experiments/method_selection/scripts/zoo.py\">zoo</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/experiments/autonomy_shadow/scripts/distill.py\">distill</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autonomy/tiers.py\">tiers</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/tree_ensembles.py\">tree_ensembles</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/selection/monotone.py\">monotone</a></td></tr> <tr><th scope=\"row\">Adaptive five-minute news routing</th><td>Book <a href=\"./book.html#router\"><code>router</code></a><br>Benchmark <a href=\"./book.html?method=v22_rolling_n6_adaptive_5m#router\"><code>v22_rolling_n6_adaptive_5m</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/adaptive/router.py\">router</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/adaptive/streaming_router.py\">streaming_router</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/adaptive/refill_guard.py\">refill_guard</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/adaptive/bundle_scorer.py\">bundle_scorer</a></td></tr> <tr><th scope=\"row\">Frozen bank-filtered news expert</th><td>Book <a href=\"./book.html#router-bank\"><code>router-bank</code></a><br>Benchmark <a href=\"./book.html?method=v22_rolling_n6_bank_parent#router-bank\"><code>v22_rolling_n6_bank_parent</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/adaptive/router.py\">router</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/processors/news_domains.py\">news_domains</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/adaptive/bundle_scorer.py\">bundle_scorer</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/adaptive/refill_guard.py\">refill_guard</a></td></tr> <tr><th scope=\"row\">Adaptive Execution S · one distilled linear model</th><td>Book <a href=\"./book.html#s\"><code>s</code></a><br>Benchmark <a href=\"./book.html?method=autodrive_s_v40#s\"><code>autodrive_s_v40</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/experiments/autonomy_shadow/scripts/tier_scores.py\">tier_scores</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/experiments/method_selection/scripts/zoo.py\">zoo</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/experiments/autonomy_shadow/scripts/distill.py\">distill</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autonomy/tiers.py\">tiers</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/calibration/calibrator.py\">calibrator</a></td></tr> <tr><th scope=\"row\">Online scenario-specific model selector</th><td>Book <a href=\"./book.html#selector-online\"><code>selector-online</code></a><br>Benchmark <a href=\"./book.html?method=selector_v2_scenario_online_v41#selector-online\"><code>selector_v2_scenario_online_v41</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/selection/selector.py\">selector</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/selection/online.py\">online</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/selection/statistics.py\">statistics</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/selection/weights.py\">weights</a></td></tr> <tr><th scope=\"row\">Static scenario-specific model selector</th><td>Book <a href=\"./book.html#selector-static\"><code>selector-static</code></a><br>Benchmark <a href=\"./book.html?method=selector_v2_static_v41#selector-static\"><code>selector_v2_static_v41</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/selection/selector.py\">selector</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/selection/domain.py\">domain</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/selection/statistics.py\">statistics</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/selection/weights.py\">weights</a></td></tr> <tr><th scope=\"row\">Five-policy selector with two distilled family slots</th><td>Benchmark <a href=\"./book.html?method=shadow_ftl_dmix_v40#lowcharge\"><code>shadow_ftl_dmix_v40</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/experiments/autonomy_shadow/scripts/tier_scores.py\">tier_scores</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/experiments/method_selection/scripts/zoo.py\">zoo</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/experiments/autonomy_shadow/scripts/distill.py\">distill</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/experiments/autonomy_shadow/scripts/readme_shadow.py\">readme_shadow</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/experiments/autonomy_shadow/scripts/mix_distilled.py\">mix_distilled</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autonomy/shadow.py\">shadow</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autonomy/tiers.py\">tiers</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autodrive/scores.py\">scores</a></td></tr> <tr><th scope=\"row\">Five equally funded paper-policy alternatives</th><td>Benchmark <a href=\"./book.html?method=shadow_ftl_eq5_v40#lowcharge\"><code>shadow_ftl_eq5_v40</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/experiments/autonomy_shadow/scripts/readme_shadow.py\">readme_shadow</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autonomy/tiers.py\">tiers</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autonomy/shadow.py\">shadow</a></td></tr> <tr><th scope=\"row\">XL with faster high-fee adaptation</th><td>Benchmark <a href=\"./book.html?method=shadow_ftl_fasthf_v40_posthoc#lowcharge\"><code>shadow_ftl_fasthf_v40_posthoc</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/experiments/autonomy_shadow/scripts/readme_shadow.py\">readme_shadow</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autonomy/tiers.py\">tiers</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autonomy/shadow.py\">shadow</a></td></tr> <tr><th scope=\"row\">XL with fee-specific decision-level calibration</th><td>Book <a href=\"./book.html#t2\"><code>t2</code></a><br>Benchmark <a href=\"./book.html?method=t2_plus_xl_v42#t2\"><code>t2_plus_xl_v42</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/selection/monotone.py\">monotone</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autonomy/tiers.py\">tiers</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autonomy/shadow.py\">shadow</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/docs/AUTODRIVE_METHODS_AND_METRICS_ANALYSIS.md\">AUTODRIVE_METHODS_AND_METRICS_ANALYSIS</a></td></tr> <tr><th scope=\"row\">Huber blend with policy selection and participation control</th><td>Book <a href=\"./book.html#v43a\"><code>v43a</code></a><br>Benchmark <a href=\"./book.html?method=v43_a_honest_exit#v43a\"><code>v43_a_honest_exit</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/experiments/deep_research_v43/src/v43_blend.py\">v43_blend</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/experiments/deep_research_v43/src/v43_pacer.py\">v43_pacer</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/experiments/deep_research_v43/README.md\">README</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autodrive/scores.py\">scores</a></td></tr> <tr><th scope=\"row\">Adaptive Execution XL · five-policy selector</th><td>Book <a href=\"./book.html#xl\"><code>xl</code></a><br>Benchmark <a href=\"./book.html?method=autodrive_xl_v40#xl\"><code>autodrive_xl_v40</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autonomy/tiers.py\">tiers</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autonomy/shadow.py\">shadow</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autonomy/mode.py\">mode</a></td></tr> <tr><th scope=\"row\">Exact forecast racing over purged folds</th><td>Research module</td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/selection/forecast_race.py\">forecast_race</a></td></tr> <tr><th scope=\"row\">Exhaustive and successive-halving execution search</th><td>Research module</td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/selection/selector.py\">selector</a></td></tr> <tr><th scope=\"row\">Conditional residual and entry gates</th><td>Research module</td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/conditional_residual.py\">conditional_residual</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/conditional_stream.py\">conditional_stream</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/innovation_gate.py\">innovation_gate</a></td></tr> <tr><th scope=\"row\">Gain and monotone calibration</th><td>Research module</td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/calibration/calibrator.py\">calibrator</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/calibration/online_gain.py\">online_gain</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/selection/monotone.py\">monotone</a></td></tr> <tr><th scope=\"row\">Settled-feedback expert routing</th><td>Research module</td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/adaptive/settled_experts.py\">settled_experts</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/adaptive/realized_feedback.py\">realized_feedback</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/adaptive/origin_router.py\">origin_router</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/adaptive/streaming_router.py\">streaming_router</a></td></tr> </tbody> </table>"
+                  "type": "table",
+                  "headers": [
+                    "Method",
+                    "Names and variants",
+                    "Implementation"
+                  ],
+                  "alignments": [
+                    "left",
+                    "left",
+                    "left"
+                  ],
+                  "rows": [
+                    [
+                      "Bayesian online final-layer correction",
+                      "Book [`fam03q`](./book.html#fam03q)<br>Benchmark [`live_readout_fam03q_v41`](./book.html?method=live_readout_fam03q_v41#fam03q)",
+                      "[live](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/probabilistic/live.py) · [clock](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autonomy/clock.py) · [README](https://github.com/daniil-777/tradingOlivie/blob/main/experiments/live_readout/README.md)"
+                    ],
+                    [
+                      "Adaptive Execution L · a fixed policy",
+                      "Book [`l`](./book.html#l)<br>Benchmark [`autodrive_l_v40`](./book.html?method=autodrive_l_v40#l)<br>Benchmark [`remix0_retrained_l_v41`](./book.html?method=remix0_retrained_l_v41#l)",
+                      "[scores](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autodrive/scores.py) · [tiers](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autonomy/tiers.py) · [monotone](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/selection/monotone.py) · [clock](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autonomy/clock.py)"
+                    ],
+                    [
+                      "XL with a low-fee disagreement hurdle",
+                      "Book [`lowcharge`](./book.html#lowcharge)<br>Benchmark [`shadow_lowcharge_v40`](./book.html?method=shadow_lowcharge_v40#lowcharge)",
+                      "[tiers](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autonomy/tiers.py) · [FINAL_shadow_lowcharge](https://github.com/daniil-777/tradingOlivie/blob/main/experiments/autonomy_shadow/outputs/FINAL_shadow_lowcharge.md) · [shadow](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autonomy/shadow.py) · [scores](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autodrive/scores.py)"
+                    ],
+                    [
+                      "Adaptive Execution M · distilled linear and tree models",
+                      "Book [`m`](./book.html#m)<br>Benchmark [`autodrive_m_v40`](./book.html?method=autodrive_m_v40#m)",
+                      "[tier_scores](https://github.com/daniil-777/tradingOlivie/blob/main/experiments/autonomy_shadow/scripts/tier_scores.py) · [zoo](https://github.com/daniil-777/tradingOlivie/blob/main/experiments/method_selection/scripts/zoo.py) · [distill](https://github.com/daniil-777/tradingOlivie/blob/main/experiments/autonomy_shadow/scripts/distill.py) · [tiers](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autonomy/tiers.py) · [tree_ensembles](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/tree_ensembles.py) · [monotone](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/selection/monotone.py)"
+                    ],
+                    [
+                      "Adaptive five-minute news routing",
+                      "Book [`router`](./book.html#router)<br>Benchmark [`v22_rolling_n6_adaptive_5m`](./book.html?method=v22_rolling_n6_adaptive_5m#router)",
+                      "[router](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/adaptive/router.py) · [streaming_router](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/adaptive/streaming_router.py) · [refill_guard](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/adaptive/refill_guard.py) · [bundle_scorer](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/adaptive/bundle_scorer.py)"
+                    ],
+                    [
+                      "Frozen bank-filtered news expert",
+                      "Book [`router-bank`](./book.html#router-bank)<br>Benchmark [`v22_rolling_n6_bank_parent`](./book.html?method=v22_rolling_n6_bank_parent#router-bank)",
+                      "[router](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/adaptive/router.py) · [news_domains](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/processors/news_domains.py) · [bundle_scorer](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/adaptive/bundle_scorer.py) · [refill_guard](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/adaptive/refill_guard.py)"
+                    ],
+                    [
+                      "Adaptive Execution S · one distilled linear model",
+                      "Book [`s`](./book.html#s)<br>Benchmark [`autodrive_s_v40`](./book.html?method=autodrive_s_v40#s)",
+                      "[tier_scores](https://github.com/daniil-777/tradingOlivie/blob/main/experiments/autonomy_shadow/scripts/tier_scores.py) · [zoo](https://github.com/daniil-777/tradingOlivie/blob/main/experiments/method_selection/scripts/zoo.py) · [distill](https://github.com/daniil-777/tradingOlivie/blob/main/experiments/autonomy_shadow/scripts/distill.py) · [tiers](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autonomy/tiers.py) · [calibrator](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/calibration/calibrator.py)"
+                    ],
+                    [
+                      "Online scenario-specific model selector",
+                      "Book [`selector-online`](./book.html#selector-online)<br>Benchmark [`selector_v2_scenario_online_v41`](./book.html?method=selector_v2_scenario_online_v41#selector-online)",
+                      "[selector](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/selection/selector.py) · [online](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/selection/online.py) · [statistics](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/selection/statistics.py) · [weights](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/selection/weights.py)"
+                    ],
+                    [
+                      "Static scenario-specific model selector",
+                      "Book [`selector-static`](./book.html#selector-static)<br>Benchmark [`selector_v2_static_v41`](./book.html?method=selector_v2_static_v41#selector-static)",
+                      "[selector](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/selection/selector.py) · [domain](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/selection/domain.py) · [statistics](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/selection/statistics.py) · [weights](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/selection/weights.py)"
+                    ],
+                    [
+                      "Five-policy selector with two distilled family slots",
+                      "Benchmark [`shadow_ftl_dmix_v40`](./book.html?method=shadow_ftl_dmix_v40#lowcharge)",
+                      "[tier_scores](https://github.com/daniil-777/tradingOlivie/blob/main/experiments/autonomy_shadow/scripts/tier_scores.py) · [zoo](https://github.com/daniil-777/tradingOlivie/blob/main/experiments/method_selection/scripts/zoo.py) · [distill](https://github.com/daniil-777/tradingOlivie/blob/main/experiments/autonomy_shadow/scripts/distill.py) · [readme_shadow](https://github.com/daniil-777/tradingOlivie/blob/main/experiments/autonomy_shadow/scripts/readme_shadow.py) · [mix_distilled](https://github.com/daniil-777/tradingOlivie/blob/main/experiments/autonomy_shadow/scripts/mix_distilled.py) · [shadow](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autonomy/shadow.py) · [tiers](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autonomy/tiers.py) · [scores](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autodrive/scores.py)"
+                    ],
+                    [
+                      "Five equally funded paper-policy alternatives",
+                      "Benchmark [`shadow_ftl_eq5_v40`](./book.html?method=shadow_ftl_eq5_v40#lowcharge)",
+                      "[readme_shadow](https://github.com/daniil-777/tradingOlivie/blob/main/experiments/autonomy_shadow/scripts/readme_shadow.py) · [tiers](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autonomy/tiers.py) · [shadow](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autonomy/shadow.py)"
+                    ],
+                    [
+                      "XL with faster high-fee adaptation",
+                      "Benchmark [`shadow_ftl_fasthf_v40_posthoc`](./book.html?method=shadow_ftl_fasthf_v40_posthoc#lowcharge)",
+                      "[readme_shadow](https://github.com/daniil-777/tradingOlivie/blob/main/experiments/autonomy_shadow/scripts/readme_shadow.py) · [tiers](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autonomy/tiers.py) · [shadow](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autonomy/shadow.py)"
+                    ],
+                    [
+                      "XL with fee-specific decision-level calibration",
+                      "Book [`t2`](./book.html#t2)<br>Benchmark [`t2_plus_xl_v42`](./book.html?method=t2_plus_xl_v42#t2)",
+                      "[monotone](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/selection/monotone.py) · [tiers](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autonomy/tiers.py) · [shadow](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autonomy/shadow.py) · [AUTODRIVE_METHODS_AND_METRICS_ANALYSIS](https://github.com/daniil-777/tradingOlivie/blob/main/docs/AUTODRIVE_METHODS_AND_METRICS_ANALYSIS.md)"
+                    ],
+                    [
+                      "Huber blend with policy selection and participation control",
+                      "Book [`v43a`](./book.html#v43a)<br>Benchmark [`v43_a_honest_exit`](./book.html?method=v43_a_honest_exit#v43a)",
+                      "[v43_blend](https://github.com/daniil-777/tradingOlivie/blob/main/experiments/deep_research_v43/src/v43_blend.py) · [v43_pacer](https://github.com/daniil-777/tradingOlivie/blob/main/experiments/deep_research_v43/src/v43_pacer.py) · [README](https://github.com/daniil-777/tradingOlivie/blob/main/experiments/deep_research_v43/README.md) · [scores](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autodrive/scores.py)"
+                    ],
+                    [
+                      "Adaptive Execution XL · five-policy selector",
+                      "Book [`xl`](./book.html#xl)<br>Benchmark [`autodrive_xl_v40`](./book.html?method=autodrive_xl_v40#xl)",
+                      "[tiers](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autonomy/tiers.py) · [shadow](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autonomy/shadow.py) · [mode](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/autonomy/mode.py)"
+                    ],
+                    [
+                      "Exact forecast racing over purged folds",
+                      "Research module",
+                      "[forecast_race](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/selection/forecast_race.py)"
+                    ],
+                    [
+                      "Exhaustive and successive-halving execution search",
+                      "Research module",
+                      "[selector](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/selection/selector.py)"
+                    ],
+                    [
+                      "Conditional residual and entry gates",
+                      "Research module",
+                      "[conditional_residual](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/conditional_residual.py) · [conditional_stream](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/conditional_stream.py) · [innovation_gate](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/innovation_gate.py)"
+                    ],
+                    [
+                      "Gain and monotone calibration",
+                      "Research module",
+                      "[calibrator](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/calibration/calibrator.py) · [online_gain](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/calibration/online_gain.py) · [monotone](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/selection/monotone.py)"
+                    ],
+                    [
+                      "Settled-feedback expert routing",
+                      "Research module",
+                      "[settled_experts](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/adaptive/settled_experts.py) · [realized_feedback](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/adaptive/realized_feedback.py) · [origin_router](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/adaptive/origin_router.py) · [streaming_router](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/adaptive/streaming_router.py)"
+                    ]
+                  ],
+                  "is_executive": false,
+                  "filterable": true
                 },
                 {
                   "type": "subheading",
@@ -5388,8 +6390,31 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "title_text": "Execution runtime and parity"
                 },
                 {
-                  "type": "paragraph",
-                  "md": "<table> <thead><tr><th scope=\"col\">Method</th><th scope=\"col\">Names and variants</th><th scope=\"col\">Implementation</th></tr></thead> <tbody> <tr><th scope=\"row\">Model export, parity and timed replay</th><td>Book <a href=\"./book.html#runtime\"><code>runtime</code></a><br>Study <a href=\"./book.html?architecture=runtime#chapter-0-foundations\"><code>v22_cpp20_vs_python_study</code></a></td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/export/onnx_exporter.py\">onnx_exporter</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/cpp/include/trading_olivie/onnx_model_runner.hpp\">onnx_model_runner</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/cpp/include/trading_olivie/flow_and_kinematics.hpp\">flow_and_kinematics</a> · <a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/cpp/include/trading_olivie/calibrator_and_dp.hpp\">calibrator_and_dp</a></td></tr> <tr><th scope=\"row\">Latency-aware forecast application</th><td>Research module</td><td><a href=\"https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/forecast_latency.py\">forecast_latency</a></td></tr> </tbody> </table>"
+                  "type": "table",
+                  "headers": [
+                    "Method",
+                    "Names and variants",
+                    "Implementation"
+                  ],
+                  "alignments": [
+                    "left",
+                    "left",
+                    "left"
+                  ],
+                  "rows": [
+                    [
+                      "Model export, parity and timed replay",
+                      "Book [`runtime`](./book.html#runtime)<br>Study [`v22_cpp20_vs_python_study`](./book.html?architecture=runtime#chapter-0-foundations)",
+                      "[onnx_exporter](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/export/onnx_exporter.py) · [onnx_model_runner](https://github.com/daniil-777/tradingOlivie/blob/main/cpp/include/trading_olivie/onnx_model_runner.hpp) · [flow_and_kinematics](https://github.com/daniil-777/tradingOlivie/blob/main/cpp/include/trading_olivie/flow_and_kinematics.hpp) · [calibrator_and_dp](https://github.com/daniil-777/tradingOlivie/blob/main/cpp/include/trading_olivie/calibrator_and_dp.hpp)"
+                    ],
+                    [
+                      "Latency-aware forecast application",
+                      "Research module",
+                      "[forecast_latency](https://github.com/daniil-777/tradingOlivie/blob/main/src/trading_olivie/models/forecast_latency.py)"
+                    ]
+                  ],
+                  "is_executive": false,
+                  "filterable": false
                 }
               ]
             }
@@ -5590,7 +6615,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   ""
                 ],
                 [
-                  "<a href=\"./book.html#book-homog\">**1-Day LOB + Homog DE** (SV)</a>",
+                  "[**1-Day LOB + Homog DE** (SV)](./book.html#book-homog)",
                   "[![Add two scale-homogeneous physics models to the book ensemble](./static/method_icons/book-homog.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#book-homog)<br>[Diagram](./static/media/method-atlas/en/book-homog.svg)",
                   "Fixed `$0.50` · Recv · Stored",
                   "**+2.5906** / +1.1957 / +2.2576 / +0.7714<br>Sum4: `+6.8153`",
@@ -5601,7 +6626,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "**+8.4003** / +3.2406 / +3.5085 / +0.0101<br>Sum4: `+15.1595`"
                 ],
                 [
-                  "<a href=\"./book.html#rung1\">**1-Day LOB + DE** (`Rung 1` SV)</a>",
+                  "[**1-Day LOB + DE** (`Rung 1` SV)](./book.html#rung1)",
                   "[![Combine seven book forecasts and execute on BitMEX](./static/method_icons/rung1.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#rung1)<br>[Diagram](./static/media/method-atlas/en/rung1.svg)",
                   "Fixed `$0.50` · Recv · Stored",
                   "**+2.6832** / +1.2032 / +2.3292 / +0.8447<br>Sum4: `+7.0603`",
@@ -5612,7 +6637,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "**+8.4563** / +3.4036 / +3.4391 / -0.3448<br>Sum4: `+14.9541`"
                 ],
                 [
-                  "<a href=\"./book.html#rung1-dv\">**1-Day LOB + DE Dual-Venue** (`Track A` DV)</a>",
+                  "[**1-Day LOB + DE Dual-Venue** (`Track A` DV)](./book.html#rung1-dv)",
                   "[![Route the same seven-model book forecast to two venues](./static/method_icons/rung1-dv.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#rung1-dv)<br>[Diagram](./static/media/method-atlas/en/rung1-dv.svg)",
                   "Fixed `$0.50` · Recv · Stored",
                   "**+2.1874** / +1.2032 / +2.3292 / +0.8447<br>Sum4: `+6.5645`",
@@ -5623,7 +6648,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "**+11.4131** / +3.4036 / +3.4391 / -0.3448<br>Sum4: `+17.9109`"
                 ],
                 [
-                  "<a href=\"./book.html#flow-rule\">**Order-Flow v2** (`olivie_flow_v2`, Audited `v2.2`)</a>",
+                  "[**Order-Flow v2** (`olivie_flow_v2`, Audited `v2.2`)](./book.html#flow-rule)",
                   "[![Combine signed trade flow and book imbalance across decay times](./static/method_icons/flow-rule.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#flow-rule)<br>[Diagram](./static/media/method-atlas/en/flow-rule.svg)",
                   "Manifest `$0.10` · Exch-AsOf · Rule-Only Flow",
                   "**+1.6720** / +1.1508 / +1.1386 / +0.7965<br>Sum4: `+4.7578`",
@@ -5645,7 +6670,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   ""
                 ],
                 [
-                  "<a href=\"./book.html#lob9-de4\">**Multi-Day LOB9 + Homog DE-4** (SV)</a>",
+                  "[**Multi-Day LOB9 + Homog DE-4** (SV)](./book.html#lob9-de4)",
                   "[![Combine nine market models with four homogeneous DE models](./static/method_icons/lob9-de4.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#lob9-de4)<br>[Diagram](./static/media/method-atlas/en/lob9-de4.svg)",
                   "Fixed `$0.50` · Recv · Stored",
                   "**+2.5435** / +0.7625 / +2.3953 / +0.2609<br>Sum4: `+5.9621`",
@@ -5656,7 +6681,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "**+11.6852** / +3.4822 / +5.5337 / +1.7199<br>Sum4: `+22.4210`"
                 ],
                 [
-                  "<a href=\"./book.html#lob-ts28\">**Multi-Day LOB + DE + TS28** (`Rung 3` SV)</a>",
+                  "[**Multi-Day LOB + DE + TS28** (`Rung 3` SV)](./book.html#lob-ts28)",
                   "[![Augment the book forecast with 28 market trajectory features](./static/method_icons/lob-ts28.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#lob-ts28)<br>[Diagram](./static/media/method-atlas/en/lob-ts28.svg)",
                   "Fixed `$0.50` · Recv · Stored",
                   "**+2.6212** / +1.0119 / +2.4833 / +0.5405<br>Sum4: `+6.6569`",
@@ -5667,7 +6692,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "**+11.0429** / +3.1868 / +4.5470 / +1.0014<br>Sum4: `+19.7782`"
                 ],
                 [
-                  "<a href=\"./book.html#five-day\">**5-Day Pure LOB + DE** (`Rung 2` SV)</a>",
+                  "[**5-Day Pure LOB + DE** (`Rung 2` SV)](./book.html#five-day)",
                   "[![Fit the book and differential-equation model across five days](./static/method_icons/five-day.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#five-day)<br>[Diagram](./static/media/method-atlas/en/five-day.svg)",
                   "Fixed `$0.50` · Recv · Stored",
                   "**+2.7560** / +2.0710 / +1.9522 / +1.5404<br>Sum4: `+8.3196`",
@@ -5689,7 +6714,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   ""
                 ],
                 [
-                  "<a href=\"./book.html#n6-sv\">**1-Day LOB + Homog DE + Zero-Gate FiLM News** (`N6` SV, Regen.)</a>",
+                  "[**1-Day LOB + Homog DE + Zero-Gate FiLM News** (`N6` SV, Regen.)](./book.html#n6-sv)",
                   "[![Modulate the book forecast with pooled news, then trade on BitMEX](./static/method_icons/n6-sv.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#n6-sv)<br>[Diagram](./static/media/method-atlas/en/n6-sv.svg)",
                   "Fixed `$0.50` · Recv · Regen (`6`-blk Jan)",
                   "**+2.8836** / +1.2455 / +2.7917 / +0.7920<br>Sum4: `+7.7127`",
@@ -5700,7 +6725,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "**+8.3655** / +4.0143 / +3.2195 / +0.5217<br>Sum4: `+16.1210`"
                 ],
                 [
-                  "<a href=\"./book.html#n6-sv\">**1-Day LOB + Homog DE + Zero-Gate FiLM News** (`N6` SV, Manifest)</a>",
+                  "[**1-Day LOB + Homog DE + Zero-Gate FiLM News** (`N6` SV, Manifest)](./book.html#n6-sv)",
                   "[![Modulate the book forecast with pooled news, then trade on BitMEX](./static/method_icons/n6-sv.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#n6-sv)<br>[Diagram](./static/media/method-atlas/en/n6-sv.svg)",
                   "Manifest `$0.10` · Exch-AsOf · Raw",
                   "—",
@@ -5711,7 +6736,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "**+8.3208** / +3.7736 / +2.8168 / +0.8055<br>Sum4: `+15.7167`"
                 ],
                 [
-                  "<a href=\"./book.html?method=v22_january_nested_6x5_locked_sv0#n6-nested\">**1-Day `N6` Strictly Nested `6×5` Jan + Frozen Feb** (SV, Locked `SV0`)</a>",
+                  "[**1-Day `N6` Strictly Nested `6×5` Jan + Frozen Feb** (SV, Locked `SV0`)](./book.html?method=v22_january_nested_6x5_locked_sv0#n6-nested)",
                   "[![Fit the N6 news model in six outer and five inner blocks](./static/method_icons/n6-nested.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#n6-nested)<br>[Diagram](./static/media/method-atlas/en/nested-locked-sv.svg)",
                   "Fixed `$0.50` · `0/30` Base-OOF Overlap",
                   "**+1.9919** / +0.1736 / +1.1051 / +0.6158<br>Sum4: `+3.8864`",
@@ -5722,7 +6747,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "—"
                 ],
                 [
-                  "<a href=\"./book.html#n6-forward\">**1-Day `N6` Forward-Only Jan (`04:00 UTC`) + Frozen Feb** (SV, Stock DP)</a>",
+                  "[**1-Day `N6` Forward-Only Jan (`04:00 UTC`) + Frozen Feb** (SV, Stock DP)](./book.html#n6-forward)",
                   "[![Expand each January N6 fit using only earlier observations](./static/method_icons/n6-forward.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#n6-forward)<br>[Diagram](./static/media/method-atlas/en/n6-forward.svg)",
                   "Fixed `$0.50` · `0` Later Jan Rows",
                   "**+1.7700** / +0.6511 / +0.4584 / +0.4741<br>Sum4: `+3.3537`",
@@ -5733,7 +6758,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "—"
                 ],
                 [
-                  "<a href=\"./book.html#resattn-sv\">**1-Day ResAttnHomog Multimodal + DP** (SV)</a>",
+                  "[**1-Day ResAttnHomog Multimodal + DP** (SV)](./book.html#resattn-sv)",
                   "[![Attend to six news tokens with a book query, then trade on BitMEX](./static/method_icons/resattn-sv.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#resattn-sv)<br>[Diagram](./static/media/method-atlas/en/resattn-sv.svg)",
                   "Fixed `$0.50` · Recv · Hist-Agg",
                   "**+2.6451** / +1.4371 / +2.7306 / +0.9894<br>Sum4: `+7.8021`",
@@ -5744,7 +6769,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "**+8.1069** / +1.2713 / +4.1148 / +1.1433<br>Sum4: `+14.6363`"
                 ],
                 [
-                  "<a href=\"./book.html#intraday-mood\">**1-Day Intraday MM96 + DP + Mood** (SV; `dom10_v2`: `+7.5843`)</a>",
+                  "[**1-Day Intraday MM96 + DP + Mood** (SV; `dom10_v2`: `+7.5843`)](./book.html#intraday-mood)",
                   "[![Combine intraday MM96 news and market regime for single-venue control](./static/method_icons/intraday-mood.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#intraday-mood)<br>[Diagram](./static/media/method-atlas/en/intraday-mood.svg)",
                   "Fixed `$0.50` · Recv · `dom10_v1`",
                   "**+2.6997** / +1.2280 / +2.3343 / +0.7799<br>Sum4: `+7.0419`",
@@ -5766,7 +6791,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   ""
                 ],
                 [
-                  "<a href=\"./book.html#mm96-de-dv\">**Multi-Day MM96 + Homog DE + Bellman DP** (DV, Fixed `$0.50`)</a>",
+                  "[**Multi-Day MM96 + Homog DE + Bellman DP** (DV, Fixed `$0.50`)](./book.html#mm96-de-dv)",
                   "[![Use MM96 and DE forecasts with patient timeout exits on two venues](./static/method_icons/mm96-de-dv.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#mm96-de-dv)<br>[Diagram](./static/media/method-atlas/en/mm96-de-dv.svg)",
                   "Fixed `$0.50` · Recv · Retro `U26`",
                   "**+2.6601** / +0.8808 / +2.5189 / +0.2698<br>Sum4: `+6.3296`",
@@ -5777,7 +6802,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "**+14.2481** / +3.2139 / +5.8589 / +2.0253<br>Sum4: `+25.3462`"
                 ],
                 [
-                  "<a href=\"./book.html#mm96-de-dv\">**Multi-Day MM96 + Homog DE + Bellman DP** (DV, Manifest `$0.10`)</a>",
+                  "[**Multi-Day MM96 + Homog DE + Bellman DP** (DV, Manifest `$0.10`)](./book.html#mm96-de-dv)",
                   "[![Use MM96 and DE forecasts with patient timeout exits on two venues](./static/method_icons/mm96-de-dv.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#mm96-de-dv)<br>[Diagram](./static/media/method-atlas/en/mm96-de-dv.svg)",
                   "Manifest `$0.10` · Exch-AsOf · Retro `U26`",
                   "—",
@@ -5788,7 +6813,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "**+16.3298** / +3.2599 / +5.6770 / +2.6507<br>Sum4: `+27.9174`"
                 ],
                 [
-                  "<a href=\"./book.html#rung5\">**Multi-Day 10-Dom MM96 + DP + Mood** (`Rung 5` DV, *D12 Promoted*)</a>",
+                  "[**Multi-Day 10-Dom MM96 + DP + Mood** (`Rung 5` DV, *D12 Promoted*)](./book.html#rung5)",
                   "[![Use ten news domains and market regime to control two venues](./static/method_icons/rung5.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#rung5)<br>[Diagram](./static/media/method-atlas/en/rung5.svg)",
                   "Fixed `$0.50` · Recv · Pre-Cutoff `D12`",
                   "**+2.4154** / +0.9462 / +2.5656 / +0.4725<br>Sum4: `+6.3996`",
@@ -5799,7 +6824,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "**+12.6942** / +3.2717 / +5.2334 / +0.9076<br>Sum4: `+22.1069`"
                 ],
                 [
-                  "<a href=\"./book.html#resattn-multi-dv\">**Multi-Day ResAttnHomog Multimodal + DP** (DV)</a>",
+                  "[**Multi-Day ResAttnHomog Multimodal + DP** (DV)](./book.html#resattn-multi-dv)",
                   "[![Attend to news tokens with a multi-day fit, then route to two venues](./static/method_icons/resattn-multi-dv.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#resattn-multi-dv)<br>[Diagram](./static/media/method-atlas/en/resattn-multi-dv.svg)",
                   "Fixed `$0.50` · Recv · Hist-Agg",
                   "**+2.3138** / +0.8321 / +2.4111 / +0.2654<br>Sum4: `+5.8224`",
@@ -5810,7 +6835,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "**+11.9363** / +3.5577 / +5.2933 / +1.7956<br>Sum4: `+22.5829`"
                 ],
                 [
-                  "<a href=\"./book.html#router\">**`olivie/rolling-n6-adaptive-5m`** *(Opt-In Private 5m Router)*</a>",
+                  "[**`olivie/rolling-n6-adaptive-5m`** *(Opt-In Private 5m Router)*](./book.html#router)",
                   "[![Blend filtered news and market-only forecasts using past errors](./static/method_icons/router.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#router)<br>[Diagram](./static/media/method-atlas/en/router.svg)",
                   "Manifest `$0.10` · Exch-AsOf · RefillGuard · Opt-In",
                   "**+3.3520** / +1.0336 / +1.6799 / +0.3091<br>Sum4: `+6.3746`",
@@ -5821,7 +6846,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "—"
                 ],
                 [
-                  "<a href=\"./book.html#router-bank\">**`olivie/rolling-n6-bank-parent`** *(Frozen Study Reference)*</a>",
+                  "[**`olivie/rolling-n6-bank-parent`** *(Frozen Study Reference)*](./book.html#router-bank)",
                   "[![Use the frozen news expert with the bank and credit domain removed](./static/method_icons/router-bank.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#router-bank)<br>[Diagram](./static/media/method-atlas/en/router-bank.svg)",
                   "Manifest `$0.10` · Exch-AsOf · RefillGuard · Ref",
                   "**+3.3101** / +0.9193 / +1.6015 / +0.3418<br>Sum4: `+6.1727`",
@@ -5832,7 +6857,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "—"
                 ],
                 [
-                  "<a href=\"./book.html#mood-hjb\">**`v2.2` `MoodTrajectoryHJB`** (DV, Audited)</a>",
+                  "[**`v2.2` `MoodTrajectoryHJB`** (DV, Audited)](./book.html#mood-hjb)",
                   "[![Shift trading thresholds and inventory targets with market regime](./static/method_icons/mood-hjb.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#mood-hjb)<br>[Diagram](./static/media/method-atlas/en/mood-hjb.svg)",
                   "Manifest `$0.10` · Exch-AsOf · Nested-WF · `v1` HDE",
                   "**+2.7236** / — / — / —<br>Sum4: `+6.6449`",
@@ -5843,7 +6868,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "—"
                 ],
                 [
-                  "<a href=\"./book.html#iql\">**`v2.2` `Expectile-IQL` Distributional RL** (DV, Audited)</a>",
+                  "[**`v2.2` `Expectile-IQL` Distributional RL** (DV, Audited)](./book.html#iql)",
                   "[![Estimate an upper expectile by weighting positive residuals more](./static/method_icons/iql.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#iql)<br>[Diagram](./static/media/method-atlas/en/iql.svg)",
                   "Manifest `$0.10` · Exch-AsOf · 5-Blk D12 · `v1` HDE",
                   "**+2.6691** / +0.8743 / +2.6985 / +0.3614<br>Sum4: `+6.6034`",
@@ -5854,7 +6879,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "—"
                 ],
                 [
-                  "<a href=\"./book.html#scpi\">**`v2.2` `SCPI-QR-V2` Recourse RL** (DV, Audited)</a>",
+                  "[**`v2.2` `SCPI-QR-V2` Recourse RL** (DV, Audited)](./book.html#scpi)",
                   "[![Reassess holding, refilling, or adding inventory after the initial fill](./static/method_icons/scpi.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#scpi)<br>[Diagram](./static/media/method-atlas/en/scpi.svg)",
                   "Manifest `$0.10` · Exch-AsOf · 12-LODO D12 · `v1` HDE",
                   "**+2.5574** / +0.8523 / +2.6318 / +0.3565<br>Sum4: `+6.3980`",
@@ -5876,7 +6901,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   ""
                 ],
                 [
-                  "<a href=\"./book.html#ref9\">**Published 1-Day Champion** (`9` fam, Matched Ref)</a>",
+                  "[**Published 1-Day Champion** (`9` fam, Matched Ref)](./book.html#ref9)",
                   "[![Nine fitted forecasting families feed the published reference blend](./static/method_icons/ref9.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#ref9)<br>[Diagram](./static/media/method-atlas/en/ref9.svg)",
                   "Manifest `$0.10` · Exch-AsOf · `1-Day` (`01-30`)",
                   "**+2.5906** / +1.1957 / +2.2576 / +0.7714<br>Sum4: `+6.8153`",
@@ -5887,7 +6912,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "**+8.5445** / +3.1199 / +3.3567 / +0.2990<br>Sum4: `+15.3201`"
                 ],
                 [
-                  "<a href=\"./book.html#xl\">**Adaptive Execution `XL`** (`equal10 + moc + 5-copy FTL`, *Incumbent*)</a>",
+                  "[**Adaptive Execution `XL`** (`equal10 + moc + 5-copy FTL`, *Incumbent*)](./book.html#xl)",
                   "[![Five paper margin policies compete and the leading policy trades](./static/method_icons/xl.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#xl)<br>[Diagram](./static/media/method-atlas/en/xl.svg)",
                   "Manifest `$0.10` · Exch-AsOf · `1-Day` · `v40` Shipped",
                   "**+2.2640** / +0.6092 / +1.6961 / +0.4032<br>Sum4: `+4.9725`",
@@ -5898,7 +6923,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "**+9.1395** / +3.3336 / +5.2007 / +2.5696<br>Sum4: **`+20.2434`**"
                 ],
                 [
-                  "<a href=\"./book.html#selector-online\">**`AdaptiveMethodSelector v2` Online** (`scenario_online`)</a>",
+                  "[**`AdaptiveMethodSelector v2` Online** (`scenario_online`)](./book.html#selector-online)",
                   "[![Selected family forecasts feed a fee-aware online calibration curve](./static/method_icons/selector-online.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#selector-online)<br>[Diagram](./static/media/method-atlas/en/selector-online.svg)",
                   "Manifest `$0.10` · Exch-AsOf · `1-Day` · `v41` Shipped",
                   "**+1.9492** / +1.1824 / +1.8769 / +0.7170<br>Sum4: `+5.7255`",
@@ -5909,7 +6934,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "**+8.9136** / +3.8132 / +4.2828 / +1.8897<br>Sum4: **`+18.8993`**"
                 ],
                 [
-                  "<a href=\"./book.html#selector-static\">**`AdaptiveMethodSelector v2` Static** (`SelectorConfig`)</a>",
+                  "[**`AdaptiveMethodSelector v2` Static** (`SelectorConfig`)](./book.html#selector-static)",
                   "[![Screen candidate families and freeze the selected forecast weights](./static/method_icons/selector-static.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#selector-static)<br>[Diagram](./static/media/method-atlas/en/selector-static.svg)",
                   "Manifest `$0.10` · Exch-AsOf · `1-Day` · `v41` Shipped",
                   "**+2.5947** / +0.8955 / +2.3468 / +0.7919<br>Sum4: `+6.6290`",
@@ -5920,7 +6945,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "**+8.9564** / +2.4136 / +3.4786 / +0.4167<br>Sum4: `+15.2654`"
                 ],
                 [
-                  "<a href=\"./book.html#l\">**Adaptive Execution `L`** (`equal10 + causal moc`, No Supervisor)</a>",
+                  "[**Adaptive Execution `L`** (`equal10 + causal moc`, No Supervisor)](./book.html#l)",
                   "[![Ten forecasts feed a causal step curve and a fixed trading margin](./static/method_icons/l.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#l)<br>[Diagram](./static/media/method-atlas/en/l.svg)",
                   "Manifest `$0.10` · Exch-AsOf · `1-Day` · `v40` Shipped",
                   "**+2.0720** / +0.7873 / +2.1738 / -0.1220<br>Sum4: `+4.9110`",
@@ -5931,7 +6956,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "**+8.8189** / +3.1687 / +4.1632 / +1.7222<br>Sum4: `+17.8730`"
                 ],
                 [
-                  "<a href=\"./book.html#m\">**Adaptive Execution `M`** (Distilled Linear + Trees + `moc`, No NN)</a>",
+                  "[**Adaptive Execution `M`** (Distilled Linear + Trees + `moc`, No NN)](./book.html#m)",
                   "[![Distilled ridge and tree forecasts meet at a causal calibration map](./static/method_icons/m.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#m)<br>[Diagram](./static/media/method-atlas/en/m.svg)",
                   "Manifest `$0.10` · Exch-AsOf · `1-Day` · `v40` Tier",
                   "**+2.7109** / +1.8832 / +2.6059 / +1.0310<br>Sum4: `+8.2311`",
@@ -5942,7 +6967,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "**+8.8206** / +2.3098 / +4.1502 / +0.6860<br>Sum4: `+15.9667`"
                 ],
                 [
-                  "<a href=\"./book.html#s\">**Adaptive Execution `S`** (Distilled Linear, Frozen Cal)</a>",
+                  "[**Adaptive Execution `S`** (Distilled Linear, Frozen Cal)](./book.html#s)",
                   "[![A distilled ridge forecast passes through frozen linear calibration](./static/method_icons/s.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#s)<br>[Diagram](./static/media/method-atlas/en/s.svg)",
                   "Manifest `$0.10` · Exch-AsOf · `1-Day` · `v40` Tier",
                   "**+2.6308** / +1.5738 / +2.9150 / +1.0741<br>Sum4: `+8.1937`",
@@ -5953,7 +6978,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "**+5.8623** / +2.2914 / +0.3949 / -2.1959<br>Sum4: `+6.3526`"
                 ],
                 [
-                  "<a href=\"./book.html#lowcharge\">**`shadow_lowcharge`** (Lower-Charge FTL, *Not Promoted*)</a>",
+                  "[**`shadow_lowcharge`** (Lower-Charge FTL, *Not Promoted*)](./book.html#lowcharge)",
                   "[![Family disagreement adds a trading hurdle in low-fee accounts](./static/method_icons/lowcharge.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#lowcharge)<br>[Diagram](./static/media/method-atlas/en/lowcharge.svg)",
                   "Manifest `$0.10` · Exch-AsOf · `1-Day` · `v40` Stage-2",
                   "**+2.3861** / +0.6092 / +1.9396 / +0.4032<br>Sum4: `+5.3380`",
@@ -5964,7 +6989,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "**+9.3875** / +3.3336 / +4.7999 / +2.5696<br>Sum4: `+20.0905`"
                 ],
                 [
-                  "<a href=\"./book.html#stu4\">**`tstus4`** (4-Student Distilled + Teacher `moc`, *Reporting*)</a>",
+                  "[**`tstus4`** (4-Student Distilled + Teacher `moc`, *Reporting*)](./book.html#stu4)",
                   "[![Four neural students imitate teacher forecasts and average their outputs](./static/method_icons/stu4.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#stu4)<br>[Diagram](./static/media/method-atlas/en/stu4.svg)",
                   "Manifest `$0.10` · Exch-AsOf · `1-Day` · `v41` Reporting",
                   "—",
@@ -5975,7 +7000,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "—"
                 ],
                 [
-                  "<a href=\"./book.html#ref-tree\">**Champion + `tree_lin`** (`Z2BaggedTreeModel`, `v38` Champion)</a>",
+                  "[**Champion + `tree_lin`** (`Z2BaggedTreeModel`, `v38` Champion)](./book.html#ref-tree)",
                   "[![Combine calibrated reference and tree scores at three to one](./static/method_icons/ref-tree.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#ref-tree)<br>[Diagram](./static/media/method-atlas/en/ref-tree.svg)",
                   "Manifest `$0.10` · Exch-AsOf · `1-Day` · `v38`",
                   "**+2.5472** / +0.9919 / +1.9501 / +0.8421<br>Sum4: `+6.3313`",
@@ -5986,7 +7011,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "**+9.9039** / +3.0818 / +2.6084 / +1.7032<br>Sum4: `+17.2973`"
                 ],
                 [
-                  "<a href=\"./book.html#tree\">**`tree_lin` Standalone** (`Z2BaggedTreeModel`, Zero NN)</a>",
+                  "[**`tree_lin` Standalone** (`Z2BaggedTreeModel`, Zero NN)](./book.html#tree)",
                   "[![Time-block-bagged boosted trees use linear forecasts inside leaves](./static/method_icons/tree.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#tree)<br>[Diagram](./static/media/method-atlas/en/tree.svg)",
                   "Manifest `$0.10` · Exch-AsOf · `1-Day` · `v38`",
                   "**+1.6671** / +0.9019 / +1.4012 / +0.3130<br>Sum4: `+4.2832`",
@@ -5997,7 +7022,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "**+9.5958** / +1.7247 / +1.6044 / +0.1777<br>Sum4: `+13.1027`"
                 ],
                 [
-                  "<a href=\"./book.html#equal10\">**Equal10** (`10` fam, Frozen Line Cal)</a>",
+                  "[**Equal10** (`10` fam, Frozen Line Cal)](./book.html#equal10)",
                   "[![Ten equally weighted raw family forecasts precede fixed line calibration](./static/method_icons/equal10.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#equal10)<br>[Diagram](./static/media/method-atlas/en/equal10.svg)",
                   "Manifest `$0.10` · Exch-AsOf · `1-Day` · `v39`",
                   "**+2.5970** / +1.2160 / +2.1489 / +0.6999<br>Sum4: `+6.6619`",
@@ -6008,7 +7033,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "**+8.7509** / +3.2623 / +3.6791 / +0.2488<br>Sum4: `+15.9410`"
                 ],
                 [
-                  "<a href=\"./book.html#v43a\">**`V43-A`** (3-Step IRLS Huber + `moc` + FTL + `H1a`, *Honest Exit*)</a>",
+                  "[**`V43-A`** (3-Step IRLS Huber + `moc` + FTL + `H1a`, *Honest Exit*)](./book.html#v43a)",
                   "[![Three Huber reweighting passes limit extreme family forecasts](./static/method_icons/v43a.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#v43a)<br>[Diagram](./static/media/method-atlas/en/v43a.svg)",
                   "Manifest `$0.10` · Exch-AsOf · `1-Day` · `v43` Archive",
                   "**+2.1816** / +0.6951 / +1.8233 / +0.4775<br>Sum4: `+5.1775`",
@@ -6019,7 +7044,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "**+8.7206** / +4.0312 / +5.2524 / +2.5716<br>Sum4: `+20.5758`"
                 ],
                 [
-                  "<a href=\"./book.html#v43p\">**`V43-P`** (`XL` + `H1a` Cap-Gated Pacer, *Honest Exit*)</a>",
+                  "[**`V43-P`** (`XL` + `H1a` Cap-Gated Pacer, *Honest Exit*)](./book.html#v43p)",
                   "[![Pace entries and reversals when a participation cap is active](./static/method_icons/v43p.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#v43p)<br>[Diagram](./static/media/method-atlas/en/v43p.svg)",
                   "Manifest `$0.10` · Exch-AsOf · `1-Day` · `v43` Archive",
                   "**+2.2640** / +0.6092 / +1.6961 / +0.4032<br>Sum4: `+4.9725`",
@@ -6030,7 +7055,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "**+9.1395** / +3.3336 / +5.2007 / +2.5696<br>Sum4: `+20.2434`"
                 ],
                 [
-                  "<a href=\"./book.html#fam03q\">**`Live Readout fam03q`** (Online Ridge on `L`, *Negative Ctrl*)</a>",
+                  "[**`Live Readout fam03q`** (Online Ridge on `L`, *Negative Ctrl*)](./book.html#fam03q)",
                   "[![Matured errors update a live ridge correction to the Tier L forecast](./static/method_icons/fam03q.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#fam03q)<br>[Diagram](./static/media/method-atlas/en/fam03q.svg)",
                   "Manifest `$0.10` · Exch-AsOf · `1-Day` · `v41`",
                   "—",
@@ -6041,7 +7066,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "—"
                 ],
                 [
-                  "<a href=\"./book.html#probnet\">**`ProbNet M`** (`mix:M@mu`, *Negative Control*)</a>",
+                  "[**`ProbNet M`** (`mix:M@mu`, *Negative Control*)](./book.html#probnet)",
                   "[![A distributional network estimates realized edge and reads out the mean](./static/method_icons/probnet.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#probnet)<br>[Diagram](./static/media/method-atlas/en/probnet.svg)",
                   "Manifest `$0.10` · Exch-AsOf · `1-Day` · `v41`",
                   "**+1.3983** / +0.0901 / +0.2922 / +0.6101<br>Sum4: `+2.3908`",
@@ -6052,7 +7077,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "—"
                 ],
                 [
-                  "<a href=\"./book.html#probgate\">**`84% Prob Gate on L`** (`ref~g1`, *Negative Control*)</a>",
+                  "[**`84% Prob Gate on L`** (`ref~g1`, *Negative Control*)](./book.html#probgate)",
                   "[![Trade when confidence that mean edge clears cost reaches 84 percent](./static/method_icons/probgate.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#probgate)<br>[Diagram](./static/media/method-atlas/en/probgate.svg)",
                   "Manifest `$0.10` · Exch-AsOf · `1-Day` · `v41`",
                   "**+3.0030** / +0.0978 / +0.4679 / +0.6823<br>Sum4: `+4.2510`",
@@ -6063,7 +7088,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "—"
                 ],
                 [
-                  "<a href=\"./book.html#t2\">**`T2+XL`** (Per-Decision High-Fee Map, *Negative Control*)</a>",
+                  "[**`T2+XL`** (Per-Decision High-Fee Map, *Negative Control*)](./book.html#t2)",
                   "[![A per-decision map recalibrates XL in the two high-fee accounts](./static/method_icons/t2.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#t2)<br>[Diagram](./static/media/method-atlas/en/t2.svg)",
                   "Manifest `$0.10` · Exch-AsOf · `1-Day` · `v42`",
                   "**+2.2640** / +0.7473 / +1.6961 / +0.6859<br>Sum4: `+5.3933`",
@@ -6074,7 +7099,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "—"
                 ],
                 [
-                  "<a href=\"./book.html#fusion\">**`Fusion Fork F`** (Multi-Day + 1-Day, *Not 1-Day Eligible*)</a>",
+                  "[**`Fusion Fork F`** (Multi-Day + 1-Day, *Not 1-Day Eligible*)](./book.html#fusion)",
                   "[![Combine the one-day and multi-day strategy branches](./static/method_icons/fusion.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#fusion)<br>[Diagram](./static/media/method-atlas/en/fusion.svg)",
                   "Manifest `$0.10` · Exch-AsOf · Multi-Day `<= 01-30` · `v42`",
                   "**+2.3979** / +0.8036 / +1.8734 / +0.3334<br>Sum4: `+5.4082`",
@@ -6145,7 +7170,7 @@ globalThis.OLIVIE_DOCS_DATA = {
               "rows": [
                 [
                   "1",
-                  "<a href=\"./book.html?method=OneDay_LOB_HomogDE_ResAttnNews_SV#n6-sv\">OneDay_LOB_HomogDE_ResAttnNews_SV</a>",
+                  "[OneDay_LOB_HomogDE_ResAttnNews_SV](./book.html?method=OneDay_LOB_HomogDE_ResAttnNews_SV#n6-sv)",
                   "[![Modulate the book forecast with pooled news, then trade on BitMEX](./static/method_icons/n6-sv.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#n6-sv)<br>[Diagram](./static/media/method-atlas/en/n6-sv.svg)",
                   "oneday_multimodal",
                   "+4.3298",
@@ -6159,7 +7184,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                 ],
                 [
                   "2",
-                  "<a href=\"./book.html?method=OneDay_ResAttnHomogMM_SV#resattn-sv\">OneDay_ResAttnHomogMM_SV</a>",
+                  "[OneDay_ResAttnHomogMM_SV](./book.html?method=OneDay_ResAttnHomogMM_SV#resattn-sv)",
                   "[![Attend to six news tokens with a book query, then trade on BitMEX](./static/method_icons/resattn-sv.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#resattn-sv)<br>[Diagram](./static/media/method-atlas/en/resattn-sv.svg)",
                   "oneday_multimodal",
                   "+3.5299",
@@ -6173,7 +7198,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                 ],
                 [
                   "3",
-                  "<a href=\"./book.html?method=TrackA_1Day_LOB_HomogDE_SV#book-homog\">TrackA_1Day_LOB_HomogDE_SV</a>",
+                  "[TrackA_1Day_LOB_HomogDE_SV](./book.html?method=TrackA_1Day_LOB_HomogDE_SV#book-homog)",
                   "[![Add two scale-homogeneous physics models to the book ensemble](./static/method_icons/book-homog.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#book-homog)<br>[Diagram](./static/media/method-atlas/en/book-homog.svg)",
                   "oneday",
                   "+3.6176",
@@ -6187,7 +7212,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                 ],
                 [
                   "4",
-                  "<a href=\"./book.html?method=OneDay_LOB_HomogDE_ResAttnNews_DV#n6-dv\">OneDay_LOB_HomogDE_ResAttnNews_DV</a>",
+                  "[OneDay_LOB_HomogDE_ResAttnNews_DV](./book.html?method=OneDay_LOB_HomogDE_ResAttnNews_DV#n6-dv)",
                   "[![Modulate the book forecast with pooled news, then trade on two venues](./static/method_icons/n6-dv.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#n6-dv)<br>[Diagram](./static/media/method-atlas/en/n6-dv.svg)",
                   "oneday_multimodal",
                   "+2.8704",
@@ -6201,7 +7226,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                 ],
                 [
                   "5",
-                  "<a href=\"./book.html?method=Rung1_1Day_LOB_SingleVenue#rung1\">Rung1_1Day_LOB_SingleVenue</a>",
+                  "[Rung1_1Day_LOB_SingleVenue](./book.html?method=Rung1_1Day_LOB_SingleVenue#rung1)",
                   "[![Combine seven book forecasts and execute on BitMEX](./static/method_icons/rung1.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#rung1)<br>[Diagram](./static/media/method-atlas/en/rung1.svg)",
                   "oneday",
                   "+3.7081",
@@ -6248,7 +7273,7 @@ globalThis.OLIVIE_DOCS_DATA = {
               "rows": [
                 [
                   "1",
-                  "<a href=\"./book.html#ridge\">ridge_langevin</a>",
+                  "[ridge_langevin](./book.html#ridge)",
                   "[![Ridge fits a regularized line to mirrored book samples](./static/method_icons/ridge.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#ridge)<br>[Diagram](./static/media/method-atlas/en/ridge.svg)",
                   "ridge_langevin",
                   "oneday_purged",
@@ -6261,7 +7286,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                 ],
                 [
                   "2",
-                  "<a href=\"./book.html#kramers\">kramers_langevin_de</a>",
+                  "[kramers_langevin_de](./book.html#kramers)",
                   "[![Damping couples position and momentum over elapsed time](./static/method_icons/kramers.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#kramers)<br>[Diagram](./static/media/method-atlas/en/kramers.svg)",
                   "kramers_langevin_de",
                   "oneday_purged",
@@ -6274,7 +7299,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                 ],
                 [
                   "3",
-                  "<a href=\"./book.html#telegraph\">telegrapher_advection_pde</a>",
+                  "[telegrapher_advection_pde](./book.html#telegraph)",
                   "[![A damped wave advances across the stream and scale grid](./static/method_icons/telegraph.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#telegraph)<br>[Diagram](./static/media/method-atlas/en/telegraph.svg)",
                   "telegrapher_advection_pde",
                   "oneday_purged",
@@ -6321,28 +7346,28 @@ globalThis.OLIVIE_DOCS_DATA = {
               ],
               "rows": [
                 [
-                  "<a href=\"./book.html?method=v22_homogde_mood_trajectory_hjb_v2_dv#mood-hjb\">**Market Mood v2** (`\"olivie/residual-persistence-mood\"`)</a>",
+                  "[**Market Mood v2** (`\"olivie/residual-persistence-mood\"`)](./book.html?method=v22_homogde_mood_trajectory_hjb_v2_dv#mood-hjb)",
                   "[![Filtered regime probabilities and a learned correction feed HJB](./static/method_icons/market-mood.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#market-mood)<br>[Diagram](./static/media/method-atlas/en/mood-hjb.svg)",
                   "`SparseJumpSkillMoodDetector` + `ResidualPersistenceMoodForecaster` + `MoodTrajectoryHJBController`",
                   "**Target A** (original consensus `burst_30s` IC): `0.5848 -> 0.7325` (`MM96`) / `0.7393` (`LOB`) vs `0.7193` persistence. **Target B** (distinct smoother SJS): `0.8183 -> 0.8478`. Leak-free nested WF D12 `dv_4`: **`+22.3673` Base / `+46.1080` Sum4**; U26 archived `v1+T-2`: `+18.0638` Base / `+30.5912` Sum4, but cross-lineage `PIT v2`/N6 audits retain default `dv_1` (`patient_timeout_close=True`).",
                   "[`WHOLE_LIBRARY_METHODS_AND_MOOD_ANALYSIS.md`](https://github.com/daniil-777/tradingOlivie/blob/main/docs/WHOLE_LIBRARY_METHODS_AND_MOOD_ANALYSIS.md)"
                 ],
                 [
-                  "<a href=\"./book.html?method=v22_laconic_v14#flow-rule\">**Order-Flow v2** (`\"olivie/flow-cascade-v2\"`)</a>",
+                  "[**Order-Flow v2** (`\"olivie/flow-cascade-v2\"`)](./book.html?method=v22_laconic_v14#flow-rule)",
                   "[![Cross-venue flow and a refill check control staged orders](./static/method_icons/flow-pillar.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#flow-pillar)<br>[Diagram](./static/media/method-atlas/en/flow-laconic.svg)",
                   "`MultiScaleCrossVenueFlowModel` + `FlowCascadeMPCController` (`CausalOddRevIN`, `MPC-QueueSync`, `RefillGuard`)",
                   "`920/920` sessions checked (`0` skipped). **Rule-only** strictly separated from hybrid: `#1` OOS `laconic_v14` **`+2.0637` Base / `+2.8996` Sum4** U26 (`+0.6716` / `+1.0535` 2d); `olivie_flow_v2` rule-only `+1.7631` Base / `+4.8525` Sum4 2d (`+0.7045` / `-2.2128` U26); **trained neural hybrid** `olivie_flow_v2_neural`: `+1.0081` Base / `+4.3214` Sum4 2d.",
                   "[`FLOW_METHODS_RESEARCH_AND_INTEGRATION.md`](https://github.com/daniil-777/tradingOlivie/blob/main/docs/FLOW_METHODS_RESEARCH_AND_INTEGRATION.md)"
                 ],
                 [
-                  "<a href=\"./book.html?method=v22_rl_matched_teacher_base#rl-pillar\">**Distributional & SCPI RL** (`\"olivie/distributional-scpi-rl\"`)</a>",
+                  "[**Distributional & SCPI RL** (`\"olivie/distributional-scpi-rl\"`)](./book.html?method=v22_rl_matched_teacher_base#rl-pillar)",
                   "[![Action-return quantiles feed a support-gated decision](./static/method_icons/rl-pillar.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#rl-pillar)<br>[Diagram](./static/media/method-atlas/en/bellman-matched-teacher.svg)",
                   "24-DoF Joseph KF + `64`-quantile `DistributionalQuantileRLModel` + `SupportedCounterfactualRLController`",
                   "`2,704/2,704` sessions checked across dual lineages (`0` skipped, `Z2` err `0.0`). Default matched **`Teacher_Base`** (`patient_timeout_close=True`) is `#1` U26 Base on BOTH archived `v1+T-2` (**`+18.2766` Base** / `+30.1176` Sum4) and clean **Pure-LOB `Homog DE-4`** (**`+18.3958` Base** / `+29.9088` Sum4); `Expectile_IQL` (`+30.4214` / `+29.9499` Sum4) & `DoubleDQN` retained as exploratory stress overlays.",
                   "[`RL_METHODS_RESEARCH_AND_INTEGRATION.md`](https://github.com/daniil-777/tradingOlivie/blob/main/docs/RL_METHODS_RESEARCH_AND_INTEGRATION.md)"
                 ],
                 [
-                  "<a href=\"./book.html#runtime\">**C++20 vs Python Study**</a>",
+                  "[**C++20 vs Python Study**](./book.html#runtime)",
                   "[![Native kernels and model wrappers are timed as separate workloads](./static/method_icons/runtime.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#runtime)<br>[Diagram](./static/media/method-atlas/en/runtime.svg)",
                   "Native Flow/KF/SCPI kernel, small ONNX networks and separate N6 wrappers",
                   "On an M3 Pro the flow kernel took 0.792 µs median. The one- and six-member ONNX models took 672.7 and 5,658.6 µs. The separate N6 paired-wrapper microbenchmark took 92.907 ms on repeated single-row tensors. A synthetic 71.22 ms component-summed trace gave a two-day adaptive base account of +1.5522 BTC. The 26-month base was +11.5181 BTC at an assumed 25 µs, versus +8.6353 with a borrowed six-member delay trace.",
@@ -6374,7 +7399,7 @@ globalThis.OLIVIE_DOCS_DATA = {
             },
             {
               "type": "paragraph",
-              "md": "| Tier / Method | Visualization&nbsp;of&nbsp;the&nbsp;method | Components & Runtime Footprint | `L26 1s` `Sum4` (`HF2`) | `L26 3s` `Sum4` | `Cap25 1s` Base (Pooled Share) | Paired vs Matched Champion (`1s` 90% CI) | Period Decay (`2023` / `24-01..07` / `24-08..25-03`) | | :--- | :---: | :--- | --: | --: | --: | :-: | :-: | | <a href=\"./book.html?method=published_champion_recorded_tick#ref9\">**Published 1-Day Champion**</a> | [![Nine fitted forecasting families feed the published reference blend](./static/method_icons/ref9.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#ref9)<br>[Diagram](./static/media/method-atlas/en/ref9.svg) | `9` fam, hand-set weights, frozen line cal | `+17.4664` (`+3.0638`) | `+15.3201` | `+1.7149` (`48.5%`) | Reference | `+14.18` / `+2.96` / `+0.32` | | <a href=\"./book.html?method=tree_lin_v38#tree\">**`tree_lin` (`v38`)**</a> | [![Time-block-bagged boosted trees use linear forecasts inside leaves](./static/method_icons/tree.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#tree)<br>[Diagram](./static/media/method-atlas/en/tree.svg) | `Z2BaggedTreeModel`, **zero NN** | `+14.0376` (`+1.6450`) | `+13.1027` | **`+4.3560`** (`52.4%`) | `-3.43` `[-10.07 .. +3.15]` (**level**) | `+13.45` / `+1.71` / `-1.13` | | <a href=\"./book.html?method=champion_plus_tree_lin_v38#ref-tree\">**Champion + `tree_lin` (`v38`)**</a> | [![Combine calibrated reference and tree scores at three to one](./static/method_icons/ref-tree.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#ref-tree)<br>[Diagram](./static/media/method-atlas/en/ref-tree.svg) | 9-fam champion + bagged trees | `+18.6489` (`+4.4561`) | `+17.2973` | `+3.4223` (`47.4%`) | `+1.18` `[-2.14 .. +4.55]` (**level**) | `+16.17` / `+2.36` / `+0.11` | | <a href=\"./book.html?method=autodrive_s_v40#s\">**Adaptive Execution `S`** *(Research)*</a> | [![A distilled ridge forecast passes through frozen linear calibration](./static/method_icons/s.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#s)<br>[Diagram](./static/media/method-atlas/en/s.svg) | Distilled linear, frozen cal · `30 KB`, `0.02 ms` | `+7.3430` (`+0.1612`) | `+6.3526` | `+2.6914` (`32.6%`) | `-10.12` | `+5.84` / `+1.37` / `+0.14` | | <a href=\"./book.html?method=autodrive_m_v40#m\">**Adaptive Execution `M`** *(Research)*</a> | [![Distilled ridge and tree forecasts meet at a causal calibration map](./static/method_icons/m.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#m)<br>[Diagram](./static/media/method-atlas/en/m.svg) | Distilled linear + trees + `moc`, **zero NN** · `2.2 MB`, `0.67 ms` | `+17.9903` (`+3.3181`) | `+15.9667` | **`+3.9148`** (`43.6%`) | `+0.52` `[-5.74 .. +7.30]` (**level**) | `+14.36` / `+4.23` / `-0.59` | | <a href=\"./book.html?method=autodrive_l_v40#l\">**Adaptive Execution `L`** *(Shipped)*</a> | [![Ten forecasts feed a causal step curve and a fixed trading margin](./static/method_icons/l.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#l)<br>[Diagram](./static/media/method-atlas/en/l.svg) | `equal10` + causal `moc` (`+0.5 bp`) · `42 MB`, `2.07 ms` | `+20.4112` (`+4.6010`) | `+17.8730` | `+2.1283` (`53.8%`) | `+2.94` `[-1.72 .. +7.67]` (**level**) | `+15.93` / `+4.44` / `+0.04` | | <a href=\"./book.html?method=autodrive_xl_v40#xl\">**Adaptive Execution `XL`** *(Incumbent)*</a> | [![Five paper margin policies compete and the leading policy trades](./static/method_icons/xl.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#xl)<br>[Diagram](./static/media/method-atlas/en/xl.svg) | `L` + 5-copy paper `FTL` supervisor · `42 MB`, `2.17 ms` | **`+21.6724`** (`+5.8857`) | **`+20.2434`** | `+2.7112` (`56.3%`) | **`+4.21` `[-1.26 .. +9.48]` (level)** | `+16.75` / `+3.78` / `+1.14` | | <a href=\"./book.html?method=selector_v2_scenario_online_v41#selector-online\">**`Selector v2` Online** *(Shipped)*</a> | [![Selected family forecasts feed a fee-aware online calibration curve](./static/method_icons/selector-online.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#selector-online)<br>[Diagram](./static/media/method-atlas/en/selector-online.svg) | MCS + Paired-EB + tail-preserving causal `moc` | **`+21.3376`** (`+5.6177`) | **`+18.8993`** | `+2.5145` (`55.2%`) | **`+3.87` `[-0.16 .. +7.95]` (level)** | `+16.49` / `+3.98` / `+0.86` | | <a href=\"./book.html?method=selector_v2_static_v41#selector-static\">**`Selector v2` Static** *(Shipped)*</a> | [![Screen candidate families and freeze the selected forecast weights](./static/method_icons/selector-static.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#selector-static)<br>[Diagram](./static/media/method-atlas/en/selector-static.svg) | MCS + Paired-EB, `100%` frozen post-fit (`02-01 +1.9140`) | `+16.9571` (`+2.5169`) | `+15.2654` | `+2.1961` (`48.4%`) | `-0.51` `[-3.09 .. +2.10]` (**level**) | `+13.91` / `+3.09` / `-0.04` | | <a href=\"./book.html?method=shadow_lowcharge_v40#lowcharge\">**`shadow_lowcharge`** *(Stage-2)*</a> | [![Family disagreement adds a trading hurdle in low-fee accounts](./static/method_icons/lowcharge.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#lowcharge)<br>[Diagram](./static/media/method-atlas/en/lowcharge.svg) | `XL` lower disagreement charge · `9/26` losing | `+22.2219` (`+5.8857`) | `+20.0905` | `+2.9686` (`50.3%`) | `+4.76` `[-1.02 .. +10.48]` (**level**) | `+17.00` / `+4.16` / `+1.06` | | <a href=\"./book.html?method=tstus4_distilled_v41#stu4\">**`tstus4`** *(v41 Reporting Row)*</a> | [![Four neural students imitate teacher forecasts and average their outputs](./static/method_icons/stu4.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#stu4)<br>[Diagram](./static/media/method-atlas/en/stu4.svg) | 4 teacher-distilled students + teacher `moc` (`02-01 -0.0730`) | `+23.2069` (`+6.2340`) | — | — (`53.9%`) | vs `XL`: `+1.53` `[-4.14 .. +6.58]` (**level**) | `+16.88` / `+5.22` / `+1.10` | | <a href=\"./book.html?method=v43_a_honest_exit#v43a\">**`V43-A`** *(Honest Exit Archive)*</a> | [![Three Huber reweighting passes limit extreme family forecasts](./static/method_icons/v43a.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#v43a)<br>[Diagram](./static/media/method-atlas/en/v43a.svg) | 3-step IRLS Huber + `XL` `moc` + FTL + `H1a` · `8/26` losing | `+21.6272` (`+6.5923`) | `+20.5758` | `+1.6740` (`53.3%`) | vs `XL`: `-0.05` `[-2.80 .. +2.50]` (**level**, WRC `p=1.00`) | `+16.42` / `+5.05` / `+0.16` |"
+              "md": "| Tier / Method | Visualization&nbsp;of&nbsp;the&nbsp;method | Components & Runtime Footprint | `L26 1s` `Sum4` (`HF2`) | `L26 3s` `Sum4` | `Cap25 1s` Base (Pooled Share) | Paired vs Matched Champion (`1s` 90% CI) | Period Decay (`2023` / `24-01..07` / `24-08..25-03`) | | :--- | :---: | :--- | --: | --: | --: | :-: | :-: | | [**Published 1-Day Champion**](./book.html?method=published_champion_recorded_tick#ref9) | [![Nine fitted forecasting families feed the published reference blend](./static/method_icons/ref9.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#ref9)<br>[Diagram](./static/media/method-atlas/en/ref9.svg) | `9` fam, hand-set weights, frozen line cal | `+17.4664` (`+3.0638`) | `+15.3201` | `+1.7149` (`48.5%`) | Reference | `+14.18` / `+2.96` / `+0.32` | | [**`tree_lin` (`v38`)**](./book.html?method=tree_lin_v38#tree) | [![Time-block-bagged boosted trees use linear forecasts inside leaves](./static/method_icons/tree.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#tree)<br>[Diagram](./static/media/method-atlas/en/tree.svg) | `Z2BaggedTreeModel`, **zero NN** | `+14.0376` (`+1.6450`) | `+13.1027` | **`+4.3560`** (`52.4%`) | `-3.43` `[-10.07 .. +3.15]` (**level**) | `+13.45` / `+1.71` / `-1.13` | | [**Champion + `tree_lin` (`v38`)**](./book.html?method=champion_plus_tree_lin_v38#ref-tree) | [![Combine calibrated reference and tree scores at three to one](./static/method_icons/ref-tree.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#ref-tree)<br>[Diagram](./static/media/method-atlas/en/ref-tree.svg) | 9-fam champion + bagged trees | `+18.6489` (`+4.4561`) | `+17.2973` | `+3.4223` (`47.4%`) | `+1.18` `[-2.14 .. +4.55]` (**level**) | `+16.17` / `+2.36` / `+0.11` | | [**Adaptive Execution `S`** *(Research)*](./book.html?method=autodrive_s_v40#s) | [![A distilled ridge forecast passes through frozen linear calibration](./static/method_icons/s.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#s)<br>[Diagram](./static/media/method-atlas/en/s.svg) | Distilled linear, frozen cal · `30 KB`, `0.02 ms` | `+7.3430` (`+0.1612`) | `+6.3526` | `+2.6914` (`32.6%`) | `-10.12` | `+5.84` / `+1.37` / `+0.14` | | [**Adaptive Execution `M`** *(Research)*](./book.html?method=autodrive_m_v40#m) | [![Distilled ridge and tree forecasts meet at a causal calibration map](./static/method_icons/m.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#m)<br>[Diagram](./static/media/method-atlas/en/m.svg) | Distilled linear + trees + `moc`, **zero NN** · `2.2 MB`, `0.67 ms` | `+17.9903` (`+3.3181`) | `+15.9667` | **`+3.9148`** (`43.6%`) | `+0.52` `[-5.74 .. +7.30]` (**level**) | `+14.36` / `+4.23` / `-0.59` | | [**Adaptive Execution `L`** *(Shipped)*](./book.html?method=autodrive_l_v40#l) | [![Ten forecasts feed a causal step curve and a fixed trading margin](./static/method_icons/l.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#l)<br>[Diagram](./static/media/method-atlas/en/l.svg) | `equal10` + causal `moc` (`+0.5 bp`) · `42 MB`, `2.07 ms` | `+20.4112` (`+4.6010`) | `+17.8730` | `+2.1283` (`53.8%`) | `+2.94` `[-1.72 .. +7.67]` (**level**) | `+15.93` / `+4.44` / `+0.04` | | [**Adaptive Execution `XL`** *(Incumbent)*](./book.html?method=autodrive_xl_v40#xl) | [![Five paper margin policies compete and the leading policy trades](./static/method_icons/xl.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#xl)<br>[Diagram](./static/media/method-atlas/en/xl.svg) | `L` + 5-copy paper `FTL` supervisor · `42 MB`, `2.17 ms` | **`+21.6724`** (`+5.8857`) | **`+20.2434`** | `+2.7112` (`56.3%`) | **`+4.21` `[-1.26 .. +9.48]` (level)** | `+16.75` / `+3.78` / `+1.14` | | [**`Selector v2` Online** *(Shipped)*](./book.html?method=selector_v2_scenario_online_v41#selector-online) | [![Selected family forecasts feed a fee-aware online calibration curve](./static/method_icons/selector-online.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#selector-online)<br>[Diagram](./static/media/method-atlas/en/selector-online.svg) | MCS + Paired-EB + tail-preserving causal `moc` | **`+21.3376`** (`+5.6177`) | **`+18.8993`** | `+2.5145` (`55.2%`) | **`+3.87` `[-0.16 .. +7.95]` (level)** | `+16.49` / `+3.98` / `+0.86` | | [**`Selector v2` Static** *(Shipped)*](./book.html?method=selector_v2_static_v41#selector-static) | [![Screen candidate families and freeze the selected forecast weights](./static/method_icons/selector-static.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#selector-static)<br>[Diagram](./static/media/method-atlas/en/selector-static.svg) | MCS + Paired-EB, `100%` frozen post-fit (`02-01 +1.9140`) | `+16.9571` (`+2.5169`) | `+15.2654` | `+2.1961` (`48.4%`) | `-0.51` `[-3.09 .. +2.10]` (**level**) | `+13.91` / `+3.09` / `-0.04` | | [**`shadow_lowcharge`** *(Stage-2)*](./book.html?method=shadow_lowcharge_v40#lowcharge) | [![Family disagreement adds a trading hurdle in low-fee accounts](./static/method_icons/lowcharge.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#lowcharge)<br>[Diagram](./static/media/method-atlas/en/lowcharge.svg) | `XL` lower disagreement charge · `9/26` losing | `+22.2219` (`+5.8857`) | `+20.0905` | `+2.9686` (`50.3%`) | `+4.76` `[-1.02 .. +10.48]` (**level**) | `+17.00` / `+4.16` / `+1.06` | | [**`tstus4`** *(v41 Reporting Row)*](./book.html?method=tstus4_distilled_v41#stu4) | [![Four neural students imitate teacher forecasts and average their outputs](./static/method_icons/stu4.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#stu4)<br>[Diagram](./static/media/method-atlas/en/stu4.svg) | 4 teacher-distilled students + teacher `moc` (`02-01 -0.0730`) | `+23.2069` (`+6.2340`) | — | — (`53.9%`) | vs `XL`: `+1.53` `[-4.14 .. +6.58]` (**level**) | `+16.88` / `+5.22` / `+1.10` | | [**`V43-A`** *(Honest Exit Archive)*](./book.html?method=v43_a_honest_exit#v43a) | [![Three Huber reweighting passes limit extreme family forecasts](./static/method_icons/v43a.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#v43a)<br>[Diagram](./static/media/method-atlas/en/v43a.svg) | 3-step IRLS Huber + `XL` `moc` + FTL + `H1a` · `8/26` losing | `+21.6272` (`+6.5923`) | `+20.5758` | `+1.6740` (`53.3%`) | vs `XL`: `-0.05` `[-2.80 .. +2.50]` (**level**, WRC `p=1.00`) | `+16.42` / `+5.05` / `+0.16` |"
             },
             {
               "type": "list",
@@ -6428,7 +7453,7 @@ globalThis.OLIVIE_DOCS_DATA = {
               ],
               "rows": [
                 [
-                  "<a href=\"./book.html?method=OneDay_LOB_HomogDE_ResAttnNews_SV#n6-sv\">**`1-Day LOB + Homog DE + Zero-Gate FiLM News`** (`N6` SV, Regen.)</a>",
+                  "[**`1-Day LOB + Homog DE + Zero-Gate FiLM News`** (`N6` SV, Regen.)](./book.html?method=OneDay_LOB_HomogDE_ResAttnNews_SV#n6-sv)",
                   "[![Modulate the book forecast with pooled news, then trade on BitMEX](./static/method_icons/n6-sv.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#n6-sv)<br>[Diagram](./static/media/method-atlas/en/n6-sv.svg)",
                   "`oneday_multimodal` (`01-30`)",
                   "**`+4.3298`**",
@@ -6441,7 +7466,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "`2.76` / `0.54` / `10.34` (`16/26`)"
                 ],
                 [
-                  "<a href=\"./book.html?method=OneDay_LOB_HomogDE_ResAttnNews_DV#n6-dv\">**`1-Day LOB + Homog DE + Zero-Gate FiLM News`** (`N6` DV, Regen.)</a>",
+                  "[**`1-Day LOB + Homog DE + Zero-Gate FiLM News`** (`N6` DV, Regen.)](./book.html?method=OneDay_LOB_HomogDE_ResAttnNews_DV#n6-dv)",
                   "[![Modulate the book forecast with pooled news, then trade on two venues](./static/method_icons/n6-dv.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#n6-dv)<br>[Diagram](./static/media/method-atlas/en/n6-dv.svg)",
                   "`oneday_multimodal` (`BM + Der`)",
                   "`+2.8704`",
@@ -6454,7 +7479,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "`2.55` / `0.50` / `9.57` (`16/26`)"
                 ],
                 [
-                  "<a href=\"./book.html?method=TrackA_1Day_LOB_HomogDE_SV#book-homog\">**`1-Day LOB + Homog DE`** (SV, Market-Only)</a>",
+                  "[**`1-Day LOB + Homog DE`** (SV, Market-Only)](./book.html?method=TrackA_1Day_LOB_HomogDE_SV#book-homog)",
                   "[![Add two scale-homogeneous physics models to the book ensemble](./static/method_icons/book-homog.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#book-homog)<br>[Diagram](./static/media/method-atlas/en/book-homog.svg)",
                   "`oneday` (`01-30` ONLY)",
                   "`+3.6176`",
@@ -6467,7 +7492,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "`2.61` / `0.51` / `9.77` (`14/26`)"
                 ],
                 [
-                  "<a href=\"./book.html?method=Rung1_1Day_LOB_SingleVenue#rung1\">**`1-Day LOB + DE`** (`Rung 1` SV, Market-Only)</a>",
+                  "[**`1-Day LOB + DE`** (`Rung 1` SV, Market-Only)](./book.html?method=Rung1_1Day_LOB_SingleVenue#rung1)",
                   "[![Combine seven book forecasts and execute on BitMEX](./static/method_icons/rung1.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#rung1)<br>[Diagram](./static/media/method-atlas/en/rung1.svg)",
                   "`oneday` (`01-30` ONLY)",
                   "`+3.7081`",
@@ -6480,7 +7505,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "`2.67` / `0.52` / `10.00` (`16/26`)"
                 ],
                 [
-                  "<a href=\"./book.html?method=autodrive_xl_v40#xl\">**Adaptive Execution XL** (`equal10 + moc + 5-copy FTL`, *1-Day Incumbent*)</a>",
+                  "[**Adaptive Execution XL** (`equal10 + moc + 5-copy FTL`, *1-Day Incumbent*)](./book.html?method=autodrive_xl_v40#xl)",
                   "[![Five paper margin policies compete and the leading policy trades](./static/method_icons/xl.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#xl)<br>[Diagram](./static/media/method-atlas/en/xl.svg)",
                   "`oneday_autodrive` (`01-30` ONLY)",
                   "`+3.7304`",
@@ -6493,7 +7518,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "`2.81` / `0.55` / `10.51` (`16/26`)"
                 ],
                 [
-                  "<a href=\"./book.html?method=selector_v2_scenario_online_v41#selector-online\">**`AdaptiveMethodSelector v2` Online** (`scenario_online`, *Shipped*)</a>",
+                  "[**`AdaptiveMethodSelector v2` Online** (`scenario_online`, *Shipped*)](./book.html?method=selector_v2_scenario_online_v41#selector-online)",
                   "[![Selected family forecasts feed a fee-aware online calibration curve](./static/method_icons/selector-online.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#selector-online)<br>[Diagram](./static/media/method-atlas/en/selector-online.svg)",
                   "`oneday_selection` (`01-30` ONLY)",
                   "`+3.2016`",
@@ -6506,7 +7531,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "`2.83` / `0.56` / `10.62` (`17/26`)"
                 ],
                 [
-                  "<a href=\"./book.html?method=shadow_lowcharge_v40#lowcharge\">**`shadow_lowcharge`** (`XL` lower-charge FTL, *Stage-2*)</a>",
+                  "[**`shadow_lowcharge`** (`XL` lower-charge FTL, *Stage-2*)](./book.html?method=shadow_lowcharge_v40#lowcharge)",
                   "[![Family disagreement adds a trading hurdle in low-fee accounts](./static/method_icons/lowcharge.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#lowcharge)<br>[Diagram](./static/media/method-atlas/en/lowcharge.svg)",
                   "`oneday_autodrive` (`01-30` ONLY)",
                   "`+3.6236`",
@@ -6519,7 +7544,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "`2.79` / `0.55` / `10.44` (`17/26`)"
                 ],
                 [
-                  "<a href=\"./book.html?method=autodrive_l_v40#l\">**Adaptive Execution L** (`equal10 + causal moc`, No Supervisor)</a>",
+                  "[**Adaptive Execution L** (`equal10 + causal moc`, No Supervisor)](./book.html?method=autodrive_l_v40#l)",
                   "[![Ten forecasts feed a causal step curve and a fixed trading margin](./static/method_icons/l.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#l)<br>[Diagram](./static/media/method-atlas/en/l.svg)",
                   "`oneday_autodrive` (`01-30` ONLY)",
                   "`+3.2806`",
@@ -6532,7 +7557,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "`2.62` / `0.51` / `9.81` (`16/26`)"
                 ],
                 [
-                  "<a href=\"./book.html?method=champion_plus_tree_lin_v38#ref-tree\">**`Champion + tree_lin`** (`Z2BaggedTreeModel`, `v38` Champion)</a>",
+                  "[**`Champion + tree_lin`** (`Z2BaggedTreeModel`, `v38` Champion)](./book.html?method=champion_plus_tree_lin_v38#ref-tree)",
                   "[![Combine calibrated reference and tree scores at three to one](./static/method_icons/ref-tree.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#ref-tree)<br>[Diagram](./static/media/method-atlas/en/ref-tree.svg)",
                   "`oneday_trees` (`01-30` ONLY)",
                   "`+3.5615`",
@@ -6545,7 +7570,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "`2.78` / `0.54` / `10.40` (`16/26`)"
                 ],
                 [
-                  "<a href=\"./book.html?method=autodrive_m_v40#m\">**Adaptive Execution M** (Distilled Linear + Trees + `moc`, No NN)</a>",
+                  "[**Adaptive Execution M** (Distilled Linear + Trees + `moc`, No NN)](./book.html?method=autodrive_m_v40#m)",
                   "[![Distilled ridge and tree forecasts meet at a causal calibration map](./static/method_icons/m.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#m)<br>[Diagram](./static/media/method-atlas/en/m.svg)",
                   "`oneday_autodrive` (`01-30` ONLY)",
                   "`+3.8576`",
@@ -6558,7 +7583,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "`2.25` / `0.44` / `8.42` (`15/26`)"
                 ],
                 [
-                  "<a href=\"./book.html?method=v43_a_honest_exit#v43a\">**`V43-A`** (3-Step IRLS Huber + `moc` + FTL + `H1a`, *Honest Exit*)</a>",
+                  "[**`V43-A`** (3-Step IRLS Huber + `moc` + FTL + `H1a`, *Honest Exit*)](./book.html?method=v43_a_honest_exit#v43a)",
                   "[![Three Huber reweighting passes limit extreme family forecasts](./static/method_icons/v43a.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#v43a)<br>[Diagram](./static/media/method-atlas/en/v43a.svg)",
                   "`oneday_research` (`01-30` ONLY)",
                   "`+3.5390`",
@@ -6571,7 +7596,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "`2.85` / `0.56` / `10.66` (`18/26`)"
                 ],
                 [
-                  "<a href=\"./book.html?method=MultiDay_LOB9_Plus_HomogDE4_SV#lob9-de4\">**`Multi-Day LOB9 + Homog DE-4`** (SV, Market-Only)</a>",
+                  "[**`Multi-Day LOB9 + Homog DE-4`** (SV, Market-Only)](./book.html?method=MultiDay_LOB9_Plus_HomogDE4_SV#lob9-de4)",
                   "[![Combine nine market models with four homogeneous DE models](./static/method_icons/lob9-de4.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#lob9-de4)<br>[Diagram](./static/media/method-atlas/en/lob9-de4.svg)",
                   "`multiday_lob` (No News)",
                   "`+3.5283`",
@@ -6584,7 +7609,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "`3.18` / `0.62` / `11.91` (`19/26`)"
                 ],
                 [
-                  "<a href=\"./book.html?method=Rung4_MultiDay_Multimodal_MM96_DP_Mood_SingleVenue#rung4\">**`Multi-Day + 10-Dom MM96 + DP + Mood`** (`Rung 4` SV, *D12 Promoted*)</a>",
+                  "[**`Multi-Day + 10-Dom MM96 + DP + Mood`** (`Rung 4` SV, *D12 Promoted*)](./book.html?method=Rung4_MultiDay_Multimodal_MM96_DP_Mood_SingleVenue#rung4)",
                   "[![Use ten news domains and market regime to control one venue](./static/method_icons/rung4.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#rung4)<br>[Diagram](./static/media/method-atlas/en/rung4.svg)",
                   "`multimodal_news` (`MM96 + DP`)",
                   "`+3.2436`",
@@ -6597,7 +7622,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "`3.23` / `0.63` / `12.09` (`19/26`)"
                 ],
                 [
-                  "<a href=\"./book.html?method=Rung5_MultiDay_Multimodal_MM96_DP_Mood_DualVenue#rung5\">**`Multi-Day + 10-Dom MM96 + DP + Dual-Venue`** (`Rung 5`, *D12 Promoted*)</a>",
+                  "[**`Multi-Day + 10-Dom MM96 + DP + Dual-Venue`** (`Rung 5`, *D12 Promoted*)](./book.html?method=Rung5_MultiDay_Multimodal_MM96_DP_Mood_DualVenue#rung5)",
                   "[![Use ten news domains and market regime to control two venues](./static/method_icons/rung5.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#rung5)<br>[Diagram](./static/media/method-atlas/en/rung5.svg)",
                   "`multimodal_news` (`BM + Der`)",
                   "`+2.5667`",
@@ -6610,7 +7635,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "`2.82` / `0.55` / `10.56` (`17/26`)"
                 ],
                 [
-                  "<a href=\"./book.html?method=MultiDay_MM96_HomogDE_DP_SV#mm96-de-sv\">**`Multi-Day MM96 + Homog DE + Bellman DP`** (SV, *Retro. U26*)</a>",
+                  "[**`Multi-Day MM96 + Homog DE + Bellman DP`** (SV, *Retro. U26*)](./book.html?method=MultiDay_MM96_HomogDE_DP_SV#mm96-de-sv)",
                   "[![Use MM96 and DE forecasts with patient timeout exits on BitMEX](./static/method_icons/mm96-de-sv.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#mm96-de-sv)<br>[Diagram](./static/media/method-atlas/en/mm96-de-sv.svg)",
                   "`multimodal_news` (`Homog DE`)",
                   "`+3.5097`",
@@ -6623,7 +7648,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "`3.28` / `0.64` / `12.30` (`19/26`)"
                 ],
                 [
-                  "<a href=\"./book.html?method=MultiDay_MM96_HomogDE_DP_DV#mm96-de-dv\">**`Multi-Day MM96 + Homog DE + Bellman DP`** (DV, *Retro. U26*)³</a>",
+                  "[**`Multi-Day MM96 + Homog DE + Bellman DP`** (DV, *Retro. U26*)³](./book.html?method=MultiDay_MM96_HomogDE_DP_DV#mm96-de-dv)",
                   "[![Use MM96 and DE forecasts with patient timeout exits on two venues](./static/method_icons/mm96-de-dv.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#mm96-de-dv)<br>[Diagram](./static/media/method-atlas/en/mm96-de-dv.svg)",
                   "`multimodal_news` (`BM + Der`)",
                   "`+3.1409`",
@@ -6682,7 +7707,7 @@ globalThis.OLIVIE_DOCS_DATA = {
               "rows": [
                 [
                   "`#1`",
-                  "<a href=\"./book.html?method=MultiDay_ResAttnHomogMM_DV#resattn-multi-dv\">**Multi-Day ResAttnHomog MM + DP (DV)**</a>",
+                  "[**Multi-Day ResAttnHomog MM + DP (DV)**](./book.html?method=MultiDay_ResAttnHomogMM_DV#resattn-multi-dv)",
                   "[![Attend to news tokens with a multi-day fit, then route to two venues](./static/method_icons/resattn-multi-dv.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#resattn-multi-dv)<br>[Diagram](./static/media/method-atlas/en/resattn-multi-dv.svg)",
                   "`multimodal_news`",
                   "`+0.832 / +0.265`",
@@ -6694,7 +7719,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                 ],
                 [
                   "`#3`",
-                  "<a href=\"./book.html?method=MultiDay_LOB9_Plus_HomogDE4_SV#lob9-de4\">**Multi-Day LOB9 + Homog DE-4 (SV)**</a>",
+                  "[**Multi-Day LOB9 + Homog DE-4 (SV)**](./book.html?method=MultiDay_LOB9_Plus_HomogDE4_SV#lob9-de4)",
                   "[![Combine nine market models with four homogeneous DE models](./static/method_icons/lob9-de4.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#lob9-de4)<br>[Diagram](./static/media/method-atlas/en/lob9-de4.svg)",
                   "`multiday_lob`",
                   "`+0.762 / +0.261`",
@@ -6706,7 +7731,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                 ],
                 [
                   "`#4`",
-                  "<a href=\"./book.html?method=MultiDay_MM96_HomogDE_DP_DV#mm96-de-dv\">**Multi-Day MM96 + Homog DE + Bellman DP (DV)**</a>",
+                  "[**Multi-Day MM96 + Homog DE + Bellman DP (DV)**](./book.html?method=MultiDay_MM96_HomogDE_DP_DV#mm96-de-dv)",
                   "[![Use MM96 and DE forecasts with patient timeout exits on two venues](./static/method_icons/mm96-de-dv.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#mm96-de-dv)<br>[Diagram](./static/media/method-atlas/en/mm96-de-dv.svg)",
                   "`multimodal_news`",
                   "`+0.881 / +0.270`",
@@ -6718,7 +7743,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                 ],
                 [
                   "`#7`",
-                  "<a href=\"./book.html?method=OneDay_LOB_HomogDE_ResAttnNews_SV#n6-sv\">**1-Day LOB + Homog DE + Zero-Gate FiLM News (N6 SV)**</a>",
+                  "[**1-Day LOB + Homog DE + Zero-Gate FiLM News (N6 SV)**](./book.html?method=OneDay_LOB_HomogDE_ResAttnNews_SV#n6-sv)",
                   "[![Modulate the book forecast with pooled news, then trade on BitMEX](./static/method_icons/n6-sv.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#n6-sv)<br>[Diagram](./static/media/method-atlas/en/n6-sv.svg)",
                   "`oneday_multimodal`",
                   "`+1.245 / +0.792`",
@@ -6730,7 +7755,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                 ],
                 [
                   "`#9`",
-                  "<a href=\"./book.html?method=Rung5_MultiDay_Multimodal_MM96_DP_Mood_DualVenue#rung5\">**Multi-Day 10-Dom MM96 + DP + Mood (Rung 5 DV)**</a>",
+                  "[**Multi-Day 10-Dom MM96 + DP + Mood (Rung 5 DV)**](./book.html?method=Rung5_MultiDay_Multimodal_MM96_DP_Mood_DualVenue#rung5)",
                   "[![Use ten news domains and market regime to control two venues](./static/method_icons/rung5.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#rung5)<br>[Diagram](./static/media/method-atlas/en/rung5.svg)",
                   "`multimodal_news`",
                   "`+0.946 / +0.472`",
@@ -6742,7 +7767,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                 ],
                 [
                   "`#14`",
-                  "<a href=\"./book.html?method=TrackA_1Day_LOB_HomogDE_SV#book-homog\">**1-Day LOB + Homog DE (SV)**</a>",
+                  "[**1-Day LOB + Homog DE (SV)**](./book.html?method=TrackA_1Day_LOB_HomogDE_SV#book-homog)",
                   "[![Add two scale-homogeneous physics models to the book ensemble](./static/method_icons/book-homog.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#book-homog)<br>[Diagram](./static/media/method-atlas/en/book-homog.svg)",
                   "`oneday`",
                   "`+1.196 / +0.771`",
@@ -6784,7 +7809,7 @@ globalThis.OLIVIE_DOCS_DATA = {
               ],
               "rows": [
                 [
-                  "<a href=\"./book.html?method=tstu_xl_distilled_v41#stu1\">**`tstuXL`** *(Single `357k` Distilled Student, Reporting)*</a>",
+                  "[**`tstuXL`** *(Single `357k` Distilled Student, Reporting)*](./book.html?method=tstu_xl_distilled_v41#stu1)",
                   "[![One neural student imitates the ten-family teacher forecast](./static/method_icons/stu1.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#stu1)<br>[Diagram](./static/media/method-atlas/en/stu1.svg)",
                   "`v41`",
                   "*(Distilled on `01-30`)*",
@@ -6794,7 +7819,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "`+22.6961` / *(1s only)*"
                 ],
                 [
-                  "<a href=\"./book.html?method=v43_a_honest_exit#v43a\">**`V43-A`** *(IRLS Huber + `moc` + FTL + `H1a`, Honest Exit)*</a>",
+                  "[**`V43-A`** *(IRLS Huber + `moc` + FTL + `H1a`, Honest Exit)*](./book.html?method=v43_a_honest_exit#v43a)",
                   "[![Three Huber reweighting passes limit extreme family forecasts](./static/method_icons/v43a.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#v43a)<br>[Diagram](./static/media/method-atlas/en/v43a.svg)",
                   "`v43`",
                   "`+0.695 / +0.477`",
@@ -6804,7 +7829,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "`+21.6272` / `+20.5758`"
                 ],
                 [
-                  "<a href=\"./book.html?method=tstus4_distilled_v41#stu4\">**`tstus4`** *(4-Student Distilled Ensemble, Reporting)*</a>",
+                  "[**`tstus4`** *(4-Student Distilled Ensemble, Reporting)*](./book.html?method=tstus4_distilled_v41#stu4)",
                   "[![Four neural students imitate teacher forecasts and average their outputs](./static/method_icons/stu4.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#stu4)<br>[Diagram](./static/media/method-atlas/en/stu4.svg)",
                   "`v41`",
                   "*(Distilled on `01-30`)*",
@@ -6814,7 +7839,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "`+23.2069` / *(1s only)*"
                 ],
                 [
-                  "<a href=\"./book.html?method=autodrive_xl_v40#xl\">**Adaptive Execution XL** *(`equal10 + moc + 5-copy FTL`, Incumbent)*</a>",
+                  "[**Adaptive Execution XL** *(`equal10 + moc + 5-copy FTL`, Incumbent)*](./book.html?method=autodrive_xl_v40#xl)",
                   "[![Five paper margin policies compete and the leading policy trades](./static/method_icons/xl.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#xl)<br>[Diagram](./static/media/method-atlas/en/xl.svg)",
                   "`v40`",
                   "`+0.609 / +0.403`",
@@ -6824,7 +7849,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "**`+21.6724`** / `+20.2434`"
                 ],
                 [
-                  "<a href=\"./book.html?method=shadow_lowcharge_v40#lowcharge\">**`shadow_lowcharge`** *(Lower-Charge FTL Variant, Stage-2)*</a>",
+                  "[**`shadow_lowcharge`** *(Lower-Charge FTL Variant, Stage-2)*](./book.html?method=shadow_lowcharge_v40#lowcharge)",
                   "[![Family disagreement adds a trading hurdle in low-fee accounts](./static/method_icons/lowcharge.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#lowcharge)<br>[Diagram](./static/media/method-atlas/en/lowcharge.svg)",
                   "`v40`",
                   "`+0.609 / +0.403`",
@@ -6834,7 +7859,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "`+22.2219` / `+20.0905`"
                 ],
                 [
-                  "<a href=\"./book.html?method=selector_v2_scenario_online_v41#selector-online\">**`AdaptiveMethodSelector v2` Online** *(`scenario_online`, Shipped)*</a>",
+                  "[**`AdaptiveMethodSelector v2` Online** *(`scenario_online`, Shipped)*](./book.html?method=selector_v2_scenario_online_v41#selector-online)",
                   "[![Selected family forecasts feed a fee-aware online calibration curve](./static/method_icons/selector-online.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#selector-online)<br>[Diagram](./static/media/method-atlas/en/selector-online.svg)",
                   "`v41`",
                   "`+1.182 / +0.717`",
@@ -6844,7 +7869,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "`+21.3376` / `+18.8993`"
                 ],
                 [
-                  "<a href=\"./book.html?method=autodrive_l_v40#l\">**Adaptive Execution L** *(`equal10 + causal moc`, No Supervisor)*</a>",
+                  "[**Adaptive Execution L** *(`equal10 + causal moc`, No Supervisor)*](./book.html?method=autodrive_l_v40#l)",
                   "[![Ten forecasts feed a causal step curve and a fixed trading margin](./static/method_icons/l.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#l)<br>[Diagram](./static/media/method-atlas/en/l.svg)",
                   "`v40`",
                   "`+0.787 / -0.122`",
@@ -6854,7 +7879,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "`+20.4112` / `+17.8730`"
                 ],
                 [
-                  "<a href=\"./book.html?method=champion_plus_tree_lin_v38#ref-tree\">**`Champion + tree_lin`** *(`Z2BaggedTreeModel`, `v38` Champion)*</a>",
+                  "[**`Champion + tree_lin`** *(`Z2BaggedTreeModel`, `v38` Champion)*](./book.html?method=champion_plus_tree_lin_v38#ref-tree)",
                   "[![Combine calibrated reference and tree scores at three to one](./static/method_icons/ref-tree.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#ref-tree)<br>[Diagram](./static/media/method-atlas/en/ref-tree.svg)",
                   "`v38`",
                   "`+0.992 / +0.842`",
@@ -6864,7 +7889,7 @@ globalThis.OLIVIE_DOCS_DATA = {
                   "`+18.6489` / `+17.2973`"
                 ],
                 [
-                  "<a href=\"./book.html?method=published_champion_recorded_tick#ref9\">**Published 1-Day Champion** *(9 fam, Matched Recorded-Tick Ref)*</a>",
+                  "[**Published 1-Day Champion** *(9 fam, Matched Recorded-Tick Ref)*](./book.html?method=published_champion_recorded_tick#ref9)",
                   "[![Nine fitted forecasting families feed the published reference blend](./static/method_icons/ref9.svg)](https://github.com/daniil-777/tradingOlivie/blob/main/docs/METHOD_MINI_ARCHITECTURES.md#ref9)<br>[Diagram](./static/media/method-atlas/en/ref9.svg)",
                   "`v39` ref",
                   "`+1.196 / +0.771`",
@@ -7103,6 +8128,16 @@ globalThis.OLIVIE_DOCS_DATA = {
     },
     {
       "kind": "guide",
+      "id": "work-with-multimodal-models--news-extract-news--most-valuable-links",
+      "chapter_id": "3-train--fine-tune-simply",
+      "chapter_title": "3. Train & Fine-Tune Simply",
+      "title": "Work with Multimodal Models & News (Extract News & Most Valuable Links)",
+      "snippet": "to.extractnews(...) enforces point-in-time receipt clocks (availtsns = max(published, receipt), excluding post-23:50 UTC articles), ranks the most valuable institutional links (Fe…",
+      "keywords": "Work with Multimodal Models & News (Extract News & Most Valuable Links) to.extractnews(...) enforces point-in-time receipt clocks (availtsns = max(published, receipt), excluding post-23:50 UTC articles), ranks the most valuable institutional links (Federal Reserve, SEC, BLS, Reuters, CoinDesk, or custom sources=\"news.jsonl\" / fetchlive=True), and aligns them to order-book timestamps for multimodal LOB+News models. Across our historical audits, point-in-time news is strongest as a bounded",
+      "view": "guides"
+    },
+    {
+      "kind": "guide",
       "id": "train-on-one-day-or-several-with-or-without-news",
       "chapter_id": "3-train--fine-tune-simply",
       "chapter_title": "3. Train & Fine-Tune Simply",
@@ -7247,8 +8282,8 @@ globalThis.OLIVIE_DOCS_DATA = {
       "chapter_id": "5-additional-capabilities-tools--reference",
       "chapter_title": "5. Additional Capabilities, Tools & Reference",
       "title": "Studio and methods book",
-      "snippet": "Studio provides Run Day, browser Online Fine-Tune & News Lab, Model optimizer, and Multi-Agent Studio (#agents), with English/Russian toggle:  Recordings → Causal features → Forec…",
-      "keywords": "Studio and methods book Studio provides Run Day, browser Online Fine-Tune & News Lab, Model optimizer, and Multi-Agent Studio (#agents), with English/Russian toggle:  Recordings → Causal features → Forecasts → Order decisions → Execution → Fill ledger · What changed when news was added Browse the General chapters in the English book or its Russian edition. What helped and what didn’t (Markdown) · Mathematics (Markdown) · Algorithms and neur",
+      "snippet": "Studio provides Run Day, browser Online Fine-Tune & News Lab, Model optimizer, and Multi-Agent Studio (#agents), with English/Russian toggle: Recordings → Causal features → Foreca…",
+      "keywords": "Studio and methods book Studio provides Run Day, browser Online Fine-Tune & News Lab, Model optimizer, and Multi-Agent Studio (#agents), with English/Russian toggle: Recordings → Causal features → Forecasts → Order decisions → Execution → Fill ledger · What changed when news was added Browse the General chapters in the English book or its Russian edition. What helped and what didn’t (Markdown) · Mathematics (Markdown) · Algorithms and neura",
       "view": "guides"
     },
     {
@@ -7308,7 +8343,7 @@ globalThis.OLIVIE_DOCS_DATA = {
       "chapter_title": "5. Additional Capabilities, Tools & Reference",
       "title": "Method taxonomy",
       "snippet": "Rows group variants of the same architecture. Follow a name to its book card, benchmark or implementation. Search the table in Studio Download Hi-Res PNG (300 DPI) · Download Vect…",
-      "keywords": "Method taxonomy Rows group variants of the same architecture. Follow a name to its book card, benchmark or implementation. Search the table in Studio Download Hi-Res PNG (300 DPI) · Download Vector PDF Method type How it works Architectures and methods Linear models and boosted trees Fit regularized coefficients or combine trees with constant or linear leaf predictions. 9 Differential equations and state-space models Advance a physi",
+      "keywords": "Method taxonomy Rows group variants of the same architecture. Follow a name to its book card, benchmark or implementation. Search the table in Studio Download Hi-Res PNG (300 DPI) · Download Vector PDF Method type How it works Architectures and methods Linear models and boosted trees Fit regularized coefficients or combine trees with constant or linear leaf predictions. Differential equations and state-space models Advance a physica",
       "view": "guides"
     },
     {
@@ -7757,6 +8792,104 @@ globalThis.OLIVIE_DOCS_DATA = {
       "title": "headlines_by_day (MarketDataset.from_tapes)",
       "snippet": "Optional dictionary mapping day strings ('YYYYMMDD') to custom timestamped headline lists.",
       "keywords": "headlines_by_day MarketDataset.from_tapes None Optional dictionary mapping day strings ('YYYYMMDD') to custom timestamped headline lists."
+    },
+    {
+      "kind": "api",
+      "view": "api",
+      "id": "api-extract_news",
+      "chapter_id": "data",
+      "chapter_title": "API · Data & Splits",
+      "title": "extract_news",
+      "snippet": "Extracts point-in-time financial, macro, regulatory, and crypto news for one or more trading days, enforces strict causal receipt clocks (excluding post-23:50 UTC articles), ranks the most v",
+      "keywords": "extract_news extract_news(days='2023-02-01', sources=None, fetch_live=False, include_archive=True, domains=None, max_tier=4, causal_only=False, top=None) -> NewsExtractionReport Extracts point-in-time financial, macro, regulatory, and crypto news for one or more trading days, enforces strict causal receipt clocks (excluding post-23:50 UTC articles), ranks the most valuable institutional links on a transparent 0-100 score, and exports headlines ready for multimodal LOB+News datasets and next-day forecasting. Data & Splits"
+    },
+    {
+      "kind": "arg",
+      "view": "api",
+      "id": "api-extract_news",
+      "arg_name": "days",
+      "chapter_id": "data",
+      "chapter_title": "Arg of extract_news",
+      "title": "days (extract_news)",
+      "snippet": "Single date string ('2023-02-01' or '20230201'), DayTapes object, clock-window dict, or a sequence of days to analyze chronologically.",
+      "keywords": "days extract_news '2023-02-01' Single date string ('2023-02-01' or '20230201'), DayTapes object, clock-window dict, or a sequence of days to analyze chronologically."
+    },
+    {
+      "kind": "arg",
+      "view": "api",
+      "id": "api-extract_news",
+      "arg_name": "sources",
+      "chapter_id": "data",
+      "chapter_title": "Arg of extract_news",
+      "title": "sources (extract_news)",
+      "snippet": "Optional custom news input: a local file path (.jsonl, .json, .csv, .xml RSS/Atom, or 'URL | Title' text), a raw text string, a single headline dict, or a Python list of headline d",
+      "keywords": "sources extract_news None Optional custom news input: a local file path (.jsonl, .json, .csv, .xml RSS/Atom, or 'URL | Title' text), a raw text string, a single headline dict, or a Python list of headline dicts/strings."
+    },
+    {
+      "kind": "arg",
+      "view": "api",
+      "id": "api-extract_news",
+      "arg_name": "fetch_live",
+      "chapter_id": "data",
+      "chapter_title": "Arg of extract_news",
+      "title": "fetch_live (extract_news)",
+      "snippet": "If True, polls official Federal Reserve, SEC, and CoinDesk RSS feeds with a short timeout and falls back cleanly offline. Keep False (default) for deterministic offline runs.",
+      "keywords": "fetch_live extract_news False If True, polls official Federal Reserve, SEC, and CoinDesk RSS feeds with a short timeout and falls back cleanly offline. Keep False (default) for deterministic offline runs."
+    },
+    {
+      "kind": "arg",
+      "view": "api",
+      "id": "api-extract_news",
+      "arg_name": "include_archive",
+      "chapter_id": "data",
+      "chapter_title": "Arg of extract_news",
+      "title": "include_archive (extract_news)",
+      "snippet": "If True, includes Olivie's bundled curated historical institutional news archive for matching sessions. Set False to score strictly on custom sources.",
+      "keywords": "include_archive extract_news True If True, includes Olivie's bundled curated historical institutional news archive for matching sessions. Set False to score strictly on custom sources."
+    },
+    {
+      "kind": "arg",
+      "view": "api",
+      "id": "api-extract_news",
+      "arg_name": "domains",
+      "chapter_id": "data",
+      "chapter_title": "Arg of extract_news",
+      "title": "domains (extract_news)",
+      "snippet": "Optional domain or category filter (for example 'central_banks' or ['central_banks', 'sec/etf']) to keep only matching catalysts.",
+      "keywords": "domains extract_news None Optional domain or category filter (for example 'central_banks' or ['central_banks', 'sec/etf']) to keep only matching catalysts."
+    },
+    {
+      "kind": "arg",
+      "view": "api",
+      "id": "api-extract_news",
+      "arg_name": "max_tier",
+      "chapter_id": "data",
+      "chapter_title": "Arg of extract_news",
+      "title": "max_tier (extract_news)",
+      "snippet": "Highest publisher credibility tier to keep (1 = official/wire only, 2 = specialist desk, up to 4 = all sources).",
+      "keywords": "max_tier extract_news 4 Highest publisher credibility tier to keep (1 = official/wire only, 2 = specialist desk, up to 4 = all sources)."
+    },
+    {
+      "kind": "arg",
+      "view": "api",
+      "id": "api-extract_news",
+      "arg_name": "causal_only",
+      "chapter_id": "data",
+      "chapter_title": "Arg of extract_news",
+      "title": "causal_only (extract_news)",
+      "snippet": "If True, removes post-close excluded articles (arriving after the 23:50 UTC cutoff) from report.links.",
+      "keywords": "causal_only extract_news False If True, removes post-close excluded articles (arriving after the 23:50 UTC cutoff) from report.links."
+    },
+    {
+      "kind": "arg",
+      "view": "api",
+      "id": "api-extract_news",
+      "arg_name": "top",
+      "chapter_id": "data",
+      "chapter_title": "Arg of extract_news",
+      "title": "top (extract_news)",
+      "snippet": "Optional cap on how many top-ranked links to retain in report.links (None keeps all matching links).",
+      "keywords": "top extract_news None Optional cap on how many top-ranked links to retain in report.links (None keeps all matching links)."
     },
     {
       "kind": "api",

@@ -3367,3 +3367,80 @@ olivie-method-taxonomy p { color: var(--ink-secondary); }
 .taxonomy-pagination span { flex: 1; font-variant-numeric: tabular-nums; }
 olivie-method-taxonomy button { padding: 6px 12px; border: 1px solid var(--border-hairline); border-radius: 8px; background: var(--bg-tonal); color: var(--ink-primary); font: inherit; cursor: pointer; }
 olivie-method-taxonomy button:disabled { color: var(--ink-muted); cursor: default; }
+
+.book-taxonomy-showcase {
+  margin: 0.75rem 0 1.25rem;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.book-taxonomy-showcase-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.book-taxonomy-showcase-title {
+  display: block;
+  font-size: 1rem;
+  color: var(--ink-primary);
+  margin-bottom: 2px;
+}
+.book-taxonomy-showcase-caption {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+}
+.book-taxonomy-showcase-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.book-taxonomy-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-tonal);
+  color: var(--ink-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+.book-taxonomy-pill.is-primary {
+  background: var(--accent-blue);
+  border-color: var(--accent-blue);
+  color: #ffffff;
+}
+.book-taxonomy-preview-btn {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  padding: 6px;
+  border-radius: 12px;
+  border: 1px solid var(--border-hairline);
+  background: #ffffff;
+  cursor: zoom-in;
+  box-sizing: border-box;
+}
+.book-taxonomy-preview-btn img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+@media (max-width: 640px) {
+  .book-taxonomy-showcase { padding: 12px; }
+  .book-taxonomy-showcase-actions { width: 100%; }
+  .book-taxonomy-pill { flex: 1 1 auto; text-align: center; }
+}

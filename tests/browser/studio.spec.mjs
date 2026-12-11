@@ -519,7 +519,7 @@ test('the Russian lab exposes the same mode, source, prior and PnL evidence', as
   await expect(page.locator('#finetune-news-lab-card')).toBeHidden();
 });
 
-test('v3.2.0 open-access documentation portal, hi-res taxonomy, 50 APIs and mobile zero-overflow', async ({ page }) => {
+test('v3.2.0 open-access documentation portal, hi-res taxonomy, 51 APIs, zero raw HTML and mobile zero-overflow', async ({ page }) => {
   await page.goto('./docs.html');
   await expect(page.locator('#docs-version-chip')).toHaveText('v3.2.0');
   await expect(page.locator('.hero-install-bar')).toHaveCount(0);
@@ -530,6 +530,17 @@ test('v3.2.0 open-access documentation portal, hi-res taxonomy, 50 APIs and mobi
   await expect(page.locator('#docs-footer-license')).toContainText('Proprietary Evaluation-Only');
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
 
+  // Zero raw unparsed HTML tags (<table>, <thead>, <picture>, <a href) on docs.html#method-taxonomy
+  await page.goto('./docs.html#method-taxonomy');
+  await expect(page.locator('#method-taxonomy table').first()).toBeVisible();
+  const docsLeak = await page.evaluate(() => {
+    const txt = document.body.innerText || '';
+    const m = txt.match(/<(?:table|thead|tbody|tr|th|td|picture|source)\b|<a\s+href=/i);
+    return m ? m[0] : null;
+  });
+  expect(docsLeak).toBeNull();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
+
   await page.locator('#docs-tab-methods').click();
   await expect(page.locator('#methods-taxonomy-showcase')).toBeVisible();
   await expect(page.locator('#methods-taxonomy-showcase a[href$="methods_taxonomy_hires.png"]')).toBeVisible();
@@ -537,12 +548,30 @@ test('v3.2.0 open-access documentation portal, hi-res taxonomy, 50 APIs and mobi
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
 
   await page.locator('#docs-tab-api').click();
-  await expect(page.locator('#docs-api-match-count')).toHaveText('50 / 50 APIs');
+  await expect(page.locator('#docs-api-match-count')).toHaveText('51 / 51 APIs');
+  await expect(page.locator('#api-extract_news')).toBeVisible();
   await expect(page.locator('#api-build_submission_zip')).toBeVisible();
   await expect(page.locator('#api-TradingAgent .api-signature-pre')).toContainText('AgentRole.SPECIALIST');
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
 
-  await page.goto('./book.html');
+  // Live Studio #benchmarks displays hi-res Methods Taxonomy Map (3600px) with click-to-zoom lightbox
+  await page.goto('./index.html#benchmarks');
+  await expect(page.locator('#studio-methods-taxonomy-card')).toBeVisible();
+  const studioTaxImg = page.locator('#studio-methods-taxonomy-card img');
+  await studioTaxImg.scrollIntoViewIfNeeded();
+  await expect.poll(async () => studioTaxImg.evaluate(img => img.naturalWidth)).toBe(3600);
+  await page.locator('#studio-taxonomy-zoom-btn').click();
+  await expect(page.locator('#studio-taxonomy-lightbox-backdrop')).toBeVisible();
+  await page.locator('#close-studio-taxonomy-lightbox-btn').click();
+  await expect(page.locator('#studio-taxonomy-lightbox-backdrop')).toBeHidden();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
+
+  // Methods Book #method-taxonomy displays hi-res Methods Taxonomy Map (3600px)
+  await page.goto('./book.html#method-taxonomy');
   await expect(page.locator('#book-version-chip')).toHaveText('v3.2.0');
+  await expect(page.locator('#book-methods-taxonomy-card')).toBeVisible();
+  const bookTaxImg = page.locator('#book-methods-taxonomy-card img');
+  await bookTaxImg.scrollIntoViewIfNeeded();
+  await expect.poll(async () => bookTaxImg.evaluate(img => img.naturalWidth)).toBe(3600);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
 });

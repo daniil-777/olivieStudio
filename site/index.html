@@ -1692,6 +1692,64 @@
           </div>
         </div>
 
+        <!-- High-Resolution Methods Taxonomy Map Card -->
+        <section class="m3-card studio-taxonomy-card" id="studio-methods-taxonomy-card" aria-labelledby="studio-taxonomy-title">
+          <div class="studio-taxonomy-head">
+            <div class="studio-taxonomy-copy">
+              <span class="section-eyebrow">Visual Architecture Atlas · 300 DPI</span>
+              <h2 class="studio-taxonomy-title" id="studio-taxonomy-title">Methods Taxonomy Map — All 6 Families &amp; 101 Audited Methods</h2>
+              <p class="studio-taxonomy-caption">
+                300 DPI PNG (3600 × 2250 px) &amp; Print-Quality Vector PDF · Click image to zoom fullscreen
+              </p>
+            </div>
+            <div class="studio-taxonomy-actions">
+              <button
+                type="button"
+                class="m3-tonal-btn studio-taxonomy-action"
+                id="studio-taxonomy-zoom-pill-btn"
+                title="Open fullscreen high-resolution taxonomy map"
+              >
+                Zoom Fullscreen
+              </button>
+              <a
+                class="m3-filled-btn studio-taxonomy-action"
+                href="./static/docs-figures/methods_taxonomy_hires.png"
+                download="methods_taxonomy_hires.png"
+              >
+                Download Hi-Res PNG (300 DPI)
+              </a>
+              <a
+                class="m3-outlined-btn studio-taxonomy-action"
+                href="./static/docs-figures/methods_taxonomy_hires.pdf"
+                download="methods_taxonomy_hires.pdf"
+              >
+                Download Vector PDF
+              </a>
+              <a
+                class="m3-outlined-btn studio-taxonomy-action"
+                href="./docs.html#methods-taxonomy-showcase"
+              >
+                Open Taxonomy Guide ↗
+              </a>
+            </div>
+          </div>
+          <button
+            type="button"
+            class="studio-taxonomy-preview-btn"
+            id="studio-taxonomy-zoom-btn"
+            title="Click to inspect full-resolution 3600 × 2250 px Methods Taxonomy Map"
+            aria-label="Zoom fullscreen Methods Taxonomy Map"
+          >
+            <img
+              src="./static/docs-figures/methods_taxonomy_hires.png"
+              alt="tradingOlivie High-Resolution Methods Taxonomy Map covering all 6 families and shared causal execution spine"
+              width="3600"
+              height="2250"
+              loading="lazy"
+            />
+          </button>
+        </section>
+
         <!-- Master Interactive Data Table -->
         <div class="m3-card table-card" id="benchmarks-table-card">
           <div class="table-scroll-affordance" id="benchmarks-scroll-bar">
@@ -2426,6 +2484,55 @@
 
     <div class="text-size-footer">
       <span class="text-size-shortcut-hint mono">Shortcuts: Alt + − / = / 0 · Shared with Methods Book</span>
+    </div>
+  </div>
+
+  <!-- High-Resolution Methods Taxonomy Lightbox Modal -->
+  <div class="studio-taxonomy-lightbox-backdrop" id="studio-taxonomy-lightbox-backdrop" hidden>
+    <div
+      class="studio-taxonomy-lightbox-card"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="studio-taxonomy-lightbox-title"
+    >
+      <div class="studio-taxonomy-lightbox-bar">
+        <span class="studio-taxonomy-lightbox-title" id="studio-taxonomy-lightbox-title">
+          Methods Taxonomy Map — All 6 Families &amp; 101 Audited Methods (3600 × 2250 px, 300 DPI)
+        </span>
+        <div class="studio-taxonomy-lightbox-controls">
+          <a
+            class="m3-outlined-btn btn-sm"
+            href="./static/docs-figures/methods_taxonomy_hires.png"
+            download="methods_taxonomy_hires.png"
+          >
+            PNG
+          </a>
+          <a
+            class="m3-outlined-btn btn-sm"
+            href="./static/docs-figures/methods_taxonomy_hires.pdf"
+            download="methods_taxonomy_hires.pdf"
+          >
+            PDF
+          </a>
+          <button
+            type="button"
+            class="studio-taxonomy-lightbox-close"
+            id="close-studio-taxonomy-lightbox-btn"
+            aria-label="Close taxonomy lightbox"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+      <div class="studio-taxonomy-lightbox-stage">
+        <img
+          src="./static/docs-figures/methods_taxonomy_hires.png"
+          alt="tradingOlivie High-Resolution Methods Taxonomy Map covering all 6 families and shared causal execution spine"
+          width="3600"
+          height="2250"
+          loading="lazy"
+        />
+      </div>
     </div>
   </div>
 

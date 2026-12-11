@@ -6195,3 +6195,193 @@ textarea:focus-visible,
 #run-model-select { font: inherit; width: 100%; min-width: 0; min-height: 44px; padding: .5rem .7rem; color: var(--ink-primary); background: var(--bg-surface); border: 1px solid var(--accent-blue-ink); border-radius: .6rem; }
 .run-model-field button { justify-self: start; }
 .pnl-report-period { display: block; color: var(--ink-secondary); font: .7rem var(--font-sans); white-space: normal; }
+
+/* High-Resolution Methods Taxonomy Showcase Card & Fullscreen Lightbox */
+.studio-taxonomy-card {
+  padding: 18px 20px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.studio-taxonomy-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 16px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.studio-taxonomy-copy {
+  min-width: 0;
+  flex: 1 1 280px;
+}
+
+.studio-taxonomy-title {
+  margin: 4px 0 4px;
+  font-size: 1.12rem;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--ink-primary);
+}
+
+.studio-taxonomy-caption {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+}
+
+.studio-taxonomy-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.studio-taxonomy-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 14px;
+  font-size: 0.82rem;
+  text-decoration: none;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+.studio-taxonomy-preview-btn {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  padding: 6px;
+  border-radius: 14px;
+  border: 1px solid var(--border-hairline);
+  background: #ffffff;
+  cursor: zoom-in;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.studio-taxonomy-preview-btn:hover,
+.studio-taxonomy-preview-btn:focus-visible {
+  border-color: var(--accent-blue);
+  box-shadow: 0 4px 16px rgba(26, 115, 232, 0.14);
+  outline: none;
+}
+
+.studio-taxonomy-preview-btn img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.studio-taxonomy-lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  background: rgba(15, 18, 24, 0.78);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.studio-taxonomy-lightbox-backdrop[hidden] {
+  display: none;
+}
+
+.studio-taxonomy-lightbox-card {
+  width: min(96vw, 1340px);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+.studio-taxonomy-lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+
+.studio-taxonomy-lightbox-title {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  min-width: 0;
+  flex: 1 1 200px;
+}
+
+.studio-taxonomy-lightbox-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.studio-taxonomy-lightbox-close {
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-tonal);
+  color: var(--ink-primary);
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.studio-taxonomy-lightbox-stage {
+  padding: 14px;
+  overflow: auto;
+  background: #ffffff;
+  text-align: center;
+}
+
+.studio-taxonomy-lightbox-stage img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+@media (max-width: 640px) {
+  .studio-taxonomy-card {
+    padding: 14px 12px;
+  }
+
+  .studio-taxonomy-actions {
+    width: 100%;
+  }
+
+  .studio-taxonomy-action {
+    flex: 1 1 auto;
+    white-space: normal;
+    text-align: center;
+    padding: 8px 10px;
+  }
+
+  .studio-taxonomy-lightbox-backdrop {
+    padding: 8px;
+  }
+
+  .studio-taxonomy-lightbox-card {
+    width: 100%;
+    max-height: 94vh;
+    border-radius: 14px;
+  }
+}
