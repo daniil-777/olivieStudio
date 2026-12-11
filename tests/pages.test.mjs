@@ -20,6 +20,7 @@ test('each runnable README example has its output directly below the code', asyn
 });
 
 test('Pages preserves every file from the Studio and the separate market lab', async () => {
+  const inlineCleanupRe = /\n?  <script data-olivie-legacy-sw-cleanup="v320">[\s\S]*?<\/script>/;
   for (const [source, target] of [['site/', ''], ['public-demo/', 'lab/']]) {
     const directory = new URL('../' + source, import.meta.url);
     for (const entry of await readdir(directory, { recursive: true, withFileTypes: true })) {
@@ -27,9 +28,37 @@ test('Pages preserves every file from the Studio and the separate market lab', a
       const from = join(entry.parentPath, entry.name);
       const path = relative(fileURLToPath(directory), from);
       const to = new URL(target + path, root);
-      assert.deepEqual(await readFile(to), await readFile(from), source + path);
+      if (path.toLowerCase().endsWith('.html')) {
+        const builtHtml = await readFile(to, 'utf8');
+        const srcHtml = await readFile(from, 'utf8');
+        assert.match(builtHtml, inlineCleanupRe, `missing inline legacy-SW cleanup in ${source + path}`);
+        assert.equal(builtHtml.replace(inlineCleanupRe, ''), srcHtml, source + path);
+      } else {
+        assert.deepEqual(await readFile(to), await readFile(from), source + path);
+      }
       if (/\.m?js$/.test(path)) execFileSync(process.execPath, ['--check', fileURLToPath(to)]);
     }
+  }
+});
+
+test('Pages ships self-destructing access-worker.js, .nojekyll and inline legacy-SW cleanup', async () => {
+  // .nojekyll must exist at the Pages root.
+  await readFile(new URL('.nojekyll', root));
+
+  // Self-destructing access-worker.js must exist, parse cleanly, unregister itself, and NEVER register a fetch listener.
+  const workerUrl = new URL('access-worker.js', root);
+  execFileSync(process.execPath, ['--check', fileURLToPath(workerUrl)]);
+  const workerJs = await readFile(workerUrl, 'utf8');
+  assert.match(workerJs, /skipWaiting\s*\(/);
+  assert.match(workerJs, /registration\.unregister\s*\(/);
+  assert.match(workerJs, /olivie-access:/);
+  assert.doesNotMatch(workerJs, /addEventListener\s*\(\s*['"]fetch['"]/);
+
+  for (const page of ['index.html', 'docs.html', 'book.html', 'lab/index.html']) {
+    const html = await readFile(new URL(page, root), 'utf8');
+    assert.match(html, /data-olivie-legacy-sw-cleanup="v320"/, page);
+    assert.match(html, /access-worker\.js/, page);
+    assert.match(html, /olivie_legacy_sw_cleared_v320/, page);
   }
 });
 
