@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Recorded PnL explorer · tradingOlivie</title>
   <link rel="stylesheet" href="method-pnl.css">
   <style>
@@ -10,7 +10,7 @@
       --bg-surface:#fff; --bg-tonal:#f2f6f8; --ink-primary:#152e3b; --ink-secondary:#4c606c;
       --ink-muted:#566974; --border-hairline:#c3cfd5; --border-subtle:#e1e8eb; --chart-zero:#87969f;
       --accent-blue-ink:#195c9b; --pos-ink:#007768; --neg-ink:#ab4037; --purple-accent:#72529e; --warn-ink:#945a08; }
-    * { box-sizing:border-box; } body { margin:0 auto; max-width:1120px; padding:clamp(12px,3vw,36px); background:var(--bg-surface); color:var(--ink-primary); font:16px/1.45 var(--font-sans); }
+    * { box-sizing:border-box; } body { margin:0 auto; max-width:1120px; padding:clamp(12px,3vw,36px) max(clamp(12px,3vw,36px), env(safe-area-inset-right, 0px)) max(clamp(16px,4vw,36px), env(safe-area-inset-bottom, 0px)) max(clamp(12px,3vw,36px), env(safe-area-inset-left, 0px)); background:var(--bg-surface); color:var(--ink-primary); font:16px/1.45 var(--font-sans); }
     h1 { margin:.2rem 0; font-size:clamp(1.55rem,3.2vw,2.4rem); letter-spacing:-.035em; }
     .intro { margin:.2rem 0 1.35rem; color:var(--ink-secondary); }
     [hidden] { display:none !important; }

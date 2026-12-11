@@ -924,7 +924,7 @@
     padding: 0.1rem 0.22rem;
   }
   .mobile-nav-label {
-    font-size: 0.6rem;
+    font-size: 0.62rem;
   }
   .agents-span-row {
     grid-template-columns: minmax(0, 1fr) 4.2rem;
@@ -934,5 +934,67 @@
   }
   .agents-field-row {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 430px) {
+  /* Smooth horizontal touch rail keeps all 7 tab labels crisp and untruncated on 320px-412px phones */
+  .mobile-bottom-nav {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 2px;
+    padding: 0.3rem max(0.35rem, env(safe-area-inset-right, 0px)) calc(0.3rem + env(safe-area-inset-bottom, 0px)) max(0.35rem, env(safe-area-inset-left, 0px));
+  }
+  .mobile-bottom-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .mobile-nav-item {
+    flex: 1 0 auto;
+    min-width: 56px;
+    padding: 0.22rem 0.3rem;
+    scroll-snap-align: center;
+  }
+  .mobile-nav-label {
+    font-size: 0.64rem;
+    overflow: visible;
+    text-overflow: clip;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 768px), (pointer: coarse) {
+  .agents-select,
+  .agents-input {
+    min-height: 44px;
+    font-size: max(16px, 1rem);
+  }
+  .agents-subtab-btn,
+  .agents-filter-chip {
+    min-height: 40px;
+    padding: 0.42rem 0.72rem;
+  }
+  #agents-msg-search {
+    min-height: 44px;
+    font-size: max(16px, 1rem);
+  }
+  .agents-btn {
+    min-height: 44px;
+  }
+  .agents-graph-scroll {
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+    border-radius: var(--radius-sm);
+    background:
+      linear-gradient(to right, var(--bg-surface) 24%, transparent) left center / 24px 100% no-repeat local,
+      linear-gradient(to left, var(--bg-surface) 24%, transparent) right center / 24px 100% no-repeat local,
+      radial-gradient(farthest-side at 100% 50%, rgba(15, 23, 42, 0.14), transparent) right center / 12px 100% no-repeat scroll;
+  }
+  .agents-graph-svg {
+    min-width: 540px;
   }
 }

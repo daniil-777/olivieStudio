@@ -48,9 +48,10 @@ test('the complete model catalog and all archived table views ship together', as
   assert.equal(ledger.readme_tables_audit.flatMap(table => table.rows).length, 96);
 
   const docsHtml = await readFile(new URL('docs.html', root), 'utf8');
-  assert.match(docsHtml, /v3\.1\.0/);
+  assert.match(docsHtml, /v3\.2\.0/);
   assert.match(docsHtml, /docs-app\.js/);
   assert.match(docsHtml, /docs-data\.js/);
+  assert.doesNotMatch(docsHtml, /class="hero-install-bar"/);
 });
 
 test('all 24 recorded sample variants reconcile the four displayed account balances', async () => {

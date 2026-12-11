@@ -164,3 +164,7 @@ olivie-library-pipeline {
 @media (forced-colors: active) {
   .pipeline-graph button[aria-selected="true"] { outline: 3px solid Highlight; outline-offset: -3px; }
 }
+@media (max-width: 768px), (pointer: coarse) {
+  .pipeline-full > summary { min-height: 44px; display: inline-flex; align-items: center; }
+  .pipeline-links a { min-height: 40px; display: inline-flex; align-items: center; }
+}

@@ -43,7 +43,7 @@ async function downloadFrom(page, selector) {
 
 test('original navigation, two-column dashboard, text size and theme', async ({ page }, info) => {
   await openStudio(page);
-  await expect(page.locator('#app-version-chip')).toHaveText('v3.1.0');
+  await expect(page.locator('#app-version-chip')).toHaveText('v3.2.0');
   expect(await page.locator('[id^="tab-btn-"]').evaluateAll(nodes => nodes.map(n => n.dataset.tab))).toEqual(tabs);
   expect(await page.locator('[data-mobile-tab]').evaluateAll(nodes => nodes.map(n => n.dataset.mobileTab))).toEqual(tabs);
   await expect(page.locator('#studio-stepper .stepper-node')).toHaveCount(5);
@@ -517,4 +517,32 @@ test('the Russian lab exposes the same mode, source, prior and PnL evidence', as
   await expect(page.locator('#finetune-equity-curve-svg title')).toContainText('целевой день');
   await select.selectOption('2_multi_day');
   await expect(page.locator('#finetune-news-lab-card')).toBeHidden();
+});
+
+test('v3.2.0 open-access documentation portal, hi-res taxonomy, 50 APIs and mobile zero-overflow', async ({ page }) => {
+  await page.goto('./docs.html');
+  await expect(page.locator('#docs-version-chip')).toHaveText('v3.2.0');
+  await expect(page.locator('.hero-install-bar')).toHaveCount(0);
+  await expect(page.locator('#docs-notebooks-grid .nb-row')).toHaveCount(5);
+  await expect(page.locator('#docs-notebooks-grid .nb-action-primary').first()).toHaveAttribute(
+    'href', /^https:\/\/colab\.research\.google\.com\/github\/daniil-777\/olivieStudio\/blob\/main\/notebooks\/01_/
+  );
+  await expect(page.locator('#docs-footer-license')).toContainText('Proprietary Evaluation-Only');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
+
+  await page.locator('#docs-tab-methods').click();
+  await expect(page.locator('#methods-taxonomy-showcase')).toBeVisible();
+  await expect(page.locator('#methods-taxonomy-showcase a[href$="methods_taxonomy_hires.png"]')).toBeVisible();
+  await expect(page.locator('#methods-taxonomy-showcase a[href$="methods_taxonomy_hires.pdf"]')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
+
+  await page.locator('#docs-tab-api').click();
+  await expect(page.locator('#docs-api-match-count')).toHaveText('50 / 50 APIs');
+  await expect(page.locator('#api-build_submission_zip')).toBeVisible();
+  await expect(page.locator('#api-TradingAgent .api-signature-pre')).toContainText('AgentRole.SPECIALIST');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
+
+  await page.goto('./book.html');
+  await expect(page.locator('#book-version-chip')).toHaveText('v3.2.0');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
 });

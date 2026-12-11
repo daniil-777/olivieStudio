@@ -512,14 +512,14 @@
 
   function formatVersionChip(rawVer) {
     const cleaned = cleanText(rawVer).trim().replace(/^v/i, "");
-    if (!cleaned) return "v3.1.0";
+    if (!cleaned) return "v3.2.0";
     const m = cleaned.match(/^(\d+)\.(\d+)(?:\.(\d+))?/);
     if (!m) return `v${cleaned}`;
     const maj = Number(m[1]);
     const min = Number(m[2]);
     const pat = Number(m[3] ?? "0");
     if (maj < 2 || (maj === 2 && min < 7)) {
-      return "v3.1.0";
+      return "v3.2.0";
     }
     return `v${maj}.${min}.${pat}`;
   }
@@ -3499,7 +3499,7 @@
     } else if (state.runtimeMode === "browser") {
       state.health = {
         status: "ok",
-        version: detectedVer || "3.1.0",
+        version: detectedVer || "3.2.0",
         server_engine: "olivie-browser-webworker-simd",
         warm_models: [
           "autodrive_xl_v40",

@@ -3,26 +3,32 @@
  * Do not hand-edit; run `python scripts/compile_studio_docs.py` to regenerate.
  */
 globalThis.OLIVIE_DOCS_DATA = {
-  "schema_version": "3.1.0",
-  "version": "3.1.0",
+  "schema_version": "3.2.0",
+  "version": "3.2.0",
   "title": "tradingOlivie Documentation",
   "subtitle": "Plain-English guides, how all trading methods work, and the complete live-audited API reference with every argument explained simply and runnable Python examples.",
-  "install_command": "python -m pip install '.[fast]'",
   "github_url": "https://github.com/daniil-777/tradingOlivie",
+  "taxonomy_figure": {
+    "title": "Methods Taxonomy Map — All 6 Families & 101 Audited Methods",
+    "caption": "300 DPI PNG (3600 × 2250 px) & Print-Quality Vector PDF · Click image to zoom fullscreen",
+    "png_src": "./static/docs-figures/methods_taxonomy_hires.png",
+    "pdf_href": "./static/docs-figures/methods_taxonomy_hires.pdf",
+    "alt": "tradingOlivie High-Resolution Methods Taxonomy Map covering all 6 families and shared causal execution spine"
+  },
   "stats": {
     "chapter_count": 6,
-    "subsection_count": 34,
-    "code_block_count": 34,
+    "subsection_count": 36,
+    "code_block_count": 35,
     "table_count": 8,
-    "figure_count": 7,
-    "total_words": 13482,
+    "figure_count": 8,
+    "total_words": 13638,
     "est_read_minutes": 62,
     "method_family_count": 6,
     "notebook_count": 5,
-    "api_count": 49,
+    "api_count": 50,
     "api_group_count": 7,
-    "api_param_count": 285,
-    "api_runnable_count": 43
+    "api_param_count": 296,
+    "api_runnable_count": 44
   },
   "kpis": [
     {
@@ -36,14 +42,14 @@ globalThis.OLIVIE_DOCS_DATA = {
       "sub": "to.methods_table() · literal None"
     },
     {
-      "value": "49 APIs",
-      "label": "285 Explained Args",
+      "value": "50 APIs",
+      "label": "296 Explained Args",
       "sub": "live-audited signatures"
     },
     {
       "value": "5 Notebooks",
-      "label": "Live v3.1.0 Colab",
-      "sub": "0 errors · ready to run"
+      "label": "Public v3.2.0 Colab",
+      "sub": "0 errors · zero-auth launch"
     }
   ],
   "quick_cards": [
@@ -56,22 +62,22 @@ globalThis.OLIVIE_DOCS_DATA = {
     },
     {
       "title": "How All Methods Work",
-      "desc": "Everyday-English guide to 1-day models, Adaptive XL, multi-day/news, mood/RL, and V6 agents.",
-      "badge": "6 Families",
+      "desc": "Hi-res taxonomy map + everyday-English guide to 1-day models, Adaptive XL, multi-day/news, mood/RL, and V6 agents.",
+      "badge": "6 Families + Map",
       "view": "methods",
-      "target_id": "method-1day-orderbook"
+      "target_id": "methods-taxonomy-showcase"
     },
     {
       "title": "Complete API Reference",
-      "desc": "All 49 main functions & classes with every single argument explained simply + runnable code.",
-      "badge": "285 Args",
+      "desc": "All 50 main functions & classes with every single argument explained simply + runnable code.",
+      "badge": "296 Args",
       "view": "api",
       "target_id": "api-methods_table"
     },
     {
       "title": "Next-Day Forecast",
       "desc": "Estimate tomorrow's market regime, positive-PnL probabilities, and p10/p50/p90 BTC ranges.",
-      "badge": "API · v3.1.0",
+      "badge": "API · v3.2.0",
       "view": "api",
       "target_id": "api-forecast_next_day"
     }
@@ -148,6 +154,12 @@ globalThis.OLIVIE_DOCS_DATA = {
       "description": "ONNX Opset-17 & C++20 export",
       "target_id": "api-export_model_to_onnx",
       "view": "api"
+    },
+    {
+      "symbol": "build_submission_zip",
+      "description": "Self-contained reviewer ZIP bundle",
+      "target_id": "api-build_submission_zip",
+      "view": "api"
     }
   ],
   "colab_notebooks": [
@@ -155,9 +167,11 @@ globalThis.OLIVIE_DOCS_DATA = {
       "number": "01",
       "filename": "01_Quickstart_HuggingFace_Style_Trading.ipynb",
       "title": "Quickstart: Predict, Simple Decisions, 101-Method Table & Next-Day Forecast",
-      "description": "End-to-end starter tour: run the published checkpoint, decode BUY/SELL/HOLD decisions, compare models with methods_table(), run forecast_next_day(), and plot profit curves.",
+      "short_title": "Quickstart: Predict, Decisions & Next-Day Forecast",
+      "cells_meta": "11 cells · ~37s",
+      "description": "Run the published checkpoint, decode BUY/SELL/HOLD decisions, query methods_table(), and forecast tomorrow.",
       "badges": [
-        "v3.1.0",
+        "v3.2.0",
         "11 cells",
         "~37s",
         "Zero tapes needed"
@@ -168,16 +182,19 @@ globalThis.OLIVIE_DOCS_DATA = {
         "forecast_next_day",
         "plot_one_day_pnl"
       ],
-      "github_url": "https://github.com/daniil-777/tradingOlivie/blob/main/notebooks/01_Quickstart_HuggingFace_Style_Trading.ipynb",
-      "colab_url": "https://colab.research.google.com/github/daniil-777/tradingOlivie/blob/main/notebooks/01_Quickstart_HuggingFace_Style_Trading.ipynb"
+      "github_url": "https://github.com/daniil-777/olivieStudio/blob/main/notebooks/01_Quickstart_HuggingFace_Style_Trading.ipynb",
+      "download_url": "https://raw.githubusercontent.com/daniil-777/olivieStudio/main/notebooks/01_Quickstart_HuggingFace_Style_Trading.ipynb",
+      "colab_url": "https://colab.research.google.com/github/daniil-777/olivieStudio/blob/main/notebooks/01_Quickstart_HuggingFace_Style_Trading.ipynb"
     },
     {
       "number": "02",
       "filename": "02_Top20_Methods_DE_Mood_Multimodal_Arena.ipynb",
       "title": "Top-20 Methods Arena, 4-Quadrant Comparison & V6 Multi-Agent MCP Desk",
-      "description": "Compare all four experimental tracks side by side via methods_table(), then run a live V6 adaptive AgentTeam wired to the sandboxed MCP 2025-06-18 tool bridge.",
+      "short_title": "Top-20 Arena, 4 Quadrants & V6 Multi-Agent MCP",
+      "cells_meta": "10 cells · ~22s",
+      "description": "Compare all 4 experimental tracks via methods_table() and run a live V6 AgentTeam with MCP tools.",
       "badges": [
-        "v3.1.0",
+        "v3.2.0",
         "10 cells",
         "~22s",
         "V6 Agents + MCP"
@@ -187,16 +204,19 @@ globalThis.OLIVIE_DOCS_DATA = {
         "AgentTeam",
         "LocalMCPToolBridge"
       ],
-      "github_url": "https://github.com/daniil-777/tradingOlivie/blob/main/notebooks/02_Top20_Methods_DE_Mood_Multimodal_Arena.ipynb",
-      "colab_url": "https://colab.research.google.com/github/daniil-777/tradingOlivie/blob/main/notebooks/02_Top20_Methods_DE_Mood_Multimodal_Arena.ipynb"
+      "github_url": "https://github.com/daniil-777/olivieStudio/blob/main/notebooks/02_Top20_Methods_DE_Mood_Multimodal_Arena.ipynb",
+      "download_url": "https://raw.githubusercontent.com/daniil-777/olivieStudio/main/notebooks/02_Top20_Methods_DE_Mood_Multimodal_Arena.ipynb",
+      "colab_url": "https://colab.research.google.com/github/daniil-777/olivieStudio/blob/main/notebooks/02_Top20_Methods_DE_Mood_Multimodal_Arena.ipynb"
     },
     {
       "number": "03",
       "filename": "03_Custom_Architecture_Processor_and_Trainer.ipynb",
       "title": "Build & Train a Custom Order-Book Model with Buy/Sell Symmetry",
-      "description": "Implement a custom Fractional Ornstein-Uhlenbeck model using OliviePreTrainedModel, check exact buy/sell mirror symmetry, and decode clean decisions with .to_decisions().",
+      "short_title": "Custom Z2 Order-Book Architecture & Trainer",
+      "cells_meta": "10 cells · ~5s",
+      "description": "Subclass OliviePreTrainedModel, verify exact Z2 buy/sell symmetry, fit, and decode .to_decisions().",
       "badges": [
-        "v3.1.0",
+        "v3.2.0",
         "10 cells",
         "~5s",
         "Custom Model"
@@ -206,35 +226,42 @@ globalThis.OLIVIE_DOCS_DATA = {
         "OliviePreTrainedModel.fit",
         "ModelPrediction.to_decisions"
       ],
-      "github_url": "https://github.com/daniil-777/tradingOlivie/blob/main/notebooks/03_Custom_Architecture_Processor_and_Trainer.ipynb",
-      "colab_url": "https://colab.research.google.com/github/daniil-777/tradingOlivie/blob/main/notebooks/03_Custom_Architecture_Processor_and_Trainer.ipynb"
+      "github_url": "https://github.com/daniil-777/olivieStudio/blob/main/notebooks/03_Custom_Architecture_Processor_and_Trainer.ipynb",
+      "download_url": "https://raw.githubusercontent.com/daniil-777/olivieStudio/main/notebooks/03_Custom_Architecture_Processor_and_Trainer.ipynb",
+      "colab_url": "https://colab.research.google.com/github/daniil-777/olivieStudio/blob/main/notebooks/03_Custom_Architecture_Processor_and_Trainer.ipynb"
     },
     {
       "number": "04",
       "filename": "04_Researcher_Test_DualVenue_Solution_and_Charts.ipynb",
-      "title": "Dual-Venue Execution Audit, Decision Logs & Next-Day Outlook",
-      "description": "Inspect dual-venue trading fills and inventory charts, reconcile executed BUY/SELL decisions to 0.0 BTC rounding error, and run causal next-day forecasting.",
+      "title": "Dual-Venue Execution Audit, Decision Logs, Next-Day Outlook & Submission ZIP",
+      "short_title": "Dual-Venue Audit, Decisions & Submission ZIP",
+      "cells_meta": "12 cells · ~8s",
+      "description": "Inspect BitMEX + Deribit fills, reconcile executed BUY/SELL logs to 0.0 BTC error, plot PnL, and package a submission ZIP.",
       "badges": [
-        "v3.1.0",
-        "10 cells",
-        "~6s",
-        "Dual-Venue"
+        "v3.2.0",
+        "12 cells",
+        "~8s",
+        "Dual-Venue + ZIP"
       ],
       "apis": [
         "BacktestReport.to_decisions",
         "forecast_next_day",
-        "plot_session_pnl"
+        "plot_session_pnl",
+        "build_submission_zip"
       ],
-      "github_url": "https://github.com/daniil-777/tradingOlivie/blob/main/notebooks/04_Researcher_Test_DualVenue_Solution_and_Charts.ipynb",
-      "colab_url": "https://colab.research.google.com/github/daniil-777/tradingOlivie/blob/main/notebooks/04_Researcher_Test_DualVenue_Solution_and_Charts.ipynb"
+      "github_url": "https://github.com/daniil-777/olivieStudio/blob/main/notebooks/04_Researcher_Test_DualVenue_Solution_and_Charts.ipynb",
+      "download_url": "https://raw.githubusercontent.com/daniil-777/olivieStudio/main/notebooks/04_Researcher_Test_DualVenue_Solution_and_Charts.ipynb",
+      "colab_url": "https://colab.research.google.com/github/daniil-777/olivieStudio/blob/main/notebooks/04_Researcher_Test_DualVenue_Solution_and_Charts.ipynb"
     },
     {
       "number": "05",
       "filename": "05_Domain_News_Dynamic_Programming_and_Mood_Lab.ipynb",
       "title": "Point-in-Time News Curation, Market Mood & Headline-Conditioned Forecasts",
-      "description": "Attach the V6 autonomous news curator with regime-only gating, inspect dynamic-programming mood shifts, and compare plain vs headline-conditioned next-day forecasts.",
+      "short_title": "PIT News Curation, Bellman DP & Market Mood Lab",
+      "cells_meta": "14 cells · ~12s",
+      "description": "Attach V6 regime-only news gating, inspect DP mood regimes, and run headline-conditioned forecasts.",
       "badges": [
-        "v3.1.0",
+        "v3.2.0",
         "14 cells",
         "~12s",
         "PIT News + Mood"
@@ -243,8 +270,9 @@ globalThis.OLIVIE_DOCS_DATA = {
         "AgentTeam",
         "forecast_next_day"
       ],
-      "github_url": "https://github.com/daniil-777/tradingOlivie/blob/main/notebooks/05_Domain_News_Dynamic_Programming_and_Mood_Lab.ipynb",
-      "colab_url": "https://colab.research.google.com/github/daniil-777/tradingOlivie/blob/main/notebooks/05_Domain_News_Dynamic_Programming_and_Mood_Lab.ipynb"
+      "github_url": "https://github.com/daniil-777/olivieStudio/blob/main/notebooks/05_Domain_News_Dynamic_Programming_and_Mood_Lab.ipynb",
+      "download_url": "https://raw.githubusercontent.com/daniil-777/olivieStudio/main/notebooks/05_Domain_News_Dynamic_Programming_and_Mood_Lab.ipynb",
+      "colab_url": "https://colab.research.google.com/github/daniil-777/olivieStudio/blob/main/notebooks/05_Domain_News_Dynamic_Programming_and_Mood_Lab.ipynb"
     }
   ],
   "methods_guide": {
@@ -477,7 +505,7 @@ globalThis.OLIVIE_DOCS_DATA = {
       {
         "id": "method-decisions-forecast",
         "number": "06",
-        "badge": "Human-Friendly Outputs (v3.1.0)",
+        "badge": "Human-Friendly Outputs (v3.2.0)",
         "title": "Output Simplification & Next-Day Probabilistic Forecast",
         "subtitle": "Turning raw (N, 2, 2, 6) edge tensors into plain BUY/SELL/HOLD decisions and turning daily metrics into tomorrow's profit probabilities.",
         "plain_english": "Under the hood, order-book models output a 4-dimensional array of shape (N, 2, 2, 6): for every timestamp N, two sides (0=BUY and 1=SELL), two one-way network latencies (5 ms and 50 ms), and six immediate-or-cancel (IOC) limit-price tiers (0, 1, 2, 4, 8, and 16 ticks = $0 to $8 past the opposite best quote). Most users just want two practical answers: 'Should I BUY, SELL, or HOLD right now?' and 'What does tomorrow look like?' Calling .to_decisions() answers the first question cleanly, and forecast_next_day() answers the second with calibrated probabilities.",
@@ -552,10 +580,10 @@ globalThis.OLIVIE_DOCS_DATA = {
       },
       {
         "id": "onnx_studio",
-        "label": "ONNX, C++20 & Studio",
+        "label": "ONNX, C++20, Studio & Packaging",
         "short_label": "ONNX & Studio",
-        "description": "Export PyTorch models to ONNX opset-17, build the sub-millisecond C++20 runtime, launch the local Studio server, or export static GitHub Pages.",
-        "count": 5
+        "description": "Export PyTorch models to ONNX opset-17, build the C++20 runtime, launch or export Olivie Studio, and package self-contained reviewer submission ZIPs.",
+        "count": 6
       }
     ],
     "entries": [
@@ -3220,7 +3248,7 @@ globalThis.OLIVIE_DOCS_DATA = {
         "name": "TradingAgent",
         "module": "tradingOlivie",
         "import_stmt": "import tradingOlivie as to",
-        "signature": "TradingAgent(name, role=<AgentRole.SPECIALIST: 'specialist'>, model=None, models=(), instructions='', tools=(), memory=None, metadata=None) -> None",
+        "signature": "TradingAgent(name, role=AgentRole.SPECIALIST, model=None, models=(), instructions='', tools=(), memory=None, metadata=None) -> None",
         "return_type": "None",
         "what_it_does": "Defines a single named member of an AgentTeam — wrapping a trading model (or ensemble of models), its desk role, optional instructions, and optional tools.",
         "returns": "TradingAgent instance ready to pass into AgentTeam(agents=[...]).",
@@ -3237,7 +3265,7 @@ globalThis.OLIVIE_DOCS_DATA = {
           {
             "name": "role",
             "raw_name": "role",
-            "default": "<AgentRole.SPECIALIST: 'specialist'>",
+            "default": "AgentRole.SPECIALIST",
             "type": "AgentRole | str",
             "required": false,
             "kind": "keyword_only",
@@ -3788,7 +3816,7 @@ globalThis.OLIVIE_DOCS_DATA = {
         "runnable": true,
         "requires_external_data": false,
         "example_code": "import tradingOlivie as to\n\nbridge = to.LocalMCPToolBridge()\ntools = [t['name'] for t in bridge.registry.list_tools()]\ninfo = bridge.call('olivie_agents_info', {})\nprint('mcp tools:', len(tools), 'version:', info['version'])",
-        "example_output": "mcp tools: 8 version: 3.1.0"
+        "example_output": "mcp tools: 8 version: 3.2.0"
       },
       {
         "id": "api-export_model_to_onnx",
@@ -4045,8 +4073,8 @@ globalThis.OLIVIE_DOCS_DATA = {
         "param_count": 4,
         "runnable": true,
         "requires_external_data": false,
-        "example_code": "import pathlib, tempfile\nfrom tradingOlivie.webapp import export_static_webapp\n\nwith tempfile.TemporaryDirectory() as tmp:\n    manifest = export_static_webapp(pathlib.Path(tmp) / 'site')\n    print('version:', manifest['version'], 'docs_exported:', manifest['docs_exported'], 'files:', len(manifest['files']))",
-        "example_output": "version: 3.1.0 docs_exported: True files: 566"
+        "example_code": "import pathlib, tempfile\nfrom tradingOlivie.webapp import export_static_webapp\n\nwith tempfile.TemporaryDirectory() as tmp:\n    manifest = export_static_webapp(pathlib.Path(tmp) / 'site')\n    print('version:', manifest['version'], 'docs_exported:', manifest['docs_exported'], 'files>=500:', len(manifest['files']) >= 500)",
+        "example_output": "version: 3.2.0 docs_exported: True files>=500: True"
       },
       {
         "id": "api-OlivieWebServer",
@@ -4113,13 +4141,131 @@ globalThis.OLIVIE_DOCS_DATA = {
         "requires_external_data": false,
         "example_code": "import asyncio, urllib.request\nfrom tradingOlivie.webapp import OlivieWebServer\n\nasync def demo():\n    srv = OlivieWebServer(host='127.0.0.1', port=0, workers=1, warmup_on_init=False)\n    await srv.start()\n    try:\n        def _fetch():\n            with urllib.request.urlopen(f'http://127.0.0.1:{srv.bound_port}/docs', timeout=5) as r:\n                return r.status\n        print('GET /docs status:', await asyncio.to_thread(_fetch))\n    finally:\n        await srv.close()\n\nasyncio.run(demo())",
         "example_output": "GET /docs status: 200"
+      },
+      {
+        "id": "api-build_submission_zip",
+        "aliases": [],
+        "group": "onnx_studio",
+        "name": "build_submission_zip",
+        "module": "tradingOlivie",
+        "import_stmt": "import tradingOlivie as to",
+        "signature": "build_submission_zip(output_path='olivie-output/tradingOlivie_solution.zip', include_source=True, include_notebooks=True, include_charts=True, include_taxonomy=True, include_docs=True, session_result=None, day='20230201', author='Daniil Emtsev', recipient=None, repo_root=None) -> SubmissionBundleReport",
+        "return_type": "SubmissionBundleReport",
+        "what_it_does": "Packages a clean, self-contained, pre-seal hygiene-audited tradingOlivie_solution.zip archive containing the Proprietary Evaluation-Only LICENSE, executive README_REVIEWER.md, standalone run_solution.py verifier, SHA-256 MANIFEST.json, PnL/position charts, high-resolution methods taxonomy PNG & vector PDF, 101-row audited methods_table.csv, and optional notebooks/docs/source.",
+        "returns": "SubmissionBundleReport with output_path, version, file_count, zip_sha256, hygiene_passed, prompt_history_included, and manifest.",
+        "params": [
+          {
+            "name": "output_path",
+            "raw_name": "output_path",
+            "default": "'olivie-output/tradingOlivie_solution.zip'",
+            "type": "str | Path",
+            "required": false,
+            "kind": "positional_or_keyword",
+            "description": "Destination path for the generated ZIP archive (default 'olivie-output/tradingOlivie_solution.zip')."
+          },
+          {
+            "name": "include_source",
+            "raw_name": "include_source",
+            "default": "True",
+            "type": "bool",
+            "required": false,
+            "kind": "keyword_only",
+            "description": "If True (default), includes clean installable src/, cpp/, tests/, and pyproject.toml when running from a checkout."
+          },
+          {
+            "name": "include_notebooks",
+            "raw_name": "include_notebooks",
+            "default": "True",
+            "type": "bool",
+            "required": false,
+            "kind": "keyword_only",
+            "description": "If True (default), bundles the 5 live-executed Colab/Jupyter .ipynb notebooks when present."
+          },
+          {
+            "name": "include_charts",
+            "raw_name": "include_charts",
+            "default": "True",
+            "type": "bool",
+            "required": false,
+            "kind": "keyword_only",
+            "description": "If True (default), generates and includes Position+PnL, 1-day PnL, and multi-day L26 PnL PNG charts."
+          },
+          {
+            "name": "include_taxonomy",
+            "raw_name": "include_taxonomy",
+            "default": "True",
+            "type": "bool",
+            "required": false,
+            "kind": "keyword_only",
+            "description": "If True (default), bundles both the 300 DPI PNG and vector PDF High-Resolution Methods Taxonomy diagrams."
+          },
+          {
+            "name": "include_docs",
+            "raw_name": "include_docs",
+            "default": "True",
+            "type": "bool",
+            "required": false,
+            "kind": "keyword_only",
+            "description": "If True (default), includes README.md and key executive markdown audit/methodology documents when present."
+          },
+          {
+            "name": "session_result",
+            "raw_name": "session_result",
+            "default": "None",
+            "type": "SessionResult | Mapping[str, SessionResult] | None",
+            "required": false,
+            "kind": "keyword_only",
+            "description": "Optional live SessionResult, BacktestReport, or scenario mapping to plot live position/PnL curves and export executed decision CSVs."
+          },
+          {
+            "name": "day",
+            "raw_name": "day",
+            "default": "'20230201'",
+            "type": "str",
+            "required": false,
+            "kind": "keyword_only",
+            "description": "Reference UTC session date in YYYYMMDD or YYYY-MM-DD format used for chart and summary naming (default '20230201')."
+          },
+          {
+            "name": "author",
+            "raw_name": "author",
+            "default": "'Daniil Emtsev'",
+            "type": "str",
+            "required": false,
+            "kind": "keyword_only",
+            "description": "Author attribution written into LICENSE, README_REVIEWER.md, and MANIFEST.json (default 'Daniil Emtsev')."
+          },
+          {
+            "name": "recipient",
+            "raw_name": "recipient",
+            "default": "None",
+            "type": "str | None",
+            "required": false,
+            "kind": "keyword_only",
+            "description": "Optional evaluator or organization name prepended as a clear evaluation-only header inside the bundled LICENSE."
+          },
+          {
+            "name": "repo_root",
+            "raw_name": "repo_root",
+            "default": "None",
+            "type": "str | Path | None",
+            "required": false,
+            "kind": "keyword_only",
+            "description": "Optional explicit repository checkout directory (auto-detected by default; falls back gracefully in isolated wheel installs)."
+          }
+        ],
+        "param_count": 11,
+        "runnable": true,
+        "requires_external_data": false,
+        "example_code": "import pathlib, tempfile\nimport tradingOlivie as to\n\nwith tempfile.TemporaryDirectory() as tmp:\n    out_zip = pathlib.Path(tmp) / 'tradingOlivie_solution.zip'\n    rep = to.build_submission_zip(\n        out_zip,\n        include_source=False,\n        include_notebooks=False,\n        include_docs=False,\n        recipient='Review Committee',\n    )\n    print(\n        'version:', rep.version,\n        'hygiene:', rep.hygiene_passed,\n        'prompt_history:', rep.prompt_history_included,\n        'files>=9:', rep.file_count >= 9,\n    )",
+        "example_output": "version: 3.2.0 hygiene: True prompt_history: False files>=9: True"
       }
     ],
     "stats": {
-      "api_count": 49,
+      "api_count": 50,
       "group_count": 7,
-      "param_count": 285,
-      "runnable_count": 43
+      "param_count": 296,
+      "runnable_count": 44
     }
   },
   "chapters": [
@@ -4149,7 +4295,7 @@ globalThis.OLIVIE_DOCS_DATA = {
           "code": "git clone https://github.com/daniil-777/tradingOlivie.git\ncd tradingOlivie\npython3 -m venv .venv\nsource .venv/bin/activate\npython -m pip install '.[fast]'\npython -c \"import tradingOlivie; print(tradingOlivie.__name__, tradingOlivie.__version__)\"\npython -m tradingOlivie.cli agents info\npython -m tradingOlivie.cli agents mcp-serve --list-tools",
           "output": {
             "label": "Output (excerpt)",
-            "text": "tradingOlivie 3.1.0\n{\"subsystem\": \"tradingOlivie.agents\", \"topologies\": [\"adaptive_state_machine_v6\", \"...\"], \"dead_end_count\": 12}\n{\"protocolVersion\": \"2025-06-18\", \"server\": \"tradingOlivie-mcp\", \"tools\": [\"... 8 tools ...\"]}",
+            "text": "tradingOlivie 3.2.0\n{\"subsystem\": \"tradingOlivie.agents\", \"topologies\": [\"adaptive_state_machine_v6\", \"...\"], \"dead_end_count\": 12}\n{\"protocolVersion\": \"2025-06-18\", \"server\": \"tradingOlivie-mcp\", \"tools\": [\"... 8 tools ...\"]}",
             "default_open": true
           }
         }
@@ -4298,7 +4444,7 @@ globalThis.OLIVIE_DOCS_DATA = {
             },
             {
               "type": "paragraph",
-              "md": "[Open the XL PnL chart at full size](https://github.com/daniil-777/tradingOlivie/blob/main/docs/figures/quickstart/adaptive-xl-pnl.png) · Why the model predicts a surface while `.to_decisions()` & `.to_compact_surface()` expose clean `BUY`/`SELL`/`HOLD` & `3×`-compact views (`2023-02-01` paired ablation: `k>=4` `0.000000 BTC` delta, `compact_4ch_linear` `-0.041 BTC`, pure touch-only `-1.403 BTC`): [Output Simplification Research](https://github.com/daniil-777/tradingOlivie/blob/main/docs/OUTPUT_SIMPLIFICATION_RESEARCH.md)."
+              "md": "[Open the XL PnL chart at full size](./static/docs-figures/quickstart/adaptive-xl-pnl.png) · Why the model predicts a surface while `.to_decisions()` & `.to_compact_surface()` expose clean `BUY`/`SELL`/`HOLD` & `3×`-compact views (`2023-02-01` paired ablation: `k>=4` `0.000000 BTC` delta, `compact_4ch_linear` `-0.041 BTC`, pure touch-only `-1.403 BTC`): [Output Simplification Research](https://github.com/daniil-777/tradingOlivie/blob/main/docs/OUTPUT_SIMPLIFICATION_RESEARCH.md)."
             }
           ]
         },
@@ -4473,7 +4619,7 @@ globalThis.OLIVIE_DOCS_DATA = {
             },
             {
               "type": "paragraph",
-              "md": "Each curve follows one independent account through the day. Open positions are marked at the venue midpoint, and the last point includes the closing fills and fees. [Telegrapher PnL curve](https://github.com/daniil-777/tradingOlivie/blob/main/docs/figures/quickstart/telegrapher_advection_pde-pnl.png)"
+              "md": "Each curve follows one independent account through the day. Open positions are marked at the venue midpoint, and the last point includes the closing fills and fees. [Telegrapher PnL curve](./static/docs-figures/quickstart/telegrapher_advection_pde-pnl.png)"
             }
           ]
         },
@@ -4685,7 +4831,7 @@ globalThis.OLIVIE_DOCS_DATA = {
               "code": "import tradingOlivie\nfrom tradingOlivie.agents import AgentTeam, ExecutionHarness, TradingAgent\n\nalpha = TradingAgent(name=\"alpha\", role=\"specialist\", model=\"olivie/ridge-langevin\")\narbiter = TradingAgent(name=\"arbiter\", role=\"arbiter\", model=\"deterministic\")\nv6_team = (\n    AgentTeam(name=\"olivie_v6\", harness=ExecutionHarness(scenarios=(\"base\", \"higher_fees\"), memory_s=1.0))\n    .add_agent(alpha).add_agent(arbiter).with_consensus(mode=\"catoni\", scale=5.0)\n    .with_adaptive_orchestration(topology=\"adaptive_state_machine_v6\", use_causal_row_hazard_attenuation=True)\n    .with_news_curator(track=\"track3_oneday_news\", encoder_mode=\"regime_only\", no_news_prior=0.55)\n    .with_mcp_tools(max_allowed_day=\"20250301\", tool_names=(\"olivie_list_topologies\", \"olivie_verify_z2\"))\n)\nv6_cfg = v6_team.build_system_config()\nv6_z2 = arbiter.call_tool(\"olivie_verify_z2\", mode=\"catoni\", n_specialists=4, n_rows=32)\nv6_rep = v6_team.run(n_snapshots=180, seed=7, run_governance=True)\nv6_dec = v6_rep.to_decisions(\"base\").summary()\nprint(\n    f\"{tradingOlivie.__name__} {tradingOlivie.__version__} | topology={v6_cfg.topology} | \"\n    f\"z2_ok={v6_z2['passed']} | mcp_chain={v6_team.mcp_bridge.registry.verify_receipt_chain()} | \"\n    f\"audit={v6_rep.audit_passed} | valid={v6_rep.all_valid} | verdict={v6_rep.governance_verdict} | \"\n    f\"orders={v6_dec['n_orders']} flat={v6_dec['flat_at_cutoff']}\"\n)",
               "output": {
                 "label": "Output",
-                "text": "tradingOlivie 3.1.0 | topology=adaptive_state_machine_v6 | z2_ok=True | mcp_chain=True | audit=True | valid=True | verdict=ITERATE | orders=0 flat=True",
+                "text": "tradingOlivie 3.2.0 | topology=adaptive_state_machine_v6 | z2_ok=True | mcp_chain=True | audit=True | valid=True | verdict=ITERATE | orders=0 flat=True",
                 "default_open": true
               }
             }
@@ -4766,7 +4912,7 @@ globalThis.OLIVIE_DOCS_DATA = {
       "title": "5. Additional Capabilities, Tools & Reference",
       "title_text": "5. Additional Capabilities, Tools & Reference",
       "short_title": "Additional Capabilities, Tools & Reference",
-      "est_minutes": 22,
+      "est_minutes": 23,
       "plain_english": {
         "summary": "Beyond day-to-day forecasting, tradingOlivie lets you build custom PyTorch or physics-inspired differential-equation models, export them to ONNX (a fast portable model format) and C++20 for sub-millisecond inference, and launch the interactive Olivie Studio web app.",
         "takeaway": "Reference section for custom models, Adaptive Execution tiers, ONNX/C++20 deployment, CLI commands, the full method taxonomy, and architecture diagrams."
@@ -5040,6 +5186,28 @@ globalThis.OLIVIE_DOCS_DATA = {
           ]
         },
         {
+          "id": "solution-submission-packager",
+          "aliases": [],
+          "title": "Solution Submission Packager",
+          "title_text": "Solution Submission Packager",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "md": "Build a self-contained, pre-seal hygiene-audited reviewer bundle (`tradingOlivie_solution.zip`) with Proprietary Evaluation-Only `LICENSE`, `README_REVIEWER.md`, runnable `run_solution.py`, SHA-256 `MANIFEST.json`, PnL/position charts, high-resolution methods taxonomy PNG/PDF, 101-row `methods_table.csv`, notebooks, and clean source (or via CLI `python -m tradingOlivie.cli package-submission`):"
+            },
+            {
+              "type": "code",
+              "language": "python",
+              "code": "import tradingOlivie as to\n\nreport = to.build_submission_zip(\n    \"olivie-output/tradingOlivie_solution.zip\",\n    include_source=False,\n    include_notebooks=False,\n    include_docs=False,\n    recipient=\"Quantitative Research Review\",\n)\nprint(\n    f\"version={report.version} hygiene={report.hygiene_passed} \"\n    f\"prompt_history={report.prompt_history_included} files>=9:{report.file_count >= 9}\"\n)",
+              "output": {
+                "label": "Output",
+                "text": "version=3.2.0 hygiene=True prompt_history=False files>=9:True",
+                "default_open": true
+              }
+            }
+          ]
+        },
+        {
           "id": "interactive-colab-notebooks",
           "aliases": [],
           "title": "Interactive Colab Notebooks",
@@ -5049,11 +5217,11 @@ globalThis.OLIVIE_DOCS_DATA = {
               "type": "list",
               "ordered": false,
               "items": [
-                "[`01_Quickstart_HuggingFace_Style_Trading.ipynb`](https://github.com/daniil-777/tradingOlivie/blob/main/notebooks/01_Quickstart_HuggingFace_Style_Trading.ipynb) — `from_pretrained`, `.fit()`/`.predict()`, ONNX/C++20 · [![Colab](./static/colab-badge.svg)](https://colab.research.google.com/github/daniil-777/tradingOlivie/blob/main/notebooks/01_Quickstart_HuggingFace_Style_Trading.ipynb)",
-                "[`02_Top20_Methods_DE_Mood_Multimodal_Arena.ipynb`](https://github.com/daniil-777/tradingOlivie/blob/main/notebooks/02_Top20_Methods_DE_Mood_Multimodal_Arena.ipynb) — 5-pillar models, Mood & Arena · [![Colab](./static/colab-badge.svg)](https://colab.research.google.com/github/daniil-777/tradingOlivie/blob/main/notebooks/02_Top20_Methods_DE_Mood_Multimodal_Arena.ipynb)",
-                "[`03_Custom_Architecture_Processor_and_Trainer.ipynb`](https://github.com/daniil-777/tradingOlivie/blob/main/notebooks/03_Custom_Architecture_Processor_and_Trainer.ipynb) — Custom models & `OlivieTrainer` · [![Colab](./static/colab-badge.svg)](https://colab.research.google.com/github/daniil-777/tradingOlivie/blob/main/notebooks/03_Custom_Architecture_Processor_and_Trainer.ipynb)",
-                "[`04_Researcher_Test_DualVenue_Solution_and_Charts.ipynb`](https://github.com/daniil-777/tradingOlivie/blob/main/notebooks/04_Researcher_Test_DualVenue_Solution_and_Charts.ipynb) — Dual-Venue 3-clock & `Decimal(50)` · [![Colab](./static/colab-badge.svg)](https://colab.research.google.com/github/daniil-777/tradingOlivie/blob/main/notebooks/04_Researcher_Test_DualVenue_Solution_and_Charts.ipynb)",
-                "[`05_Domain_News_Dynamic_Programming_and_Mood_Lab.ipynb`](https://github.com/daniil-777/tradingOlivie/blob/main/notebooks/05_Domain_News_Dynamic_Programming_and_Mood_Lab.ipynb) — 10-domain news, Bellman/QVI DP & Mood · [![Colab](./static/colab-badge.svg)](https://colab.research.google.com/github/daniil-777/tradingOlivie/blob/main/notebooks/05_Domain_News_Dynamic_Programming_and_Mood_Lab.ipynb)"
+                "[`01_Quickstart_HuggingFace_Style_Trading.ipynb`](https://github.com/daniil-777/olivieStudio/blob/main/notebooks/01_Quickstart_HuggingFace_Style_Trading.ipynb) — `from_pretrained`, `.to_decisions()`, `methods_table()`, `forecast_next_day()` · [![Colab](./static/colab-badge.svg)](https://colab.research.google.com/github/daniil-777/olivieStudio/blob/main/notebooks/01_Quickstart_HuggingFace_Style_Trading.ipynb)",
+                "[`02_Top20_Methods_DE_Mood_Multimodal_Arena.ipynb`](https://github.com/daniil-777/olivieStudio/blob/main/notebooks/02_Top20_Methods_DE_Mood_Multimodal_Arena.ipynb) — 4-quadrant methods table, V6 Multi-Agent & MCP · [![Colab](./static/colab-badge.svg)](https://colab.research.google.com/github/daniil-777/olivieStudio/blob/main/notebooks/02_Top20_Methods_DE_Mood_Multimodal_Arena.ipynb)",
+                "[`03_Custom_Architecture_Processor_and_Trainer.ipynb`](https://github.com/daniil-777/olivieStudio/blob/main/notebooks/03_Custom_Architecture_Processor_and_Trainer.ipynb) — Custom Z2 order-book model & `.fit()` · [![Colab](./static/colab-badge.svg)](https://colab.research.google.com/github/daniil-777/olivieStudio/blob/main/notebooks/03_Custom_Architecture_Processor_and_Trainer.ipynb)",
+                "[`04_Researcher_Test_DualVenue_Solution_and_Charts.ipynb`](https://github.com/daniil-777/olivieStudio/blob/main/notebooks/04_Researcher_Test_DualVenue_Solution_and_Charts.ipynb) — Dual-Venue 3-clock replay, decisions & charts · [![Colab](./static/colab-badge.svg)](https://colab.research.google.com/github/daniil-777/olivieStudio/blob/main/notebooks/04_Researcher_Test_DualVenue_Solution_and_Charts.ipynb)",
+                "[`05_Domain_News_Dynamic_Programming_and_Mood_Lab.ipynb`](https://github.com/daniil-777/olivieStudio/blob/main/notebooks/05_Domain_News_Dynamic_Programming_and_Mood_Lab.ipynb) — PIT news curation, Bellman/QVI DP & Mood · [![Colab](./static/colab-badge.svg)](https://colab.research.google.com/github/daniil-777/olivieStudio/blob/main/notebooks/05_Domain_News_Dynamic_Programming_and_Mood_Lab.ipynb)"
               ]
             }
           ]
@@ -5103,6 +5271,16 @@ globalThis.OLIVIE_DOCS_DATA = {
             {
               "type": "paragraph",
               "md": "Rows group variants of the same architecture. Follow a name to its book card, benchmark or implementation. [Search the table in Studio](./book.html?lang=en#method-taxonomy)"
+            },
+            {
+              "type": "figure",
+              "src": "./static/docs-figures/methods_taxonomy_hires.png",
+              "alt": "tradingOlivie Methods Taxonomy Map (300 DPI, 101 Audited Methods)",
+              "caption": "tradingOlivie Methods Taxonomy Map (300 DPI, 101 Audited Methods)"
+            },
+            {
+              "type": "paragraph",
+              "md": "[Download Hi-Res PNG (300 DPI)](./static/docs-figures/methods_taxonomy_hires.png) · [Download Vector PDF](./static/docs-figures/methods_taxonomy_hires.pdf)"
             },
             {
               "type": "paragraph",
@@ -6802,6 +6980,22 @@ globalThis.OLIVIE_DOCS_DATA = {
               "filterable": true
             }
           ]
+        },
+        {
+          "id": "license--commercial-rights",
+          "aliases": [],
+          "title": "License & Commercial Rights",
+          "title_text": "License & Commercial Rights",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "md": "Copyright (c) 2026 **Daniil Emtsev**. All rights reserved."
+            },
+            {
+              "type": "paragraph",
+              "md": "This repository, its source code, trained artifacts, notebooks, benchmarks, diagrams, and documentation are provided strictly under a **Proprietary Evaluation-Only & Non-Commercial License** — see [LICENSE](https://github.com/daniil-777/tradingOlivie/blob/main/LICENSE) for full legal terms and commercial licensing contact details. Permission is granted solely to inspect, execute, and benchmark the software for evaluation, academic review, or hiring assessment. Any commercial use, live trading deployment, redistribution, sublicensing, or derivative commercial product requires prior written authorization from the author."
+            }
+          ]
         }
       ]
     }
@@ -7079,12 +7273,22 @@ globalThis.OLIVIE_DOCS_DATA = {
     },
     {
       "kind": "guide",
+      "id": "solution-submission-packager",
+      "chapter_id": "5-additional-capabilities-tools--reference",
+      "chapter_title": "5. Additional Capabilities, Tools & Reference",
+      "title": "Solution Submission Packager",
+      "snippet": "Build a self-contained, pre-seal hygiene-audited reviewer bundle (tradingOliviesolution.zip) with Proprietary Evaluation-Only LICENSE, READMEREVIEWER.md, runnable runsolution.py,…",
+      "keywords": "Solution Submission Packager Build a self-contained, pre-seal hygiene-audited reviewer bundle (tradingOliviesolution.zip) with Proprietary Evaluation-Only LICENSE, READMEREVIEWER.md, runnable runsolution.py, SHA-256 MANIFEST.json, PnL/position charts, high-resolution methods taxonomy PNG/PDF, 101-row methodstable.csv, notebooks, and clean source (or via CLI python -m tradingOlivie.cli package-submission): import tradingOlivie as to\n\nreport = to.",
+      "view": "guides"
+    },
+    {
+      "kind": "guide",
       "id": "interactive-colab-notebooks",
       "chapter_id": "5-additional-capabilities-tools--reference",
       "chapter_title": "5. Additional Capabilities, Tools & Reference",
       "title": "Interactive Colab Notebooks",
-      "snippet": "01QuickstartHuggingFaceStyleTrading.ipynb — frompretrained, .fit()/.predict(), ONNX/C++20 · Colab 02Top20MethodsDEMoodMultimodalArena.ipynb — 5-pillar models, Mood & Arena · Colab…",
-      "keywords": "Interactive Colab Notebooks 01QuickstartHuggingFaceStyleTrading.ipynb — frompretrained, .fit()/.predict(), ONNX/C++20 · Colab 02Top20MethodsDEMoodMultimodalArena.ipynb — 5-pillar models, Mood & Arena · Colab 03CustomArchitectureProcessorandTrainer.ipynb — Custom models & OlivieTrainer · Colab 04ResearcherTestDualVenueSolutionandCharts.ipynb — Dual-Venue 3-clock & Decimal(50) · Colab 05DomainNewsDynamicProgrammingandMoodLab.ipynb — 10-domain new",
+      "snippet": "01QuickstartHuggingFaceStyleTrading.ipynb — frompretrained, .todecisions(), methodstable(), forecastnextday() · Colab 02Top20MethodsDEMoodMultimodalArena.ipynb — 4-quadrant method…",
+      "keywords": "Interactive Colab Notebooks 01QuickstartHuggingFaceStyleTrading.ipynb — frompretrained, .todecisions(), methodstable(), forecastnextday() · Colab 02Top20MethodsDEMoodMultimodalArena.ipynb — 4-quadrant methods table, V6 Multi-Agent & MCP · Colab 03CustomArchitectureProcessorandTrainer.ipynb — Custom Z2 order-book model & .fit() · Colab 04ResearcherTestDualVenueSolutionandCharts.ipynb — Dual-Venue 3-clock replay, decisions & charts · Colab 05Doma",
       "view": "guides"
     },
     {
@@ -7103,8 +7307,8 @@ globalThis.OLIVIE_DOCS_DATA = {
       "chapter_id": "5-additional-capabilities-tools--reference",
       "chapter_title": "5. Additional Capabilities, Tools & Reference",
       "title": "Method taxonomy",
-      "snippet": "Rows group variants of the same architecture. Follow a name to its book card, benchmark or implementation. Search the table in Studio Method type How it works Architectures and me…",
-      "keywords": "Method taxonomy Rows group variants of the same architecture. Follow a name to its book card, benchmark or implementation. Search the table in Studio Method type How it works Architectures and methods Linear models and boosted trees Fit regularized coefficients or combine trees with constant or linear leaf predictions. 9 Differential equations and state-space models Advance a physical or learned state using the actual time between b",
+      "snippet": "Rows group variants of the same architecture. Follow a name to its book card, benchmark or implementation. Search the table in Studio Download Hi-Res PNG (300 DPI) · Download Vect…",
+      "keywords": "Method taxonomy Rows group variants of the same architecture. Follow a name to its book card, benchmark or implementation. Search the table in Studio Download Hi-Res PNG (300 DPI) · Download Vector PDF Method type How it works Architectures and methods Linear models and boosted trees Fit regularized coefficients or combine trees with constant or linear leaf predictions. 9 Differential equations and state-space models Advance a physi",
       "view": "guides"
     },
     {
@@ -7199,6 +7403,16 @@ globalThis.OLIVIE_DOCS_DATA = {
     },
     {
       "kind": "guide",
+      "id": "license--commercial-rights",
+      "chapter_id": "6-benchmark-results--tables",
+      "chapter_title": "6. Benchmark Results & Tables",
+      "title": "License & Commercial Rights",
+      "snippet": "Copyright (c) 2026 Daniil Emtsev. All rights reserved. This repository, its source code, trained artifacts, notebooks, benchmarks, diagrams, and documentation are provided strictl…",
+      "keywords": "License & Commercial Rights Copyright (c) 2026 Daniil Emtsev. All rights reserved. This repository, its source code, trained artifacts, notebooks, benchmarks, diagrams, and documentation are provided strictly under a Proprietary Evaluation-Only & Non-Commercial License — see LICENSE for full legal terms and commercial licensing contact details. Permission is granted solely to inspect, execute, and benchmark the software for evaluation, academic",
+      "view": "guides"
+    },
+    {
+      "kind": "guide",
       "view": "guides",
       "id": "6-benchmark-results--tables",
       "chapter_id": "6-benchmark-results--tables",
@@ -7262,10 +7476,10 @@ globalThis.OLIVIE_DOCS_DATA = {
       "view": "methods",
       "id": "method-decisions-forecast",
       "chapter_id": "method-decisions-forecast",
-      "chapter_title": "How Methods Work · Human-Friendly Outputs (v3.1.0)",
+      "chapter_title": "How Methods Work · Human-Friendly Outputs (v3.2.0)",
       "title": "Output Simplification & Next-Day Probabilistic Forecast",
       "snippet": "Under the hood, order-book models output a 4-dimensional array of shape (N, 2, 2, 6): for every timestamp N, two sides (0=BUY and 1=SELL), two one-way network latencies (5 ms and 50 ms), and",
-      "keywords": "Output Simplification & Next-Day Probabilistic Forecast Turning raw (N, 2, 2, 6) edge tensors into plain BUY/SELL/HOLD decisions and turning daily metrics into tomorrow's profit probabilities. Human-Friendly Outputs (v3.1.0) Under the hood, order-book models output a 4-dimensional array of shape (N, 2, 2, 6): for every timestamp N, two sides (0=BUY and 1=SELL), two one-way network latencies (5 ms and 50 ms), and six immediate-or-cancel (IOC) limit-price tiers (0, 1, 2, 4, 8, and 16 ticks = $0 to $8 past the opposite best quote). Most users just want two practical answers: 'Should I BUY, SELL, or HOLD right now?' and 'What does tomorrow look like?' Calling .to_decisions() answers the first question cleanly, and forecast_next_day() answers the second with calibrated probabilities. Adaptive XL Reference 9-Family"
+      "keywords": "Output Simplification & Next-Day Probabilistic Forecast Turning raw (N, 2, 2, 6) edge tensors into plain BUY/SELL/HOLD decisions and turning daily metrics into tomorrow's profit probabilities. Human-Friendly Outputs (v3.2.0) Under the hood, order-book models output a 4-dimensional array of shape (N, 2, 2, 6): for every timestamp N, two sides (0=BUY and 1=SELL), two one-way network latencies (5 ms and 50 ms), and six immediate-or-cancel (IOC) limit-price tiers (0, 1, 2, 4, 8, and 16 ticks = $0 to $8 past the opposite best quote). Most users just want two practical answers: 'Should I BUY, SELL, or HOLD right now?' and 'What does tomorrow look like?' Calling .to_decisions() answers the first question cleanly, and forecast_next_day() answers the second with calibrated probabilities. Adaptive XL Reference 9-Family"
     },
     {
       "kind": "method",
@@ -10037,7 +10251,7 @@ globalThis.OLIVIE_DOCS_DATA = {
       "chapter_title": "API · Multi-Agent Teams & MCP",
       "title": "TradingAgent",
       "snippet": "Defines a single named member of an AgentTeam — wrapping a trading model (or ensemble of models), its desk role, optional instructions, and optional tools.",
-      "keywords": "TradingAgent TradingAgent(name, role=<AgentRole.SPECIALIST: 'specialist'>, model=None, models=(), instructions='', tools=(), memory=None, metadata=None) -> None Defines a single named member of an AgentTeam — wrapping a trading model (or ensemble of models), its desk role, optional instructions, and optional tools. Multi-Agent Teams & MCP"
+      "keywords": "TradingAgent TradingAgent(name, role=AgentRole.SPECIALIST, model=None, models=(), instructions='', tools=(), memory=None, metadata=None) -> None Defines a single named member of an AgentTeam — wrapping a trading model (or ensemble of models), its desk role, optional instructions, and optional tools. Multi-Agent Teams & MCP"
     },
     {
       "kind": "arg",
@@ -10059,7 +10273,7 @@ globalThis.OLIVIE_DOCS_DATA = {
       "chapter_title": "Arg of TradingAgent",
       "title": "role (TradingAgent)",
       "snippet": "Desk role enum (default AgentRole.SPECIALIST; other roles include CONSENSUS, CALIBRATION, REGIME, ARBITER, EXECUTION, SAFETY, and ADVISOR).",
-      "keywords": "role TradingAgent <AgentRole.SPECIALIST: 'specialist'> Desk role enum (default AgentRole.SPECIALIST; other roles include CONSENSUS, CALIBRATION, REGIME, ARBITER, EXECUTION, SAFETY, and ADVISOR)."
+      "keywords": "role TradingAgent AgentRole.SPECIALIST Desk role enum (default AgentRole.SPECIALIST; other roles include CONSENSUS, CALIBRATION, REGIME, ARBITER, EXECUTION, SAFETY, and ADVISOR)."
     },
     {
       "kind": "arg",
@@ -10632,10 +10846,10 @@ globalThis.OLIVIE_DOCS_DATA = {
       "view": "api",
       "id": "api-export_model_to_onnx",
       "chapter_id": "onnx_studio",
-      "chapter_title": "API · ONNX, C++20 & Studio",
+      "chapter_title": "API · ONNX, C++20, Studio & Packaging",
       "title": "export_model_to_onnx",
       "snippet": "Exports any fitted tradingOlivie model to a portable ONNX opset-17 graph (zero pickle) and optionally checks numerical parity against PyTorch / NumPy on the spot.",
-      "keywords": "export_model_to_onnx export_model_to_onnx(model, output_path, seq_len=16, opset_version=17, verify=True, atol=0.0001) -> OnnxExportReport Exports any fitted tradingOlivie model to a portable ONNX opset-17 graph (zero pickle) and optionally checks numerical parity against PyTorch / NumPy on the spot. ONNX, C++20 & Studio"
+      "keywords": "export_model_to_onnx export_model_to_onnx(model, output_path, seq_len=16, opset_version=17, verify=True, atol=0.0001) -> OnnxExportReport Exports any fitted tradingOlivie model to a portable ONNX opset-17 graph (zero pickle) and optionally checks numerical parity against PyTorch / NumPy on the spot. ONNX, C++20, Studio & Packaging"
     },
     {
       "kind": "arg",
@@ -10708,10 +10922,10 @@ globalThis.OLIVIE_DOCS_DATA = {
       "view": "api",
       "id": "api-compile_cpp_engine",
       "chapter_id": "onnx_studio",
-      "chapter_title": "API · ONNX, C++20 & Studio",
+      "chapter_title": "API · ONNX, C++20, Studio & Packaging",
       "title": "compile_cpp_engine",
       "snippet": "Compiles the native C++20 inference shared library via CMake so exported ONNX models can run with sub-millisecond latency outside Python's Global Interpreter Lock (GIL).",
-      "keywords": "compile_cpp_engine compile_cpp_engine(build_dir=None, source_dir=None, build_type='Release', link_ort=False, force_rebuild=False) -> Path Compiles the native C++20 inference shared library via CMake so exported ONNX models can run with sub-millisecond latency outside Python's Global Interpreter Lock (GIL). ONNX, C++20 & Studio"
+      "keywords": "compile_cpp_engine compile_cpp_engine(build_dir=None, source_dir=None, build_type='Release', link_ort=False, force_rebuild=False) -> Path Compiles the native C++20 inference shared library via CMake so exported ONNX models can run with sub-millisecond latency outside Python's Global Interpreter Lock (GIL). ONNX, C++20, Studio & Packaging"
     },
     {
       "kind": "arg",
@@ -10773,10 +10987,10 @@ globalThis.OLIVIE_DOCS_DATA = {
       "view": "api",
       "id": "api-CppOnnxPredictor",
       "chapter_id": "onnx_studio",
-      "chapter_title": "API · ONNX, C++20 & Studio",
+      "chapter_title": "API · ONNX, C++20, Studio & Packaging",
       "title": "CppOnnxPredictor",
       "snippet": "High-speed C++20 + ONNX Runtime inference wrapper that scores order-book feature batches using a compiled native library and an exported .onnx model.",
-      "keywords": "CppOnnxPredictor CppOnnxPredictor(bundle_or_onnx_path, lib_path=None, intra_op_threads=1, inter_op_threads=1, auto_compile=True) -> None High-speed C++20 + ONNX Runtime inference wrapper that scores order-book feature batches using a compiled native library and an exported .onnx model. ONNX, C++20 & Studio"
+      "keywords": "CppOnnxPredictor CppOnnxPredictor(bundle_or_onnx_path, lib_path=None, intra_op_threads=1, inter_op_threads=1, auto_compile=True) -> None High-speed C++20 + ONNX Runtime inference wrapper that scores order-book feature batches using a compiled native library and an exported .onnx model. ONNX, C++20, Studio & Packaging"
     },
     {
       "kind": "arg",
@@ -10838,10 +11052,10 @@ globalThis.OLIVIE_DOCS_DATA = {
       "view": "api",
       "id": "api-export_static_webapp",
       "chapter_id": "onnx_studio",
-      "chapter_title": "API · ONNX, C++20 & Studio",
+      "chapter_title": "API · ONNX, C++20, Studio & Packaging",
       "title": "export_static_webapp",
       "snippet": "Exports the entire self-contained Olivie Quantitative Studio site (Live Studio index.html, Documentation Portal docs.html, and 50-Card Methods Book book.html) ready for GitHub Pages or offli",
-      "keywords": "export_static_webapp export_static_webapp(out_dir, repo_root=None, static_dir=None, suite=None) -> dict[str, Any] Exports the entire self-contained Olivie Quantitative Studio site (Live Studio index.html, Documentation Portal docs.html, and 50-Card Methods Book book.html) ready for GitHub Pages or offline viewing with zero external CDNs. ONNX, C++20 & Studio"
+      "keywords": "export_static_webapp export_static_webapp(out_dir, repo_root=None, static_dir=None, suite=None) -> dict[str, Any] Exports the entire self-contained Olivie Quantitative Studio site (Live Studio index.html, Documentation Portal docs.html, and 50-Card Methods Book book.html) ready for GitHub Pages or offline viewing with zero external CDNs. ONNX, C++20, Studio & Packaging"
     },
     {
       "kind": "arg",
@@ -10892,10 +11106,10 @@ globalThis.OLIVIE_DOCS_DATA = {
       "view": "api",
       "id": "api-OlivieWebServer",
       "chapter_id": "onnx_studio",
-      "chapter_title": "API · ONNX, C++20 & Studio",
+      "chapter_title": "API · ONNX, C++20, Studio & Packaging",
       "title": "OlivieWebServer",
       "snippet": "Starts the local Olivie Quantitative Studio HTTP server hosting Live Studio (/), Documentation Portal (/docs), Methods Book (/book), and live benchmark/simulation APIs.",
-      "keywords": "OlivieWebServer OlivieWebServer(host='127.0.0.1', port=8080, workers=2, warmup_on_init=True, state=None) -> None Starts the local Olivie Quantitative Studio HTTP server hosting Live Studio (/), Documentation Portal (/docs), Methods Book (/book), and live benchmark/simulation APIs. ONNX, C++20 & Studio"
+      "keywords": "OlivieWebServer OlivieWebServer(host='127.0.0.1', port=8080, workers=2, warmup_on_init=True, state=None) -> None Starts the local Olivie Quantitative Studio HTTP server hosting Live Studio (/), Documentation Portal (/docs), Methods Book (/book), and live benchmark/simulation APIs. ONNX, C++20, Studio & Packaging"
     },
     {
       "kind": "arg",
@@ -10951,6 +11165,137 @@ globalThis.OLIVIE_DOCS_DATA = {
       "title": "state (OlivieWebServer)",
       "snippet": "Optional pre-initialized OlivieWebAppState object to share across HTTP and ASGI apps.",
       "keywords": "state OlivieWebServer None Optional pre-initialized OlivieWebAppState object to share across HTTP and ASGI apps."
+    },
+    {
+      "kind": "api",
+      "view": "api",
+      "id": "api-build_submission_zip",
+      "chapter_id": "onnx_studio",
+      "chapter_title": "API · ONNX, C++20, Studio & Packaging",
+      "title": "build_submission_zip",
+      "snippet": "Packages a clean, self-contained, pre-seal hygiene-audited tradingOlivie_solution.zip archive containing the Proprietary Evaluation-Only LICENSE, executive README_REVIEWER.md, standalone run",
+      "keywords": "build_submission_zip build_submission_zip(output_path='olivie-output/tradingOlivie_solution.zip', include_source=True, include_notebooks=True, include_charts=True, include_taxonomy=True, include_docs=True, session_result=None, day='20230201', author='Daniil Emtsev', recipient=None, repo_root=None) -> SubmissionBundleReport Packages a clean, self-contained, pre-seal hygiene-audited tradingOlivie_solution.zip archive containing the Proprietary Evaluation-Only LICENSE, executive README_REVIEWER.md, standalone run_solution.py verifier, SHA-256 MANIFEST.json, PnL/position charts, high-resolution methods taxonomy PNG & vector PDF, 101-row audited methods_table.csv, and optional notebooks/docs/source. ONNX, C++20, Studio & Packaging"
+    },
+    {
+      "kind": "arg",
+      "view": "api",
+      "id": "api-build_submission_zip",
+      "arg_name": "output_path",
+      "chapter_id": "onnx_studio",
+      "chapter_title": "Arg of build_submission_zip",
+      "title": "output_path (build_submission_zip)",
+      "snippet": "Destination path for the generated ZIP archive (default 'olivie-output/tradingOlivie_solution.zip').",
+      "keywords": "output_path build_submission_zip 'olivie-output/tradingOlivie_solution.zip' Destination path for the generated ZIP archive (default 'olivie-output/tradingOlivie_solution.zip')."
+    },
+    {
+      "kind": "arg",
+      "view": "api",
+      "id": "api-build_submission_zip",
+      "arg_name": "include_source",
+      "chapter_id": "onnx_studio",
+      "chapter_title": "Arg of build_submission_zip",
+      "title": "include_source (build_submission_zip)",
+      "snippet": "If True (default), includes clean installable src/, cpp/, tests/, and pyproject.toml when running from a checkout.",
+      "keywords": "include_source build_submission_zip True If True (default), includes clean installable src/, cpp/, tests/, and pyproject.toml when running from a checkout."
+    },
+    {
+      "kind": "arg",
+      "view": "api",
+      "id": "api-build_submission_zip",
+      "arg_name": "include_notebooks",
+      "chapter_id": "onnx_studio",
+      "chapter_title": "Arg of build_submission_zip",
+      "title": "include_notebooks (build_submission_zip)",
+      "snippet": "If True (default), bundles the 5 live-executed Colab/Jupyter .ipynb notebooks when present.",
+      "keywords": "include_notebooks build_submission_zip True If True (default), bundles the 5 live-executed Colab/Jupyter .ipynb notebooks when present."
+    },
+    {
+      "kind": "arg",
+      "view": "api",
+      "id": "api-build_submission_zip",
+      "arg_name": "include_charts",
+      "chapter_id": "onnx_studio",
+      "chapter_title": "Arg of build_submission_zip",
+      "title": "include_charts (build_submission_zip)",
+      "snippet": "If True (default), generates and includes Position+PnL, 1-day PnL, and multi-day L26 PnL PNG charts.",
+      "keywords": "include_charts build_submission_zip True If True (default), generates and includes Position+PnL, 1-day PnL, and multi-day L26 PnL PNG charts."
+    },
+    {
+      "kind": "arg",
+      "view": "api",
+      "id": "api-build_submission_zip",
+      "arg_name": "include_taxonomy",
+      "chapter_id": "onnx_studio",
+      "chapter_title": "Arg of build_submission_zip",
+      "title": "include_taxonomy (build_submission_zip)",
+      "snippet": "If True (default), bundles both the 300 DPI PNG and vector PDF High-Resolution Methods Taxonomy diagrams.",
+      "keywords": "include_taxonomy build_submission_zip True If True (default), bundles both the 300 DPI PNG and vector PDF High-Resolution Methods Taxonomy diagrams."
+    },
+    {
+      "kind": "arg",
+      "view": "api",
+      "id": "api-build_submission_zip",
+      "arg_name": "include_docs",
+      "chapter_id": "onnx_studio",
+      "chapter_title": "Arg of build_submission_zip",
+      "title": "include_docs (build_submission_zip)",
+      "snippet": "If True (default), includes README.md and key executive markdown audit/methodology documents when present.",
+      "keywords": "include_docs build_submission_zip True If True (default), includes README.md and key executive markdown audit/methodology documents when present."
+    },
+    {
+      "kind": "arg",
+      "view": "api",
+      "id": "api-build_submission_zip",
+      "arg_name": "session_result",
+      "chapter_id": "onnx_studio",
+      "chapter_title": "Arg of build_submission_zip",
+      "title": "session_result (build_submission_zip)",
+      "snippet": "Optional live SessionResult, BacktestReport, or scenario mapping to plot live position/PnL curves and export executed decision CSVs.",
+      "keywords": "session_result build_submission_zip None Optional live SessionResult, BacktestReport, or scenario mapping to plot live position/PnL curves and export executed decision CSVs."
+    },
+    {
+      "kind": "arg",
+      "view": "api",
+      "id": "api-build_submission_zip",
+      "arg_name": "day",
+      "chapter_id": "onnx_studio",
+      "chapter_title": "Arg of build_submission_zip",
+      "title": "day (build_submission_zip)",
+      "snippet": "Reference UTC session date in YYYYMMDD or YYYY-MM-DD format used for chart and summary naming (default '20230201').",
+      "keywords": "day build_submission_zip '20230201' Reference UTC session date in YYYYMMDD or YYYY-MM-DD format used for chart and summary naming (default '20230201')."
+    },
+    {
+      "kind": "arg",
+      "view": "api",
+      "id": "api-build_submission_zip",
+      "arg_name": "author",
+      "chapter_id": "onnx_studio",
+      "chapter_title": "Arg of build_submission_zip",
+      "title": "author (build_submission_zip)",
+      "snippet": "Author attribution written into LICENSE, README_REVIEWER.md, and MANIFEST.json (default 'Daniil Emtsev').",
+      "keywords": "author build_submission_zip 'Daniil Emtsev' Author attribution written into LICENSE, README_REVIEWER.md, and MANIFEST.json (default 'Daniil Emtsev')."
+    },
+    {
+      "kind": "arg",
+      "view": "api",
+      "id": "api-build_submission_zip",
+      "arg_name": "recipient",
+      "chapter_id": "onnx_studio",
+      "chapter_title": "Arg of build_submission_zip",
+      "title": "recipient (build_submission_zip)",
+      "snippet": "Optional evaluator or organization name prepended as a clear evaluation-only header inside the bundled LICENSE.",
+      "keywords": "recipient build_submission_zip None Optional evaluator or organization name prepended as a clear evaluation-only header inside the bundled LICENSE."
+    },
+    {
+      "kind": "arg",
+      "view": "api",
+      "id": "api-build_submission_zip",
+      "arg_name": "repo_root",
+      "chapter_id": "onnx_studio",
+      "chapter_title": "Arg of build_submission_zip",
+      "title": "repo_root (build_submission_zip)",
+      "snippet": "Optional explicit repository checkout directory (auto-detected by default; falls back gracefully in isolated wheel installs).",
+      "keywords": "repo_root build_submission_zip None Optional explicit repository checkout directory (auto-detected by default; falls back gracefully in isolated wheel installs)."
     }
   ]
 };

@@ -97,3 +97,9 @@
   #panel-finetune .finetune-weights-card > .card-header-compact + .ft-field-block { grid-column: 1; }
   #panel-finetune .finetune-weights-card > .ft-lambda-row { grid-column: 2; }
 }
+@media (max-width: 768px), (pointer: coarse) {
+  #panel-finetune select,
+  #panel-finetune input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+  #panel-finetune textarea { font-size: max(16px, 1rem); min-height: 44px; }
+  #panel-finetune summary { min-height: 44px; display: inline-flex; align-items: center; }
+}

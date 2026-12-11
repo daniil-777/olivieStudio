@@ -27,15 +27,9 @@ jobs:
       - run: npx playwright install --with-deps chromium firefox webkit
       - name: Exercise the Pages artifact on desktop and mobile
         run: npm run test:browser
-      - name: Encrypt the public artifact and test sign-in on all browser engines
-        env:
-          STUDIO_ACCESS_PASSWORD: ${{ secrets.STUDIO_ACCESS_PASSWORD }}
-        run: |
-          npm run seal
-          npm run test:access
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: build/protected/olivieStudio
+          path: build/olivieStudio
 
   deploy:
     name: Deploy to GitHub Pages

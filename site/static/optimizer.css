@@ -33,4 +33,4 @@
 .opt-table th{font-weight:650;color:var(--ink-secondary)}
 .opt-shell a{color:var(--accent-blue-ink)}
 .opt-shell code{overflow-wrap:anywhere;white-space:normal}
-@media(max-width:768px){.mobile-bottom-nav{grid-template-columns:repeat(6,minmax(0,1fr))}.opt-actions button{min-height:44px}.opt-modes button{min-height:44px;padding:.45rem .75rem}}
+@media(max-width:768px),(pointer:coarse){.opt-actions button{min-height:44px}.opt-modes button{min-height:44px;padding:.45rem .75rem}.opt-shell select,.opt-shell input[type=date],.opt-shell input[type=file]{min-height:44px;font-size:max(16px,1rem)}.opt-shell summary{min-height:44px;display:flex;align-items:center}.opt-checks label{min-height:44px}}

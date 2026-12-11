@@ -2,9 +2,9 @@
 <html lang="en" data-theme="light" data-text-scale-tier="normal">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
-  <title>Olivie Documentation v3.1.0 · Guides, API Reference &amp; Audited Benchmarks</title>
+  <title>Olivie Documentation v3.2.0 · Guides, API Reference &amp; Audited Benchmarks</title>
   <script>
     (function () {
       try {
@@ -64,7 +64,7 @@
           href="#top"
           class="brand-link"
           id="docs-brand-link"
-          title="tradingOlivie v3.1.0 — Interactive Documentation Portal"
+          title="tradingOlivie v3.2.0 — Interactive Documentation Portal"
         >
           <img class="brand-mark" src="./static/olivie-icon.svg" width="32" height="32" alt="" aria-hidden="true" />
           <div class="brand-titles">
@@ -72,7 +72,7 @@
             <span class="brand-suite">Documentation</span>
           </div>
         </a>
-        <span class="version-chip" id="docs-version-chip">v3.1.0</span>
+        <span class="version-chip" id="docs-version-chip">v3.2.0</span>
       </div>
 
       <!-- Instant Omnibox Search (/ or Cmd/Ctrl+K) -->
@@ -175,22 +175,13 @@
       <!-- Hero Overview Card -->
       <section class="docs-hero-card" id="docs-hero" aria-labelledby="docs-hero-title">
         <div class="hero-kicker-row">
-          <span class="hero-kicker-pill">tradingOlivie · v3.1.0 Documentation</span>
-          <span class="hero-meta-pill" id="docs-hero-stats">6 Chapters · 6 Method Guides · 49 APIs</span>
+          <span class="hero-kicker-pill">tradingOlivie · v3.2.0 Documentation</span>
+          <span class="hero-meta-pill" id="docs-hero-stats">6 Chapters · 6 Method Guides · 50 APIs</span>
         </div>
         <h1 class="hero-title" id="docs-hero-title">tradingOlivie Documentation</h1>
         <p class="hero-subtitle" id="docs-hero-subtitle">
           Plain-English guides, how all trading methods work, and the complete live-audited API reference with every argument explained simply and runnable Python examples.
         </p>
-
-        <!-- 1-Click Copyable Install Bar -->
-        <div class="hero-install-bar" role="region" aria-label="Install command">
-          <span class="install-prompt" aria-hidden="true">$</span>
-          <code class="install-cmd" id="docs-install-cmd">python -m pip install '.[fast]'</code>
-          <button type="button" class="copy-pill-btn" id="docs-install-copy" data-copy-text="python -m pip install '.[fast]'">
-            <span>Copy</span>
-          </button>
-        </div>
 
         <!-- 4 Audited KPI Chips -->
         <div class="hero-kpi-grid" id="docs-hero-kpis"></div>
@@ -235,22 +226,22 @@
           data-view="api"
         >
           <span class="mode-tab-title">API Reference</span>
-          <span class="mode-tab-meta" id="docs-tab-api-meta">49 Functions · 285 Args</span>
+          <span class="mode-tab-meta" id="docs-tab-api-meta">50 Functions · 296 Args</span>
         </button>
       </div>
 
       <!-- VIEW 1: Guides & Quickstart -->
       <section class="docs-view-panel" id="docs-view-guides" role="tabpanel" aria-labelledby="docs-tab-guides">
-        <!-- Colab Notebooks Quick-Launch Card -->
+        <!-- Compact Public Zero-Auth Colab Notebooks Quick-Launch Card -->
         <section class="doc-notebooks-card" id="docs-colab-notebooks" aria-labelledby="docs-notebooks-heading">
           <div class="doc-notebooks-head">
             <div>
-              <span class="section-eyebrow">Interactive Notebooks · v3.1.0 Live-Executed (0 Errors)</span>
+              <span class="section-eyebrow">Interactive Notebooks · v3.2.0 Public Zero-Auth Colab (0 Errors)</span>
               <h2 class="doc-notebooks-title" id="docs-notebooks-heading">Run in Google Colab or Jupyter</h2>
             </div>
-            <a class="doc-ext-pill" href="https://github.com/daniil-777/tradingOlivie/tree/main/notebooks" target="_blank" rel="noopener noreferrer">View all on GitHub ↗</a>
+            <a class="doc-ext-pill" href="https://github.com/daniil-777/olivieStudio/tree/main/notebooks" target="_blank" rel="noopener noreferrer">View all on GitHub ↗</a>
           </div>
-          <div class="doc-notebooks-grid" id="docs-notebooks-grid"></div>
+          <div class="doc-notebooks-list" id="docs-notebooks-grid"></div>
         </section>
 
         <!-- Rendered Chapters & Subsections -->
@@ -278,6 +269,8 @@
             <button type="button" class="doc-ext-pill is-btn" id="methods-jump-api-btn">Browse API Reference →</button>
           </div>
         </div>
+
+        <section class="methods-taxonomy-card" id="methods-taxonomy-showcase" aria-labelledby="methods-taxonomy-heading" hidden></section>
 
         <section class="methods-glossary-card" id="methods-glossary" aria-labelledby="methods-glossary-title">
           <h3 class="methods-glossary-title" id="methods-glossary-title">Quick Trading Terms in Plain English</h3>
@@ -307,7 +300,7 @@
               placeholder="Filter functions or argument names (e.g. embargo_s, scenario, top)..."
               aria-label="Filter API reference functions and arguments"
             />
-            <span class="doc-table-count" id="docs-api-match-count">49 / 49 APIs</span>
+            <span class="doc-table-count" id="docs-api-match-count">50 / 50 APIs</span>
           </div>
         </div>
 
@@ -317,7 +310,7 @@
       <!-- Footer -->
       <footer class="docs-footer">
         <div class="docs-footer-inner">
-          <span><code>tradingOlivie v3.1.0</code> · Interactive Documentation Portal</span>
+          <span><code>tradingOlivie v3.2.0</code> · Interactive Documentation Portal</span>
           <div class="docs-footer-links">
             <a href="#top">↑ Top</a>
             <a href="./index.html">Live Studio</a>
@@ -325,6 +318,9 @@
             <a href="https://github.com/daniil-777/tradingOlivie" target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
         </div>
+        <p class="docs-footer-license" id="docs-footer-license">
+          Copyright &copy; 2026 <strong>Daniil Emtsev</strong> &middot; All Rights Reserved &middot; Proprietary Evaluation-Only &amp; Non-Commercial License &mdash; see <a href="https://github.com/daniil-777/tradingOlivie/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a> for full legal terms &amp; commercial licensing inquiries.
+        </p>
       </footer>
     </main>
 

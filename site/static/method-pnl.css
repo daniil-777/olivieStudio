@@ -151,8 +151,12 @@ olivie-pnl-curves { display: block; min-width: 0; margin-top: .8rem; }
 .mp-curve-table th { font-weight: 600; }
 .mp-curve-table thead { position: sticky; top: 0; background: var(--bg-surface); }
 .mp-curve-table td:nth-child(2), .mp-curve-table td:nth-child(3) { text-align: end; white-space: nowrap; }
+@media (max-width: 680px), (pointer: coarse) {
+  .mp-view-switch button, .mp-controls select, .mp-controls button, .mp-curve-controls select, .mp-curve-readers select, .mp-intraday button, .mp-explore-actions button, .mp-method-key button { min-height: 44px; }
+  .mp-controls select, .mp-curve-controls select, .mp-curve-readers select { font-size: max(16px, 1rem); }
+  .mp-curve-details summary { min-height: 44px; display: inline-flex; align-items: center; }
+}
 @media(max-width:680px) {
-  .mp-view-switch button, .mp-curve-controls select, .mp-curve-readers select { min-height: 44px; }
   .mp-curve-controls, .mp-curve-readers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.8rem), 1fr)); }
   .mp-curve-readers label:first-child { grid-column: 1/-1; max-width: none; }
 }
@@ -182,3 +186,6 @@ olivie-pnl-curves { display: block; min-width: 0; margin-top: .8rem; }
 
 olivie-pnl-curves { --mp-tree:#ad6015; --mp-equal:#3975ae; --mp-small:#b44a65; --mp-medium:#7956a3; --mp-large:#648831; --mp-xl:#007a70; --mp-online:#394b68; }
 [data-theme="dark"] olivie-pnl-curves { --mp-tree:#edaa65; --mp-equal:#81b8ed; --mp-small:#f18ea9; --mp-medium:#bb9be7; --mp-large:#a6cc70; --mp-xl:#64cabd; --mp-online:#aebcdc; }
+@media (max-width: 680px), (pointer: coarse) {
+  .mp-method-key button, .mp-intraday button, .mp-explore-actions button, [data-curve-retry] { min-height: 40px; }
+}

@@ -35,7 +35,7 @@ python -c "import tradingOlivie; print(tradingOlivie.__name__, tradingOlivie.__v
 **Output (last line)**
 
 ```text
-tradingOlivie 3.1.0
+tradingOlivie 3.2.0
 ```
 
 Set `OLIVIE_RAW_S3_BASE_URL` to the download directory from your task’s **Market data** section, or set `OLIVIE_RAW_TAPES_DIR` to a folder containing its two daily recording pairs. This CPU example opens the original text, fits and fine-tunes on two chronological portions of January 30, then predicts February 1. [Full recorded-data quickstart](https://github.com/daniil-777/tradingOlivie#quickstart)
@@ -170,25 +170,18 @@ Open `http://127.0.0.1:8000/olivieStudio/` to use the development build. [Studio
 </details>
 
 <details>
-<summary>Sign-in on GitHub Pages</summary>
+<summary>Open direct-link access &amp; public Colab notebooks</summary>
 
-The hosted Studio, book and market lab share a bilingual sign-in. A session lasts eight hours in the current browser. The sign-out icon beside the language control closes every open Studio tab's session.
+The hosted Olivie Studio (`index.html`), Documentation Portal (`docs.html`), Methods Book (`book.html`), and Market Lab (`lab/`) are published directly on GitHub Pages with **open direct-link access** (no sign-in screen or password gate) and full multi-device mobile support.
 
-Pages serves a sign-in screen and encrypted application files. The browser derives a key from the shared username and password and decrypts the requested files locally. The Studio source and the research already included in this repository are public. A short shared password can be guessed offline.
+All five `v3.2.0` tutorial notebooks are mirrored in [`notebooks/`](notebooks/) for one-click zero-auth Google Colab launch:
 
-The Pages workflow reads `STUDIO_ACCESS_PASSWORD` from an Actions repository secret. To rotate the password, update the secret and redeploy. To exercise the same artifact locally, set the environment variable to a local test password and run the commands below. The default username is `trading`.
+- [`01_Quickstart_HuggingFace_Style_Trading.ipynb`](https://colab.research.google.com/github/daniil-777/olivieStudio/blob/main/notebooks/01_Quickstart_HuggingFace_Style_Trading.ipynb)
+- [`02_Top20_Methods_DE_Mood_Multimodal_Arena.ipynb`](https://colab.research.google.com/github/daniil-777/olivieStudio/blob/main/notebooks/02_Top20_Methods_DE_Mood_Multimodal_Arena.ipynb)
+- [`03_Custom_Architecture_Processor_and_Trainer.ipynb`](https://colab.research.google.com/github/daniil-777/olivieStudio/blob/main/notebooks/03_Custom_Architecture_Processor_and_Trainer.ipynb)
+- [`04_Researcher_Test_DualVenue_Solution_and_Charts.ipynb`](https://colab.research.google.com/github/daniil-777/olivieStudio/blob/main/notebooks/04_Researcher_Test_DualVenue_Solution_and_Charts.ipynb)
+- [`05_Domain_News_Dynamic_Programming_and_Mood_Lab.ipynb`](https://colab.research.google.com/github/daniil-777/olivieStudio/blob/main/notebooks/05_Domain_News_Dynamic_Programming_and_Mood_Lab.ipynb)
 
-```sh
-npm run build
-npm run seal
-npm run test:access
-python3 -m http.server 8000 --bind 127.0.0.1 --directory build/protected
-```
-
-**Output (server startup)**
-
-```text
-Serving HTTP on 127.0.0.1 port 8000 (http://127.0.0.1:8000/) ...
-```
+Copyright (c) 2026 **Daniil Emtsev**. All rights reserved. Provided strictly under a **Proprietary Evaluation-Only & Non-Commercial License** — commercial use, live trading deployment, or redistribution requires prior written authorization from the author.
 
 </details>

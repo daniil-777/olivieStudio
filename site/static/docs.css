@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Olivie Studio Interactive Documentation Portal v3.1.0
+   Olivie Studio Interactive Documentation Portal v3.2.0
    Google Material Design 3 × Stripe Docs Styling
    Zero External CDN Dependencies · Light & Dark Themes · Adaptive Aa Scaling
    ========================================================================== */
@@ -681,9 +681,9 @@ summary:focus-visible {
   max-width: 1580px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 276px minmax(0, 1fr) 236px;
-  gap: 24px;
-  padding: 20px 18px 64px;
+  grid-template-columns: minmax(236px, 268px) minmax(0, 1fr) minmax(224px, 252px);
+  gap: 20px;
+  padding: 18px 20px 64px;
   align-items: start;
 }
 
@@ -913,8 +913,8 @@ summary:focus-visible {
   border: 1px solid var(--border-subtle);
   background: linear-gradient(155deg, var(--bg-surface) 0%, var(--bg-tonal) 100%);
   box-shadow: var(--shadow-card);
-  padding: 28px 30px;
-  margin-bottom: 26px;
+  padding: 20px 26px;
+  margin-bottom: 18px;
 }
 
 .hero-kicker-row {
@@ -1562,20 +1562,34 @@ summary:focus-visible {
   gap: 14px;
 }
 
+.docs-footer-license {
+  margin: 10px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.74rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
 /* Right Sticky Mini-TOC */
 .docs-right-toc {
   position: sticky;
   top: calc(var(--topbar-offset, var(--docs-topbar-height)) + 16px);
   max-height: calc(100vh - var(--topbar-offset, var(--docs-topbar-height)) - 28px);
   overflow-y: auto;
+  overflow-x: hidden;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .right-toc-sticky {
-  padding: 12px 14px;
+  padding: 12px 13px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
   background: var(--bg-surface);
   box-shadow: var(--shadow-card);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .right-toc-header {
@@ -1584,6 +1598,7 @@ summary:focus-visible {
   justify-content: space-between;
   gap: 6px;
   margin-bottom: 8px;
+  min-width: 0;
 }
 
 .right-toc-title {
@@ -1592,12 +1607,15 @@ summary:focus-visible {
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--ink-muted);
+  white-space: nowrap;
 }
 
 .right-toc-readtime {
   font-size: 0.7rem;
   font-family: var(--font-mono);
   color: var(--accent-blue-ink);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .right-toc-list {
@@ -1605,17 +1623,22 @@ summary:focus-visible {
   flex-direction: column;
   gap: 2px;
   border-left: 1px solid var(--border-subtle);
-  padding-left: 10px;
+  padding-left: 9px;
+  min-width: 0;
 }
 
 .right-toc-link {
   display: block;
   padding: 4px 6px;
   border-radius: 6px;
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   line-height: 1.32;
   color: var(--ink-muted);
   text-decoration: none !important;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;
+  min-width: 0;
 }
 
 .right-toc-link:hover {
@@ -1717,9 +1740,17 @@ summary:focus-visible {
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
-@media (max-width: 1240px) {
+@media (max-width: 1360px) {
   .docs-shell {
-    grid-template-columns: 260px minmax(0, 1fr);
+    grid-template-columns: 236px minmax(0, 1fr) 220px;
+    gap: 16px;
+    padding: 18px 16px 64px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .docs-shell {
+    grid-template-columns: 256px minmax(0, 1fr);
   }
   .docs-right-toc {
     display: none;
@@ -2034,10 +2065,10 @@ summary:focus-visible {
   color: var(--ink-secondary) !important;
 }
 
-/* View 1: Colab Notebooks Quick-Launch Grid */
+/* View 1: Compact Horizontal Colab Notebooks Quick-Launch Rows */
 .doc-notebooks-card {
-  padding: 20px 22px;
-  margin-bottom: 22px;
+  padding: 14px 18px;
+  margin-bottom: 18px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-subtle);
   background: var(--bg-surface);
@@ -2046,93 +2077,98 @@ summary:focus-visible {
 
 .doc-notebooks-head {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .doc-notebooks-title {
   margin: 0;
-  font-size: 1.24rem;
+  font-size: 1.12rem;
   letter-spacing: -0.015em;
 }
 
-.doc-notebooks-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 12px;
-}
-
-.nb-card {
+.doc-notebooks-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 14px 15px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-tonal);
-  transition: border-color 0.15s ease, transform 0.15s ease;
+  gap: 6px;
 }
 
-.nb-card:hover {
-  border-color: var(--accent-blue);
-  transform: translateY(-1px);
-}
-
-.nb-card-top {
+.nb-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  flex-wrap: wrap;
+  gap: 11px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-tonal);
+  transition: border-color 0.14s ease, background 0.14s ease;
+  min-width: 0;
+}
+
+.nb-row:hover {
+  border-color: var(--accent-blue);
+  background: color-mix(in srgb, var(--bg-blue-tonal) 32%, var(--bg-tonal));
 }
 
 .nb-num-badge {
+  flex-shrink: 0;
   padding: 2px 8px;
   border-radius: var(--radius-pill);
   background: var(--accent-blue);
   color: var(--btn-filled-ink);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.69rem;
   font-weight: 700;
 }
 
-.nb-meta-badges {
+.nb-row-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.nb-row-head {
   display: flex;
+  align-items: center;
+  gap: 8px;
   flex-wrap: wrap;
-  gap: 4px;
+  line-height: 1.25;
+}
+
+.nb-row-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink-primary);
 }
 
 .nb-meta-pill {
-  padding: 2px 7px;
+  padding: 1px 7px;
   border-radius: var(--radius-pill);
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   color: var(--ink-muted);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.67rem;
+  white-space: nowrap;
 }
 
-.nb-card-title {
-  margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.35;
-}
-
-.nb-card-desc {
-  margin: 0;
-  font-size: 0.81rem;
+.nb-row-desc {
+  margin: 2px 0 0;
+  font-size: 0.77rem;
   color: var(--ink-secondary);
-  line-height: 1.48;
-  flex: 1;
+  line-height: 1.36;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.nb-card-actions {
+.nb-row-actions {
   display: flex;
-  gap: 8px;
-  margin-top: 4px;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
 .nb-action-primary {
@@ -2142,9 +2178,10 @@ summary:focus-visible {
   border-radius: var(--radius-pill);
   background: var(--accent-blue);
   color: var(--btn-filled-ink) !important;
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 600;
   text-decoration: none !important;
+  white-space: nowrap;
 }
 
 .nb-action-primary:hover {
@@ -2159,33 +2196,79 @@ summary:focus-visible {
   border: 1px solid var(--border-hairline);
   background: var(--bg-surface);
   color: var(--ink-primary) !important;
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 600;
   text-decoration: none !important;
+  white-space: nowrap;
 }
 
-.nb-api-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  padding-top: 6px;
-  border-top: 1px dashed var(--border-hairline);
-}
-
-.nb-api-chip {
-  border: 1px solid var(--border-hairline);
-  background: var(--bg-surface);
-  color: var(--code-inline-ink);
-  border-radius: var(--radius-xs);
-  padding: 2px 7px;
-  font-family: var(--font-mono);
-  font-size: 0.69rem;
-  cursor: pointer;
-}
-
-.nb-api-chip:hover {
+.nb-action-secondary:hover {
   background: var(--bg-blue-tonal);
   border-color: var(--accent-blue);
+  color: var(--accent-blue-ink) !important;
+}
+
+/* View 2: High-Resolution Methods Taxonomy Map Showcase */
+.methods-taxonomy-card {
+  padding: 18px 20px;
+  margin-bottom: 18px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.methods-taxonomy-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.methods-taxonomy-title {
+  margin: 0 0 3px;
+  font-size: 1.16rem;
+  letter-spacing: -0.015em;
+}
+
+.methods-taxonomy-caption {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.methods-taxonomy-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.methods-taxonomy-preview-btn {
+  display: block;
+  width: 100%;
+  padding: 6px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background: #ffffff;
+  cursor: zoom-in;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.methods-taxonomy-preview-btn:hover {
+  border-color: var(--accent-blue);
+  box-shadow: var(--shadow-card);
+}
+
+.methods-taxonomy-preview-btn img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-xs);
 }
 
 /* View 2: Plain-English Glossary & Method Family Cards */
@@ -2525,6 +2608,8 @@ summary:focus-visible {
   border: 1px solid var(--border-subtle);
   background: var(--bg-surface);
   box-shadow: var(--shadow-card);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .api-card-head {
@@ -2534,18 +2619,26 @@ summary:focus-visible {
   gap: 10px;
   flex-wrap: wrap;
   margin-bottom: 10px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .api-card-title-row {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px 10px;
   flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .api-card-name {
   margin: 0;
   font-size: 1.1rem;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .api-card-name code {
@@ -2554,6 +2647,9 @@ summary:focus-visible {
   font-size: 1.04rem;
   font-weight: 700;
   color: var(--ink-primary);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;
 }
 
 .api-status-pill,
@@ -2729,27 +2825,226 @@ summary:focus-visible {
   .method-facts-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+  .docs-topbar-inner {
+    padding: 8px max(12px, env(safe-area-inset-right, 0px)) 8px max(12px, env(safe-area-inset-left, 0px));
+    gap: 6px 8px;
+  }
+  .topbar-actions {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .search-kbd {
+    display: none;
+  }
+  .docs-search-input {
+    padding-right: 36px;
+  }
+  .nb-row {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 7px 9px;
+  }
+  .nb-row-main {
+    flex: 1 1 calc(100% - 64px);
+  }
+  .nb-row-desc {
+    white-space: normal;
+  }
+  .nb-row-actions {
+    width: 100%;
+    flex-wrap: wrap;
+    padding-top: 2px;
+  }
   .api-toolbar-card {
     position: static;
   }
+  .api-returns-box {
+    flex-wrap: wrap;
+  }
   .method-family-card,
   .api-entry-card,
-  .doc-notebooks-card {
-    padding: 16px;
+  .doc-notebooks-card,
+  .methods-taxonomy-card {
+    padding: 15px 14px;
   }
   .doc-table-search {
     min-width: 0;
     flex: 1 1 140px;
     max-width: 100%;
   }
+  .docs-fab-top {
+    right: max(14px, env(safe-area-inset-right, 0px));
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  }
 }
 
 @media (max-width: 520px) {
+  .brand-suite,
+  .version-chip,
+  .text-size-pct {
+    display: none;
+  }
+  .docs-topbar-inner {
+    padding: 6px max(10px, env(safe-area-inset-right, 0px)) 6px max(10px, env(safe-area-inset-left, 0px));
+    gap: 5px 6px;
+  }
+  .topbar-left {
+    gap: 6px;
+    min-width: 0;
+  }
+  .brand-link {
+    min-height: 40px;
+  }
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+  }
+  .mobile-nav-btn {
+    min-height: 40px;
+    padding: 5px 9px;
+  }
+  .topbar-actions {
+    flex: 1 1 100%;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .studio-suite-nav {
+    padding: 2px;
+    gap: 2px;
+  }
+  .suite-pill {
+    min-height: 40px;
+    padding: 4px 9px;
+    font-size: 0.76rem;
+  }
+  .text-size-btn {
+    min-width: 40px;
+    min-height: 40px;
+    padding: 4px 8px;
+    justify-content: center;
+  }
+  .icon-btn {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+  }
+  .api-signature-box {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .api-card-name,
+  .api-card-name code {
+    font-size: 0.96rem;
+  }
+  /* Stack API parameter rows cleanly on narrow phones so argument, default & plain-English explanation read without horizontal scrolling */
+  .api-args-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .api-args-table,
+  .api-args-table tbody {
+    display: block;
+    width: 100%;
+  }
+  .api-args-table tbody tr {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .api-args-table tbody tr:last-child {
+    border-bottom: none;
+  }
+  .api-args-table tbody td {
+    display: block;
+    padding: 0;
+    border: none;
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .api-arg-default-cell {
+    font-size: 0.76rem;
+  }
+  .api-arg-desc-cell {
+    min-width: 0;
+    font-size: 0.83rem;
+    color: var(--ink-primary);
+  }
   .hero-install-bar {
     gap: 7px;
     padding: 8px 10px;
   }
   .install-cmd {
     font-size: 0.72rem;
+  }
+  .docs-lightbox-backdrop {
+    padding: max(10px, env(safe-area-inset-top, 0px)) max(10px, env(safe-area-inset-right, 0px)) max(10px, env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px));
+  }
+  .docs-lightbox-card {
+    max-width: 100%;
+    max-height: 92vh;
+  }
+}
+
+/* Prevent iOS Safari input auto-zoom & enforce touch-friendly targets across mobile/tablet touch viewports */
+@media (max-width: 860px), (pointer: coarse) {
+  .docs-search-input,
+  .doc-table-search,
+  .api-inline-search,
+  .tsp-number-input {
+    font-size: max(16px, 1rem);
+    min-height: 42px;
+    height: auto;
+  }
+  .mobile-nav-btn,
+  .suite-pill,
+  .text-size-btn,
+  .icon-btn,
+  .doc-filter-pill,
+  .copy-pill-btn,
+  .doc-ext-pill,
+  .nb-action-primary,
+  .nb-action-secondary,
+  .rail-close-btn,
+  .docs-lightbox-close,
+  .tsp-close-btn,
+  .tsp-reset-btn,
+  .tsp-step-btn,
+  .tsp-preset-btn {
+    min-height: 40px;
+  }
+  .rail-close-btn,
+  .docs-lightbox-close,
+  .tsp-close-btn {
+    min-width: 40px;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+  }
+  .doc-output-summary,
+  .api-more-args-summary,
+  .doc-details > summary {
+    min-height: 42px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .search-kbd {
+    display: none;
+  }
+}
+
+/* Short mobile landscape (e.g. 844x390): un-stick topbar so scrolling uses full viewport */
+@media (max-height: 500px) and (pointer: coarse), (max-height: 440px) {
+  .docs-topbar {
+    position: static;
   }
 }

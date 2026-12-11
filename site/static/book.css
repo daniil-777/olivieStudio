@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Olivie Methods Model Card Book v3.1.0
+   Olivie Methods Model Card Book v3.2.0
    Google Cloud Model Cards × Gemma Technical Report × Distill.pub Styling
    Zero External CDN Dependencies · Material Design 3 Light & Dark Themes
    Adaptive Text Size & UI Scale (70%..200%, shared with Olivie Studio)
@@ -2162,6 +2162,9 @@ code {
 }
 
 .mc-link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   padding: 4px 10px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-hairline);
@@ -2673,12 +2676,37 @@ code {
 .algo-steps-list {
   margin: 0 0 14px;
   padding-left: 1.35rem;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .algo-steps-list li {
   margin-bottom: 0.45em;
   color: var(--ink-primary);
   font-size: 0.92rem;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  overflow-x: auto;
+}
+
+.model-card,
+.mc-section,
+.book-prose-chapter {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.book-prose-chapter h1,
+.book-prose-chapter h2,
+.book-prose-chapter h3,
+.book-prose-chapter p,
+.book-prose-chapter li {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .code-panel {
@@ -2912,7 +2940,9 @@ code {
 
 .book-footer-links {
   display: flex;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  max-width: 100%;
   font-weight: 600;
 }
 
@@ -3154,17 +3184,28 @@ code {
     display: none;
   }
 
+  .book-topbar-inner {
+    padding: 6px max(10px, env(safe-area-inset-right, 0px)) 6px max(10px, env(safe-area-inset-left, 0px));
+    gap: 5px 6px;
+  }
+
   .topbar-left {
     gap: 6px;
   }
 
+  .brand-link {
+    min-height: 40px;
+  }
+
   .topbar-actions {
-    gap: 5px;
+    flex: 1 1 100%;
+    justify-content: space-between;
+    gap: 4px;
   }
 
   .mobile-toc-btn {
-    min-height: 44px;
-    padding: 5px 9px;
+    min-height: 40px;
+    padding: 4px 9px;
   }
 
   .mobile-toc-label {
@@ -3181,22 +3222,24 @@ code {
   }
 
   .study-toggle-pill {
-    min-width: 44px;
-    min-height: 44px;
+    min-width: 40px;
+    min-height: 40px;
     justify-content: center;
-    padding: 6px 8px;
+    padding: 4px 7px;
+    font-size: 0.76rem;
   }
 
   .back-studio-btn {
-    min-height: 44px;
-    padding: 5px 10px;
-    font-size: 0.78rem;
+    min-height: 40px;
+    padding: 4px 8px;
+    font-size: 0.76rem;
   }
 
   .text-size-btn,
   .icon-btn {
-    min-width: 44px;
-    min-height: 44px;
+    min-width: 40px;
+    min-height: 40px;
+    padding: 4px 6px;
   }
 
   .book-hero-card,
@@ -3214,6 +3257,69 @@ code {
 
   .qa-reveal-btn {
     align-self: flex-start;
+  }
+}
+
+@media (max-width: 360px) {
+  #book-to-docs-btn svg {
+    display: none;
+  }
+  .topbar-actions {
+    gap: 3px;
+  }
+}
+
+/* Prevent iOS Safari input auto-zoom & enforce touch-friendly targets across mobile/tablet touch viewports */
+@media (max-width: 820px), (pointer: coarse) {
+  .book-search-input,
+  #playbook-keyword-input,
+  .taxonomy-controls input,
+  .taxonomy-controls select,
+  .tsp-number-input,
+  olivie-book-atlas select {
+    font-size: max(16px, 1rem);
+    min-height: 42px;
+  }
+
+  .search-kbd {
+    display: none;
+  }
+
+  .book-search-input {
+    padding-right: 36px;
+  }
+
+  .family-chip,
+  .playbook-cat-pill,
+  .mode-pill,
+  .diagram-zoom-btn,
+  .copy-code-btn,
+  .mc-link-btn,
+  .qa-reveal-btn,
+  .toc-close-btn,
+  .lightbox-close-btn,
+  olivie-method-taxonomy button {
+    min-height: 40px;
+  }
+
+  .mc-link-btn,
+  .toc-close-btn,
+  .lightbox-close-btn {
+    min-width: 40px;
+    justify-content: center;
+  }
+
+  .book-shell summary {
+    min-height: 40px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+}
+
+/* Short mobile landscape (e.g. 844x390): un-stick topbar so scrolling uses full viewport */
+@media (max-height: 500px) and (pointer: coarse), (max-height: 440px) {
+  .book-topbar {
+    position: static;
   }
 }
 .book-library-map { margin-block: 1rem; }

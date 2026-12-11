@@ -1,5 +1,5 @@
 /**
- * Olivie Studio Interactive Documentation Portal v3.1.0
+ * Olivie Studio Interactive Documentation Portal v3.2.0
  * 3-View Material Design 3 Reader (Guides & Quickstart · How All Methods Work · Complete API Reference),
  * Zero-Dependency Syntax Highlighter, Omnibox Search (Guides + Methods + APIs + Arguments),
  * Interactive Table Filtering, Click-to-Zoom Lightbox & Synchronized Scrollspy.
@@ -7,7 +7,7 @@
 (function () {
   "use strict";
 
-  const VERSION = "3.1.0";
+  const VERSION = "3.2.0";
   const THEME_STORAGE_KEY = "olivie_studio_theme";
   const MAX_VISIBLE_ARGS = 8;
 
@@ -563,52 +563,76 @@
   /* ========================================================================
      5. View 1 Colab Notebooks, View 2 Methods Guide & View 3 API Reference
      ======================================================================== */
-  function renderColabNotebooks(notebooks, onNavigateId) {
-    const grid = document.getElementById("docs-notebooks-grid");
+  function renderColabNotebooks(notebooks) {
+    const list = document.getElementById("docs-notebooks-grid");
     const section = document.getElementById("docs-colab-notebooks");
-    if (!grid || !Array.isArray(notebooks) || notebooks.length === 0) {
+    if (!list || !Array.isArray(notebooks) || notebooks.length === 0) {
       if (section) section.hidden = true;
       return;
     }
-    grid.innerHTML = "";
+    list.innerHTML = "";
     for (const nb of notebooks) {
-      const card = document.createElement("article");
-      card.className = "nb-card";
-      card.innerHTML = `
-        <div class="nb-card-top">
-          <span class="nb-num-badge">NB ${escapeHtml(nb.number)}</span>
-          <div class="nb-meta-badges">${(nb.badges || [])
-            .map((b) => `<span class="nb-meta-pill">${escapeHtml(b)}</span>`)
-            .join("")}</div>
+      const row = document.createElement("div");
+      row.className = "nb-row";
+      const displayTitle = nb.short_title || nb.title;
+      const metaText = nb.cells_meta || (Array.isArray(nb.badges) ? nb.badges.slice(1, 3).join(" · ") : "");
+      const dlUrl = nb.download_url || nb.github_url;
+      row.innerHTML = `
+        <span class="nb-num-badge">NB ${escapeHtml(nb.number)}</span>
+        <div class="nb-row-main">
+          <div class="nb-row-head">
+            <strong class="nb-row-title">${escapeHtml(displayTitle)}</strong>
+            ${metaText ? `<span class="nb-meta-pill">${escapeHtml(metaText)}</span>` : ""}
+          </div>
+          <p class="nb-row-desc">${escapeHtml(nb.description)}</p>
         </div>
-        <h3 class="nb-card-title">${escapeHtml(nb.title)}</h3>
-        <p class="nb-card-desc">${escapeHtml(nb.description)}</p>
-        <div class="nb-card-actions">
+        <div class="nb-row-actions">
           <a class="nb-action-primary" href="${escapeHtml(nb.colab_url)}" target="_blank" rel="noopener noreferrer">Open in Colab ↗</a>
-          <a class="nb-action-secondary" href="${escapeHtml(nb.github_url)}" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="nb-action-secondary" href="${escapeHtml(dlUrl)}" download="${escapeHtml(nb.filename || "")}" target="_blank" rel="noopener noreferrer">Download</a>
         </div>
       `;
-      if (Array.isArray(nb.apis) && nb.apis.length > 0) {
-        const apiRow = document.createElement("div");
-        apiRow.className = "nb-api-row";
-        for (const apiSym of nb.apis) {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "nb-api-chip";
-          btn.textContent = apiSym;
-          btn.addEventListener("click", function () {
-            const target = apiSym.includes(".") ? `api-${apiSym}` : `api-${apiSym}`;
-            onNavigateId(target, { fallbackSymbol: apiSym });
-          });
-          apiRow.appendChild(btn);
-        }
-        card.appendChild(apiRow);
-      }
-      grid.appendChild(card);
+      list.appendChild(row);
     }
   }
 
-  function renderMethodsView(methodsGuide, onNavigateId) {
+  function renderMethodsView(methodsGuide, onNavigateId, taxonomyFigure) {
+    const taxBox = document.getElementById("methods-taxonomy-showcase");
+    if (taxBox) {
+      if (taxonomyFigure && taxonomyFigure.png_src) {
+        taxBox.hidden = false;
+        taxBox.innerHTML = `
+          <div class="methods-taxonomy-head">
+            <div>
+              <span class="section-eyebrow">High-Resolution Architecture Map · 300 DPI PNG + Vector PDF</span>
+              <h3 class="methods-taxonomy-title" id="methods-taxonomy-heading">${escapeHtml(taxonomyFigure.title || "Methods Taxonomy Map")}</h3>
+              <p class="methods-taxonomy-caption">${escapeHtml(taxonomyFigure.caption || "Click image to zoom fullscreen")}</p>
+            </div>
+            <div class="methods-taxonomy-actions">
+              <button type="button" class="doc-ext-pill is-btn" id="taxonomy-zoom-btn">Zoom Fullscreen ⤢</button>
+              <a class="nb-action-primary" href="${escapeHtml(taxonomyFigure.png_src)}" download="methods_taxonomy_hires.png">Download Hi-Res PNG</a>
+              ${
+                taxonomyFigure.pdf_href
+                  ? `<a class="nb-action-secondary" href="${escapeHtml(taxonomyFigure.pdf_href)}" download="methods_taxonomy_hires.pdf">Download Vector PDF</a>`
+                  : ""
+              }
+            </div>
+          </div>
+          <button type="button" class="doc-figure-btn methods-taxonomy-preview-btn" id="taxonomy-preview-btn" title="Click to zoom high-resolution methods taxonomy map">
+            <img src="${escapeHtml(taxonomyFigure.png_src)}" alt="${escapeHtml(taxonomyFigure.alt || taxonomyFigure.title || "Methods Taxonomy Map")}" loading="lazy" />
+          </button>
+        `;
+        const openTax = function () {
+          openLightbox(taxonomyFigure.png_src, taxonomyFigure.title || "Methods Taxonomy Map");
+        };
+        const previewBtn = taxBox.querySelector("#taxonomy-preview-btn");
+        const zoomBtn = taxBox.querySelector("#taxonomy-zoom-btn");
+        if (previewBtn) previewBtn.addEventListener("click", openTax);
+        if (zoomBtn) zoomBtn.addEventListener("click", openTax);
+      } else {
+        taxBox.hidden = true;
+      }
+    }
+
     const glossGrid = document.getElementById("docs-methods-glossary");
     const stream = document.getElementById("docs-methods-stream");
     if (!methodsGuide) return;
@@ -977,7 +1001,7 @@
     const st = data.stats || {};
     const statsPill = document.getElementById("docs-hero-stats");
     if (statsPill) {
-      statsPill.textContent = `${st.chapter_count || data.chapters.length} Chapters · ${st.method_family_count || 6} Method Guides · ${st.api_count || 49} APIs (${st.api_param_count || 285} Args)`;
+      statsPill.textContent = `${st.chapter_count || data.chapters.length} Chapters · ${st.method_family_count || 6} Method Guides · ${st.api_count || 50} APIs (${st.api_param_count || 296} Args)`;
     }
 
     const tabGuidesMeta = document.getElementById("docs-tab-guides-meta");
@@ -990,16 +1014,7 @@
     }
     const tabApiMeta = document.getElementById("docs-tab-api-meta");
     if (tabApiMeta) {
-      tabApiMeta.textContent = `${st.api_count || 49} Functions · ${st.api_param_count || 285} Args`;
-    }
-
-    const installCmd = document.getElementById("docs-install-cmd");
-    const installCopy = document.getElementById("docs-install-copy");
-    if (installCmd && data.install_command) installCmd.textContent = data.install_command;
-    if (installCopy) {
-      installCopy.addEventListener("click", function () {
-        copyTextWithFeedback(data.install_command || installCopy.dataset.copyText || "", installCopy);
-      });
+      tabApiMeta.textContent = `${st.api_count || 50} Functions · ${st.api_param_count || 296} Args`;
     }
 
     const kpiGrid = document.getElementById("docs-hero-kpis");
@@ -1025,6 +1040,7 @@
     }
     idToView.set("docs-colab-notebooks", "guides");
     idToView.set("methods-overview", "methods");
+    idToView.set("methods-taxonomy-showcase", "methods");
     idToView.set("methods-glossary", "methods");
     if (data.methods_guide && Array.isArray(data.methods_guide.families)) {
       for (const fam of data.methods_guide.families) {
@@ -1282,6 +1298,15 @@
         }
       } else if (viewName === "methods") {
         if (railLabel) railLabel.textContent = "How Methods Work";
+        if (data.taxonomy_figure && data.taxonomy_figure.png_src) {
+          const taxLink = document.createElement("a");
+          taxLink.className = "rail-chapter-link rail-special-link";
+          taxLink.href = "#methods-taxonomy-showcase";
+          taxLink.dataset.navTarget = "methods-taxonomy-showcase";
+          taxLink.innerHTML = `<span class="rail-ch-num">Map</span><span>Taxonomy Diagram (PNG/PDF)</span>`;
+          taxLink.addEventListener("click", closeMobileDrawer);
+          tree.appendChild(taxLink);
+        }
         const gl = document.createElement("a");
         gl.className = "rail-chapter-link rail-special-link";
         gl.href = "#methods-glossary";
@@ -1355,7 +1380,12 @@
       if (!rightToc) return;
       if (viewName === "methods") {
         if (readtimeEl) readtimeEl.textContent = "6 families";
-        const items = [{ id: "methods-glossary", label: "Plain-English Glossary" }].concat(
+        const leadItems = [];
+        if (data.taxonomy_figure && data.taxonomy_figure.png_src) {
+          leadItems.push({ id: "methods-taxonomy-showcase", label: "Methods Taxonomy Map" });
+        }
+        leadItems.push({ id: "methods-glossary", label: "Plain-English Glossary" });
+        const items = leadItems.concat(
           ((data.methods_guide && data.methods_guide.families) || []).map((f) => ({
             id: f.id,
             label: `${f.number}. ${f.title}`,
@@ -1368,7 +1398,7 @@
           )
           .join("");
       } else if (viewName === "api") {
-        if (readtimeEl) readtimeEl.textContent = `${st.api_count || 49} APIs`;
+        if (readtimeEl) readtimeEl.textContent = `${st.api_count || 50} APIs`;
         const groups = (data.api_reference && data.api_reference.groups) || [];
         rightToc.innerHTML = groups
           .map(
@@ -1536,8 +1566,8 @@
     }
 
     // Render View 1 Notebooks & View 2 Methods
-    renderColabNotebooks(data.colab_notebooks || [], navigateToTargetId);
-    renderMethodsView(data.methods_guide, navigateToTargetId);
+    renderColabNotebooks(data.colab_notebooks || []);
+    renderMethodsView(data.methods_guide, navigateToTargetId, data.taxonomy_figure);
 
     // Initialize View 1 by default
     switchView("guides", { scrollToSwitcher: false });

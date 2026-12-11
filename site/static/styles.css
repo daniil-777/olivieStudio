@@ -3150,16 +3150,28 @@ textarea:focus-visible,
   flex-direction: column;
   gap: 4px;
   white-space: normal;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .method-title-line {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 5px 6px;
   font-size: 0.92rem;
   font-weight: 650;
   color: var(--ink-primary);
   line-height: 1.28;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.method-title-line > a,
+.method-title-line > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .method-badges-line {
@@ -4034,10 +4046,25 @@ textarea:focus-visible,
 
 .dialog-header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 10px;
   margin-bottom: 14px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.dialog-header .card-title,
+#caveat-dialog-title {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.dialog-header .chip-clear-btn,
+#close-caveat-modal-btn {
+  flex-shrink: 0;
 }
 
 .dialog-body {
@@ -5920,55 +5947,113 @@ textarea:focus-visible,
   }
 
   .top-bar-inner {
-    padding: 6px 10px;
-    gap: 6px;
+    padding: 6px max(10px, env(safe-area-inset-right, 0px)) 6px max(10px, env(safe-area-inset-left, 0px));
+    gap: 5px 6px;
+  }
+
+  .brand-link {
+    min-height: 40px;
+  }
+
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    min-height: 28px;
   }
 
   .top-bar-actions {
-    gap: 5px;
+    flex: 1 1 100%;
+    margin-inline-start: 0;
+    justify-content: space-between;
+    gap: 4px;
     font-size: calc(1rem / clamp(0.82, var(--olivie-text-scale, 1), 1.65));
   }
 
   .methods-book-pill {
-    min-height: 44px;
-    padding: 4px 9px;
-    gap: 4px;
-    font-size: 0.82em;
-  }
-
-  .text-size-btn {
-    min-width: 44px;
-    min-height: 44px;
+    min-height: 40px;
     padding: 4px 8px;
     gap: 4px;
-  }
-
-  .text-size-aa {
-    font-size: 0.92em;
-  }
-
-  .text-size-pct {
     font-size: 0.78em;
   }
 
+  .text-size-btn {
+    min-width: 40px;
+    min-height: 40px;
+    padding: 4px 7px;
+    gap: 3px;
+  }
+
+  .text-size-aa {
+    font-size: 0.9em;
+  }
+
+  .text-size-pct {
+    font-size: 0.75em;
+  }
+
   .icon-btn {
-    width: 44px;
-    height: 44px;
-    min-width: 44px;
-    min-height: 44px;
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
     padding: 6px;
   }
 
   .icon-btn svg {
-    width: 20px;
-    height: 20px;
+    width: 19px;
+    height: 19px;
   }
 
   .engine-status-pill {
-    min-height: 44px;
-    max-width: 6.5rem;
+    min-height: 40px;
+    max-width: 5.2rem;
     padding: 4px 7px;
-    font-size: 0.78em;
+    font-size: 0.74em;
+  }
+
+  .omnibox-input {
+    min-height: 40px;
+    padding: 0.35rem 0.85rem 0.35rem 2.35rem;
+  }
+
+  /* Release horizontal left-sticky columns on narrow phones so full names, Arch/i actions, and PnL columns breathe cleanly */
+  .col-sticky-check,
+  .col-sticky-rank,
+  .col-sticky-name,
+  .studio-overall-table .col-sticky-rank,
+  .studio-overall-table .col-studio-sticky-name {
+    position: static;
+    left: auto;
+    box-shadow: none;
+  }
+
+  .m3-data-table thead th.col-sticky-check,
+  .m3-data-table thead th.col-sticky-rank,
+  .m3-data-table thead th.col-sticky-name,
+  .studio-overall-table thead th.col-sticky-rank,
+  .studio-overall-table thead th.col-studio-sticky-name {
+    position: sticky;
+    top: 0;
+    left: auto;
+    box-shadow: none;
+    z-index: 10;
+  }
+
+  .col-sticky-name,
+  .studio-overall-table .col-studio-sticky-name {
+    min-width: 11.5rem;
+    max-width: 15.5rem;
+  }
+
+  .arch-pill-btn {
+    min-height: 40px;
+    padding: 4px 10px;
+  }
+
+  .caveat-info-btn {
+    min-width: 40px;
+    min-height: 40px;
   }
 
   [data-text-scale-tier="large"] .top-app-bar,
@@ -5987,6 +6072,113 @@ textarea:focus-visible,
     width: 44px;
     justify-content: center;
     padding: 4px;
+  }
+}
+
+@media (max-width: 405px) {
+  .text-size-pct {
+    display: none;
+  }
+
+  .engine-status-pill {
+    max-width: 4.9rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .methods-book-pill svg {
+    display: none;
+  }
+
+  .methods-book-pill {
+    padding: 4px 7px;
+  }
+
+  .engine-status-pill {
+    max-width: 4.1rem;
+    padding: 4px 6px;
+  }
+
+  .top-bar-actions {
+    gap: 3px;
+  }
+}
+
+/* Prevent iOS Safari input auto-zoom (<16px) & improve touch ergonomics across portrait and landscape touch devices */
+@media (max-width: 768px), (pointer: coarse) {
+  input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="reset"]),
+  select,
+  textarea,
+  .m3-select,
+  .m3-textarea,
+  .m3-input-compact,
+  .forecast-textarea,
+  .table-search-input,
+  .arch-server-url-input,
+  #forecast-text-input,
+  #forecast-preset-select,
+  #benchmark-scope-select,
+  #benchmark-sort-select,
+  #benchmark-search-input {
+    font-size: max(16px, 1rem);
+  }
+
+  .omnibox-kbd,
+  .btn-kbd {
+    display: none !important;
+  }
+
+  .primary-tabs-bar {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+  }
+
+  .m3-tab {
+    scroll-snap-align: start;
+  }
+}
+
+/* Short mobile landscape (e.g. 844x390): un-stick top app bar so scrolling exposes full viewport height */
+@media (max-height: 500px) and (pointer: coarse), (max-height: 440px) {
+  .top-app-bar {
+    position: static;
+  }
+
+  .top-bar-inner {
+    padding: 0.32rem max(0.75rem, env(safe-area-inset-right, 0px)) 0.32rem max(0.75rem, env(safe-area-inset-left, 0px));
+    gap: 0.35rem 0.55rem;
+  }
+
+  .brand-suite {
+    display: none;
+  }
+
+  .methods-book-label-full {
+    display: none;
+  }
+
+  .methods-book-label-compact {
+    display: inline;
+  }
+
+  .methods-book-pill,
+  .engine-status-pill,
+  .text-size-btn,
+  .icon-btn {
+    min-height: 40px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+
+  .engine-status-pill {
+    max-width: 8.5rem;
+  }
+
+  .engine-status-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }
 
